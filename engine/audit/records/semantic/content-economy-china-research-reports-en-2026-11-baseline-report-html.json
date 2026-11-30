@@ -1,0 +1,280 @@
+{
+  "report": "content/economy/china/research/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/economy/china/research",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/economy/china/research/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 454,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Verified Exports stayed strong in the first ten months with a trade surplus abov"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 467,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Base4.0%–4.4%−15% to −20%CPI 1.0%–1.5% / PPI 2%–4%Moderate fiscal expansion + co"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 523,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Green and digital skills mismatch will widen through 2027; for multinational emp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 525,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Action: log the triggers of DC-01–DC-05 into the monitoring line's monthly watch"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 416,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified The growth model is switching but not finished: in 2026 growth is drive"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 417,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified The finance–property–fiscal triangle is the main structural c"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 419,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified Industrial competitiveness shows \"leading scale, lagging effi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 420,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified The most likely five-year path is \"medium-speed growth plus s"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 431,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "A12027 property development investment stays within −15% to −20% y/yassumption p"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 435,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "A5Bank NIM bottoms in a 1.35%–1.50% bandinferred[S-007] sector indicators"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 439,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified GDP rose +4.6% y/y in the first three quarters of 2026, with Q2 at a st"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 440,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified International comparison shows Chinese TFP at roughly 40% of "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 442,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified The commercial-bank NPL ratio was 1.54% and net interest margin 1.41% i"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 443,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Inferred Explicit government debt equals roughly 68% of GDP, but adjusted broad "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 445,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified In January–October 2026, property development investment fell −21.6% y/"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 446,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified Land-finance contraction directly constrains local spending: "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 449,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Assumption product IMF simulations indicate that social-security expansion could"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 451,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified China's shipbuilding orderbook is around 70% of the global to"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 454,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified Exports stayed strong in the first ten months with a trade surplus abov"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 457,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Inferred Mechanism one (property–fiscal–financial chain): deep negative property"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 460,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Growth phase4.4%–4.6%, medium-speed plateauLong low growth after bubbleLower GDP"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 463,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Policy rate1-year LPR 3.0%Near zeroRate room constrained by FX and bank margins"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 467,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Base4.0%–4.4%−15% to −20%CPI 1.0%–1.5% / PPI 2%–4%Moderate fiscal expansion + co"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 468,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Upside4.8%–5.0%Decline narrows to within −10%CPI 1.5%–2.0% / PPI 3%–5%Social-sec"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 469,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Downside3.5%–4.0%Second trough near −25%CPI 0.3%–0.8% / PPI 0%–2%Tariff rupture "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 473,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Second property trough: if new-home prices stay below −2% y/y for three months, "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 476,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Banking profitability: if NIM breaks below 1.35%, internal capital generation su"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Property prices show stabilising signs: tier-1 new homes −0.1% y/y and Shanghai "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 480,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The central government balance sheet retains room: explicit debt is about 68% of"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 483,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Conclusion: 2027 growth lands at 4.0%–4.4%; quality matters more than speed"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 485,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger: two consecutive quarters below 4.0% in Q4 2026–Q1 2027"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 492,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger: new-home prices below −2% y/y for three consecutive months"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 499,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger: land sales below −20% y/y for two consecutive quarters"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 521,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "For China exposure: anchor on \"medium-speed growth plus structural divergence\"; "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 523,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Green and digital skills mismatch will widen through 2027; for multinational emp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 525,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Action: log the triggers of DC-01–DC-05 into the monitoring line's monthly watch"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 527,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Action: refresh property prices, LGFV net financing and tariff/quota readings qu"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 532,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Assumption Full local accounts (including government funds and LGFVs) are incomp"
+    }
+  ],
+  "added": 1,
+  "removed": 1,
+  "modified": 147,
+  "changed_blocks": 148,
+  "total_blocks": 555
+}

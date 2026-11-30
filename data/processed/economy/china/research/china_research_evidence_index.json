@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "business_line": "content/economy/china/research",
+  "baseline_date": "2026-11",
+  "themes": [
+    {"id": "T1", "topic": "增长动能与潜在增速", "claims": [
+      {"id": "C1-01", "claim": "2026 年增长由出口、基建前置与高技术制造驱动，消费偏弱", "source_ids": ["S-001", "S-002", "S-004"], "level": "已核验"},
+      {"id": "C1-02", "claim": "机构预测区间收敛于 4.4%-4.6%", "source_ids": ["S-001", "S-002", "S-003"], "level": "部分核验"}
+    ]},
+    {"id": "T2", "topic": "金融体系与债务", "claims": [
+      {"id": "C2-01", "claim": "银行资产质量指标稳定但净息差处于历史低位", "source_ids": ["S-007"], "level": "部分核验"},
+      {"id": "C2-02", "claim": "广义政府债务率显著高于显性口径", "source_ids": ["S-001"], "level": "推断"}
+    ]},
+    {"id": "T3", "topic": "房地产与地方财政", "claims": [
+      {"id": "C3-01", "claim": "地产投资深度收缩与价格降幅收窄并存", "source_ids": ["S-006"], "level": "部分核验"},
+      {"id": "C3-02", "claim": "土地财政收缩约束地方支出能力", "source_ids": ["S-006"], "level": "已核验"}
+    ]},
+    {"id": "T4", "topic": "人口与社保", "claims": [
+      {"id": "C4-01", "claim": "人口已见顶且超低生育，延迟退休分 15 年过渡", "source_ids": ["S-008", "S-001"], "level": "已核验"},
+      {"id": "C4-02", "claim": "社保扩面可降低预防性储蓄约 3pp GDP", "source_ids": ["S-001"], "level": "假设乘积"}
+    ]},
+    {"id": "T5", "topic": "产业结构与创新", "claims": [
+      {"id": "C5-01", "claim": "高技术制造与造船、机器人密度领先，但产能利用率下滑", "source_ids": ["S-009", "S-010", "S-011"], "level": "部分核验"},
+      {"id": "C5-02", "claim": "绿色技能错配制约转型就业", "source_ids": ["S-004"], "level": "部分核验"}
+    ]},
+    {"id": "T6", "topic": "贸易与地缘经济", "claims": [
+      {"id": "C6-01", "claim": "出口韧性与 AI 相关出口占比上升并存", "source_ids": ["S-005", "S-012"], "level": "部分核验"},
+      {"id": "C6-02", "claim": "欧盟保障措施与 301 关税构成外部制度风险", "source_ids": ["S-012"], "level": "已核验"}
+    ]}
+  ]
+}

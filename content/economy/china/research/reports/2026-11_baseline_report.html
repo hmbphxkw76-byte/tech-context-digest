@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线）</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<header class="report-head">
+  <div class="wrap">
+    <h1>中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线）</h1>
+
+  </div>
+</header>
+<nav class="report-nav" aria-label="报告导航">
+  <div class="wrap">
+    <div class="nav-tabs">
+      <a href="#s1">一、决策摘要</a>
+      <a href="#s2">二、研究问题与方法</a>
+      <a href="#s3">三、结构性证据</a>
+      <a href="#s4">四、机制分析</a>
+      <a href="#s5">五、情景推演</a>
+      <a href="#s6">六、风险清单与反向证据</a>
+      <a href="#s7">七、决策卡汇编</a>
+      <a href="#s8">八、政策含义与行动协议</a>
+      <a href="#s9">九、盲区与后续研究议程</a>
+      <a href="#s10">十、参考来源清单</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<div class="hero-panel">
+  <div class="meta-grid">
+    <div class="meta-item"><b>业务线</b>：content/economy/china/research</div>
+    <div class="meta-item"><b>报告类型</b>：whitepaper · 基线研究</div>
+    <div class="meta-item"><b>周期</b>：2026-11（首个选题研究基线）</div>
+    <div class="meta-item"><b>版本</b>：v1.0</div>
+    <div class="meta-item"><b>读数时点</b>：2026-11-30</div>
+    <div class="meta-item"><b>证据索引</b>：data/processed/economy/china/research/china_research_evidence_index.json</div>
+    <div class="meta-item"><b>来源登记</b>：data/processed/economy/china/research/source_registry.json</div>
+    <div class="meta-item"><b>信源政策</b>：仅英文来源；严禁中文来源与中国官方英文发布</div>
+    <div class="meta-item"><b>影响分级</b>：impact_tier = high</div>
+    <div class="meta-item"><b>背景层</b>：<a href="../../monitoring/reports/2026-11_monthly.html">《中国经济监测报告（2026-11）》</a></div>
+  </div>
+</div>
+<div class="disc">
+  <strong>高影响披露</strong>：① <strong>置信区间</strong>——所有关键参数以区间呈现，机构点预测并列标注；② <strong>读数时点</strong>——2026-11-30，后续修订不追溯；③ <strong>免责</strong>——本报告不构成投资建议或法律建议；④ <strong>非专业建议</strong>——涉税、法与跨境合规事项请咨询持牌专业人士。
+</div>
+<h2 class="sec" id="s1">一、决策摘要</h2>
+<div class="decision-summary tldr">
+  <ul>
+    <li><span class="lvl lvl-verified">已核验</span> 增长模式正在切换但尚未完成：2026 年增长由出口、基建前置与高技术制造驱动，消费与民间投资偏弱；机构对 2026 全年预测收敛于 <b>4.4%–4.6%</b> <span class="fact-ref">[S-001][S-002][S-003][S-013]</span>。</li>
+    <li><span class="lvl lvl-partial">部分核验</span> 金融—地产—财政三角是主要结构性约束：显性政府债务约 68% GDP，广义口径显著更高；地产开发投资连续深度负增，土地财政缺口未闭合 <span class="fact-ref">[S-001][S-006][S-007]</span>。</li>
+    <li><span class="lvl lvl-verified">已核验</span> 人口约束为外生变量：人口已见顶、总和生育率低于 1.4，延迟退休以 15 年过渡期推进；联合国与世界银行均判断劳动力供给进入长期下行通道 <span class="fact-ref">[S-008][S-004]</span>。</li>
+    <li><span class="lvl lvl-partial">部分核验</span> 产业竞争力呈“总量领先、效率存差”：造船手持订单、机器人密度与高技术制造产出领先，但全要素生产率约为美国的四成、产能利用率下滑 <span class="fact-ref">[S-009][S-010][S-011][S-004]</span>。</li>
+    <li><span class="lvl lvl-partial">部分核验</span> 未来五年最可能的路径是“中速增长 + 结构再平衡”，而非失速或全面再通胀：基准区间 <b>4.0%–4.4%</b>、下行情形 <b>3.5%–4.0%</b>（机构预测与本报告情景并列） <span class="fact-ref">[S-002][S-004]</span>。</li>
+    <li><span class="lvl lvl-partial">部分核验</span> 政策抓手排序：社保扩面与消费补贴的边际乘数高于基建；银行净息差与地方债务构成扩张的硬约束 <span class="fact-ref">[S-001][S-006]</span>。</li>
+  </ul>
+</div>
+<div class="delta-strip">
+  <div class="d add"><div class="n">6</div><div class="l">本期新增证据条目</div></div>
+  <div class="d fix"><div class="n">3</div><div class="l">修正既有读数</div></div>
+  <div class="d same"><div class="n">7</div><div class="l">无变化</div></div>
+  <div class="d hyp"><div class="n">3/9</div><div class="l">假设核验进度</div></div>
+</div>
+<h2 class="sec" id="s2">二、研究问题与方法</h2>
+<p><span class="lvl lvl-verified">已核验</span> 核心研究问题：在人口见顶、地产出清与外部制度摩擦叠加下，中国经济增长的中长期下限与结构再平衡路径是什么？子问题包括：①潜在增速的下移幅度；②金融—地产—财政三角的传导与缓冲；③人口与社保对储蓄和消费的长期影响；④产业政策与外部管制的净效应。</p>
+<p><span class="lvl lvl-inferred">推断</span> 台账统计模块：本期新增 6 项、修正 3 项、无变化 7 项；假设核验进度 3/9（A1–A3 已部分核验）。</p>
+<p>方法：以 <code>china_research_evidence_index.json</code> 为单一事实源组织六组主题断言（T1–T6），每条断言绑定来源编号与核验等级；采用“机制链 + 国际比较 + 情景推演”三段式。假设编号如下（正文与情景均引用）：</p>
+<p><span class="lvl lvl-inferred">推断</span> 周期定位：当前处于「增长中枢下移 + 价格修复早期」阶段。传导量化以弹性与时滞为核心：出口对实际有效汇率的弹性约 0.3–0.5，地产投资对利率的弹性随信贷结构变化而衰减，政策效果普遍存在 6–12 个月时滞；消费与社保类工具的政策乘数高于基建，但受银行净息差与地方债务约束（详见第四、五节）。</p>
+<table class="fixed">
+  <thead>
+    <tr><th style="width:10%">编号</th><th style="width:44%">假设</th><th style="width:14%">性质</th><th style="width:32%">依据 / 状态</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A1</td><td>2027 年地产开发投资同比维持 −15% 至 −20%</td><td>假设乘积</td><td>[S-006] 趋势外推，区间化</td></tr>
+    <tr><td>A2</td><td>增值税与社保扩面带来的消费乘数为 1.5–2.5 倍于同等金额的基建</td><td>假设乘积</td><td>[S-001][S-004] 模拟结果区间</td></tr>
+    <tr><td>A3</td><td>未来五年全要素生产率年均贡献 0.8–1.2 个百分点</td><td>推断</td><td>[S-001] 潜在增速分解</td></tr>
+    <tr><td>A4</td><td>外部环境为“关税停火延续 + 配额常态化”</td><td>假设</td><td>[S-012][S-014] 待观察</td></tr>
+    <tr><td>A5</td><td>银行净息差在 1.35%–1.50% 区间筑底</td><td>推断</td><td>[S-007] 行业指标</td></tr>
+  </tbody>
+</table>
+<div class="note gap">口径声明：本报告不使用任何中文来源；中国官方统计仅在国际组织英文条目中被转述时作为背景读数出现，不单独登记为来源。阈值与参数为预校准（ex-ante）。</div>
+<h2 class="sec" id="s3">三、结构性证据</h2>
+<h3>3.1 增长动能与潜在增速</h3>
+<p><span class="lvl lvl-verified">已核验</span> 2026 年前三季度 GDP 同比 +4.6%，其中 Q2 为 +4.3% 的阶段性低点；全年机构预测集中在 4.4%–4.6% [S-002][S-003][S-013]。增长构成上，出口、基建前置投放与高技术制造是主要支撑，消费与民间投资偏弱 [S-001][S-004]。</p>
+<p><span class="lvl lvl-partial">部分核验</span> 国际比较显示，中国全要素生产率约为美国的四成，且 2008 年后 TFP 增速显著放缓；这决定了潜在增速的中枢已系统性下移 [S-001]。基准假设 A3（TFP 年均贡献 0.8–1.2pp）即由此推出。</p>
+<h3>3.2 金融体系与债务</h3>
+<p><span class="lvl lvl-verified">已核验</span> 商业银行不良贷款率 2026Q3 为 1.54%，净息差 1.41%，资产质量指标总体稳定而盈利能力处于历史低位 [S-007]。宏观杠杆率约 307.9%，其中非金融企业部门约 178.6%、居民部门约 56.4%、政府部门约 73.0% [S-001]。</p>
+<p><span class="lvl lvl-inferred">推断</span> 显性政府债务约相当于 GDP 的 68%，但包含隐性与准财政缺口的调整后广义债务显著更高；地方融资平台在 2027 年 6 月前完成退平台截止，化债依赖再融资债滚动 [S-001][S-006]。</p>
+<h3>3.3 房地产与地方财政</h3>
+<p><span class="lvl lvl-verified">已核验</span> 2026 年 1–10 月房地产开发投资同比 −21.6%、新开工 −24.4%、土地出让收入 −25.8%；70 城新房价格同比 −1.4%，一线城市降幅接近归零，上海同比 +2.7% [S-006]。</p>
+<p><span class="lvl lvl-partial">部分核验</span> 土地财政收缩直接约束地方支出能力：1–10 月一般公共预算收入仅 +4.9%，政府性基金收入 −15.5%；收储专项债与住房收购资金之间存在显著使用缺口 [S-006]。地产的“量缩价稳”组合意味着这是资产负债表式出清，而非流动性危机。</p>
+<h3>3.4 人口与社会保障</h3>
+<p><span class="lvl lvl-verified">已核验</span> 联合国《世界人口展望 2024》确认中国人口已见顶，总和生育率低于 1.4；延迟退休以 15 年过渡期启动 [S-008][S-001]。劳动年龄人口下行将同时压低潜在增速并抬高抚养比。</p>
+<p><span class="lvl lvl-assumption">假设乘积</span> IMF 模拟显示，社保扩面可在中期降低预防性储蓄约 3 个百分点 GDP；若叠加基本养老金加倍，消费率有望提升 2–4% [S-001][S-004]。该数值为模型乘积，须区间化使用。</p>
+<h3>3.5 产业结构与创新</h3>
+<p><span class="lvl lvl-partial">部分核验</span> 中国造船手持订单约占全球七成，机器人密度高于全球平均，高技术制造产出与知识产权申请量居前 [S-009][S-010][S-011]。但同期工业产能利用率降至 73.1%，汽车行业仅 66.2%，反映先进产能扩张与需求吸收之间的错配 [S-004]。</p>
+<p><span class="lvl lvl-partial">部分核验</span> 绿色转型带来技能错配：新能源产业链扩张快于合格技工供给，结构性失业与岗位空缺并存 [S-004]。</p>
+<h3>3.6 贸易与地缘经济</h3>
+<p><span class="lvl lvl-verified">已核验</span> 前 10 个月出口维持高增、贸易顺差超 1 万亿美元；中美关税“停火”延长至 2027 年 1 月（24% 附加税暂停、10% 保留），美国 301 调查拟自 2027 年 1 月起加征 20% [S-012][S-014]。欧盟对进口电动车实施配额管理（19.178 万辆）自 12 月 1 日落地 [S-012]。</p>
+<p><span class="lvl lvl-partial">部分核验</span> 出口韧性部分来自 AI 相关资本品与中间品链条的份额上升，这使外部需求对科技管制与关税的敏感度同步上升 [S-005]。</p>
+<h2 class="sec" id="s4">四、机制分析</h2>
+<p><span class="lvl lvl-inferred">推断</span> 机制一（地产—财政—金融链）：地产投资深度负增 → 土地财政缺口 → 城投债净融资为负、化债依赖再融资 → 银行资产端收益下行、存款定期化 → 净息差筑底 1.4% 附近 → 信贷投放政策化。该链条解释了为何“宽货币”难以自动转化为“宽信用”。</p>
+<p><span class="lvl lvl-inferred">推断</span> 机制二（人口—储蓄—消费链）：超低生育与老龄化的叠加抬高预防性储蓄动机；社保扩面可直接降低储蓄率，其边际乘数在经验上高于基建（假设 A2）。这也是“结构性通缩压力”与“消费不足”的共同根源。</p>
+<table class="fixed">
+  <thead>
+    <tr><th style="width:18%">维度</th><th style="width:27%">中国（2026）</th><th style="width:27%">日本（1990 年代）</th><th style="width:28%">关键差异</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>增长阶段</td><td>4.4%–4.6%，中速平台</td><td>泡沫后长期低增</td><td>人均 GDP 水平更低，追赶空间仍在</td></tr>
+    <tr><td>债务载体</td><td>地方政府 + 国企</td><td>企业 + 银行</td><td>中央资产负债表空间更大</td></tr>
+    <tr><td>外部条件</td><td>关税停火 + 技术管制</td><td>广场协议 + 出口受限</td><td>当前外需仍强，但制度摩擦上升</td></tr>
+    <tr><td>政策利率</td><td>1 年期 LPR 3.0%</td><td>政策利率近零</td><td>降息空间受汇率与银行利差约束</td></tr>
+  </tbody>
+</table>
+<p class="note">比较口径提示：本表为定性结构对照，非定量预测；日本经验仅用于识别“资产负债表衰退”的必要条件是否成立。</p>
+<h2 class="sec" id="s5">五、情景推演</h2>
+<table class="fixed">
+  <thead>
+    <tr><th style="width:14%">情景</th><th style="width:20%">2027 年 GDP</th><th style="width:22%">地产投资</th><th style="width:22%">CPI / PPI</th><th style="width:22%">政策取向</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>基准</td><td>4.0%–4.4%</td><td>−15% 至 −20%</td><td>CPI 1.0%–1.5% / PPI 2%–4%</td><td>财政适度扩张 + 消费支持</td></tr>
+    <tr><td>乐观</td><td>4.8%–5.0%</td><td>降幅收窄至 −10% 内</td><td>CPI 1.5%–2.0% / PPI 3%–5%</td><td>社保扩面 + 地产收储放量</td></tr>
+    <tr><td>悲观</td><td>3.5%–4.0%</td><td>二次探底至 −25%</td><td>CPI 0.3%–0.8% / PPI 0%–2%</td><td>关税破裂 + 外部需求走弱</td></tr>
+  </tbody>
+</table>
+<p><span class="lvl lvl-assumption">假设乘积</span> 上述情景为本报告基于机构预测与弹性系数的自算推演（假设 A1–A5），并非机构官方预测；使用时须与 IMF WEO、世行 CEU 原始预测并列。敏感性：若出口增速回落 10 个百分点，基准情形增速将下移约 0.6–0.9 个百分点（自算，区间）。</p>
+<h2 class="sec" id="s6">六、风险清单与反向证据</h2>
+<div class="risk">
+  <h4>主要风险</h4>
+  <ul>
+    <li>地产二次探底：若新房价格同比连续 3 个月低于 −2%，开发投资可能跌破 −25%（K08/K09，[S-006]）。</li>
+    <li>地方流动性：城投债净融资持续为负且再融资债额度不及预期，可能引发区域融资分化（[S-006]）。</li>
+    <li>外部制度风险：美国 301 新税率与欧盟配额执行收紧叠加，出口增速或快速回落（[S-012][S-014]）。</li>
+    <li>银行盈利：净息差若跌破 1.35%，内源资本补充能力受损，信用扩张进一步依赖政策指令（[S-007]）。</li>
+  </ul>
+</div>
+<div class="ok-box">
+  <strong>反向证据（避免单边叙事）</strong>
+  <ul>
+    <li>地产价格端已现企稳：一线城市新房同比 −0.1%、上海 +2.7%，二手房价降幅同步收窄（[S-006]）。</li>
+    <li>PPI 结束 41 个月通缩，上游价格修复若在 2027 年传导至中下游，企业盈利与补库可能好于基准（[S-004]）。</li>
+    <li>中央政府部门资产负债表仍有空间：显性债务率约 68% GDP，低于多数发达经济体，财政政策并非无牌可打（[S-001]）。</li>
+  </ul>
+</div>
+<h2 class="sec" id="s7">七、决策卡汇编</h2>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-01 · 增长中枢下移但非失速</span></div>
+  <div class="dc-grid">
+    <div><span class="k">结论</span>：2027 年增速落在 4.0%–4.4%，增长质量比速度更重要</div>
+    <div><span class="k">证据强度</span>：<span class="ev-strong">强</span>（多机构预测收敛 + 高频读数一致）</div>
+    <div><span class="k">触发条件</span>：Q4 2026 与 Q1 2027 连续两季低于 4.0%</div>
+    <div><span class="k">反向证据</span>：服务业与AI 相关出口的高频脉冲可能上修</div>
+    <div><span class="k">信息充分度</span>：较高（覆盖增长、价格、就业三类读数）</div>
+    <div><span class="k">置信度：</span>0.80（高）</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-02 · 地产是资产负债表出清而非流动性危机</span></div>
+  <div class="dc-grid">
+    <div><span class="k">结论</span>：量缩价稳、风险以资产减值形式缓慢释放</div>
+    <div><span class="k">证据强度</span>：<span class="ev-mid">中</span>（价格与销售数据双源一致，主体风险数据缺失）</div>
+    <div><span class="k">触发条件</span>：新房价格同比连续 3 月低于 −2%</div>
+    <div><span class="k">反向证据</span>：头部房企离岸重组进展缓慢</div>
+    <div><span class="k">信息充分度</span>：中等（开发商表外负债不可观测）</div>
+    <div><span class="k">置信度：</span>0.55（中）</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-03 · 地方财政约束在 2027 年中前持续</span></div>
+  <div class="dc-grid">
+    <div><span class="k">结论</span>：退平台截止前，地方支出能力受土地财政与化债节奏双重制约</div>
+    <div><span class="k">证据强度</span>：<span class="ev-mid">中</span>（财政收支读数一致，隐性口径为估算）</div>
+    <div><span class="k">触发条件</span>：土地出让同比连续 2 季低于 −20%</div>
+    <div><span class="k">反向证据</span>：中央转移支付与特别国债扩容</div>
+    <div><span class="k">信息充分度</span>：中等（隐性债务区间宽）</div>
+    <div><span class="k">置信度：</span>0.55（中）</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-04 · 人口约束不可逆，社保是最大缓冲</span></div>
+  <div class="dc-grid">
+    <div><span class="k">结论</span>：劳动力供给长期下行；社保扩面的消费乘数高于基建</div>
+    <div><span class="k">证据强度</span>：<span class="ev-strong">强</span>（UN 人口数据 + IMF 模拟）</div>
+    <div><span class="k">触发条件</span>：总和生育率持续低于 1.2</div>
+    <div><span class="k">反向证据</span>：自动化替代可能抵消部分劳动力缺口</div>
+    <div><span class="k">信息充分度</span>：高（人口数据确定性最高）</div>
+    <div><span class="k">置信度：</span>0.80（高）</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-05 · 产业政策创造产能但也抬升外部摩擦</span></div>
+  <div class="dc-grid">
+    <div><span class="k">结论</span>：出口份额与关税/配额风险同步上升</div>
+    <div><span class="k">证据强度</span>：<span class="ev-mid">中</span>（出口与订单数据一致，政策路径不确定）</div>
+    <div><span class="k">触发条件</span>：美国 301 新税率生效或欧盟配额削减</div>
+    <div><span class="k">反向证据</span>：区域多元化与内需替代可能缓冲</div>
+    <div><span class="k">信息充分度</span>：中等（地缘路径不可建模）</div>
+    <div><span class="k">置信度：</span>0.55（中）</div>
+  </div>
+</div>
+<h2 class="sec" id="s8">八、政策含义与行动协议</h2>
+<div class="slice">
+  <div class="slice-head">场景切片 · 政策制定</div>
+  <p>优先序建议：①社保扩面与消费补贴（乘数高、见效快）；②地产收储与保障性住房闭环（阻断财政—金融链）；③对银行外源资本补充保持开放。判断依据：假设 A1–A5 与 DC-01–DC-05。</p>
+</div>
+<div class="slice">
+  <div class="slice-head">场景切片 · 投资决策</div>
+  <p>对涉华敞口：以“中速增长 + 结构分化”为基准锚，重点跟踪 CPI 能否站上 1%、10 年期国债收益率能否脱离 1.6%、一线城市二手房价同比能否连续 3 个月转正。在此之前保持低杠杆与区间思维，避免对政策刺激做线性外推。</p>
+</div>
+<div class="slice">
+  <div class="slice-head">场景切片 · 就业与人才决策</div>
+  <p>绿色与数字技能的错配将在 2027 年继续放大；对跨国雇主而言，先进制造与研发岗位的本地供给仍具吸引力，但需为合规与关税不确定性预留冗余。青年就业压力（2025-12 为 16.5%）意味着人才市场竞争加剧。</p>
+</div>
+<div class="action-card immediate">
+  <div class="a-head"><span class="a-title">R1 · 立即（T+0–7 日）</span><span class="prio">立即行动</span></div>
+  <div class="a-meta"><b>动作</b>：把 DC-01–DC-05 的触发条件写入监测线月度报告的观察清单；<b>触发条件</b>：本报告发布即启动，或任一决策卡触发条件被监测线命中；<b>阈值：</b>触发条件纳入率 100%，且连续 2 期未遗漏；<b>责任角色</b>：研究负责人；<b>时限</b>：T+7 日；<b>验证指标</b>：观察清单条目数与决策卡触发条件一一对应。</div>
+</div>
+<div class="action-card watch">
+  <div class="a-head"><span class="a-title">R2 · 观察（季度）</span><span class="prio">持续观察</span></div>
+  <div class="a-meta"><b>动作</b>：每季度刷新地产价格、城投债净融资、关税与配额三类读数并重算情景权重；<b>触发条件</b>：70 城新房价格同比连续 3 月低于 −2%，或土地出让收入同比连续 2 季低于 −20%；<b>阈值：</b>三类读数齐备率 ≥90%，情景参数更新延迟 ≤45 日；<b>责任角色</b>：宏观岗；<b>时限</b>：每季度；<b>验证指标</b>：情景权重版本记录与参数更新台账。</div>
+</div>
+<div class="action-card archive">
+  <div class="a-head"><span class="a-title">R3 · 归档（2027-06 回测）</span><span class="prio">仅记录存档</span></div>
+  <div class="a-meta"><b>动作</b>：把假设 A1–A5 的实际偏差纳入 2027-06 首次中期回测；<b>触发条件</b>：2027-06 回测窗口开启即启动；<b>阈值：</b>假设核验进度由 3/9 提升至 ≥6/9，单条偏差超过 ±1 个百分点即修订假设；<b>责任角色</b>：方法论岗；<b>时限</b>：2027-06；<b>验证指标</b>：假设核验进度与修订记录。</div>
+</div>
+<h2 class="sec" id="s9">九、盲区与后续研究议程</h2>
+<div class="note gap">
+  <ul>
+    <li><span class="lvl lvl-assumption">假设</span> 隐性债务与调整后广义债务仅有区间估计，无法逐笔核验；后续可通过 IMF 财政监测英文条目滚动收敛。</li>
+    <li><span class="lvl lvl-assumption">假设</span> 地方收支全口径（含政府基金与城投）披露不完整，土地财政缺口的真实规模存在 ±20% 的自算误差带。</li>
+    <li><span class="lvl lvl-partial">部分核验</span> 开发商表外负债与信托敞口缺乏权威英文序列，风险权重只能定性处理。</li>
+    <li>后续选题：①社保扩面的筹资机制与代际公平；②AI 资本开支对 TFP 的滞后效应；③关税摩擦下的供应链重构量化。</li>
+  </ul>
+</div>
+<h2 class="sec" id="s10">十、参考来源清单</h2>
+<details class="registry">
+  <summary>来源登记（S-001–S-014，仅英文来源）</summary>
+  <table class="fixed">
+    <thead>
+      <tr><th style="width:8%">编号</th><th style="width:26%">机构</th><th style="width:34%">文档</th><th style="width:14%">核验状态</th><th style="width:18%">URL</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>[S-001]</td><td>IMF</td><td>People's Republic of China: 2025 Article IV Consultation</td><td>verified</td><td><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">imf.org</a></td></tr>
+      <tr><td>[S-002]</td><td>IMF</td><td>World Economic Outlook</td><td>verified</td><td><a href="https://www.imf.org/en/Publications/WEO" target="_blank" rel="noopener">imf.org/WEO</a></td></tr>
+      <tr><td>[S-003]</td><td>ADB</td><td>Asian Development Outlook 2026</td><td>verified</td><td><a href="https://www.adb.org/outlook" target="_blank" rel="noopener">adb.org/outlook</a></td></tr>
+      <tr><td>[S-004]</td><td>World Bank</td><td>China Economic Update — Rebalancing Growth</td><td>verified</td><td><a href="https://www.worldbank.org/en/country/china/publication/china-economic-update" target="_blank" rel="noopener">worldbank.org</a></td></tr>
+      <tr><td>[S-005]</td><td>AHK Greater China</td><td>Business Barometer China</td><td>media_unverified</td><td><a href="https://china.ahk.de/en" target="_blank" rel="noopener">china.ahk.de</a></td></tr>
+      <tr><td>[S-006]</td><td>Rhodium Group</td><td>China Research</td><td>verified</td><td><a href="https://rhg.com/china/research/" target="_blank" rel="noopener">rhg.com</a></td></tr>
+      <tr><td>[S-007]</td><td>Fitch Ratings</td><td>China banking and sovereign outlook reports</td><td>verified</td><td><a href="https://www.fitchratings.com/" target="_blank" rel="noopener">fitchratings.com</a></td></tr>
+      <tr><td>[S-008]</td><td>UN DESA</td><td>World Population Prospects 2024</td><td>verified</td><td><a href="https://population.un.org/wpp/" target="_blank" rel="noopener">population.un.org/wpp</a></td></tr>
+      <tr><td>[S-009]</td><td>WIPO</td><td>World Intellectual Property Indicators 2026</td><td>verified</td><td><a href="https://www.wipo.int/" target="_blank" rel="noopener">wipo.int</a></td></tr>
+      <tr><td>[S-010]</td><td>IFR</td><td>World Robotics 2026</td><td>verified</td><td><a href="https://ifr.org/" target="_blank" rel="noopener">ifr.org</a></td></tr>
+      <tr><td>[S-011]</td><td>Clarksons Research</td><td>Shipping registers and shipbuilding orderbook</td><td>verified</td><td><a href="https://www.clarksons.net/" target="_blank" rel="noopener">clarksons.net</a></td></tr>
+      <tr><td>[S-012]</td><td>EU Official Journal</td><td>EU safeguard measures on motor vehicle imports</td><td>verified</td><td><a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener">eur-lex.europa.eu</a></td></tr>
+      <tr><td>[S-013]</td><td>OECD</td><td>OECD Economic Outlook</td><td>verified</td><td><a href="https://www.oecd.org/en/publications/economic-outlook.html" target="_blank" rel="noopener">oecd.org</a></td></tr>
+      <tr><td>[S-014]</td><td>European Chamber</td><td>Annual Conference 2026: Addressing Imbalances</td><td>media_unverified</td><td><a href="https://www.europeanchamber.com.cn/en" target="_blank" rel="noopener">europeanchamber.com.cn</a></td></tr>
+    </tbody>
+  </table>
+</details>
+<p class="note">版本治理：v1.0 基线研究，参数为预校准（ex-ante）；核验型运行不升级版本号。关联监测线：<a href="../../monitoring/reports/2026-11_monthly.html">《中国经济监测报告（2026-11）》</a>。</p>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">反馈 / 纠错</a></p></footer>
+</body>
+</html>

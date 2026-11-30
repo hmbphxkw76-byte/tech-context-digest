@@ -1968,6 +1968,150 @@
       "audit_id": "AUD-2026-11-26-002",
       "mark_level": "pre",
       "audited_at": "2026-11-26T13:13:56+00:00"
+    },
+    "content/economy/china/monitoring/reports/2026-11_monthly.html": {
+      "title": "中国经济监测报告（2026 年 11 月）",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/china/monitoring",
+      "status": "draft",
+      "stages": {
+        "draft": false,
+        "initial": false,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-11-30",
+      "evidence": {
+        "report": "content/economy/china/monitoring/reports/2026-11_monthly.html",
+        "business_line": "content/economy/china/monitoring",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "",
+          "status": "draft",
+          "stages": {
+            "draft": false,
+            "initial": false,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/china/monitoring/reports/en/2026-11_monthly.html": {
+      "title": "China Economic Monitor — November 2026 (Monthly)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/china/monitoring",
+      "status": "draft",
+      "stages": {
+        "draft": false,
+        "initial": false,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-11-30",
+      "evidence": {
+        "report": "content/economy/china/monitoring/reports/en/2026-11_monthly.html",
+        "business_line": "content/economy/china/monitoring",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "",
+          "status": "draft",
+          "stages": {
+            "draft": false,
+            "initial": false,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/china/research/reports/2026-11_baseline_report.html": {
+      "title": "中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线）",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/china/research",
+      "status": "draft",
+      "stages": {
+        "draft": false,
+        "initial": false,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-11-30",
+      "evidence": {
+        "report": "content/economy/china/research/reports/2026-11_baseline_report.html",
+        "business_line": "content/economy/china/research",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "",
+          "status": "draft",
+          "stages": {
+            "draft": false,
+            "initial": false,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/china/research/reports/en/2026-11_baseline_report.html": {
+      "title": "China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-11 Baseline)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/china/research",
+      "status": "draft",
+      "stages": {
+        "draft": false,
+        "initial": false,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-11-30",
+      "evidence": {
+        "report": "content/economy/china/research/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/economy/china/research",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "",
+          "status": "draft",
+          "stages": {
+            "draft": false,
+            "initial": false,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
     }
   }
 }

@@ -583,7 +583,6 @@ class TestHubTypeChips(unittest.TestCase):
             html = build_outputs()[name]
             chips = set(re.findall(r'data-type="([^"]+)"', html)) - {"all"}
             self.assertEqual(chips, active, f"{name} 类型 chips 应与有报告类型完全一致")
-            self.assertNotIn('data-type="whitepaper"', html)
             self.assertNotIn('data-type="market-sizing"', html)
             self.assertNotIn('data-type="sentiment-monitoring"', html)
 
@@ -886,7 +885,7 @@ class TestLayout(unittest.TestCase):
         self.assertIn(".github", self.layout.root_reserved)
 
     def test_regions_whitelist(self):
-        self.assertEqual(set(self.layout.regions), {"dubai"})
+        self.assertEqual(set(self.layout.regions), {"dubai", "china"})
 
     def test_business_depth(self):
         for theme in ("economy", "education", "international", "political", "society"):
@@ -899,6 +898,8 @@ class TestLayout(unittest.TestCase):
         self.assertEqual(
             rels,
             {
+                "content/economy/china/monitoring",
+                "content/economy/china/research",
                 "content/economy/dubai/apartment",
                 "content/economy/dubai/apartment-investment",
                 "content/economy/trends",

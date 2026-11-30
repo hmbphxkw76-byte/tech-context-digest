@@ -31,7 +31,6 @@ LEDGER_TABLE_RE = re.compile(r"数据看板追踪表[^\n]*\n+(.*?)(?:\n\s*\n|\Z)
 LEDGER_ROW_RE = re.compile(r"^\|(.+)\|\s*$")
 LEDGER_SEP_RE = re.compile(r"^\|[\s\-:|]+\|\s*$")
 FIXED_LIST_RE = re.compile(r"已修正事实清单")
-READING_TIME_RE = re.compile(r"读数时点")
 # 语义版本 vN（N 为 1–2 位）；vYYYY.MM.DD 为读数时点标识，不由本规则判定
 SEMVER_RE = re.compile(r"报告版本\s*v(\d{1,2})(?!\d)(?:\.\d+)*")
 # 台账首列若为板块名，则指标名取第二列
@@ -120,7 +119,8 @@ def check_ledger(b, config_text: str) -> list[str]:
 def check_version(report_path: Path, text: str) -> list[str]:
     warns: list[str] = []
     name = report_path.name
-    if "baseline" not in name and not READING_TIME_RE.search(text):
+    has_reading_time = ("读数时点" in text) or ("reading cut-off" in text.lower())
+    if "baseline" not in name and not has_reading_time:
         warns.append("VG-01 周期报告缺「读数时点」")
     m = SEMVER_RE.search(text)
     if m and int(m.group(1)) >= 2:

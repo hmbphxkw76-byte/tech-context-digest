@@ -49,6 +49,13 @@
       "slug": "branch-naming",
       "task": "branch-naming"
     },
+    "task/china-economy-reports-ae6b1af3": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "ae6b1af350694178891fbae6539fb7e3",
+      "session_short": "ae6b1af3",
+      "slug": "china-economy-reports",
+      "task": "china-economy-reports"
+    },
     "task/ci-addpaths-fix-5d42b26d": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "5d42b26dd47c4787b8c2715f18d7b405",

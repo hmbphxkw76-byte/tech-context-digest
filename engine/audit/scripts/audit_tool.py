@@ -245,8 +245,9 @@ def structure_check(path: Path, kind: str) -> tuple[list[str], list[str]]:
     # E1 标题与类型标识
     need("E1 标题与类型标识", bool(re.search(r"<title\b", text, re.I)) or bool(re.search(r"^#\s+", text, re.M)))
     # E2 报告概况（数据截止/基线日期 + 版本/日期）
-    has_cutoff = ("数据截止" in text) or ("截止" in text) or ("基线日期" in text) or bool(re.search(r"\d{4}-\d{2}-\d{2}", text))
-    has_ver = ("版本" in text) or bool(re.search(r"v\d+\.\d+", text))
+    has_cutoff = (("数据截止" in text) or ("截止" in text) or ("基线日期" in text)
+                  or bool(re.search(r"\d{4}-\d{2}-\d{2}", text)) or ("cut-off" in low))
+    has_ver = ("版本" in text) or bool(re.search(r"v\d+\.\d+", text)) or ("version" in low)
     need("E2 报告概况", has_cutoff and has_ver)
     # E3 结论先行 / 审计结论
     if kind == "audit":
@@ -254,20 +255,25 @@ def structure_check(path: Path, kind: str) -> tuple[list[str], list[str]]:
     else:
         need("E3 结论先行", ("执行摘要" in text) or ("结论先行" in text)
              or bool(re.search(r'<h2[^>]*>[^<]*(?:结论|要点|摘要)', text))
-             or bool(re.search(r"^#+.*(?:结论|要点|摘要)", text, re.M)))
-    # E4 编制基础与依据
-    need("E4 编制基础与依据", ("口径" in text and ("方法" in text or "依据" in text or "指标" in text)))
+             or bool(re.search(r"^#+.*(?:结论|要点|摘要)", text, re.M))
+             or bool(re.search(r'<h2[^>]*>[^<]*(?:summary|conclusion|key takeaways)', text, re.I))
+             or bool(re.search(r"^#+.*(?:summary|conclusion)", text, re.M | re.I)))
+    # E4 编制基础与依据（中英文等价：口径/caliber）
+    need("E4 编制基础与依据",
+         (("口径" in text) and ("方法" in text or "依据" in text or "指标" in text))
+         or (("caliber" in low) and any(k in low for k in ("method", "basis", "indicator"))))
     # E5 正文结构
     n_sec = len(re.findall(r'<h2[^>]*class="[^"]*\bsec\b', text)) if is_html else len(re.findall(r"^##\s+", text, re.M))
     need("E5 正文结构", n_sec >= 5)
     # E6 来源与引用
     need("E6 来源与引用", ("来源" in text) or ("参考" in text) or ("source" in low))
     # E7 数据一致性
-    need("E7 数据一致性", ("口径" in text) or ("单位" in text))
+    need("E7 数据一致性", ("口径" in text) or ("单位" in text) or ("unit" in low))
     # E8 局限与风险
     need("E8 局限与风险", any(k in text for k in ("局限", "风险", "盲区", "遗留", "不确定性")))
-    # E9 修正记录
-    need("E9 修正记录", any(k in text for k in ("已修正事实清单", "修正记录", "本期无修正", "修复记录", "已修正项", "修正项", "勘误")))
+    # E9 修正记录（中英文等价）
+    need("E9 修正记录", any(k in text for k in ("已修正事实清单", "修正记录", "本期无修正", "修复记录", "已修正项", "修正项", "勘误"))
+         or any(k in low for k in ("correction log", "corrections", "errata", "no corrections")))
     # E10 签发要素（版本 + 日期；审计标识为终审后追加，见 audit-mark.md）
     has_date = ("日期" in text) or ("基线日期" in text) or bool(re.search(r"\d{4}-\d{2}-\d{2}", text))
     has_ver2 = ("版本" in text) or bool(re.search(r"v\d+\.\d+", text))
@@ -913,11 +919,12 @@ def cmd_run(args) -> int:
         path = ROOT / r["path"]
         entry = reg["reports"].get(r["path"], {})
         grace = in_grace(entry)
-        missing, _warn = structure_check(path, "business")
+        missing, _warn = structure_check(path, "html" if path.suffix.lower() == ".html" else "md")
         text = path.read_text(encoding="utf-8", errors="replace")
+        low = text.lower()
         ok_l2 = len(missing) <= 1
-        ok_src = ("来源" in text) or ("参考" in text)
-        ok_cons = ("口径" in text)
+        ok_src = ("来源" in text) or ("参考" in text) or ("source" in low)
+        ok_cons = ("口径" in text) or ("caliber" in low)
         hard_fail = soft_fail = False
         if strict:
             m_ok, m_detail = _machine_final(path, gate)

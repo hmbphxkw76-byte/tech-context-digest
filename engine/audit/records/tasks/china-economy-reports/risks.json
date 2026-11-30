@@ -1,0 +1,20 @@
+[
+  {
+    "description": "共享 main 多会话并发",
+    "id": "R-1",
+    "mitigation": "缓解",
+    "owner": ""
+  },
+  {
+    "description": "英文单语版审计关键词不兼容",
+    "id": "R-2",
+    "mitigation": "缓解",
+    "owner": ""
+  },
+  {
+    "description": "来源政策违规（中文/中国官方英文源）",
+    "id": "R-3",
+    "mitigation": "缓解",
+    "owner": ""
+  }
+]
