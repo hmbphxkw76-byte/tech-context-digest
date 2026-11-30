@@ -1,0 +1,371 @@
+{
+  "report": "content/economy/china/monitoring/reports/en/2026-11_monthly.html",
+  "business_line": "content/economy/china/monitoring",
+  "cycle": "monthly",
+  "period": "2026-11",
+  "previous": "content/economy/china/monitoring/reports/2026-11_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 420,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Verified Financial stress is contained: the commercial bank NPL ratio was 1.54% "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 472,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Deep negative property investment (K08) → local land-finance gap (K16) → negativ"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 498,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "For China-linked supply chains and cross-border capital allocation, current sign"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 417,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified Growth momentum is easing but resilience remains: GDP rose +4.6% year o"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 418,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified Prices have turned without confirmation: CPI was +0.7% y/y an"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 419,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified Real estate is still clearing: January–October property development inv"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 420,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified Financial stress is contained: the commercial bank NPL ratio was 1.54% "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 421,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified Local finance and debt: hidden debt is estimated at RMB 6.5–7"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 422,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified Demographics and employment are under structural pressure: the working-"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 425,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "GDP y/y (2026Q3)4.5% quarterlyFirst three quarters +4.6% · read 2026-11 · verifi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "CPI y/y (2026-10)0.7%Core CPI weak · read 2026-11 · partially verified · K02"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 427,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "PPI y/y (2026-10)5.7%Deflation ended in March · read 2026-11 · partially verifie"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Industrial value added y/y (Oct)4.8%Slower than September · read 2026-11 · verif"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 430,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Retail sales y/y (Oct)0.4%Weaker after trade-in fade · read 2026-11 · partially "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 431,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Fixed-asset investment y/y (Jan–Oct)−8.1%Record low for the period · read 2026-1"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 432,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Property development investment y/y (Jan–Oct)−21.6%Deep negative growth · read 2"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 433,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "70-city new-home price y/y (Oct)−1.4%Decline narrowing · read 2026-11 · partiall"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 434,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "1-year LPR (2026-11-20)3.0%5-year-plus 3.5% · verified · K10"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 436,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "FX reserves (2026-10)34,051.78 USD 100mRead 2026-11 · verified · K12"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 437,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Bank NPL ratio (2026Q3)1.54%NIM 1.41% · verified · K13"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 438,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Urban surveyed unemployment (2026-09)5.0%Read 2026-11 · partially verified · K14"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 439,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Unemployment ages 16–24 (2025-12)16.5%Latest available basis · partially verifie"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 440,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Land sales revenue y/y (Jan–Oct)−25.8%Read 2026-11 · partially verified · K16"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 443,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01GDP y/y (constant prices)4.5% (2026Q2)4.5% (2026Q3)↑Amber band (4.5–5.0)verif"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 444,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02CPI y/y0.9% (Sep)0.7% (Oct)target bandAmber (0.5–1.0)partial [S-004]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 445,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K03PPI y/y5.0% (Sep)5.7% (Oct)mild positiveAmber (3–6)partial [S-004]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 446,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K04Industrial value added y/y5.5% (Sep)4.8% (Oct)↑Amber (4.5–5.5)verified [S-004"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 448,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K06Retail sales y/y1.1% (Sep)0.4% (Oct)↑Red band (0–2)partial [S-005]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 449,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K07Fixed-asset investment y/y−7.6% (Jan–Sep)−8.1% (Jan–Oct)↑Red band (−8–−3)part"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 450,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K08Property development investment y/y−21.3% (Jan–Sep)−21.6% (Jan–Oct)↑Hard-red "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 451,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K0970-city new-home price y/y−1.7% (Sep)−1.4% (Oct)↑Amber (−2–0)partial [S-006]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 452,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K101-year LPR3.0% (Oct)3.0% (20 Nov)↓Green (≤3.2)verified [S-002]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 453,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K11USD/CNY central parity6.7150 (end-Oct)6.7080 (30 Nov)↓Green (≤7.00)verified ["
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 455,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K13Bank NPL ratio1.56% (Q2)1.54% (Q3)↓Green (≤1.6)verified [S-007]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 456,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K14Urban surveyed unemployment5.0% (Aug)5.0% (Sep)↓Green edge (≤5.0)partial [S-0"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 457,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K15Unemployment ages 16–2416.2% (Nov 2025)16.5% (Dec 2025)↓Amber (14–17)partial "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 458,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K16Land sales revenue y/y−25.5% (Jan–Sep)−25.8% (Jan–Oct)↑Hard red (<−20)partial"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 469,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified PPI turned positive in March 2026 and reached +5.7% y/y in October, end"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 472,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Deep negative property investment (K08) → local land-finance gap (K16) → negativ"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 474,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Property sales show stabilising signs: January–October new-home sales area was −"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 494,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Base case (2027 GDP growth 4.0%–4.4%): if property investment stays in a −15% to"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 495,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Risk case (3.5%–4.0%, assumption product, not an institutional forecast): collap"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 498,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "For China-linked supply chains and cross-border capital allocation, current sign"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 499,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Assumption product The 4.0%–4.4% and 3.5%–4.0% bands above are in-house scenario"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 507,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Price-repair durabilityCPI y/y below 0.5% for two months, or PPI back below 3%An"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 508,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Property clearance paceDevelopment investment below −20% y/y for two quarters, o"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 509,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Banking stressNPL ratio above 1.8%; NIM below 1.35%Risk officerK13, NFRA quarter"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 514,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Action: log the K08/K16 hard-red states in the ledger and re-run stress valuatio"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 516,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Action: track monthly CPI/PPI and property-sales readings and refresh signal lig"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 518,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Action: review bank NIM and LGFV net financing for spillovers of deleveraging on"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 520,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Action: compare ex-ante thresholds with realised readings and add them to the 20"
+    }
+  ],
+  "added": 1,
+  "removed": 0,
+  "modified": 141,
+  "changed_blocks": 142,
+  "total_blocks": 546
+}

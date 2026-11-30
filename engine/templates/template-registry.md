@@ -84,7 +84,7 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 
 | 类型 ID | 类型名称 | 基线模板 | 周期模板 | 节拍设计 | 已接入业务线 |
 |---|---|---|---|---|---|
-| market-monitoring | 市场指标监测型 | prompt-baseline-setup-template.md | monthly / quarterly / annual（三份独立） | 月 / 季 / 年三周期 | content/economy/dubai/apartment |
+| market-monitoring | 市场指标监测型 | prompt-baseline-setup-template.md | monthly / quarterly / annual（三份独立） | 月 / 季 / 年三周期 | content/economy/dubai/apartment；content/economy/china/monitoring |
 | trend-weekly | 行业趋势周报型 | prompt-baseline-setup-template.md | prompt-weekly-monitor-template.md | 周报主节拍（数据截止日命名）+ 事件触发板块升级 | content/economy/trends |
 | employment-research | 职业就业调研型 | prompt-baseline-setup-template.md | prompt-update-template.md（一份覆盖三档节拍） | 基线 + 月度主更新 + 事件触发 | content/tech/ai-security/dubai；content/tech/ai-application/dubai；content/education/study-abroad |
 | competitive-intelligence | 竞争情报监测型 | prompt-baseline-setup-template.md | prompt-monthly-update-template.md（覆盖两档） | 月度主更新（动态矩阵刷新）+ 事件触发升级 | content/tech/ai-security/competitive-intelligence/dubai；content/tech/ai-application/competitive-intelligence/dubai |
@@ -96,7 +96,7 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 | policy-analysis | 政策法规解读型 | prompt-baseline-setup-template.md | prompt-monthly-monitor-template.md（月度）；prompt-policy-review-template.md（事件 / 年度） | 月度主更新 + 事件触发单份解读 + 年度台账复盘 | content/education/education-system；content/international/international-relations；content/international/immigration；content/international/immigration/dubai；content/political/political-system；content/society/social-structure |
 | feasibility-study | 可行性与市场进入型 | prompt-baseline-setup-template.md | prompt-study-template.md（项目制） | 项目制一次性论证 + 项目复盘 | 暂无 |
 | flash-commentary | 快评·事件点评型 | prompt-baseline-setup-template.md（机制文档） | prompt-flash-note-template.md | 事件触发 72h 快评（基线期为机制建立，不出正文） | 暂无 |
-| whitepaper | 白皮书·专题深度型 | prompt-baseline-setup-template.md | prompt-topic-study-template.md（选题制） | 新选题白皮书 + 年度系列篇 + 框架修订篇 | 暂无 |
+| whitepaper | 白皮书·专题深度型 | prompt-baseline-setup-template.md | prompt-topic-study-template.md（选题制） | 新选题白皮书 + 年度系列篇 + 框架修订篇 | content/economy/china/research |
 | decision-dashboard | 决策仪表盘型 | prompt-baseline-setup-template.md | 同基线（季度刷新 + 事件触发插刷） | 跨研究线决策层：收敛 / 暴露 / 触发；季度主更新 | content/economy/insight |
 
 > **命名兼容性说明**：节拍为月度 / 季度 / 年度 / 周度的类型，产出命名与 `engine/tools` 标准正则（monthly / quarterly / annual / baseline / weekly）兼容；项目制与事件触发类型（consumer-research、feasibility-study、flash-commentary、policy-analysis、investment-research、whitepaper 的一次性件）使用 `{{YYYY-MM-DD}}-主题.md` 通用命名，`validate.py` 仅提示 WARN 不阻断，属预期行为。

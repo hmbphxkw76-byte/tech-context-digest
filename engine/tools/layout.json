@@ -1,8 +1,13 @@
 {
   "version": "5.0",
   "updated": "2026-11-26",
-  "classification_version": "2026-11-26.2",
+  "classification_version": "2026-11-30.1",
   "changelog": [
+    {
+      "version": "2026-11-30.1",
+      "date": "2026-11-30",
+      "summary": "经济主题新增中国板块两条业务线：content/economy/china/monitoring（region=china，category=monitoring；市场指标监测型，月度）与 content/economy/china/research（region=china，category=research；白皮书·专题深度型，基线+选题制）；仅采用非中国机构英文信源（{{SOURCE_LANGUAGE_RULE}}=仅英文），双语交付（中文正文 + reports/en/ 英文单语版）。"
+    },
     {
       "version": "2026-11-26.2",
       "date": "2026-11-26",
@@ -72,7 +77,7 @@
     "political": { "name": "政治", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
     "society": { "name": "社会", "dimensions": ["category", "region"], "optional_dimensions": ["region"] }
   },
-  "regions": ["dubai"],
+  "regions": ["dubai", "china"],
   "naming": {
     "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
     "max_depth": 6
