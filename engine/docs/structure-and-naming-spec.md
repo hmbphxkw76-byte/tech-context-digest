@@ -77,7 +77,7 @@
 - **engine 域内深度**：`engine/<域>/<子域>/<文件>`，建议 ≤ 4 层（如 `engine/tools/semantic_checks/base.py`）。
 - **data 深度**：`data/processed/<theme>/<维度段...>/<文件>` 与 content 维度段对齐（≤ 6）；`data/raw/<source>/<文件>` ≤ 3；`data/assets/<文件>` ≤ 2。
 - **维度顺序（硬性）**：维度先后由 `layout.json` 各主题自行声明——`economy` 为 `["region", "category"]`（地区优先），`tech` 为 `["category", "subcategory", "region"]`（AI 安全 / AI 应用两大类 → 业务线 → 地区），`education` / `international` / `political` / `society` 为 `["category", "region"]`（细分优先）；不得在未改 `layout.json` 的情况下倒置。地区段必须命中 `regions` 白名单（当前 `dubai`）。
-- **region 可选（硬性）**：主题可在 `layout.json` 以 `optional_dimensions` 声明某维度可缺省；当前**六个主题均声明** `["region"]`。缺省 region 时业务线直接以 category（+subcategory）段落位（如 `content/economy/trends`、`content/tech/ai-application/weekly-roundup`、`content/education/education-system`），剩余段按声明顺序剔除 region 后逐位映射。
+- **region 可选（硬性）**：主题可在 `layout.json` 以 `optional_dimensions` 声明某维度可缺省；当前**六个主题均声明** `["region"]`。缺省 region 时业务线直接以 category（+subcategory）段落位（如 `content/economy/trends`、`content/tech/ai-application/trends`、`content/education/education-system`），剩余段按声明顺序剔除 region 后逐位映射。
 - **分组目录（硬性）**：theme 下允许存在不含 `prompts/business-config.md` 的**分组目录**（如 `content/tech/ai-security`），仅作业务线祖先；其层级深度须**小于**该主题维度数，不参与地域白名单与业务线深度校验（校验见 `validate_layout.check_theme`）。
 - **禁止过深**：不得在业务线内继续发明 `prompts/{layer1}/{layer2}/` 之类的中间层；需要分类时用文件前缀或台账字段表达。
 
@@ -91,7 +91,7 @@
 │   │   ├── <category>/                        # region 缺省：直接以 category 落位（如 content/economy/trends）
 │   │   ├── <category>/<region>/               # education 等：细分优先（dubai）
 │   │   └── <category>/<subcategory>/<region>/ # tech：AI 安全 / AI 应用 → 业务线 → 地区
-│   │       └── <category>/<subcategory>/      # tech region 缺省（如 content/tech/ai-application/weekly-roundup）
+│   │       └── <category>/<subcategory>/      # tech region 缺省（如 content/tech/ai-application/trends）
 │   │       ├── prompts/                       # business-config.md + prompt-*.md
 │   │       ├── reports/                       # 正式报告 *.html
 │   │       │   ├── archives/                  # 归档（保留策略）
@@ -144,7 +144,7 @@
 | `engine/tools/*.json` | kebab-case | `layout.json`、`metrics-dictionary.json` | legacy 冻结：`institution_tiers.json`、`pipeline_manifest.json` |
 | `engine/templates/`（根） | kebab-case | `prompt-generic-base.md`、`monitoring-common-spec.md`、`template-registry.md`、`compliance-rules.json` | 类型中立 |
 | `engine/templates/<type>/` | `prompt-<cycle>-template.md`；固定 `operations-guide.md` / `README.md` | `prompt-baseline-setup-template.md` | 目录名 = 类型 ID（kebab） |
-| `engine/prompts/<type>/` | `prompt-<cycle>.md` | `prompt-weekly-monitor.md` | 与类型模板一一对应 |
+| `engine/prompts/<type>/` | `prompt-<cycle>.md` | `prompt-monthly-monitor.md` | 与类型模板一一对应 |
 | `engine/docs/*.md` | kebab-case | `page-build-spec.md`、`report-pipeline-system.md` | — |
 | `engine/docs/adr/` | `NNNN-slug.md` | `0001-dimension-order.md` | 四位序号 + kebab |
 | `engine/audit/*.md`、`engine/quality/*.md` | kebab-case | `report-standard.md`、`repair-sop.md` | — |
@@ -183,7 +183,6 @@
 | 月度 monthly | `YYYY-MM` | `2026-11` |
 | 季度 quarterly | `YYYY-Qn` | `2026-Q3` |
 | 年度 annual | `YYYY` | `2026` |
-| 周报 weekly | `YYYY-MM-DD`（数据截止日） | `2026-11-13` |
 | 基线 baseline | `YYYY-MM` | `2026-11` |
 
 ### 6.2 文件名
@@ -194,7 +193,7 @@
 <period>_baseline_<slug>.html        # 框架专项（基线家族，纳入基线组）
 ```
 
-- **canonical**：`YYYY-MM_monthly.html`、`YYYY-Qn_quarterly.html`、`YYYY_annual.html`、`YYYY-MM-DD_weekly.html`、`YYYY-MM_baseline_report.html`。
+- **canonical**：`YYYY-MM_monthly.html`、`YYYY-Qn_quarterly.html`、`YYYY_annual.html`、`YYYY-MM_baseline_report.html`。
 - **框架专项件**：`<period>_baseline_<slug>.html`（如 PRIME 对齐件），按基线周期管理，常驻展示不参与归档计数；与 `_common.detect_report()` / `naming_check.REPORT_RE` 同步。
 - `YYYY-MM_baseline.html` 为兼容别名，仅历史文件保留；新文件统一 `_baseline_report.html`（与 `_common.expected_output()` 一致）。
 - **交付物只放 `.html`**；Markdown 源稿放业务线 `sources/`，不得放入 `reports/`。
@@ -211,7 +210,6 @@
 | `2026-11_baselineReport.html` | 驼峰 | `2026-11_baseline_report.html` |
 | `2026-11_baseline.html`（新文件） | 非 canonical | `2026-11_baseline_report.html` |
 | `2026-11_monthly_report.html` | 多余 `_report` | `2026-11_monthly.html` |
-| `2026-11-13_weekly_report.html` | 周报多余 `_report` | `2026-11-13_weekly.html` |
 | `2026年11月报告.html` | 中文 | `2026-11_monthly.html` |
 | `monthly report final v2.html` | 空格 / 版本词 | `2026-11_monthly.html` |
 
@@ -223,7 +221,7 @@
 
 - **单一事实源**：`business-config.md`（业务配置、变量区、来源优先级、类型声明）。
 - **周期提示词**：`prompt-<cycle>.md`。
-- **cycle 白名单**（标准名）：`baseline-setup`、`monthly-monitor`、`quarterly-analysis`、`annual-review`、`weekly-monitor`。
+- **cycle 白名单**（标准名）：`baseline-setup`、`monthly-monitor`、`quarterly-analysis`、`annual-review`。
 - **类型别名**（须在 `engine/templates/template-registry.md` 登记）：`annual-refresh`、`update`、`study`、`flash-note`、`flash-update`、`flash-warning`、`policy-review`、`target-review`、`project-study`、`topic-study`、`quarterly-review`、`monthly-update`。
 - 条件节拍（不产出报告）须在正文含 `<!-- report-output: none -->`。
 

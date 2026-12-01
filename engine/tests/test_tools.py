@@ -57,13 +57,6 @@ class TestDetectReport(unittest.TestCase):
     def test_md_variant(self):
         self.assertEqual(_common.detect_report("2026-11_monthly.md"), ("monthly", "2026-11", "md"))
 
-    def test_weekly(self):
-        # 周报：period 为数据截止日（ISO 日期），与月 / 季 / 年日历周期不同
-        self.assertEqual(_common.detect_report("2026-11-13_weekly.html"), ("weekly", "2026-11-13", "html"))
-        self.assertEqual(_common.detect_report("2026-02-28_weekly.md"), ("weekly", "2026-02-28", "md"))
-        self.assertIsNone(_common.detect_report("2026-13-01_weekly.html"))  # 非法月份
-        self.assertIsNone(_common.detect_report("2026-11-13_weekly.txt"))  # 非法扩展名
-
     def test_non_report(self):
         self.assertIsNone(_common.detect_report("dubai_apartment_indicator_registry_2026-11.xlsx"))
         self.assertIsNone(_common.detect_report("2026-13_monthly.html"))  # 非法月份
@@ -134,14 +127,16 @@ class TestBuildTasks(unittest.TestCase):
         self.assertTrue(t["prompt"].endswith("prompt-monthly-monitor.md"))
 
     def test_pending_when_output_missing(self):
-        # 2026-11 月度已产出（done）；2026-12 尚未产出（pending）
+        # 2026-11 月度已产出（done）；2026-12 尚未产出的业务线应为 pending（不硬编码单条快照）
         tasks = build_tasks("2026-11", _common.iter_business_dirs())
         by_out = {t["output"]: t for t in tasks}
         self.assertEqual(
             by_out["content/economy/dubai/apartment/reports/2026-11_monthly.html"]["status"], "done")
         tasks = build_tasks("2026-12", _common.iter_business_dirs())
-        by_out = {t["output"]: t for t in tasks}
-        self.assertEqual(by_out["content/economy/dubai/apartment/reports/2026-12_monthly.html"]["status"], "pending")
+        pendings = [t for t in tasks if t["status"] == "pending"]
+        self.assertTrue(pendings, "应存在尚未产出 2026-12 月报的业务线")
+        for t in pendings:
+            self.assertFalse(Path(t["output"]).exists(), f"{t['output']} 标记 pending 却已存在")
 
     def test_moved_line_monthly_dispatch(self):
         # ai-security/dubai 月度化后按月派发主更新任务
@@ -159,15 +154,6 @@ class TestBuildTasks(unittest.TestCase):
         # 其 2026-11 月度任务应派发（且已产出）
         nov = build_tasks("2026-11", _common.iter_business_dirs())
         self.assertTrue(any(t["project"] == "content/tech/ai-security/competitive-intelligence/dubai" for t in nov))
-
-    def test_weekly_period_dispatches_weekly_only(self):
-        # 周周期只为具备 weekly 提示词的業務线派发（S3 最小集工具侧）
-        tasks = build_tasks("2026-11-20", _common.iter_business_dirs())
-        self.assertTrue(tasks)
-        self.assertTrue(all(t["cycle"] == "weekly" for t in tasks))
-        proj = {t["project"] for t in tasks}
-        self.assertIn("content/economy/trends", proj)
-        self.assertFalse(any(p.startswith("content/tech/") for p in proj))
 
     def test_blindspot_summary_lists_open(self):
         # S2 闭环：未消号项与责任周期进入任务清单（只读台账）
@@ -248,7 +234,7 @@ class TestArchiveCycleDir(unittest.TestCase):
             root = Path(d) / "sources"
             legacy = root / "legacy" / "ai-security"
             legacy.mkdir(parents=True)
-            f = legacy / "2026-11-14_weekly.md"
+            f = legacy / "2026-11-14_topic.md"
             f.write_text("# x\n", encoding="utf-8")
             moved = archive_cycle_dir(root, "content/demo/sources")
             self.assertEqual(moved, 0)
@@ -407,14 +393,6 @@ class TestComplianceCheck(unittest.TestCase):
         rule, inherited = cycle_rule(self.rules, "competitive-intelligence", "quarterly")
         self.assertTrue(inherited)
         self.assertEqual(rule["sections"], self.rules["types"]["competitive-intelligence"]["cycles"]["baseline"]["sections"])
-
-    def test_trend_weekly_type_rule(self):
-        # business_overrides 已随 tech 周报线停用而清空；一律按类型规则（8 节）
-        rule, _ = cycle_rule(self.rules, "trend-weekly", "weekly")
-        self.assertEqual(rule["sections"], 8)
-        rule2, _ = cycle_rule(self.rules, "trend-weekly", "weekly",
-                              "content/economy/trends")
-        self.assertEqual(rule2["sections"], 8)
 
     def test_clean_cycle_report_passes(self):
         self.assertEqual(check_report(self._html(), self.monthly_rule, self.common), [])
@@ -653,17 +631,15 @@ class TestReportCycleWindows(unittest.TestCase):
                          ["2026", "2025", "2024", "2023", "2022"])
         self.assertEqual(g.more, [])
 
-    def test_weekly_and_baseline_not_highlighted(self):
-        reports = [self._r("weekly", "2026-11-13"), self._r("baseline", "2026-11")]
+    def test_baseline_not_highlighted(self):
+        reports = [self._r("baseline", "2026-11")]
         groups = {g.cycle: g for g in group_topic_reports(self._topic(reports))}
-        self.assertFalse(groups["weekly"].current)
         self.assertFalse(groups["baseline"].current)
-        self.assertEqual(groups["weekly"].direct[0].period, "2026-11-13")
         self.assertEqual(groups["baseline"].direct[0].period, "2026-11")
 
     def test_displayed_and_base(self):
         topic = self._topic([self._r("monthly", "2026-11"),
-                             self._r("weekly", "2026-11-13")])
+                             self._r("quarterly", "2026-Q4")])
         self.assertEqual(displayed_report_count([topic]), 2)
         self.assertEqual(global_base_period([topic]), "2026-11")
 
@@ -904,6 +880,7 @@ class TestLayout(unittest.TestCase):
                 "content/economy/china/research",
                 "content/economy/dubai/apartment",
                 "content/economy/dubai/apartment-investment",
+                "content/economy/dubai/economy-observation",
                 "content/economy/trends",
                 "content/economy/insight",
                 "content/tech/ai-security/dubai",

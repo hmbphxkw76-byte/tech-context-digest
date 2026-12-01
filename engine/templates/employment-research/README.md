@@ -26,7 +26,7 @@
 
 ## 三、新建同类业务线（复制 → 填值 → 运行）
 
-1. **复制业务提示词**：参考 [engine/prompts/trend-weekly/](../../prompts/trend-weekly/) 泛用版模式，为本类型建立基线 + 三档周期提示词，头部继承声明指向 `./`。
+1. **复制业务提示词**：参考 [market-monitoring/](../market-monitoring/) 类型模板与既有业务线实例，为本类型建立基线 + 各周期提示词，头部继承声明指向 `./`。
 2. **填值**：替换运行变量与 TODO；撰写 `business-config.md`（变量固定值 / 来源优先级实例化 / 触发器 / 指标追踪表 / 已修正事实清单 / 固化锚）。
 3. **首期运行**：跑基线提示词建立登记册与基线锚。
 4. **登记**：业务线注册到 [template-registry.md](../template-registry.md) 第二节「已接入业务线」。

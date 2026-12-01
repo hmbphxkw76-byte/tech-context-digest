@@ -100,6 +100,18 @@
             "估值与风险"
           ],
           "tags_include": []
+        },
+        {
+          "path": "../../content/economy/dubai/economy-observation/prompts/business-config.md",
+          "format": "digest",
+          "section_title": "## 词汇速览（词汇库自动同步）",
+          "insert_before": "## 十一、版本记录",
+          "categories_include": [
+            "经济概念",
+            "经济体与国家",
+            "区域经济组织"
+          ],
+          "tags_include": []
         }
       ]
     },

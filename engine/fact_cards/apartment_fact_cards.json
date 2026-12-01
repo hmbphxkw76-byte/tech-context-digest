@@ -11,8 +11,12 @@
       "verify_status": "已核验",
       "level": "已核验事实",
       "updated": "2026-11-19",
-      "indicators": ["P01"],
-      "used_by": ["apartment"]
+      "indicators": [
+        "P01"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     },
     {
       "card_id": "FC-APT-002",
@@ -22,8 +26,12 @@
       "verify_status": "已核验",
       "level": "已核验事实",
       "updated": "2026-11-19",
-      "indicators": ["P03"],
-      "used_by": ["apartment"]
+      "indicators": [
+        "P03"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     },
     {
       "card_id": "FC-APT-003",
@@ -33,19 +41,28 @@
       "verify_status": "部分核验",
       "level": "部分核验",
       "updated": "2026-11-19",
-      "indicators": ["P04"],
-      "used_by": ["apartment"]
+      "indicators": [
+        "P04"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     },
     {
       "card_id": "FC-APT-004",
-      "fact": "3 个月 EIBOR 定盘 4.394390%（2026-11-12），距 K01 硬红线 4.50% 仅 10.56bp，处预警红。",
+      "fact": "3 个月 EIBOR 11 月月均 4.357426%（21 个定盘日），距 K01 硬红线 4.50% 为 14.26bp、越预警红 0.74bp，处预警红。",
       "source": "Central Bank of the UAE – EIBOR Rates https://www.centralbank.ae/en/forex-eibor/eibor-rates/, 2026-11",
       "tier": 1,
       "verify_status": "已核验",
       "level": "已核验事实",
-      "updated": "2026-11-19",
-      "indicators": ["M02", "K01"],
-      "used_by": ["apartment"]
+      "updated": "2026-12-01",
+      "indicators": [
+        "M02",
+        "K01"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     },
     {
       "card_id": "FC-APT-005",
@@ -55,8 +72,13 @@
       "verify_status": "部分核验",
       "level": "部分核验",
       "updated": "2026-11-19",
-      "indicators": ["R06", "K06"],
-      "used_by": ["apartment"]
+      "indicators": [
+        "R06",
+        "K06"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     },
     {
       "card_id": "FC-APT-006",
@@ -66,8 +88,12 @@
       "verify_status": "已核验",
       "level": "已核验事实",
       "updated": "2026-11-19",
-      "indicators": ["R01"],
-      "used_by": ["apartment"]
+      "indicators": [
+        "R01"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     },
     {
       "card_id": "FC-APT-007",
@@ -77,8 +103,12 @@
       "verify_status": "已核验",
       "level": "已核验事实",
       "updated": "2026-11-19",
-      "indicators": ["M07"],
-      "used_by": ["apartment"]
+      "indicators": [
+        "M07"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     },
     {
       "card_id": "FC-APT-008",
@@ -88,8 +118,13 @@
       "verify_status": "部分核验",
       "level": "部分核验",
       "updated": "2026-11-19",
-      "indicators": ["S06", "K04"],
-      "used_by": ["apartment"]
+      "indicators": [
+        "S06",
+        "K04"
+      ],
+      "used_by": [
+        "apartment"
+      ]
     }
   ]
 }

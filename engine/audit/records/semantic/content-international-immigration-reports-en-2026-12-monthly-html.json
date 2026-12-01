@@ -1,0 +1,98 @@
+{
+  "report": "content/international/immigration/reports/en/2026-12_monthly.html",
+  "business_line": "content/international/immigration",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/international/immigration/reports/2026-12_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 589,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Statutory benchmark-wage linkage (K02)France Talent applicantsSMIC rise → refres"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 413,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "This issue's conclusion: between 2026-11-01 and 2026-12-01 there were 12 new off"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 454,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P1Business.gov.nlbusiness.gov.nl30% ruling changesVerified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 473,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-04Salary thresholdssingle increase >30%recalculate employer costs and eligibi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "FranceTalent / Blue Card€39,582/year (2026); SMIC +1.6% on 2026-12-015 years con"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 531,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2024–2026 changes: new HSM / Blue Card salaries effective 2026-01-01; on 2025-07"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 553,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Changes this issue (2026-11 → 2026-12-01): the 2027–2029 levels plan was publish"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 577,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Changes this issue (2026-11 → 2026-12-01): SMIC rose 1.6% on 2026-12-01: hourly "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 589,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Statutory benchmark-wage linkage (K02)France Talent applicantsSMIC rise → refres"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 608,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger condition: any RL-01–RL-05 red line fires. Threshold: RL-04 threshold si"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 635,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "France SMIC+1.6% effective2026-12-01service-public.fr [S-061]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 641,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Netherlands 30% ruling: drops to 27% from 2027-01-01. [S-009]"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 355,
+  "changed_blocks": 355,
+  "total_blocks": 747
+}

@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Countries · High-Skilled Immigration Policy · 2026-12 Monthly Report</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="audit-mark" data-audit-id="AUD-2026-12-01-013" data-mark-level="pre" style="background:#5b6b7c;color:#fff;font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em"><span class="audit-badge">预审通过（机器）</span><span class="audit-meta">语义复核待完成 · 2026-12-01 · 审查链 2/4 · AUD-2026-12-01-013</span></div>
+
+<header class="report-head">
+  <div class="wrap">
+    <h1>Nine Countries · High-Skilled Immigration Policy · 2026-12 Monthly Report</h1>
+<p class="sub">Nine-section fixed anchor · Policy & Regulation Interpretation · Pre-calibrated (ex-ante)</p>
+<p class="meta"><b>Report version</b>: v2.1 (previous v1.0, baseline anchor frozen) | <b>Publication date / reading cut-off</b>: 2026-12-01<br><b>Source language</b>: English only (official and authoritative English pages preferred; media used as leads only and marked "original text to be verified") | <b>Data as of</b>: 2026-12</p>
+  </div>
+</header>
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-tabs">
+<a href="#s1">1. Executive Summary</a>
+<a href="#s2">2. Policy Ledger & Monitoring Mechanism</a>
+<a href="#s3">3. High-Skilled Immigration Framework Overview</a>
+<a href="#s4">4. Key Country Policies Explained One by One</a>
+<a href="#s5">5. Impact-Object Matrix</a>
+<a href="#s6">6. Compliance Response Recommendations (Advisory Chapter)</a>
+<a href="#s7">7. Effective Timeline</a>
+<a href="#s8">8. Data Governance & Limitations</a>
+<a href="#s9">9. Reference Source List</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<div class="delta-strip">
+  <div class="d add"><div class="n">12 items</div><div class="l">New this issue (2026-11-01 → 2026-12-01)</div></div>
+  <div class="d fix"><div class="n">0 items</div><div class="l">Corrections (corrected-facts list in Section 8, empty this issue)</div></div>
+  <div class="d same"><div class="n">39 items</div><div class="l">Unchanged (46 pathways − 7 updated pathways)</div></div>
+  <div class="d hyp"><div class="n">1/17</div><div class="l">Assumption verification progress (U-08 cleared; U-13–U-17 added)</div></div>
+</div>
+
+<p class="small muted"><b>Issue change summary</b>: new 12 / corrected 0 / unchanged 39 / assumption verification progress 1/17. This is the inaugural monthly issue (2026-12), rolling on the 2026-11 baseline; only changed countries/pathways receive interpretation, while the rest are marked "no update as of 2026-12-01".</p>
+
+<h2 class="sec" id="s1">1. Executive Summary</h2>
+
+<div class="card leadbox">
+<h3>Core Judgments</h3>
+<ol class="tight">
+<li><b>This issue's conclusion</b>: between 2026-11-01 and 2026-12-01 there were 12 new official changes (New Zealand 4, Singapore 2, Ireland 2, Australia 1, Canada 1, France 1), concentrated in processing order / online migration, announced thresholds, quotas, and temporary permits; no major pathway closure or single threshold increase &gt;30% was observed.<span class="lvl lvl-verified">Verified</span> [S-052–S-061]</li>
+<li><b>Framework baseline</b>: the nine-country pathways fall into four categories—employer-sponsored / points-based / talent / student transition; EB-1A, ONE Pass, and NIV are talent-category, while Express Entry, SMC, 189, and the Opportunity Card are points-based.<span class="lvl lvl-verified">Verified</span> [C01–C46]</li>
+<li><b>Salary thresholds</b>: employer-sponsored routes generally set minimum thresholds, split into annual gross / monthly gross / hourly and adjusted yearly (NZD 35.00/hour; EP 2027 new applications S$6,000/month; HSM €5,942/month).<span class="lvl lvl-verified">Verified</span> [C04][C05][C31][S-060]</li>
+<li><b>PR pathways</b>: employer-sponsored routes mostly take a two-step path (Australia 186, Ireland Stamp 4); talent routes grant direct PR (EB-1A, ONE Pass); points-based routes give direct PR (EE, SMC, 189).<span class="lvl lvl-verified">Verified</span> [C09][C15][C23]</li>
+<li><b>STEM / AI targeting</b>: Singapore 5-year EP, ONE Pass "AI and Tech", Canada STEM category, U.S. STEM OPT; Canada's STEM category omits the broad software-developer category—a structural gap.<span class="lvl lvl-partial">Partially verified</span> [C16][C29][C32][C34]</li>
+<li><b>Change summary</b>: new 12 / corrected 0 / unchanged 39 / assumption verification 1/17; details in Sections 4–7.<span class="lvl lvl-verified">Verified</span> [S-052–S-061]</li>
+<li><b>Data gaps</b>: Australia immi, Germany make-it-in-germany, and U.S. travel.state.gov are access-restricted and marked snippet; 5 new unverified items this issue (U-13–U-17), 16 in total.<span class="lvl lvl-partial">Partially verified</span> [U-01][U-02][U-15]</li>
+<li><b>Conclusion boundary</b>: only framework explanations and verifiable information are given; nothing here constitutes legal advice, and no visa outcomes are promised.<span class="lvl lvl-verified">Verified</span> [K07]</li>
+</ol>
+<p><b>One-sentence positioning</b>: official original texts are the sole adoption layer; the baseline locks the pathway map and threshold calibers, and monthly monitoring rolls on top of the baseline.</p>
+<p><b>Scenario slices</b>: primary scenario "employment decision"; secondary scenario "policy-making".</p>
+<p class="small muted">Sources and time points: data as of 2026-12 (reading cut-off 2026-12-01); see Section 8 for grading and Section 9 for URLs.</p>
+</div>
+
+<div class="preline">Thresholds and signal rules are "pre-calibrated (ex-ante)"; first interim backtest 2027-06.</div>
+
+<h2 class="sec" id="s2">2. Policy Ledger & Monitoring Mechanism</h2>
+
+<h3>2.1 Ledger Structure (Field Definitions)</h3>
+
+<p>The ledger is a living-value registration carrier (<code>data/processed/international/immigration/immigration_ledger.md</code>), with sources registered in <code>source_registry.json</code>. Fields are as follows:</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Field</th><th style="width:44%">Definition</th><th style="width:40%">Caliber / Example</th></tr></thead>
+<tbody>
+<tr><td>Pathway ID</td><td>C01–C46, grouped by country</td><td>one-to-one correspondence, not mixed</td></tr>
+<tr><td>Country</td><td>one of the nine countries</td><td>New Zealand / Netherlands / Australia / Ireland / Canada / United States / Singapore / Germany / France</td></tr>
+<tr><td>Category</td><td>employer-sponsored / points-based / talent / student transition / entrepreneurship</td><td>classified per official definitions</td></tr>
+<tr><td>Salary threshold</td><td>value + currency + annual/monthly/hourly basis + applicable year</td><td>annual gross / monthly gross / hourly; local currency</td></tr>
+<tr><td>PR pathway</td><td>permanent residence / long-term residence path</td><td>years of residence + conditions</td></tr>
+<tr><td>Updated?</td><td>yes / no + update time</td><td>verification-type runs do not bump version numbers</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.2 Monitoring Cadence and Triggers</h3>
+
+<ul class="tight">
+<li><b>Main cadence (monthly)</b>: per-country detection of pathway additions / closures / renamings, salary thresholds and quotas, occupation lists, points / draw rules, PR / residency years, STEM / AI / IT targeting, and official statistics updates; only changed items are expanded for interpretation.</li>
+<li><b>Event-triggered interpretation</b>: a single major policy change (e.g., pathway closure, large threshold increase) yields a separate <code>YYYY-MM-DD-&lt;slug&gt;</code> interpretation document.</li>
+<li><b>Leading-signal standard matrix</b>: ① official gazettes / regulation databases; ② immigration agency official pages; ③ occupation lists and quotas; ④ official statistics and processing times; ⑤ EU frameworks (Blue Card); ⑥ English-language media (leads only).</li>
+<li><b>Distortion-signal list</b>: anonymous news, single-media scoops, treating policy announcements as effective, treating proposed adjustments as already effective, treating list discussions as list changes.</li>
+</ul>
+
+<h3>2.3 Official Publication Channel List (P0–P5)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:8%">Priority</th><th style="width:20%">Channel</th><th style="width:34%">Official URL</th><th style="width:20%">Update mechanism</th><th style="width:18%">Verified this issue</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>Immigration New Zealand (INZ)</td><td><a href="https://www.immigration.govt.nz/" target="_blank" rel="noopener">https://www.immigration.govt.nz/</a></td><td>visa page / wage page</td><td>Verified</td></tr>
+<tr><td>P0</td><td>Netherlands IND</td><td><a href="https://ind.nl/en" target="_blank" rel="noopener">https://ind.nl/en</a></td><td>residence permit page / income page</td><td>Verified</td></tr>
+<tr><td>P0</td><td>Australian Home Affairs</td><td><a href="https://www.homeaffairs.gov.au/trav/work/skil" target="_blank" rel="noopener">homeaffairs.gov.au/trav/work/skil</a></td><td>visa list page</td><td>Partially verified (immi subdomain blocked)</td></tr>
+<tr><td>P0</td><td>Ireland DETE</td><td><a href="https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/" target="_blank" rel="noopener">enterprise.gov.ie/employment-permits</a></td><td>permit types page / MAR page</td><td>Verified</td></tr>
+<tr><td>P0</td><td>Canada IRCC</td><td><a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" target="_blank" rel="noopener">canada.ca</a></td><td>Express Entry / programs page</td><td>Verified</td></tr>
+<tr><td>P0</td><td>U.S. USCIS</td><td><a href="https://www.uscis.gov/" target="_blank" rel="noopener">https://www.uscis.gov/</a></td><td>visa page / policy manual</td><td>Verified</td></tr>
+<tr><td>P0</td><td>U.S. Department of State</td><td><a href="https://travel.state.gov/content/travel/en/us-visas/employment/treaty-trader-investor-visa-e.html" target="_blank" rel="noopener">travel.state.gov</a></td><td>E visa page</td><td>Not verified (Cloudflare)</td></tr>
+<tr><td>P0</td><td>Singapore MOM</td><td><a href="https://www.mom.gov.sg/" target="_blank" rel="noopener">https://www.mom.gov.sg/</a></td><td>passes page / eligibility page</td><td>Verified</td></tr>
+<tr><td>P0</td><td>Germany Make it in Germany</td><td><a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types" target="_blank" rel="noopener">make-it-in-germany.com</a></td><td>visa types page / glossary</td><td>Partially verified (bot protection)</td></tr>
+<tr><td>P0</td><td>German regulations database</td><td><a href="https://www.gesetze-im-internet.de/aufenthg_2004/__18b.html" target="_blank" rel="noopener">gesetze-im-internet.de</a></td><td>AufenthG articles</td><td>Verified</td></tr>
+<tr><td>P0</td><td>France Service-Public</td><td><a href="https://www.service-public.fr/particuliers/vosdroits/F16922?lang=en" target="_blank" rel="noopener">service-public.fr/F16922</a></td><td>Talent Passport page</td><td>Verified</td></tr>
+<tr><td>P1</td><td>Government of the Netherlands</td><td><a href="https://www.government.nl/latest/news/2025/07/04/government-to-tighten-up-highly-skilled-migrant-scheme" target="_blank" rel="noopener">government.nl</a></td><td>policy announcement</td><td>Verified</td></tr>
+<tr><td>P1</td><td>Business.gov.nl</td><td><a href="https://business.gov.nl/amendment/rules-highly-skilled-migrants-change/" target="_blank" rel="noopener">business.gov.nl</a></td><td>30% ruling changes</td><td>Verified</td></tr>
+<tr><td>P2</td><td>EU official</td><td><a href="https://europa.eu/" target="_blank" rel="noopener">europa.eu</a></td><td>Blue Card framework</td><td>Not verified</td></tr>
+<tr><td>P4</td><td>OECD / think tanks</td><td>official sites of each institution</td><td>comparative reports</td><td>not cited in this baseline</td></tr>
+</tbody>
+</table></div>
+
+<div class="note">Channel grading follows business-config Section 4: P0 official gazettes / regulation databases / immigration agency official pages are the only directly adoptable layer; P1 official policy announcements and portals; P2 international organizations and databases; P3 English-language media (leads only); P4 think tanks and industry bodies (cross-validation direction); P5 final adjudicating calibers.</div>
+
+<h3>2.4 Signal Rule Thresholds (K01–K08, ex-ante pre-calibration)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:7%">ID</th><th style="width:16%">Monitored object</th><th style="width:7%">Level</th><th style="width:15%">Green light</th><th style="width:15%">Yellow light</th><th style="width:19%">Warning red line</th><th style="width:14%">Hard red line</th><th style="width:7%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>K01</td><td>Pathway addition / closure / renaming</td><td>Level 1</td><td>no change</td><td>proposed adjustment under discussion</td><td>formally announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K02</td><td>Salary threshold adjustment</td><td>Level 1</td><td>no adjustment</td><td>proposed adjustment</td><td>new standard announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K03</td><td>Quotas / draw rules</td><td>Level 1</td><td>no change</td><td>rule discussion</td><td>new rules announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K04</td><td>Occupation list adjustment</td><td>Level 1</td><td>no change</td><td>review initiated</td><td>changes announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K05</td><td>Points scoring rules</td><td>Level 2</td><td>no change</td><td>discussion</td><td>announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K06</td><td>PR / residency years</td><td>Level 1</td><td>no change</td><td>discussion</td><td>announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K07</td><td>STEM / AI / IT targeting</td><td>Level 1</td><td>no additions</td><td>policy discussion</td><td>dedicated pathway announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K08</td><td>Official statistics annual update</td><td>Level 3</td><td>none</td><td>released</td><td>data updated</td><td>—</td><td>not triggered</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.5 Structural Red-Line Registry (RL-01–RL-05)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:16%">Monitored object</th><th style="width:33%">Hard threshold</th><th style="width:28%">Post-trigger action</th><th style="width:14%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>RL-01</td><td>Main pathways</td><td>pathway closed or suspended</td><td>recalculate nine-country pathway priorities</td><td>not triggered</td></tr>
+<tr><td>RL-02</td><td>PR pathways</td><td>PR pathway interrupted</td><td>recalculate long-term settlement assumptions</td><td>not triggered</td></tr>
+<tr><td>RL-03</td><td>Quotas</td><td>quota exhaustion causing de facto pathway closure</td><td>recalculate application windows</td><td>not triggered</td></tr>
+<tr><td>RL-04</td><td>Salary thresholds</td><td>single increase &gt;30%</td><td>recalculate employer costs and eligibility</td><td>not triggered</td></tr>
+<tr><td>RL-05</td><td>Backlogs / queues</td><td>backlog above threshold</td><td>recalculate timelines</td><td>not triggered</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.6 Policy Framework Review List (G01–G05)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:22%">Policy item</th><th style="width:45%">Official entry point</th><th style="width:24%">Review cycle</th></tr></thead>
+<tbody>
+<tr><td>G01</td><td>National immigration agencies / interior ministries</td><td>official pages of the nine countries</td><td>event-triggered + monthly</td></tr>
+<tr><td>G02</td><td>Official gazettes / regulation databases</td><td>national gazettes / regulation databases</td><td>event-triggered + monthly</td></tr>
+<tr><td>G03</td><td>Occupation lists and quotas</td><td>national official lists</td><td>monthly + annual</td></tr>
+<tr><td>G04</td><td>EU Blue Card framework</td><td>EU official (europa.eu)</td><td>monthly</td></tr>
+<tr><td>G05</td><td>Official statistics and processing times</td><td>national official statistics</td><td>monthly + annual</td></tr>
+</tbody>
+</table></div>
+
+<p class="small muted">Rules: items without official original text are marked "not verified"; entry page ≠ clause page; any change → immediately recalculate affected conclusions.</p>
+
+<h2 class="sec" id="s3">3. High-Skilled Immigration Framework Overview</h2>
+
+<h3>3.1 Hierarchy Map</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Level</th><th style="width:30%">Representative pathways</th><th style="width:24%">Effect</th><th style="width:30%">Monitoring points</th></tr></thead>
+<tbody>
+<tr><td>L1 talent-category PR</td><td>EB-1A / EB-1B, NIW, ONE Pass, Australia National Innovation visa</td><td>direct / convertible to PR</td><td>achievement criteria, self-petition or not, backlogs</td></tr>
+<tr><td>L2 points-based PR</td><td>Express Entry, SMC, 189, German Opportunity Card</td><td>invited via points</td><td>scoring dimensions, threshold score, category rounds</td></tr>
+<tr><td>L3 employer-sponsored work visas</td><td>H-1B, AEWV, SID 482, EP, HSM, CSEP, Talent</td><td>conditional work rights</td><td>sponsorship obligations, salary thresholds, validity period</td></tr>
+<tr><td>L4 student transition</td><td>F-1 OPT / STEM OPT, Orientation Year, §20 job search</td><td>transitional residence</td><td>bridging pathways, time limits</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.2 Country Comparison Matrix</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">Country</th><th style="width:22%">Representative pathways</th><th style="width:26%">Salary threshold (local currency)</th><th style="width:16%">PR pathway</th><th style="width:17%">STEM / AI targeting</th><th style="width:10%">Verification</th></tr></thead>
+<tbody>
+<tr><td>New Zealand</td><td>SMC / AEWV / Green List</td><td>NZD 35.00/hour (2026-03); SMC prioritisation change from 2026-11-30</td><td>direct / 24 months</td><td>Green List Tier 1/2</td><td>Verified</td></tr>
+<tr><td>Netherlands</td><td>HSM / Blue Card / Orientation Year</td><td>€5,942/month (age ≥30, 2026)</td><td>continuous 5 years</td><td>IT experience offset</td><td>Verified</td></tr>
+<tr><td>Australia</td><td>189 / 186 / SID 482 / NIV 858</td><td>CSIT AUD 76,515 (2025-07); SkillSelect into ImmiAccount 2026-11</td><td>direct / after 2 years</td><td>NIV (formerly GTV)</td><td>Partially verified</td></tr>
+<tr><td>Ireland</td><td>CSEP / GEP</td><td>€40,909/year (with degree, 2026-03)</td><td>Stamp 4 / 60 months</td><td>CSOL includes ICT</td><td>Verified</td></tr>
+<tr><td>Canada</td><td>Express Entry / GTS</td><td>no unified threshold; 2027–2029 levels plan published 2026-11-05</td><td>direct PR</td><td>STEM category</td><td>Verified</td></tr>
+<tr><td>United States</td><td>H-1B / EB-1A / NIW / O-1A</td><td>prevailing wage</td><td>EB-category backlogs</td><td>STEM OPT / NIW</td><td>Verified</td></tr>
+<tr><td>Singapore</td><td>EP / 5-year EP / ONE Pass</td><td>S$6,000/month (new applications 2027)</td><td>may apply for PR</td><td>5-year EP / ONE "AI and Tech"</td><td>Verified</td></tr>
+<tr><td>Germany</td><td>Blue Card / §18b / Chancenkarte</td><td>2025/2026 values unverified</td><td>Blue Card acceleration / 5 years</td><td>IT pathway without degree</td><td>Partially verified</td></tr>
+<tr><td>France</td><td>Talent / Blue Card</td><td>€39,582/year (2026); SMIC +1.6% on 2026-12-01</td><td>5 years continuous residence</td><td>no dedicated pathway yet</td><td>Verified</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.3 Framework Evolution</h3>
+
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">2024-12</div><div class="tl-body"><div class="t">Australia SID replaces TSS 482</div><div class="d">The Skills in Demand (SID) visa replaced TSS 482; the National Innovation visa (858) replaced the Global Talent visa.<span class="lvl lvl-partial">Partially verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2024-12</div><div class="tl-body"><div class="t">U.S. H-1B modernization final rule</div><div class="d">89 FR 103054, effective 2025-01-17: clarified the definition of specialty occupations, beneficiary self-employment, cap-gap, and registration integrity.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2025-03</div><div class="tl-body"><div class="t">New Zealand drops median-wage requirement</div><div class="d">AEWV / SPWV changed to "market wage + minimum wage"; required work experience at application reduced from 3 years to 2.<span class="lvl lvl-partial">Partially verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2025-07</div><div class="tl-body"><div class="t">Australia raises skilled-visa income thresholds</div><div class="d">CSIT raised from AUD 73,150 to 76,515; SSIT from 135,000 to 141,210.<span class="lvl lvl-partial">Partially verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2025-09</div><div class="tl-body"><div class="t">U.S. H-1B surcharge announcement</div><div class="d">From 2025-09-21 some petitions were surcharged $100,000; on 2026-06-08 a federal court vacated the guidance; on 2026-07-24 an appeals court refused a stay.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-03</div><div class="tl-body"><div class="t">New Zealand median wage rises to NZD 35.00</div><div class="d">SMC / Green List benchmark wage NZD 35.00/hour from 2026-03-09 (previously 33.56).<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-03</div><div class="tl-body"><div class="t">Ireland's new MAR takes effect</div><div class="d">CSEP with degree €40,909, fresh graduate €36,849; GEP general €36,605.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2027-01</div><div class="tl-body green"><div class="t">Singapore ONE Pass adds "AI and Tech"</div><div class="d">Applications open from 2027-01-28; the EP threshold for new 2027 applications rises to S$6,000.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-11-30</div><div class="tl-body"><div class="t">New Zealand SMC prioritisation change takes effect</div><div class="d">Applications claiming 6 points via qualifications, professional registration, or income lose priority; Green List Tier 1 stays prioritized.<span class="lvl lvl-verified">Verified</span> [S-052]</div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-11-28</div><div class="tl-body"><div class="t">Australia SkillSelect moves into ImmiAccount</div><div class="d">Submitted/invited EOIs remain valid; unsubmitted, withdrawn, or inactive EOIs denied access lapse.<span class="lvl lvl-partial">Partially verified</span> [S-057]</div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-11-29</div><div class="tl-body"><div class="t">Singapore WP Temporary Permit rule</div><div class="d">All foreign workers need an issued WP or TP before starting work; TP via myMOM Portal.<span class="lvl lvl-verified">Verified</span> [S-059]</div></div></div>
+  <div class="tl-item"><div class="tl-date">2027-03-08</div><div class="tl-body"><div class="t">New Zealand Green List adjustment</div><div class="d">17 occupations leave WTR Tier 2; 4 special-education teaching roles move to STR.<span class="lvl lvl-verified">Verified</span> [S-054]</div></div></div>
+  <div class="tl-item"><div class="tl-date">2027-05-30</div><div class="tl-body"><div class="t">New Zealand PRV legacy commitment paths suspended</div><div class="d">The two old investment/business-establishment commitment routes close.<span class="lvl lvl-verified">Verified</span> [S-053]</div></div></div>
+</div>
+
+<h3>3.4 Term Caliber Distinctions (must not be conflated)</h3>
+
+<div class="term"><b>Work permit ≠ permanent residence ≠ naturalization</b>: the three differ in legal status and rights and are listed separately.<br>
+<b>Employer-sponsored ≠ points-based ≠ talent categories</b>: sponsorship obligations, scoring dimensions, and nomination requirements differ and must not be merged in registration.<br>
+<b>Salary threshold ≠ market wage ≠ prevailing wage</b>: the threshold basis (annual gross / monthly gross / hourly) and applicable year must be annotated.<br>
+<b>Occupation list ≠ shortage list</b>: SOL / Green List / CSOL / STEM category calibers differ and are listed separately.<br>
+<b>Pathway effectiveness ≠ policy announcement ≠ implementation rules</b>: announcement, effectiveness, and supporting rules are three separate stages, each with its own date.</div>
+
+<h2 class="sec" id="s4">4. Key Country Policies Explained One by One</h2>
+
+<h3>4.1 New Zealand</h3>
+
+<p><b>Pathways</b>: AEWV (C01, up to 5 years), Straight to Residence (C02, Green List Tier 1 direct PR), Work to Residence (C03, PR after 24 months in Tier 2), SMC (C04, 6-point direct PR).</p>
+<p><b>Interpretation</b>: from 2025-03-10, AEWV / SPWV dropped the median-wage requirement in favor of "market wage + statutory minimum wage", and required work experience at application fell from 3 years to 2; SMC currently has three routes (6-point system / 5 years of skilled work experience including 2 in New Zealand / trades 4 years including 18 months in New Zealand), with threshold wage NZD 35.00/hour from 2026-03-09. Green List Tier 1/Tier 2 offer two fast routes: direct residence and PR after 24 months.<span class="lvl lvl-verified">Verified</span> [C01][C04]</p>
+<p><b>2024–2026 changes</b>: median wage 31.61 from 2024-02-28 → 33.56 from 2025-08-18 → 35.00 from 2026-03-09; from 2025-08-18 the Green List added 10 manufacturing occupations into Tier 2 (snippet).</p>
+<p><b>Gap</b>: the Green List adjustment announcement was obtained on 2026-11-03 (U-08 cleared).</p>
+<p><b>Changes this issue (2026-11 → 2026-12-01)</b>: ① SMC prioritisation changed from 2026-11-30: applications claiming 6 points via qualifications (NZ doctoral/master's degrees), professional registration, or income (3× median wage) are no longer prioritized; Green List Tier 1 remains prioritized; unassigned applications sharing employer/occupation/education provider in groups of ≥5 are assigned together to one immigration officer. [S-052] ② The two legacy PRV commitment paths (investment / business establishment) are suspended from 2027-05-30; those completing eligible investment by 2026-11-30 may apply for a Second/Subsequent Resident Visa. [S-053] ③ The Green List adjusts from 2027-03-08: 17 occupations leave WTR Tier 2 (13 into SMC Trades and Technician, 4 into Skilled Work Experience), 4 special-needs teaching roles move to STR, and Career Counsellor leaves STR Tier 1. [S-054] ④ Post-Study and Short-Term Graduate Work Visas moved to enhanced Immigration Online from 2026-11-23. [S-055]</p>
+
+<h3>4.2 Netherlands</h3>
+
+<p><b>Pathways</b>: Highly Skilled Migrant (C05, KMS), Orientation Year (C06, search year), EU Blue Card (C07).</p>
+<p><b>Interpretation</b>: HSM requires employment by an IND-recognized sponsor; 2026 thresholds are €5,942/month for age ≥30, €4,357 for under 30, and reduced €3,122 for graduates; the Blue Card needs no recognized sponsor, with a standard €5,942, reduced €4,754 for graduates, and IT experience offset (within 3 years / 7 years). Orientation Year has no salary threshold and can be applied for within 3 years after graduation.<span class="lvl lvl-verified">Verified</span> [C05][C06][C07]</p>
+<p><b>2024–2026 changes</b>: new HSM / Blue Card salaries effective 2026-01-01; on 2025-07-04 the government announced tightening of HSM (proposing to raise the under-30 threshold to 1.1× the national average annual salary and strengthen recognized-sponsor vetting) — <b>not yet in effect</b>; the 30% ruling drops to 27% from 2027-01-01; from 2026-05-22 the post-unemployment job-search period extends from 3 to 6 months for permit holders with ≥2 years.</p>
+<p><b>Gap</b>: the EU Blue Card validity-period page is not explicitly listed (U-11).</p>
+<p><b>Changes this issue</b>: no update as of 2026-12-01.</p>
+
+<h3>4.3 Australia</h3>
+
+<p><b>Pathways</b>: National Innovation visa (C08, 858), ENS (C09, 186), Skills in Demand (C10, 482), Skilled Independent (C11, 189).</p>
+<p><b>Interpretation</b>: SID replaced TSS 482 on 2024-12-07, split into Core Skills (CSOL occupations + 1 year of experience) and Specialist Skills (high salary, no list); NIV (858) is an EOI-invitation talent-category PR; 186 via the TRT stream is for those holding 482 while working full-time for the nominating employer for 2 years; 189 is points-based (scoring starts at 65).<span class="lvl lvl-partial">Partially verified</span> [C08–C11]</p>
+<p><b>2024–2026 changes</b>: from 2025-07-01 CSIT rose from AUD 73,150 to 76,515 and SSIT from 135,000 to 141,210; from 2026-07-01 skills-visa income thresholds are indexed annually to AWOTE; SkillSelect migrated to ImmiAccount on 2026-11-24 to 11-28.</p>
+<p><b>Gap</b>: the immi subdomain is blocked by Akamai and C08–C11 are snippet-only; the exact date NIV replaced GTV awaits verification (U-01).</p>
+<p><b>Changes this issue (2026-11 → 2026-12-01)</b>: SkillSelect was offline from 2026-11-24 16:00 to 11-28 10:00, then moved into ImmiAccount; submitted/invited EOIs remain valid, while unsubmitted, withdrawn, or inactive EOIs whose access was denied lapse; skill-select results remain valid for 12 months and can be renewed in ImmiAccount. [S-057]</p>
+
+<h3>4.4 Ireland</h3>
+
+<p><b>Pathways</b>: CSEP (C12), GEP (C13), Intra-Company Transfer (C14).</p>
+<p><b>Interpretation</b>: CSEP targets high-skilled shortage occupations on the CSOL (including ICT), exempts the labor market test, and allows direct application for Stamp 4 after 2 years; thresholds from 2026-03: €40,909 with a degree, €68,911 without, €36,849 for fresh graduates. GEP covers a broad range of occupations at a general €36,605. The ICT threshold is €49,522.<span class="lvl lvl-verified">Verified</span> [C12–C14]</p>
+<p><b>2024–2026 changes</b>: Employment Permits Act 2024 effective 2024-09-02; 2025-01-17 HCA / care-worker MAR €27,000→€30,000; 2025-04-28 the new online system launched; 2026-03-01 the new MAR took effect; 2026-05-29 the occupation-list 2025 review produced 32 changes (6 additions incl. CSEP).</p>
+<p><b>Caliber conflict</b>: the MAR page shows CSEP €40,909 with degree / €36,849 fresh graduate; the CSEP page shows €40,904 / €36,848 (difference €1–5); both are listed side by side.</p>
+<p><b>Gap</b>: the specific CSOL ICT entries are a docx attachment, not verified item by item (U-10); the "4-year strategic roles permit" mentioned in the task was not found among the nine official permit types.</p>
+<p><b>Changes this issue (2026-11 → 2026-12-01)</b>: ① employees holding expired IRPs may re-enter between 2026-12-01 and 2027-01-31 with a certified copy of a valid IRP plus passport (notice dated 2026-11-27). [S-058] ② the declaration deadline for new ASE under the 2027 SEP is 2026-12-12, with the new ASE requirements applying to SEPs from 2027-01-01. [S-058] ③ the Furniture Maker / Craft Woodworker GEP quota for 2024 is filled (SI 444/2024). [S-058]</p>
+
+<h3>4.5 Canada</h3>
+
+<p><b>Pathways</b>: Express Entry (C15, incl. STEM category C16), GTS (C17), GSS (C18), Tech Talent Strategy H-1B open work permit (C19), Start-up Visa (C20).</p>
+<p><b>Interpretation</b>: Express Entry is points-based (CRS) direct PR, with category-based draws including a STEM category (12 months of full-time experience in the past 3 years); GTS is an employer-sponsored high-skilled work permit; GSS processes complete applications in 2 weeks; Tech Talent Strategy lets U.S. H-1B holders work for any Canadian employer for 3 years (page status: Closed).<span class="lvl lvl-verified">Verified</span> [C15][C18][C19]</p>
+<p><b>2024–2026 changes</b>: on 2024-10-24 the 2025–2027 levels plan was published (PR targets 395,000 / 380,000 / 365,000); on 2025-03-25 Express Entry removed the job-offer bonus (50 / 200 points); in 2026 SUV was suspended and the open work permit closed to new applications (snippet).</p>
+<p><b>Targeting</b>: the STEM-category list leans toward engineering / cybersecurity (e.g., 21220 Cybersecurity specialists) and omits the broad "software developers / programmers" category—a structural gap.</p>
+<p><b>Gap</b>: the annual breakdown of the 2027–2029 levels plan and PNP technical streams are unverified (U-13); SUV status is snippet (U-07).</p>
+<p><b>Changes this issue (2026-11 → 2026-12-01)</b>: the 2027–2029 levels plan was published on 2026-11-05; it commits to reducing the temporary-population share below 5% by the end of 2027; the 2026 targets are 155,000 new international students and 230,000 new temporary workers, against January–September actuals of 83,110 and 145,045 (−61% vs. the same period in 2024). [S-056]</p>
+
+<h3>4.6 United States</h3>
+
+<p><b>Pathways</b>: H-1B (C21), O-1A (C22), EB-1A (C23), EB-1B (C24), NIW (C25), L-1A/L-1B (C26), E-3 (C27), TN (C28), F-1 OPT / STEM OPT (C29), IEP (C30).</p>
+<p><b>Interpretation</b>: H-1B is a specialty-occupation work visa (3+3 years, prevailing wage); O-1A / EB-1A / EB-1B / NIW are talent categories (EB-1A is self-petitionable, NIW includes STEM advanced-degree priority); L-1 is intracompany transfer; TN is limited to Canadian/Mexican citizens; STEM OPT is student transition (12+24 months).<span class="lvl lvl-verified">Verified</span> [C21–C24][C28][C29]</p>
+<p><b>2024–2026 changes</b>: H-1B modernization final rule 2024-12-18 (effective 2025-01-17); on 2025-09-19 a presidential proclamation surcharged some H-1Bs by $100,000, vacated by a federal court on 2026-06-08, and a stay was refused by an appeals court on 2026-07-24; the 9-11 biometrics fee final rule 2026-08-10 (effective 2026-09-09).</p>
+<p><b>Gap</b>: H-1B annual cap figures (65,000 / 20,000) are unverified (U-03); E-3 / IEP are snippet-only (U-04); the official December 2026 Visa Bulletin could not be obtained (U-15).</p>
+<p><b>Changes this issue</b>: no update as of 2026-12-01.</p>
+
+<h3>4.7 Singapore</h3>
+
+<p><b>Pathways</b>: EP (C31), 5-year EP for tech shortages (C32), S Pass (C33), ONE Pass (C34).</p>
+<p><b>Interpretation</b>: EP has two stages (qualifying salary + COMPASS 40 points); 2025 new applications are generally S$5,600/month, financial sector S$6,200; the 5-year EP targets experienced tech professionals on the SOL (C3 ≥10 points required); S Pass is mid-level technical (quota + levy); ONE Pass is top-tier talent (monthly salary ≥S$30,000).<span class="lvl lvl-verified">Verified</span> [C31–C34]</p>
+<p><b>2024–2026 changes</b>: on 2024-03-04 it was announced that EP thresholds would rise from 2025-01-01; from 2023-09 experienced tech professionals may apply for the 5-year EP; the 2026 page published 2027–2028 thresholds; ONE Pass added an "AI and Tech" track (from 2027-01-28).</p>
+<p><b>Gap</b>: the legacy Tech.Pass page returns 404 and the current official dedicated page was not found (U-05); the COMPASS criterion-scoring detail page is truncated (U-16).</p>
+<p><b>Changes this issue (2026-11 → 2026-12-01)</b>: ① EP 2027 new-application thresholds are officially confirmed: general S$6,000/month and S$6,600 for older applicants (renewals expiring from 2028-01-01 included); ages 45+ face S$11,500 / S$12,700; COMPASS remains a 40-point scheme. [S-060] ② from 2026-11-29 all foreign workers must hold a valid WP or Temporary Permit before starting work; TP is applied for via the myMOM Portal, with IPA extensions and particulars viewing/updating launched alongside; levy runs from the TP grant date. [S-059]</p>
+
+<h3>4.8 Germany</h3>
+
+<p><b>Pathways</b>: EU Blue Card (C35), §18b (C36), §18a (C37), §19c(2) (C38), dedicated IT visa (C39), Chancenkarte (C40), §20 job search (C41).</p>
+<p><b>Interpretation</b>: the Blue Card targets higher education + a minimum gross salary contract; §18b is for tertiary-degree holders; §18a for holders of recognized vocational qualifications; §19c(2) for those without formal degrees but outstanding practical skills; the dedicated IT visa requires no formal tertiary degree; Chancenkarte is a points-based job-search pathway without a contract.<span class="lvl lvl-verified">Verified</span> [C36–C39][C41]</p>
+<p><b>2024–2026 changes</b>: the first tranche of the Skilled Immigration Act revisions became effective 2024-11-18 (incl. Blue Card framework adjustments) — seen only in unofficial retellings, <b>pending verification</b>; the official visa-types page confirms the Blue Card offers "rapid labor-market access, accelerated PR, simplified family reunification".</p>
+<p><b>Gap</b>: Blue Card 2025/2026 salary thresholds and Chancenkarte validity/scoring details are unverified (U-02); the 2024 Blue Card thresholds €45,300 / €41,041.80 come from a university page (non-official government page, snippet).</p>
+<p><b>Changes this issue</b>: no update as of 2026-12-01 (the make-it-in-germany Blue Card page returns 404; entry now via visa-types).</p>
+
+<h3>4.9 France</h3>
+
+<p><b>Pathways</b>: Talent – salarié qualifié (C42), entreprise innovante (C43), salarié en mission (C44), Carte bleue européenne (C45), Talent famille (C46).</p>
+<p><b>Interpretation</b>: Talent Passport subcategories carry a €39,582 annual gross threshold (up to 4 years); the French Blue Card is 1.5× average annual gross salary, i.e., €59,373; employers need no work-permit application and are exempt from the foreign-worker employment tax; the residence-card fee is €350.<span class="lvl lvl-verified">Verified</span> [C42–C45]</p>
+<p><b>2024–2026 changes</b>: the F16922 page verified 2026-06-01 shows current thresholds €39,582 / €59,373; 2026 Smic monthly gross €1,823.03 (hourly €12.02), unchanged since 2025-01-01.</p>
+<p><b>Gap</b>: year-by-year threshold adjustments for 2024–2025 lack an official year-on-year comparison page (U-09); france-visas returns 403 to automated fetches; no dedicated STEM / AI pathway was found on official pages (French Tech Visa appears only via unofficial retelling).</p>
+<p><b>Changes this issue (2026-11 → 2026-12-01)</b>: SMIC rose 1.6% on 2026-12-01: hourly gross €12.51, monthly gross €1,897.35, net ≈€1,501.94 (Décret n° 2026-1082 du 25 novembre 2026); the Talent Passport €39,582 threshold is unchanged. [S-061]</p>
+
+<h2 class="sec" id="s5">5. Impact-Object Matrix</h2>
+
+<p>The matrix is laid out as "pathway / provision × affected party × impact direction", with each cell carrying its statutory basis and metric pointers; this issue is a baseline, and impact magnitudes await monthly monitoring input.</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:19%">Pathway / provision</th><th style="width:17%">Affected party</th><th style="width:30%">Impact direction</th><th style="width:34%">Basis / pointers</th></tr></thead>
+<tbody>
+<tr><td>Employer-sponsored salary threshold (K02 / RL-04)</td><td>employers / skilled job seekers</td><td>threshold rise → recalculate employer cost and eligibility</td><td>New Zealand SMC, Netherlands HSM, Singapore EP, Ireland CSEP; [C04][C05][C31][C12]</td></tr>
+<tr><td>Points-based category rounds (K03 / K05)</td><td>overseas skilled workers</td><td>category adjustment → changes invite-eligible routes</td><td>Canada Express Entry STEM, New Zealand SMC, Australia 189; [C15][C04][C11]</td></tr>
+<tr><td>Talent-category PR (K06)</td><td>high-achievement tech talent</td><td>direct PR → shortens the settlement cycle</td><td>EB-1A / EB-1B, ONE Pass, Australia NIV; [C23][C24][C34][C08]</td></tr>
+<tr><td>STEM / AI targeting (K07)</td><td>STEM / AI practitioners</td><td>targeted pathways → lower thresholds or extended deadlines</td><td>Singapore 5-year EP, U.S. STEM OPT, Canada STEM category; [C32][C29][C16]</td></tr>
+<tr><td>Occupation-list adjustment (K04)</td><td>applicants in off-list occupations</td><td>list changes → alter eligibility</td><td>Ireland CSOL, Singapore SOL, Australia CSOL; [C12][C32][C10]</td></tr>
+<tr><td>Pathway closure / suspension (RL-01)</td><td>in-progress / prospective applicants</td><td>pathway closure → recalculate routes</td><td>Canada SUV, Singapore Tech.Pass (to be confirmed); [C20]</td></tr>
+<tr><td>Application-processing order / online migration (K03 / K05)</td><td>in-progress applicants</td><td>system migration → re-assess EOI/work-visa validity</td><td>New Zealand SMC prioritisation; SkillSelect into ImmiAccount; PSW/STGW migration; [S-052][S-057][S-055]</td></tr>
+<tr><td>Temporary-worker permit linkage (K02 / K06)</td><td>employers / foreign workers</td><td>TP rule → reassess work-start compliance</td><td>Singapore WP/TP (from 2026-11-29); [S-059]</td></tr>
+<tr><td>Statutory benchmark-wage linkage (K02)</td><td>France Talent applicants</td><td>SMIC rise → refresh salary comparison</td><td>SMIC +1.6% (2026-12-01); [S-061]</td></tr>
+</tbody>
+</table></div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">Core judgment: the nine-country pathway map is locked, and monthly monitoring rolls on the baseline</span><span class="suff need">Information sufficiency: medium</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> the nine countries' high-skilled immigration pathways fall into four categories; employer-sponsored thresholds diverge, points-based routes give direct PR, and talent-category PR routes are clear; monthly monitoring focuses on change detection.</div>
+    <div><span class="k">Evidence strength:</span><span class="ev-strong">Strong</span> (official original texts / regulation databases)</div>
+    <div><span class="k">Trigger condition:</span> any K01–K08 at yellow light or above; any RL-01–RL-05 red line.</div>
+    <div><span class="k">Counterevidence:</span> some official pages in Australia / Germany / the U.S. are access-restricted (U-01 / U-02 / U-04); 16 unverified items remain open.</div>
+    <div><span class="k">Information sufficiency:</span> the pathway framework is sufficient; real-time values and processing times are insufficient.</div>
+    <div><span class="k">Confidence:</span> 0.7 (Kent: medium-high)</div>
+    <div><span class="k">Action:</span> see the Section 6 action protocol cards.</div>
+  </div>
+</div>
+
+<h2 class="sec" id="s6">6. Compliance Response Recommendations (Advisory Chapter)</h2>
+
+<div class="note correct"><b>Conclusion boundary</b>: this chapter is "advisory", separated from facts; it does not constitute legal advice; major compliance decisions require consultation with licensed immigration legal professionals. Where original texts are ambiguous, multiple readings are presented side by side rather than silently choosing one.</div>
+
+<h3>6.1 Recommendation List</h3>
+
+<ul class="tight">
+<li><b>Official-original-text backtracking SOP</b> (recommendation): pathway eligibility and thresholds always defer to original texts on national immigration agencies / regulation databases; entry page ≠ clause page; proposed adjustment ≠ already effective.</li>
+<li><b>Salary-threshold caliber separation</b> (recommendation): annotate annual gross / monthly gross / hourly, local currency, and applicable year item by item; exchange-rate conversion is reference only, not a basis for eligibility judgments.</li>
+<li><b>PR pathway separation</b> (recommendation): register work permits, permanent residence, and naturalization separately; "directly eligible for PR", "convertible to PR", and "may apply for PR" have different legal meanings.</li>
+<li><b>List and category dynamic tracking</b> (recommendation): compare CSOL / SOL / Green List / STEM category versions and entries monthly, and immediately recalculate eligibility for off-list occupations.</li>
+<li><b>Reserve a review channel for access-restricted official sites</b> (recommendation): build a manual-review list for anti-bot / blocked pages (Australia immi, Germany make-it-in-germany, U.S. travel.state.gov) to avoid citing snippet-only content directly.</li>
+</ul>
+
+<h3>6.2 Action Protocol Cards</h3>
+
+<div class="action-card immediate">
+  <div class="a-head"><span class="prio immediate">Immediate action</span><span class="a-title">RL red-line trigger</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> any RL-01–RL-05 red line fires. <b>Threshold:</b> RL-04 threshold single increase &gt;30%; RL-05 backlog above threshold. <b>Responsible role:</b> business-line owner. <b>Time limit:</b> within 24 hours. <b>Verification metrics:</b> ledger update records + corrected-facts list.</div>
+</div>
+
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Continuous watch</span><span class="a-title">K01–K03 yellow lights</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> proposed pathway adjustments, new threshold standards announced, list review initiated. <b>Threshold:</b> K01–K03 enter yellow. <b>Responsible role:</b> monitoring desk. <b>Time limit:</b> within 48 hours. <b>Verification metrics:</b> original-text URL and verification-status registration.</div>
+</div>
+
+<div class="action-card archive">
+  <div class="a-head"><span class="prio archive">Record only / archive</span><span class="a-title">Monthly monitoring</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> fixed window each calendar month. <b>Threshold:</b> once per calendar month. <b>Responsible role:</b> monthly monitoring. <b>Time limit:</b> within the monthly window. <b>Verification metrics:</b> monthly report and ledger "updated?" records.</div>
+</div>
+
+<h2 class="sec" id="s7">7. Effective Timeline</h2>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:24%">Policy / pathway</th><th style="width:22%">Key node</th><th style="width:16%">Date</th><th style="width:38%">Basis</th></tr></thead>
+<tbody>
+<tr><td>New Zealand AEWV / SPWV</td><td>median wage scrapped, experience reduced to 2 years</td><td>2025-03-10</td><td>INZ</td></tr>
+<tr><td>New Zealand median wage</td><td>31.61 → 33.56 → 35.00</td><td>2024-02-28 / 2025-08-18 / 2026-03-09</td><td>INZ wage page</td></tr>
+<tr><td>Netherlands HSM / Blue Card</td><td>new salaries effective</td><td>2026-01-01</td><td>IND income page</td></tr>
+<tr><td>Netherlands HSM tightening</td><td>announced (proposed, not yet in effect)</td><td>2025-07-04</td><td>government.nl</td></tr>
+<tr><td>Australia SID / NIV</td><td>replaced TSS 482 / GTV</td><td>2024-12</td><td>Home Affairs</td></tr>
+<tr><td>Australia CSIT / SSIT</td><td>raised</td><td>2025-07-01</td><td>Home Affairs</td></tr>
+<tr><td>Ireland Employment Permits Act</td><td>effective</td><td>2024-09-02</td><td>DETE</td></tr>
+<tr><td>Ireland new MAR</td><td>effective</td><td>2026-03-01</td><td>DETE MAR page</td></tr>
+<tr><td>U.S. H-1B modernization</td><td>final rule effective</td><td>2025-01-17</td><td>89 FR 103054</td></tr>
+<tr><td>U.S. H-1B surcharge</td><td>announced / vacated / stay refused</td><td>2025-09-21 / 2026-06-08 / 2026-07-24</td><td>USCIS / federal court</td></tr>
+<tr><td>Singapore EP threshold</td><td>increase effective</td><td>2025-01-01 (new applications)</td><td>MOM</td></tr>
+<tr><td>Singapore ONE Pass "AI and Tech"</td><td>applications open</td><td>2027-01-28</td><td>MOM</td></tr>
+<tr><td>German Skilled Immigration Act revision</td><td>first tranche effective (pending verification)</td><td>2024-11-18</td><td>awaiting official English page</td></tr>
+<tr><td>France Talent Passport</td><td>current-threshold verified version</td><td>2026-06-01</td><td>service-public.fr</td></tr>
+<tr><td>New Zealand SMC prioritisation</td><td>effective</td><td>2026-11-30</td><td>INZ [S-052]</td></tr>
+<tr><td>Australia SkillSelect</td><td>into ImmiAccount</td><td>2026-11-28</td><td>SkillSelect [S-057]</td></tr>
+<tr><td>Singapore WP Temporary Permit</td><td>rule effective</td><td>2026-11-29</td><td>MOM [S-059]</td></tr>
+<tr><td>Canada 2027–2029 levels plan</td><td>published</td><td>2026-11-05</td><td>IRCC [S-056]</td></tr>
+<tr><td>Ireland expired-IRP re-entry</td><td>2026-12-01 to 2027-01-31</td><td>2026-11-27</td><td>DETE [S-058]</td></tr>
+<tr><td>Ireland SEP ASE declaration deadline</td><td>2026-12-12</td><td>2026-11-27</td><td>DETE [S-058]</td></tr>
+<tr><td>France SMIC</td><td>+1.6% effective</td><td>2026-12-01</td><td>service-public.fr [S-061]</td></tr>
+<tr><td>New Zealand Green List</td><td>effective</td><td>2027-03-08</td><td>INZ [S-054]</td></tr>
+<tr><td>New Zealand PRV legacy commitment paths</td><td>suspended</td><td>2027-05-30</td><td>INZ [S-053]</td></tr>
+<tr><td>Singapore EP 2027 threshold</td><td>applies to new applications</td><td>2027-01-01</td><td>MOM [S-060]</td></tr>
+</tbody>
+</table></div>
+
+<h3>7.1 Pending Effectiveness and Pending-Details List</h3>
+
+<ul class="tight">
+<li><b>Netherlands HSM tightening</b>: announced 2025-07-04, proposing to raise the under-30 threshold to 1.1× the national average annual salary; not yet in effect.</li>
+<li><b>Netherlands 30% ruling</b>: drops to 27% from 2027-01-01. [S-009]</li>
+<li><b>Singapore EP 2027 / 2028 thresholds</b>: published (general S$6,000 / financial S$6,600).</li>
+<li><b>Canada SUV</b>: suspended from 2026-01-01; 2025 endorsement certificates must be submitted before 2026-06-30 (snippet).</li>
+<li><b>Germany Chancenkarte</b>: scoring details and validity period await verification on official pages.</li>
+<li><b>New Zealand PRV legacy commitment paths</b>: suspended 2027-05-30; eligible investors completing investment by 2026-11-30 may apply for a Second/Subsequent Resident Visa. [S-053]</li>
+<li><b>New Zealand Green List adjustment</b>: effective 2027-03-08; 17 occupations leave WTR Tier 2 and 4 special-needs teaching roles move to STR. [S-054]</li>
+<li><b>Canada 2027–2029 levels plan</b>: published 2026-11-05; the annual breakdown awaits the official plan page (U-13). [S-056]</li>
+<li><b>Ireland SEP ASE 2027</b>: declaration deadline 2026-12-12; applies to SEPs from 2027-01-01. [S-058]</li>
+<li><b>Singapore EP 2027 / 2028</b>: officially confirmed at S$6,000 / S$6,600 for new applications; renewals from 2028-01-01. [S-060]</li>
+</ul>
+
+<h2 class="sec" id="s8">8. Data Governance & Limitations</h2>
+
+<h3>8.1 Source Grading</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:10%">Tier</th><th style="width:22%">Type</th><th style="width:40%">Usage rules</th><th style="width:28%">Treatment in this baseline</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>official primary (government / immigration agencies / regulation databases)</td><td>sole directly adoptable layer, marked "Verified"</td><td>primary adoption</td></tr>
+<tr><td>T2</td><td>industry bodies (research / data / consulting)</td><td>cross-validation direction, not replacing official sources</td><td>not cited</td></tr>
+<tr><td>T3</td><td>listed portals (databases / statistics)</td><td>used for status snapshots and leads</td><td>partial entry points</td></tr>
+<tr><td>T4</td><td>media retelling</td><td>used only to discover leads, marked "original text to be verified"</td><td>not directly cited in this baseline</td></tr>
+</tbody>
+</table></div>
+
+<h3>8.2 Text Timeliness and Version Governance</h3>
+
+<ul class="tight">
+<li><b>Reading cut-off</b>: 2026-12-01 (data as of 2026-12); pathway status and thresholds defer to official pages, and dynamic status must be traced back to status pages.</li>
+<li><b>Version governance</b>: this report is v2.1 (previous v1.0, baseline anchor frozen); verification / convergence runs do not bump the version number, only annotating "reading cut-off of this issue".</li>
+<li><b>Baseline attribute</b>: this report is the comparison anchor for subsequent monthly monitoring and event interpretation; the baseline is never re-run, and structural changes affect only subsequent new baselines.</li>
+</ul>
+
+<div class="note"><b>High-impact disclosure (impact_tier: high)</b>: key judgments carry confidence intervals (expressed via information level + verification status, not collapsed into a single number); reading cut-off 2026-12-01; disclaimer — not legal advice, no promise of visa outcomes; non-professional advice — major compliance decisions require consultation with licensed professionals.</div>
+
+<h3>8.3 Unverified List (U-01–U-17, with U-08 cleared)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:55%">Unverified item</th><th style="width:36%">Impact and handling</th></tr></thead>
+<tbody>
+<tr><td>U-01</td><td>all pages of Australia immi.homeaffairs.gov.au (Akamai block); C08–C11 snippet-only</td><td>salary thresholds and dates need manual review on official pages</td></tr>
+<tr><td>U-02</td><td>the Blue Card / Chancenkarte dedicated pages on Germany make-it-in-germany (bot protection)</td><td>awaiting supplementary collection from BAMF / arbeitsagentur English pages</td></tr>
+<tr><td>U-03</td><td>U.S. H-1B annual cap figures (65,000 / 20,000) unverified</td><td>awaiting Federal Register / USCIS official page review</td></tr>
+<tr><td>U-04</td><td>U.S. E-3 / IEP snippet-only</td><td>awaiting travel.state.gov / USCIS original-text review</td></tr>
+<tr><td>U-05</td><td>Singapore Tech.Pass current official dedicated page not found (old URL 404)</td><td>defer to ONE Pass / EP; whether merged pending confirmation</td></tr>
+<tr><td>U-06</td><td>the annual breakdown of Canada's 2027–2029 levels plan and PNP technical streams are unverified (plan published 2026-11-05)</td><td>awaiting canada.ca official plan-page review</td></tr>
+<tr><td>U-07</td><td>Canada SUV 2026 suspension and open-work-permit closure are snippet-only</td><td>awaiting canada.ca official announcement review</td></tr>
+<tr><td>U-09</td><td>France 2024–2025 Talent Passport year-by-year thresholds lack an official comparison page</td><td>awaiting service-public.fr historical-version review</td></tr>
+<tr><td>U-10</td><td>Ireland CSOL specific ICT entries are a docx attachment, not verified item by item</td><td>awaiting official list review</td></tr>
+<tr><td>U-11</td><td>Netherlands EU Blue Card validity-period page not explicitly listed</td><td>awaiting IND page review</td></tr>
+<tr><td>U-12</td><td>Germany Skilled Immigration Act 2024-11-18 revision effectiveness seen only in unofficial retelling</td><td>awaiting official English-page review</td></tr>
+<tr><td>U-13</td><td>the annual breakdown of Canada's 2027–2029 levels plan is unverified</td><td>awaiting official plan-page review</td></tr>
+<tr><td>U-14</td><td>Australia 8503 waiver and BVB arrangements are unverified</td><td>awaiting immi / Home Affairs official-page review</td></tr>
+<tr><td>U-15</td><td>the official December 2026 U.S. Visa Bulletin could not be obtained (travel.state.gov blocked by Cloudflare)</td><td>priority data temporarily absent; awaiting manual review</td></tr>
+<tr><td>U-16</td><td>Singapore COMPASS 2027 rules and ONE Pass "AI and Tech" official details are unverified</td><td>awaiting MOM page review</td></tr>
+<tr><td>U-17</td><td>Netherlands 2027 HSM threshold values are unverified</td><td>awaiting IND income-page review</td></tr>
+</tbody>
+</table></div>
+
+<h3>8.4 Interpretation Limits</h3>
+<ul class="tight">
+<li><b>Research core</b>: cycle positioning — the baseline is the 2026-11 rolling anchor and this report is the 2026-12 monthly reading; transmission quantification — elasticity and lag of policy-threshold adjustments on application volumes defer to official statistics, and this baseline makes no estimates; policy modeling — policy variables enter the model through three factors: pathway status / thresholds / lists; policy multipliers await calibration.</li>
+<li>This baseline handles only official texts and the pathway framework; it collects no public-opinion reactions, makes no predictions, and cites no anonymous messages.</li>
+<li>The pathway "impact magnitude" awaits monthly monitoring input; this issue's matrix gives only direction and statutory basis.</li>
+<li>The "corrected-facts list" is empty in the inaugural issue; once corrections arise they are supplemented item by item to prevent regression.</li>
+<li>Some official pages are access-restricted (anti-bot / Cloudflare / bot protection), and related values have been downgraded to snippet and placed on the unverified list.</li>
+</ul>
+
+<h2 class="sec" id="s9">9. Reference Source List</h2>
+
+<div class="refs">
+<h3>Official primary sources (P0 / P1)</h3>
+<ol>
+<li>New Zealand AEWV — <a href="https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa" target="_blank" rel="noopener">https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa</a> [Source: full URL, 2026]</li>
+<li>New Zealand SMC — <a href="https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa" target="_blank" rel="noopener">https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa</a> [Source: full URL, 2026]</li>
+<li>New Zealand Straight to Residence — <a href="https://www.immigration.govt.nz/visas/straight-to-residence-visa" target="_blank" rel="noopener">https://www.immigration.govt.nz/visas/straight-to-residence-visa</a> [Source: full URL, 2026]</li>
+<li>New Zealand Work to Residence — <a href="https://www.immigration.govt.nz/visas/work-to-residence-visa" target="_blank" rel="noopener">https://www.immigration.govt.nz/visas/work-to-residence-visa</a> [Source: full URL, 2026]</li>
+<li>Netherlands Highly Skilled Migrant — <a href="https://ind.nl/en/residence-permits/work/highly-skilled-migrant" target="_blank" rel="noopener">https://ind.nl/en/residence-permits/work/highly-skilled-migrant</a> [Source: full URL, 2026]</li>
+<li>Netherlands Orientation Year — <a href="https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year" target="_blank" rel="noopener">https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year</a> [Source: full URL, 2026]</li>
+<li>Netherlands EU Blue Card — <a href="https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit" target="_blank" rel="noopener">https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit</a> [Source: full URL, 2026]</li>
+<li>Government of the Netherlands HSM tightening announcement — <a href="https://www.government.nl/latest/news/2025/07/04/government-to-tighten-up-highly-skilled-migrant-scheme" target="_blank" rel="noopener">https://www.government.nl/latest/news/2025/07/04/government-to-tighten-up-highly-skilled-migrant-scheme</a> [Source: full URL, 2026]</li>
+<li>Business.gov.nl 30% ruling — <a href="https://business.gov.nl/amendment/rules-highly-skilled-migrants-change/" target="_blank" rel="noopener">https://business.gov.nl/amendment/rules-highly-skilled-migrants-change/</a> [Source: full URL, 2026]</li>
+<li>Australia Home Affairs skilled visas — <a href="https://www.homeaffairs.gov.au/trav/work/skil" target="_blank" rel="noopener">https://www.homeaffairs.gov.au/trav/work/skil</a> [Source: full URL, 2026]</li>
+<li>Australia National Innovation visa 858 — <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/national-innovation-visa-858" target="_blank" rel="noopener">https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/national-innovation-visa-858</a> [Source: full URL, 2026]</li>
+<li>Australia ENS 186 — <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186/temporary-residence-transition-stream" target="_blank" rel="noopener">https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186/temporary-residence-transition-stream</a> [Source: full URL, 2026]</li>
+<li>Australia SID 482 — <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream" target="_blank" rel="noopener">https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream</a> [Source: full URL, 2026]</li>
+<li>Australia Skilled Independent 189 — <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table" target="_blank" rel="noopener">https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table</a> [Source: full URL, 2026]</li>
+<li>Ireland Employment Permits — <a href="https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/" target="_blank" rel="noopener">https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/</a> [Source: full URL, 2026]</li>
+<li>Ireland CSEP — <a href="https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/Permit-Types/Critical-Skills-Employment-Permit/" target="_blank" rel="noopener">https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/Permit-Types/Critical-Skills-Employment-Permit/</a> [Source: full URL, 2026]</li>
+<li>Ireland GEP — <a href="https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/Permit-Types/General-Employment-Permit/" target="_blank" rel="noopener">https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/Permit-Types/General-Employment-Permit/</a> [Source: full URL, 2026]</li>
+<li>Ireland ICT — <a href="https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/Permit-Types/Intra-Company-Transfer-Employment-Permit/" target="_blank" rel="noopener">https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/Permit-Types/Intra-Company-Transfer-Employment-Permit/</a> [Source: full URL, 2026]</li>
+<li>Canada Express Entry category-based draws — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html" target="_blank" rel="noopener">https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html</a> [Source: full URL, 2026]</li>
+<li>Canada Global Talent Stream — <a href="https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html" target="_blank" rel="noopener">https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html</a> [Source: full URL, 2026]</li>
+<li>Canada Global Skills Strategy — <a href="https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-skills-strategy/2-week-processing.html" target="_blank" rel="noopener">https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-skills-strategy/2-week-processing.html</a> [Source: full URL, 2026]</li>
+<li>Canada Tech Talent Strategy — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/tech-talent.html" target="_blank" rel="noopener">https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/tech-talent.html</a> [Source: full URL, 2026]</li>
+<li>Canada Start-up Visa — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html" target="_blank" rel="noopener">https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html</a> [Source: full URL, 2026]</li>
+<li>U.S. H-1B — <a href="https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations" target="_blank" rel="noopener">https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations</a> [Source: full URL, 2026]</li>
+<li>U.S. O-1A — <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/o-1-visa-individuals-with-extraordinary-ability-or-achievement" target="_blank" rel="noopener">https://www.uscis.gov/working-in-the-united-states/temporary-workers/o-1-visa-individuals-with-extraordinary-ability-or-achievement</a> [Source: full URL, 2026]</li>
+<li>U.S. EB-1 — <a href="https://www.uscis.gov/working-in-the-united-states/employment-based-immigration-first-preference-eb-1" target="_blank" rel="noopener">https://www.uscis.gov/working-in-the-united-states/employment-based-immigration-first-preference-eb-1</a> [Source: full URL, 2026]</li>
+<li>U.S. EB-2 — <a href="https://www.uscis.gov/working-in-the-united-states/employment-based-immigration-second-preference-eb-2" target="_blank" rel="noopener">https://www.uscis.gov/working-in-the-united-states/employment-based-immigration-second-preference-eb-2</a> [Source: full URL, 2026]</li>
+<li>U.S. L-1A — <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/l-1a-intracompany-transexecutive-or-manager" target="_blank" rel="noopener">https://www.uscis.gov/working-in-the-united-states/temporary-workers/l-1a-intracompany-transexecutive-or-manager</a> [Source: full URL, 2026]</li>
+<li>U.S. TN — <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/tn-usmca-professionals" target="_blank" rel="noopener">https://www.uscis.gov/working-in-the-united-states/temporary-workers/tn-usmca-professionals</a> [Source: full URL, 2026]</li>
+<li>U.S. STEM OPT — <a href="https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt" target="_blank" rel="noopener">https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt</a> [Source: full URL, 2026]</li>
+<li>U.S. E-3 — <a href="https://travel.state.gov/content/travel/en/us-visas/employment/treaty-trader-investor-visa-e.html" target="_blank" rel="noopener">https://travel.state.gov/content/travel/en/us-visas/employment/treaty-trader-investor-visa-e.html</a> [Source: full URL, 2026]</li>
+<li>U.S. IEP Policy Manual — <a href="https://www.uscis.gov/policy-manual/volume-3-part-g" target="_blank" rel="noopener">https://www.uscis.gov/policy-manual/volume-3-part-g</a> [Source: full URL, 2026]</li>
+<li>Singapore EP eligibility — <a href="https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility" target="_blank" rel="noopener">https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility</a> [Source: full URL, 2026]</li>
+<li>Singapore 5-year EP (tech shortages) — <a href="https://www.mom.gov.sg/passes-and-permits/employment-pass/experienced-tech-professionals-with-skills-in-shortage" target="_blank" rel="noopener">https://www.mom.gov.sg/passes-and-permits/employment-pass/experienced-tech-professionals-with-skills-in-shortage</a> [Source: full URL, 2026]</li>
+<li>Singapore S Pass — <a href="https://www.mom.gov.sg/passes-and-permits/s-pass/key-facts" target="_blank" rel="noopener">https://www.mom.gov.sg/passes-and-permits/s-pass/key-facts</a> [Source: full URL, 2026]</li>
+<li>Singapore ONE Pass — <a href="https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/key-facts" target="_blank" rel="noopener">https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/key-facts</a> [Source: full URL, 2026]</li>
+<li>Germany visa types — <a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types" target="_blank" rel="noopener">https://www.make-it-in-germany.com/en/visa-recognition/visa-types</a> [Source: full URL, 2026]</li>
+<li>Germany Blue Card glossary — <a href="https://www.make-it-in-germany.com/en/advice-support/glossary/glossary-detail/glossar/do/show/blaue-karte-eu" target="_blank" rel="noopener">https://www.make-it-in-germany.com/en/advice-support/glossary/glossary-detail/glossar/do/show/blaue-karte-eu</a> [Source: full URL, 2026]</li>
+<li>Germany Opportunity Card — <a href="https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card" target="_blank" rel="noopener">https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card</a> [Source: full URL, 2026]</li>
+<li>Germany AufenthG §18b — <a href="https://www.gesetze-im-internet.de/aufenthg_2004/__18b.html" target="_blank" rel="noopener">https://www.gesetze-im-internet.de/aufenthg_2004/__18b.html</a> [Source: full URL, 2026]</li>
+<li>Germany AufenthG §18a — <a href="https://www.gesetze-im-internet.de/aufenthg_2004/__18a.html" target="_blank" rel="noopener">https://www.gesetze-im-internet.de/aufenthg_2004/__18a.html</a> [Source: full URL, 2026]</li>
+<li>Germany AufenthG §19c — <a href="https://www.gesetze-im-internet.de/aufenthg_2004/__19c.html" target="_blank" rel="noopener">https://www.gesetze-im-internet.de/aufenthg_2004/__19c.html</a> [Source: full URL, 2026]</li>
+<li>Germany AufenthG §20 — <a href="https://www.gesetze-im-internet.de/aufenthg_2004/__20.html" target="_blank" rel="noopener">https://www.gesetze-im-internet.de/aufenthg_2004/__20.html</a> [Source: full URL, 2026]</li>
+<li>France Talent Passport — <a href="https://www.service-public.fr/particuliers/vosdroits/F16922?lang=en" target="_blank" rel="noopener">https://www.service-public.fr/particuliers/vosdroits/F16922?lang=en</a> [Source: full URL, 2026]</li>
+<li>France Talent Famille — <a href="https://www.service-public.fr/particuliers/vosdroits/F35792" target="_blank" rel="noopener">https://www.service-public.fr/particuliers/vosdroits/F35792</a> [Source: full URL, 2026]</li>
+<li>New Zealand SMC prioritisation change (S-052) — <a href="https://www.immigration.govt.nz/about-us/news-centre/changes-to-prioritisation-for-skilled-migrant-category-resident-visa-applications/" target="_blank" rel="noopener">https://www.immigration.govt.nz/about-us/news-centre/changes-to-prioritisation-for-skilled-migrant-category-resident-visa-applications/</a> [Source: full URL, 2026-11-26]</li>
+<li>New Zealand PRV legacy commitment paths suspended (S-053) — <a href="https://www.immigration.govt.nz/about-us/news-centre/two-ways-of-showing-your-commitment-for-permanent-resident-visa-to-be-suspended-from-30-may-2027/" target="_blank" rel="noopener">https://www.immigration.govt.nz/about-us/news-centre/two-ways-of-showing-your-commitment-for-permanent-resident-visa-to-be-suspended-from-30-may-2027/</a> [Source: full URL, 2026-11-27]</li>
+<li>New Zealand Green List adjustment (S-054) — <a href="https://www.immigration.govt.nz/about-us/news-centre/changes-to-the-green-list-from-march-2027/" target="_blank" rel="noopener">https://www.immigration.govt.nz/about-us/news-centre/changes-to-the-green-list-from-march-2027/</a> [Source: full URL, 2026-11-03]</li>
+<li>New Zealand News centre monitoring index (S-055) — <a href="https://www.immigration.govt.nz/about-us/news-centre/" target="_blank" rel="noopener">https://www.immigration.govt.nz/about-us/news-centre/</a> [Source: full URL, 2026-12-01]</li>
+<li>Canada IRCC students and temporary workers data, incl. 2027–2029 levels plan (S-056) — <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data/immigration-stats/students-workers.html" target="_blank" rel="noopener">https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data/immigration-stats/students-workers.html</a> [Source: full URL, 2026-11-05]</li>
+<li>Australia SkillSelect migration to ImmiAccount (S-057) — <a href="https://www.skillselect.gov.au/" target="_blank" rel="noopener">https://www.skillselect.gov.au/</a> [Source: full URL, 2026-11]</li>
+<li>Ireland DETE latest employment-permit notices (S-058) — <a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/latest-updates/" target="_blank" rel="noopener">https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/latest-updates/</a> [Source: full URL, 2026-11-27]</li>
+<li>Singapore MOM WP Temporary Permit / IPA (S-059) — <a href="https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/enhancements-to-work-permit-eservice-on-mymom-portal/from-november-2026-apply-for-a-tp-view-and-update-wp-holders-particulars-and-extend-ipa" target="_blank" rel="noopener">https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/enhancements-to-work-permit-eservice-on-mymom-portal/from-november-2026-apply-for-a-tp-view-and-update-wp-holders-particulars-and-extend-ipa</a> [Source: full URL, 2026-12-01]</li>
+<li>Singapore MOM EP eligibility, 2027 thresholds (S-060) — <a href="https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility" target="_blank" rel="noopener">https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility</a> [Source: full URL, 2026-11-03]</li>
+<li>France SMIC statutory minimum wage (S-061) — <a href="https://www.service-public.fr/particuliers/vosdroits/F2300" target="_blank" rel="noopener">https://www.service-public.fr/particuliers/vosdroits/F2300</a> [Source: full URL, 2026-12-01]</li>
+</ol>
+</div>
+
+<div class="nav-url"><span class="nav-url-label">Index</span> <a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/international/immigration" target="_blank" rel="noopener">content/international/immigration</a> · <a href="../2026-12_monthly.html">Chinese edition</a></div>
+
+<div class="disc">
+<strong>Conclusion boundary and version governance</strong>: this report provides only framework explanations and verifiable information; it does not constitute legal advice, promises no visa outcomes, and cites no anonymous messages. Report version v2.1 (previous v1.0, baseline anchor frozen); verification / convergence runs do not bump the version number, only annotating "reading cut-off of this issue". Signal thresholds and red lines are "pre-calibrated (ex-ante)", with the first interim backtest in 2027-06. Data as of 2026-12 (reading cut-off 2026-12-01); source grading and the unverified list appear in Section 8.
+</div>
+
+<footer>Nine Countries · High-Skilled Immigration Policy · 2026-12 Monthly Report| v2.1 | Content layer: content/international/immigration/reports/en/2026-12_monthly.html</footer>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / Corrections</a></p></footer>
+
+</body>
+</html>

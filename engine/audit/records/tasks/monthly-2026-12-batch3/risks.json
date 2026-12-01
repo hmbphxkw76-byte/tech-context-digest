@@ -1,0 +1,14 @@
+[
+  {
+    "description": "github.com",
+    "id": "R-1",
+    "mitigation": "443 间歇性重置导致推送失败",
+    "owner": ""
+  },
+  {
+    "description": "分支与 main 分叉导致变基冲突（index/branch_registry）",
+    "id": "R-2",
+    "mitigation": "人工合并后重建 hub",
+    "owner": ""
+  }
+]

@@ -112,6 +112,13 @@
       "slug": "consumer-feedback",
       "task": "consumer-feedback"
     },
+    "task/cycle-convergence-dubai-econ-e6e1b322": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e6e1b3221f8f44ebb0187e6649fa91ee",
+      "session_short": "e6e1b322",
+      "slug": "cycle-convergence-dubai-econ",
+      "task": "cycle-convergence-dubai-econ"
+    },
     "task/data-hygiene-r7r8-b76ddf44": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "b76ddf4411584ff187a2ae9268aa96a3",
@@ -307,6 +314,13 @@
       "session_short": "86bd8e41",
       "slug": "monthly-2026-12-ai-application",
       "task": "monthly-2026-12-ai-application"
+    },
+    "task/monthly-2026-12-batch3-86bd8e41": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "86bd8e416ca0406f990c6786bf796e83",
+      "session_short": "86bd8e41",
+      "slug": "monthly-2026-12-batch3",
+      "task": "monthly-2026-12-batch3"
     },
     "task/opt-solution-v2-2d780637": {
       "note": "source=env:CATPAW_CONVERSATION_ID",

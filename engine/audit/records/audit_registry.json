@@ -805,45 +805,6 @@
         }
       }
     },
-    "content/economy/trends/reports/2026-11-13_weekly.html": {
-      "title": "全球宏观经济趋势周报（2026-11-13）｜经济趋势周报",
-      "kind": "business",
-      "category": "report",
-      "business_line": "content/economy/trends",
-      "status": "audited",
-      "stages": {
-        "draft": true,
-        "initial": true,
-        "second": true,
-        "final": true
-      },
-      "mark": true,
-      "first_seen_at": "2026-11-17",
-      "evidence": {
-        "report": "content/economy/trends/reports/2026-11-13_weekly.html",
-        "business_line": "content/economy/trends",
-        "plans": [],
-        "gate": {
-          "entry": "engine/tools/optimization_gate.py",
-          "probe": true
-        },
-        "audit": {
-          "review": "engine/audit/records/reviews/content-economy-trends-reports-2026-11-13-weekly-html.json",
-          "status": "audited",
-          "stages": {
-            "draft": true,
-            "initial": true,
-            "second": true,
-            "final": true
-          },
-          "mark_level": "full",
-          "audit_id": "AUD-2026-11-18-002"
-        }
-      },
-      "audit_id": "AUD-2026-11-18-002",
-      "mark_level": "full",
-      "audited_at": "2026-11-19T13:30:26+00:00"
-    },
     "engine/report-audits/goal-alignment-optimization-plan-2026-11-18.md": {
       "title": "tech-context-digest 目标对齐优化解决方案（GOAL-ALIGNMENT-PLAN v1.0）",
       "kind": "audit",
@@ -1024,45 +985,6 @@
         }
       }
     },
-    "content/economy/trends/reports/2026-11-20_weekly.html": {
-      "title": "全球宏观经济趋势周报（2026-11-20）｜经济趋势周报",
-      "kind": "business",
-      "category": "report",
-      "business_line": "content/economy/trends",
-      "status": "audited",
-      "stages": {
-        "draft": true,
-        "initial": true,
-        "second": true,
-        "final": true
-      },
-      "mark": true,
-      "first_seen_at": "2026-11-19",
-      "evidence": {
-        "report": "content/economy/trends/reports/2026-11-20_weekly.html",
-        "business_line": "content/economy/trends",
-        "plans": [],
-        "gate": {
-          "entry": "engine/tools/optimization_gate.py",
-          "probe": true
-        },
-        "audit": {
-          "review": "engine/audit/records/reviews/content-economy-trends-reports-2026-11-20-weekly-html.json",
-          "status": "audited",
-          "stages": {
-            "draft": true,
-            "initial": true,
-            "second": true,
-            "final": true
-          },
-          "mark_level": "full",
-          "audit_id": "AUD-2026-11-19-002"
-        }
-      },
-      "audit_id": "AUD-2026-11-19-002",
-      "mark_level": "full",
-      "audited_at": "2026-11-19T13:30:26+00:00"
-    },
     "engine/report-audits/goal-alignment-gap-checklist-2026-11-19.md": {
       "title": "目标对齐优化方案 · 剩余缺口对齐清单（2026-11-19）",
       "kind": "audit",
@@ -1098,45 +1020,6 @@
           "audit_id": ""
         }
       }
-    },
-    "content/economy/trends/reports/2026-11-27_weekly.html": {
-      "title": "全球宏观经济趋势周报（2026-11-27）｜经济趋势周报",
-      "kind": "business",
-      "category": "report",
-      "business_line": "content/economy/trends",
-      "status": "audited",
-      "stages": {
-        "draft": true,
-        "initial": true,
-        "second": true,
-        "final": true
-      },
-      "mark": true,
-      "first_seen_at": "2026-11-19",
-      "evidence": {
-        "report": "content/economy/trends/reports/2026-11-27_weekly.html",
-        "business_line": "content/economy/trends",
-        "plans": [],
-        "gate": {
-          "entry": "engine/tools/optimization_gate.py",
-          "probe": true
-        },
-        "audit": {
-          "review": "engine/audit/records/reviews/content-economy-trends-reports-2026-11-27-weekly-html.json",
-          "status": "audited",
-          "stages": {
-            "draft": true,
-            "initial": true,
-            "second": true,
-            "final": true
-          },
-          "mark_level": "full",
-          "audit_id": "AUD-2026-11-19-006"
-        }
-      },
-      "audit_id": "AUD-2026-11-19-006",
-      "mark_level": "full",
-      "audited_at": "2026-11-19T13:30:26+00:00"
     },
     "content/international/international-relations/reports/2026-11_baseline_report.html": {
       "title": "全球 · 国际关系与外交 · 首期基线报告（2026-11）",
@@ -2150,6 +2033,1667 @@
       "audit_id": "AUD-2026-11-30-004",
       "mark_level": "pre",
       "audited_at": "2026-11-30T09:57:40+00:00"
+    },
+    "content/economy/china/monitoring/reports/2026-12_monthly.html": {
+      "title": "中国经济监测报告（2026 年 12 月）",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/china/monitoring",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/china/monitoring/reports/2026-12_monthly.html",
+        "business_line": "content/economy/china/monitoring",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-batch3",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-batch3/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-batch3/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-batch3/risks.json",
+            "reports": [
+              "content/economy/china/monitoring/reports/2026-12_monthly.html",
+              "content/economy/dubai/apartment/reports/2026-12_monthly.html",
+              "content/education/study-abroad/reports/2026-12_monthly.html",
+              "content/international/immigration/dubai/reports/2026-12_monthly.html",
+              "content/international/immigration/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-china-monitoring-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-001"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-001",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/economy/china/monitoring/reports/en/2026-12_monthly.html": {
+      "title": "China Economic Monitor — December 2026 (Monthly)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/china/monitoring",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/china/monitoring/reports/en/2026-12_monthly.html",
+        "business_line": "content/economy/china/monitoring",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-china-monitoring-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-002"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-002",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/economy/dubai/apartment/reports/2026-12_monthly.html": {
+      "title": "迪拜公寓住宅市场月度简报 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment/reports/2026-12_monthly.html",
+        "business_line": "content/economy/dubai/apartment",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-batch3",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-batch3/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-batch3/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-batch3/risks.json",
+            "reports": [
+              "content/economy/china/monitoring/reports/2026-12_monthly.html",
+              "content/economy/dubai/apartment/reports/2026-12_monthly.html",
+              "content/education/study-abroad/reports/2026-12_monthly.html",
+              "content/international/immigration/dubai/reports/2026-12_monthly.html",
+              "content/international/immigration/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-003"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-003",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/economy/dubai/apartment/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai Apartment Residential Market · First Baseline Report (2026-11)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/economy/dubai/apartment",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/dubai/apartment/reports/en/2026-11_monthly.html": {
+      "title": "Dubai Apartment Residential Market Monthly Brief 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment/reports/en/2026-11_monthly.html",
+        "business_line": "content/economy/dubai/apartment",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-reports-en-2026-11-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/dubai/apartment/reports/en/2026-12_monthly.html": {
+      "title": "Dubai Apartment Residential Market Monthly Brief 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment/reports/en/2026-12_monthly.html",
+        "business_line": "content/economy/dubai/apartment",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/dubai/apartment/reports/en/2026-Q3_quarterly.html": {
+      "title": "Dubai Apartment Residential Market Quarterly Report 2026-Q3",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment/reports/en/2026-Q3_quarterly.html",
+        "business_line": "content/economy/dubai/apartment",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-reports-en-2026-Q3-quarterly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/dubai/apartment/reports/en/2026_annual.html": {
+      "title": "2026 Dubai Apartment Residential Market Annual Strategy Review Report (Inaugural Year of the Mechanism) · tech-context-digest",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment/reports/en/2026_annual.html",
+        "business_line": "content/economy/dubai/apartment",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-reports-en-2026-annual-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html": {
+      "title": "Dubai (UAE) Apartment Residential Market · PRIME City Assessment × MST Personal Alignment Special Report",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment-investment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html",
+        "business_line": "content/economy/dubai/apartment-investment",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-investment-reports-en-2026-11-baseline-prime-quant-alignment-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai (UAE) Apartment Residential Market · First Investment Coverage Report",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/apartment-investment",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/economy/dubai/apartment-investment",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-apartment-investment-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/economy/dubai/economy-observation/reports/2026-12_baseline_report.html": {
+      "title": "迪拜经济观察 · 基线报告（2026 年 12 月）",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/economy-observation",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/economy-observation/reports/2026-12_baseline_report.html",
+        "business_line": "content/economy/dubai/economy-observation",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-economy-observation-reports-2026-12-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-004"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-004",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/economy/dubai/economy-observation/reports/en/2026-12_baseline_report.html": {
+      "title": "Dubai Economic Observation — Baseline Report (December 2026)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/dubai/economy-observation",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/dubai/economy-observation/reports/en/2026-12_baseline_report.html",
+        "business_line": "content/economy/dubai/economy-observation",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-dubai-economy-observation-reports-en-2026-12-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-005"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-005",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/economy/insight/reports/en/2026-11_baseline_report.html": {
+      "title": "Cross-Research-Line Decision Hub · Baseline Report (2026-11) | Decision Hub",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/insight",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/insight/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/economy/insight",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-insight-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-006"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-006",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/economy/trends/reports/2026-12_monthly.html": {
+      "title": "全球宏观经济趋势报告（2026 年 12 月）",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/trends",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/trends/reports/2026-12_monthly.html",
+        "business_line": "content/economy/trends",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-trends-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-007"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-007",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/economy/trends/reports/en/2026-12_monthly.html": {
+      "title": "Global Macro Trends — December 2026",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/economy/trends",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/economy/trends/reports/en/2026-12_monthly.html",
+        "business_line": "content/economy/trends",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-economy-trends-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-008"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-008",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/education/education-system/reports/en/2026-11_baseline_report.html": {
+      "title": "Global · Education Systems and Policy · First Baseline Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/education/education-system",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/education/education-system/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/education/education-system",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-education-education-system-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-009"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-009",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/education/study-abroad/reports/2026-12_monthly.html": {
+      "title": "14 国留学信息与决策 · 月度报告（2026 年 12 月期）",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/education/study-abroad",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/education/study-abroad/reports/2026-12_monthly.html",
+        "business_line": "content/education/study-abroad",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-batch3",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-batch3/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-batch3/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-batch3/risks.json",
+            "reports": [
+              "content/economy/china/monitoring/reports/2026-12_monthly.html",
+              "content/economy/dubai/apartment/reports/2026-12_monthly.html",
+              "content/education/study-abroad/reports/2026-12_monthly.html",
+              "content/international/immigration/dubai/reports/2026-12_monthly.html",
+              "content/international/immigration/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-education-study-abroad-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-010"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-010",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/education/study-abroad/reports/en/2026-11_baseline_report.html": {
+      "title": "Study Abroad Information and Decision-Making in 14 Countries · Inaugural Baseline Report",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/education/study-abroad",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/education/study-abroad/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/education/study-abroad",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-education-study-abroad-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/education/study-abroad/reports/en/2026-12_monthly.html": {
+      "title": "Study Abroad Information and Decision-Making in 14 Countries · Monthly Report (December 2026 Issue)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/education/study-abroad",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/education/study-abroad/reports/en/2026-12_monthly.html",
+        "business_line": "content/education/study-abroad",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-education-study-abroad-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/international/immigration/reports/2026-12_monthly.html": {
+      "title": "九国 · 高技能移民政策 · 2026-12 月度报告",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/international/immigration",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/international/immigration/reports/2026-12_monthly.html",
+        "business_line": "content/international/immigration",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-batch3",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-batch3/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-batch3/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-batch3/risks.json",
+            "reports": [
+              "content/economy/china/monitoring/reports/2026-12_monthly.html",
+              "content/economy/dubai/apartment/reports/2026-12_monthly.html",
+              "content/education/study-abroad/reports/2026-12_monthly.html",
+              "content/international/immigration/dubai/reports/2026-12_monthly.html",
+              "content/international/immigration/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-international-immigration-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-011"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-011",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/international/immigration/reports/en/2026-11_baseline_report.html": {
+      "title": "Nine Countries · High-Skilled Immigration Policy · Inaugural Baseline Report (2026-11)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/international/immigration",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/international/immigration/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/international/immigration",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-international-immigration-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-012"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-012",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/international/immigration/reports/en/2026-12_monthly.html": {
+      "title": "Nine Countries · High-Skilled Immigration Policy · 2026-12 Monthly Report",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/international/immigration",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/international/immigration/reports/en/2026-12_monthly.html",
+        "business_line": "content/international/immigration",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-international-immigration-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-013"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-013",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/international/immigration/dubai/reports/2026-12_monthly.html": {
+      "title": "迪拜长期居留签证（黄金签证 / 绿卡签证 / 蓝色居留）· 2026-12 月度报告",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/international/immigration/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/international/immigration/dubai/reports/2026-12_monthly.html",
+        "business_line": "content/international/immigration/dubai",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-batch3",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-batch3/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-batch3/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-batch3/risks.json",
+            "reports": [
+              "content/economy/china/monitoring/reports/2026-12_monthly.html",
+              "content/economy/dubai/apartment/reports/2026-12_monthly.html",
+              "content/education/study-abroad/reports/2026-12_monthly.html",
+              "content/international/immigration/dubai/reports/2026-12_monthly.html",
+              "content/international/immigration/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-international-immigration-dubai-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-014"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-014",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/international/immigration/dubai/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai Long-Term Residence Visas (Golden Visa / Green Visa) · Inaugural Baseline Report (2026-11)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/international/immigration/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/international/immigration/dubai/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/international/immigration/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-international-immigration-dubai-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-015"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-015",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/international/immigration/dubai/reports/en/2026-12_monthly.html": {
+      "title": "Dubai Long-Term Residence Visas (Golden Visa / Green Visa / Blue Residence) · 2026-12 Monthly Report",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/international/immigration/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/international/immigration/dubai/reports/en/2026-12_monthly.html",
+        "business_line": "content/international/immigration/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-international-immigration-dubai-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-016"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-016",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:24+00:00"
+    },
+    "content/international/international-relations/reports/en/2026-11_baseline_report.html": {
+      "title": "Global · International Relations and Diplomacy · First Baseline Report (2026-11)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/international/international-relations",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/international/international-relations/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/international/international-relations",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-international-international-relations-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-017"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-017",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:25+00:00"
+    },
+    "content/political/political-system/reports/en/2026-11_baseline_report.html": {
+      "title": "Global · Political Systems and Governance · Inaugural Baseline Report (2026-11)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/political/political-system",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/political/political-system/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/political/political-system",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-political-political-system-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-018"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-018",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:25+00:00"
+    },
+    "content/society/social-structure/reports/en/2026-11_baseline_report.html": {
+      "title": "Global · Social Structure &amp; Stratification · First Baseline Report (2026-11)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/society/social-structure",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/society/social-structure/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/society/social-structure",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-society-social-structure-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai (UAE) AI Application Competitive Landscape · First Baseline Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-competitive-intelligence-dubai-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-application/dubai/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai (UAE) AI Application Employment · First Baseline Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/dubai/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/tech/ai-application/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-dubai-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-application/industry-research/dubai/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai (UAE) AI Application Industry · First Baseline Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/industry-research/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/industry-research/dubai/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/tech/ai-application/industry-research/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-industry-research-dubai-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-12_monthly.html": {
+      "title": "迪拜（阿联酋）AI 网安竞争格局 · 月度更新报告 · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+        "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-ai-security",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-ai-security/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-ai-security/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-ai-security/risks.json",
+            "reports": [
+              "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-security/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-security/industry-research/dubai/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 3
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-competitive-intelligence-dubai-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-019"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-019",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:25+00:00"
+    },
+    "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai (UAE) AI Cybersecurity Competitive Landscape · First Baseline Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-competitive-intelligence-dubai-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_monthly.html": {
+      "title": "Dubai (UAE) AI Cybersecurity Competitive Landscape · Monthly Update Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_monthly.html",
+        "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-competitive-intelligence-dubai-reports-en-2026-11-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-12_monthly.html": {
+      "title": "Dubai (UAE) AI Cybersecurity Competitive Landscape · Monthly Update Report · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-12_monthly.html",
+        "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-competitive-intelligence-dubai-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-security/dubai/reports/2026-12_monthly.html": {
+      "title": "迪拜（阿联酋）AI 网安就业 · 月度报告 · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/dubai/reports/2026-12_monthly.html",
+        "business_line": "content/tech/ai-security/dubai",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-ai-security",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-ai-security/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-ai-security/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-ai-security/risks.json",
+            "reports": [
+              "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-security/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-security/industry-research/dubai/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 3
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-dubai-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-020"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-020",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:25+00:00"
+    },
+    "content/tech/ai-security/dubai/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai (UAE) AI Cybersecurity Employment · First Baseline Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/dubai/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/tech/ai-security/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-dubai-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-security/dubai/reports/en/2026-12_monthly.html": {
+      "title": "Dubai (UAE) AI Cybersecurity Employment · Monthly Report · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/dubai/reports/en/2026-12_monthly.html",
+        "business_line": "content/tech/ai-security/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-dubai-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-security/industry-research/dubai/reports/2026-12_monthly.html": {
+      "title": "迪拜（阿联酋）AI 网安行业 · 月度刷新报告 · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/industry-research/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/industry-research/dubai/reports/2026-12_monthly.html",
+        "business_line": "content/tech/ai-security/industry-research/dubai",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-ai-security",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-ai-security/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-ai-security/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-ai-security/risks.json",
+            "reports": [
+              "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-security/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-security/industry-research/dubai/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 3
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-industry-research-dubai-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-021"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-021",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T13:26:25+00:00"
+    },
+    "content/tech/ai-security/industry-research/dubai/reports/en/2026-11_baseline_report.html": {
+      "title": "Dubai (UAE) AI Cybersecurity Industry · First Baseline Report · 2026-11",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/industry-research/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/industry-research/dubai/reports/en/2026-11_baseline_report.html",
+        "business_line": "content/tech/ai-security/industry-research/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-industry-research-dubai-reports-en-2026-11-baseline-report-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-security/industry-research/dubai/reports/en/2026-12_monthly.html": {
+      "title": "Dubai (UAE) AI Cybersecurity Industry · Monthly Refresh Report · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-security/industry-research/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-security/industry-research/dubai/reports/en/2026-12_monthly.html",
+        "business_line": "content/tech/ai-security/industry-research/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-security-industry-research-dubai-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
     }
   }
 }

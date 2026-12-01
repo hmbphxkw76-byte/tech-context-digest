@@ -1415,6 +1415,94 @@
         "snapshot_date": "2026-11-22",
         "note": "University Admissions 官方页面：瑞典高校英语要求（对标 English 6/Level 2）及 IELTS/TOEFL/PTE/Cambridge 等分数标准。"
       }
+    },
+    {
+      "source_id": "S-068",
+      "tier": 1,
+      "publisher": "IIE Open Doors",
+      "title": "Open Doors 2026 — annual release (2025/26 academic year)",
+      "url": "https://opendoorsdata.org/annual-release/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "industry_report",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "web_fetch",
+        "snapshot_date": "2026-12-01",
+        "note": "官方发布页确认 OD26（2025/26 学年）上线；Fast Facts / Enrollment Trends 数据页动态渲染，分项数值未逐项核对（部分核验）。"
+      }
+    },
+    {
+      "source_id": "S-069",
+      "tier": 1,
+      "publisher": "US ICE — SEVP / SEVIS",
+      "title": "SEVP student page — fixed-time-period final rule vacated (D. Mass. No. 26-13799)",
+      "url": "https://www.ice.gov/sevis/students",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "web_fetch",
+        "snapshot_date": "2026-12-01",
+        "note": "ICE/SEVP 官方页引用法院裁定：2026-11-16 马萨诸塞联邦地区法院整体撤销 91 Fed. Reg. 44976 最终规则，F/J/I 的 D/S 框架延续。"
+      }
+    },
+    {
+      "source_id": "S-070",
+      "tier": 1,
+      "publisher": "Federal Register of Legislation (Australia)",
+      "title": "Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026 (F2026L01607)",
+      "url": "https://www.legislation.gov.au/F2026L01607/latest/text",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "web_fetch",
+        "snapshot_date": "2026-12-01",
+        "note": "官方法律文本：整部仪器自 2026-11-28 起生效；对含 Student (Temporary) Class TU 在内的 9 类签证设境内申请费 A$1,500。"
+      }
+    },
+    {
+      "source_id": "S-071",
+      "tier": 1,
+      "publisher": "IND (Netherlands)",
+      "title": "IND fees — costs of an application (study €254; work-type €423; family €254)",
+      "url": "https://ind.nl/en/fees",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "web_fetch",
+        "snapshot_date": "2026-12-01",
+        "note": "IND 官方费用页（Last update 2026-09-21）：Study 首次申请/变更目的 €254；工作类 €423；未见 2027 调价。"
+      }
     }
   ]
 }

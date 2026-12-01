@@ -1,0 +1,476 @@
+{
+  "report": "content/economy/china/monitoring/reports/2026-12_monthly.html",
+  "business_line": "content/economy/china/monitoring",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/economy/china/monitoring/reports/en/2026-11_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 421,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "部分核验 价格修复未获需求确认：10 月 CPI +0.7%、PPI +5.7%；11 月制造业 PMI 购进价格指数 49.5（−7.3pp）、出厂价格指数 "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 423,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "已核验 金融压力可控：商业银行不良率 1.54%、净息差 1.41%（Q3）；LPR 3.0%、中间价 6.7080、外储 3.41 万亿美元 [S-002]["
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 424,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "部分核验 地方财政与债务：隐性债务 6.5–7.4 万亿元估算区间未闭合；英文权威来源暂无 1–10 月地方债券发行/余额更新，列入盲区 [S-001][S-0"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 426,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "部分核验 外需与地缘：前 10 个月出口高增、顺差超 1 万亿美元；英国评估跟进欧盟对华汽车进口壁垒，外部条件存突变风险 [S-012][S-014][S-01"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 418,
+      "message": "推断/预测未标注依据",
+      "evidence": "高影响披露（INFORMATION-LAYERING-SPEC v1.1 §七）：① 置信区间——关键预测均以区间呈现，单点值为机构预测原值并列；② 读数时点—"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 464,
+      "message": "推断/预测未标注依据",
+      "evidence": "推断 按 business-config 三层权重（领先 0.50 / 同步 0.35 / 滞后 0.15）人工合成：领先层多数指标处黄灯或红灯（PMI 及分项"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 469,
+      "message": "推断/预测未标注依据",
+      "evidence": "推断 周期阶段判定为「增长中枢下移 + 价格修复早期」，信号一致性中等；无结构红线（RL 系）触发，但 K08/K16 已处硬红区间，若连续两季确认将启动升级复"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 499,
+      "message": "推断/预测未标注依据",
+      "evidence": "风险情形（3.5%–4.0%，假设乘积，非机构预测）：中美关税“停火”破裂叠加欧盟配额收紧，出口增速回落至个位数，地产出清二次探底。政策应对空间受制于银行净息差"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 500,
+      "message": "推断/预测未标注依据",
+      "evidence": "推断 传导量化提示：出口对实际有效汇率的弹性约 0.3–0.5，地产投资对利率的弹性随信贷结构变化而衰减；政策效果普遍存在 6–12 个月时滞，消费与社保类工具"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 504,
+      "message": "推断/预测未标注依据",
+      "evidence": "假设乘积 上述 4.0%–4.4% / 3.5%–4.0% 区间为本报告基于机构预测与历史弹性系数的自算情景，须与 IMF WEO、世行 CEU 原始预测并列使"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 539,
+      "message": "推断/预测未标注依据",
+      "evidence": "[S-003]ADB Asian Development Outlook 2026official_releaseverified增长预测交叉"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 549,
+      "message": "推断/预测未标注依据",
+      "evidence": "[S-013]OECD Economic Outlookofficial_releaseverified增长预测交叉"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 554,
+      "message": "推断/预测未标注依据",
+      "evidence": "机构预测分歧：对 2026 年中国全年 GDP 增速，ADB/OECD 略高于世行/IMF 口径（4.4%–4.6% 收敛带内的上下沿差异），Rhodium 则"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 420,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "已核验 增长韧性仍在、中枢续降：前三季度 GDP 同比 +4.6%（Q1 +5.0%、Q2 +4.3%、Q3 +4.5%）；世行/IMF/OECD/ADB 对 "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 421,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "部分核验 价格修复未获需求确认：10 月 CPI +0.7%、PPI +5.7%；11 月制造业 PMI 购进价格指数 49.5（−7.3pp）、出厂价格指数 "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 422,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "已核验 房地产继续出清：1–10 月开发投资 −21.6%、新开工 −24.4%、土地出让收入 −25.8%；70 城新房价格 −1.4%，降幅收窄 [S-00"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 423,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "已核验 金融压力可控：商业银行不良率 1.54%、净息差 1.41%（Q3）；LPR 3.0%、中间价 6.7080、外储 3.41 万亿美元 [S-002]["
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 425,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "已核验 人口与就业结构承压：劳动年龄人口下行、总和生育率 <1.4；延迟退休 15 年过渡；16–24 岁失业率 2025-12 为 16.5%；10 月城镇调"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "部分核验 外需与地缘：前 10 个月出口高增、顺差超 1 万亿美元；英国评估跟进欧盟对华汽车进口壁垒，外部条件存突变风险 [S-012][S-014][S-01"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "GDP 同比（2026Q3）4.5% 当季前三季度 +4.6% · 读数 2026-12 · 已核验 · K01"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 429,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "CPI 同比（2026-10）0.7%核心 CPI 偏弱 · 读数 2026-12 · 部分核验 · K02"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 430,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "PPI 同比（2026-10）5.7%通缩已于 3 月结束 · 读数 2026-12 · 部分核验 · K03"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 431,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "规上工业增加值同比（10 月）4.8%较 9 月回落 · 读数 2026-12 · 已核验 · K04"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 433,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "社会消费品零售总额同比（10 月）0.4%以旧换新退坡后走弱 · 读数 2026-12 · 部分核验 · K06"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 434,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "固定资产投资同比（1–10 月）−8.1%创同期记录低位 · 读数 2026-12 · 部分核验 · K07"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 435,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "房地产开发投资同比（1–10 月）−21.6%连续深度负增 · 读数 2026-12 · 已核验 · K08"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 436,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "70 城新房价格同比（10 月）−1.4%降幅收窄 · 读数 2026-12 · 部分核验 · K09"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 437,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "1 年期 LPR（2026-11-20）3.0%5 年期以上 3.5% · 已核验 · K10"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 439,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "外汇储备（2026-10）34,051.78 亿美元读数 2026-12 · 已核验 · K12"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 440,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "商业银行不良贷款率（2026Q3）1.54%净息差 1.41% · 已核验 · K13"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 441,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "城镇调查失业率（2026-09）5.0%10 月转述 5.1% 口径冲突未采信 · 部分核验 · K14"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 442,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "16–24 岁调查失业率（2025-12）16.5%最新可得口径 · 部分核验 · K15"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 443,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "土地出让收入同比（1–10 月）−25.8%读数 2026-12 · 部分核验 · K16"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 446,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01GDP 同比（不变价）4.5%（2026Q3）4.5%（2026Q3）→黄灯区（4.5–5.0）已核验 [S-002]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 447,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02CPI 同比0.7%（10 月）0.7%（10 月）→黄灯（0.5–1.0）部分核验 [S-004]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 448,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K03PPI 同比5.7%（10 月）5.7%（10 月）→黄灯（3–6）部分核验 [S-004]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 449,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K04规上工业增加值同比4.8%（10 月）4.8%（10 月）→黄灯（4.5–5.5）已核验 [S-004]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 451,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K06社会消费品零售总额同比0.4%（10 月）0.4%（10 月）→红灯区（0–2）部分核验 [S-005]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 452,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K07固定资产投资同比−8.1%（1–10 月）−8.1%（1–10 月）→红灯区（−8–−3）部分核验 [S-005]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 453,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K08房地产开发投资同比−21.6%（1–10 月）−21.6%（1–10 月）→硬红边缘（<−20）已核验 [S-006]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 454,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K0970 城新房价格同比−1.4%（10 月）−1.4%（10 月）→黄灯（−2–0）部分核验 [S-006]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 455,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K101 年期 LPR3.0%（11-20）3.0%（11-20）→绿灯（≤3.2）已核验 [S-002]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 456,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K11USD/CNY 中间价6.7080（11-30）6.7080（11-30）→绿灯（≤7.00）已核验 [S-002]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 457,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K12外汇储备34,051.78 亿美元（10 月）34,051.78 亿美元（10 月）→绿灯（≥32000）已核验 [S-002]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 458,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K13商业银行不良贷款率1.54%（Q3）1.54%（Q3）→绿灯（≤1.6）已核验 [S-007]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 459,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K14城镇调查失业率5.0%（2026-09）5.0%（2026-09）→绿灯边界（≤5.0）部分核验 [S-002][S-005]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 460,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K1516–24 岁调查失业率16.5%（2025-12）16.5%（2025-12）→黄灯（14–17）部分核验 [S-008]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 461,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K16土地出让收入同比−25.8%（1–10 月）−25.8%（1–10 月）→硬红（<−20）部分核验 [S-006]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 472,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "已核验 PPI 同比自 2026 年 3 月由负转正，10 月升至 +5.7%，结束连续 41 个月的工业品通缩；CPI 同比 10 月 +0.7%，连续第三个"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 474,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "部分核验 本期新增证据：11 月制造业 PMI 生产指数 50.5、新订单 49.4；购进价格指数 49.5（较上月回落约 7.3pp）、出厂价格指数 46.3"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 476,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "地产投资深度负增（K08）→ 地方土地财政缺口（K16）→ 城投债净融资为负、化债节奏依赖再融资债 → 银行资产端收益率下行与存款定期化 → 净息差维持 1.4"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "地产销售端已现企稳迹象：1–10 月新房销售面积同比 −13.7%、金额 −14.3%，降幅较上半年收窄；一线城市新房价格同比 −0.1%，上海 +2.7%。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 498,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "基准情形（2027 年 GDP 增速 4.0%–4.4%）：若房地产投资维持在 −15% 至 −20% 区间、社零延续低个位数增长，则需以广义财政扩张与消费补贴"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 499,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "风险情形（3.5%–4.0%，假设乘积，非机构预测）：中美关税“停火”破裂叠加欧盟配额收紧，出口增速回落至个位数，地产出清二次探底。政策应对空间受制于银行净息差"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 502,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "对涉华供应链与跨境资本配置而言，本期信号指向“总量韧性、结构分化”：可跟踪的锚是 CPI 能否回到 1% 以上、10 年期国债收益率能否脱离 1.6% 附近、以"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 504,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "假设乘积 上述 4.0%–4.4% / 3.5%–4.0% 区间为本报告基于机构预测与历史弹性系数的自算情景，须与 IMF WEO、世行 CEU 原始预测并列使"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 506,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "假设 地方隐性债务余额 6.5–7.4 万亿元为机构估算区间，官方无对应披露口径，无法直接核验。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 514,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "价格修复持续性CPI 同比连续 2 月低于 0.5%，或 PPI 回落至 3% 以下；PMI 价格分项连续低于 50分析岗K02/K03、核心 CPI、PPI "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 515,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "地产出清进度开发投资同比连续 2 季低于 −20%；或新房价格同比连续 3 个月转正分析岗K08/K09/K16、70 城价格"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 516,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "银行体系压力不良率升破 1.8%；净息差跌破 1.35%风险岗K13、NFRA 季报"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 519,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "就业口径核对10 月官方失业率发布后与 5.0%（2026-09）口径对齐分析岗K14、[S-005]、IMF 国别条目"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 522,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "动作：把 K08/K16 的硬红状态写入台账并对地产链敞口做压力重估；触发条件：开发投资同比连续 2 季低于 −20%，或土地出让收入同比连续 2 季低于 −2"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 524,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "动作：跟踪 CPI/PPI 与地产销售的月度读数并更新信号灯；触发条件：CPI 同比连续 2 月低于 0.5%，或 PPI 回落至 3% 以下，或 PMI 价格"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 526,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "动作：复核银行净息差与城投债净融资，评估化债对地方流动性的外溢；触发条件：净息差跌破 1.35%，或城投债净融资连续 2 月为负；阈值：净息差低于 1.35%，"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 528,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "动作：把本期预校准（ex-ante）阈值与实际读数对照，纳入 2027-06 首次中期回测清单；触发条件：季度复盘例行启动；阈值：K01–K16 命中率偏差超过"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 554,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "机构预测分歧：对 2026 年中国全年 GDP 增速，ADB/OECD 略高于世行/IMF 口径（4.4%–4.6% 收敛带内的上下沿差异），Rhodium 则"
+    }
+  ],
+  "added": 10,
+  "removed": 0,
+  "modified": 144,
+  "changed_blocks": 154,
+  "total_blocks": 558
+}

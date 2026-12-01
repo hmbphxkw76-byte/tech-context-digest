@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai Long-Term Residence Visas (Golden Visa / Green Visa / Blue Residence) · 2026-12 Monthly Report</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="audit-mark" data-audit-id="AUD-2026-12-01-016" data-mark-level="pre" style="background:#5b6b7c;color:#fff;font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em"><span class="audit-badge">预审通过（机器）</span><span class="audit-meta">语义复核待完成 · 2026-12-01 · 审查链 2/4 · AUD-2026-12-01-016</span></div>
+
+<header class="report-head">
+  <div class="wrap">
+    <h1>Dubai Long-Term Residence Visas (Golden Visa / Green Visa / Blue Residence) · 2026-12 Monthly Report</h1>
+<p class="sub">Nine-section fixed anchor · Policy & Regulation Interpretation · Pre-calibrated (ex-ante)</p>
+<p class="meta"><b>Report version</b>: v2.1 (previous v1.0, fixed baseline anchor)|<b>Release date / reading cut-off</b>: 2026-12-01<br><b>Source language</b>: English only (official and authoritative English pages first; media as leads only and marked "needs source-text verification")|<b>Data cutoff</b>: 2026-12</p>
+  </div>
+</header>
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-tabs">
+<a href="#s1">1. Executive Summary</a>
+<a href="#s2">2. Policy Ledger & Monitoring Mechanism</a>
+<a href="#s3">3. Dubai Long-Term Residence Framework Overview</a>
+<a href="#s4">4. Key Policies Explained One by One</a>
+<a href="#s5">5. Affected-Party Matrix</a>
+<a href="#s6">6. Compliance Response Recommendations (Advisory Chapter)</a>
+<a href="#s7">7. Effective Timeline</a>
+<a href="#s8">8. Data Governance & Limitations</a>
+<a href="#s9">9. Reference Source List</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<div class="delta-strip">
+  <div class="d add"><div class="n">2 items</div><div class="l">New this issue (monitoring-object completion: Blue Residence items B01–B05, GDRFA Open Data)</div></div>
+  <div class="d fix"><div class="n">0 items</div><div class="l">Corrections (none as of 2026-12-01)</div></div>
+  <div class="d same"><div class="n">19 items</div><div class="l">Unchanged (8 Golden categories + 3 Green categories + signal rules K01–K08)</div></div>
+  <div class="d hyp"><div class="n">0/6</div><div class="l">Assumption verification progress (U-01–U-06 unresolved; U-04 partially resolved)</div></div>
+</div>
+
+<p class="small muted">This is the first 2026-12 monthly update after the baseline: reading cut-off 2026-12-01; the "corrected-facts list" has no new entries this issue, and any corrections will be recorded item by item in Section 7 of business-config.</p>
+
+<h2 class="sec" id="s1">1. Executive Summary</h2>
+
+<div class="card leadbox">
+<h3>Core judgments</h3>
+<ol class="tight">
+<li><b>Framework baseline</b>: Dubai (UAE) long-term residence has two main tracks — the "Golden Visa" (5 / 10 years) and the "Green Visa" (5 years) — both <b>self-sponsored with no in-country sponsor</b>; the Blue Residence (10 years) is a third category, completed this issue.<span class="lvl lvl-verified">Verified</span> [G01–G08][N01–N03][B01–B05]</li>
+<li><b>Threshold differentiation</b>: Golden property AED 2,000,000, professional monthly salary AED 30,000; Green skilled worker monthly salary AED 15,000, self-employed prior-two-year annual income AED 360,000; entrepreneur annual revenue AED 1,000,000.<span class="lvl lvl-verified">Verified</span> [G02][G03][G05][N01][N02]</li>
+<li><b>Blue Residence items (new this issue)</b>: 10-year renewable, sponsor-free; thresholds include financial support ≥ AED 1,000,000, wholly-owned capital ≥ AED 2,000,000, annual revenue ≥ AED 1,000,000 plus patent / nomination requirements.<span class="lvl lvl-verified">Verified</span> [B01–B05][S-012]</li>
+<li><b>Family and renewal</b>: Golden can sponsor spouse, children (no age limit), parents and domestic workers; Green can sponsor spouse and children; all renewable.<span class="lvl lvl-verified">Verified</span> [G01–G08][N01–N03][B01–B05]</li>
+<li><b>Official statistics and stay-abroad framing (added this issue)</b>: GDRFA Dubai Open Data 2025 is the latest official statistical edition (Residence 5.99M / Entry Permits 18.30M); the ICP service card confirms Golden / Green / Blue holders may enter on valid residence at any time, unaffected by the "more than 6 months" rule (U-04 partially resolved).<span class="lvl lvl-verified">Verified</span> [S-015][S-016]</li>
+<li><b>Permanent-residence framing</b>: under the UAE federal system there is <b>no "Permanent Residence (PR)" category</b>; Golden / Green / Blue are all renewable long-term residence permits and must not be called "permanent residence / PR".<span class="lvl lvl-verified">Verified</span> [S-001][S-002][S-003]</li>
+<li><b>Framing conflict</b>: the u.ae Golden page (2026-07-28 version) states real estate / entrepreneur 5 years; the ICP guide states both 10 years, presented side by side and listed as unresolved.<span class="lvl lvl-partial">Partially verified</span> [U-01]</li>
+<li><b>Monitoring cadence</b>: baseline + monthly main update; K01–K08 signal thresholds and RL-01–RL-05 red lines are ex-ante pre-calibrated, with the first interim backtest in 2027-06.<span class="lvl lvl-verified">Verified</span> [K01][RL-01]</li>
+</ol>
+
+<p><b>One-line positioning</b>: official primary texts are the sole adoption layer; the baseline locks the Golden / Green / Blue category map and threshold framings, and monthly monitoring rolls forward on top of the baseline.</p>
+<p><b>Scenario slices</b>: primary scenario "long-term residence / investment decision for Dubai"; secondary scenario "visa research / comparison".</p>
+<p class="small muted">Sources and timing: data cutoff 2026-12; tiering in Section 8, URLs in Section 9.</p>
+</div>
+
+<div class="preline">Thresholds and signal rules are "pre-calibrated (ex-ante)"; first interim backtest 2027-06.</div>
+
+<h2 class="sec" id="s2">2. Policy Ledger & Monitoring Mechanism</h2>
+
+<h3>2.1 Ledger structure (field definitions)</h3>
+
+<p>The ledger is a live-value registration carrier (<code>data/processed/international/immigration/dubai/dubai_visa_ledger.md</code>), with source registration in <code>source_registry.json</code>. Fields:</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Field</th><th style="width:44%">Definition</th><th style="width:40%">Caliber / example</th></tr></thead>
+<tbody>
+<tr><td>Channel ID</td><td>G01–G08 (Golden) / N01–N03 (Green) / B01–B05 (Blue)</td><td>one-to-one correspondence, not mixed</td></tr>
+<tr><td>Channel</td><td>English original name + Chinese translation</td><td>Golden Residence / Green Residence</td></tr>
+<tr><td>Category</td><td>investor / entrepreneur / scientist·expert / outstanding talent / student / humanitarian / frontline / skilled worker / self-employed / environment advocate / scientist·researcher / inventor·innovator / elite expert</td><td>classified per official definitions</td></tr>
+<tr><td>Threshold</td><td>value + currency + annual / monthly basis + applicable year</td><td>AED 2,000,000; AED 30,000/month; AED 360,000/year</td></tr>
+<tr><td>Validity</td><td>permit validity</td><td>5 years / 10 years</td></tr>
+<tr><td>Renewal / abroad</td><td>renewal conditions + stay-abroad cap</td><td>conditions + months</td></tr>
+<tr><td>Updated</td><td>yes / no + update time</td><td>verification runs do not bump the version number</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.2 Monitoring cadence and triggers</h3>
+
+<ul class="tight">
+<li><b>Main cadence (monthly)</b>: detect per-category additions / closures / renamings, investment thresholds, salary thresholds, occupational levels, entrepreneur revenue thresholds, stay-abroad / renewal / grace periods, application materials / accreditation / fees, and official statistics updates; only changed items receive expanded interpretation.</li>
+<li><b>Event-triggered interpretation</b>: a single major policy change (e.g., a large threshold increase, a category closure) produces a separate <code>YYYY-MM-DD-&lt;slug&gt;</code> interpretation piece.</li>
+<li><b>Leading-signal standard matrix</b>: ① official gazette / regulation database; ② immigration-authority official pages (ICP / GDRFA); ③ local implementation framings (DLD / MOHRE); ④ official statistics and processing times; ⑤ English media (leads only).</li>
+<li><b>Distortion-signal list</b>: anonymous reports, single-media scoops, treating policy announcement as effectiveness, treating proposed adjustments as in force, treating agency framings as official thresholds.</li>
+</ul>
+
+<h3>2.3 Official publication channel list (P0–P5)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:8%">Priority</th><th style="width:22%">Channel</th><th style="width:34%">Official URL</th><th style="width:20%">Update mechanism</th><th style="width:16%">Verified this issue</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>UAE Federal Government Portal u.ae</td><td><a href="https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/golden-visa" target="_blank" rel="noopener">u.ae golden visa</a></td><td>visa pages / category pages</td><td>Verified</td></tr>
+<tr><td>P0</td><td>Federal Authority for Identity and Citizenship ICP</td><td><a href="https://icp.gov.ae/en/services/uae-golden-residency/" target="_blank" rel="noopener">ICP Golden Residency Guide</a></td><td>category / threshold pages</td><td>Verified</td></tr>
+<tr><td>P0</td><td>Federal Authority for Identity and Citizenship ICP</td><td><a href="https://icp.gov.ae/en/services/uae-green-residency/" target="_blank" rel="noopener">ICP Green Residence Guide</a></td><td>category / threshold pages</td><td>Verified</td></tr>
+<tr><td>P0</td><td>Federal Authority for Identity and Citizenship ICP</td><td><a href="https://icp.gov.ae/en/services/uae-blue-residency/" target="_blank" rel="noopener">ICP Blue Residence Guide</a></td><td>category / threshold pages</td><td>Verified (first included 2026-12-01)</td></tr>
+<tr><td>P0</td><td>GDRFA Dubai</td><td><a href="https://www.gdrfad.gov.ae/" target="_blank" rel="noopener">gdrfad.gov.ae</a></td><td>service entry / appointments / Open Data</td><td>Verified (Open Data 2025)</td></tr>
+<tr><td>P0</td><td>UAE Federal Government Portal u.ae</td><td><a href="https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/the-blue-visa" target="_blank" rel="noopener">u.ae Blue visa</a></td><td>Blue Residence category page</td><td>Verified (page updated 20 Oct 2026)</td></tr>
+<tr><td>P0</td><td>Ministry of Climate Change and Environment (MOCCAE)</td><td><a href="https://moccae.gov.ae/en/media-center/news/11/2/2025/uae-initiates-first-phase-of-decade-long-blue-visa-system" target="_blank" rel="noopener">MOCCAE Blue Visa phase-one announcement</a></td><td>official release</td><td>Verified (announcement dated 2025-02-11)</td></tr>
+<tr><td>P1</td><td>UAE News Agency WAM</td><td><a href="https://wam.ae/en/details/1395303040263" target="_blank" rel="noopener">WAM Executive Regulations announcement</a></td><td>policy announcements</td><td>Not verified (refetch failed 2026-12-01)</td></tr>
+<tr><td>P2</td><td>Federal legislation database</td><td><a href="https://icp.gov.ae/en/about-icp/laws-and-legislation/" target="_blank" rel="noopener">uaelegislation entry</a></td><td>regulation texts</td><td>Verified (entry)</td></tr>
+<tr><td>P3</td><td>English media (Arab News et al.)</td><td><a href="https://www.arabnews.com/node/2066256/business-economy" target="_blank" rel="noopener">Arab News new-rules coverage</a> (source verification required)</td><td>leads only</td><td>Needs source-text verification</td></tr>
+</tbody>
+</table></div>
+
+<div class="note">Channel tiering follows business-config Section 4: P0 official pages are the only directly adoptable layer; P1 official announcements and regulation texts; P2 official statistics and lists; P3 English media (leads only); P4 other English industry bodies; P5 final adjudication by P0, with conflicts presented side by side.</div>
+
+<h3>2.4 Signal-rule thresholds (K01–K08, ex-ante pre-calibrated)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:7%">ID</th><th style="width:19%">Monitoring target</th><th style="width:7%">Tier</th><th style="width:14%">Green</th><th style="width:14%">Yellow</th><th style="width:19%">Warning red line</th><th style="width:13%">Hard red line</th><th style="width:7%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>K01</td><td>category added / closed / renamed</td><td>Tier 1</td><td>no change</td><td>proposed-adjustment discussion</td><td>officially announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K02</td><td>real-estate investment threshold / loan·off-plan framing</td><td>Tier 1</td><td>no adjustment</td><td>proposed adjustment</td><td>new standard announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K03</td><td>salary threshold (AED 30,000 / 15,000)</td><td>Tier 1</td><td>no adjustment</td><td>proposed adjustment</td><td>new standard announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K04</td><td>occupational level classification (MOHRE tiers 1–3)</td><td>Tier 2</td><td>no change</td><td>review initiated</td><td>change announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K05</td><td>entrepreneur revenue / sale-value threshold</td><td>Tier 2</td><td>no change</td><td>discussion</td><td>announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K06</td><td>stay abroad / renewal / grace period</td><td>Tier 1</td><td>no change</td><td>discussion</td><td>announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K07</td><td>application materials / accreditation / fees</td><td>Tier 2</td><td>no change</td><td>proposed adjustment</td><td>announced</td><td>in effect</td><td>not triggered</td></tr>
+<tr><td>K08</td><td>official statistics annual update</td><td>Tier 3</td><td>none</td><td>published</td><td>data updated</td><td>—</td><td>not triggered</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.5 Structural red-line register (RL-01–RL-05)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:16%">Monitoring target</th><th style="width:33%">Hard threshold</th><th style="width:28%">Action after trigger</th><th style="width:14%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>RL-01</td><td>main categories</td><td>closure or suspension of a main Golden / Green category</td><td>recalculate Dubai long-term residence pathway priorities</td><td>not triggered</td></tr>
+<tr><td>RL-02</td><td>self-sponsorship eligibility</td><td>tightening of self-sponsorship eligibility (e.g., sponsor now required)</td><td>recalculate long-term residence assumptions</td><td>not triggered</td></tr>
+<tr><td>RL-03</td><td>investment threshold</td><td>single increase &gt;30%</td><td>recalculate investment threshold and eligibility</td><td>not triggered</td></tr>
+<tr><td>RL-04</td><td>processing time / backlog</td><td>backlog exceeds threshold</td><td>recalculate timeline</td><td>not triggered</td></tr>
+<tr><td>RL-05</td><td>framing conflict</td><td>u.ae vs ICP validity-period conflict unresolved</td><td>present side by side and escalate review</td><td>unresolved (U-01)</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.6 Policy framework review checklist (P01–P06)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:24%">Policy item</th><th style="width:43%">Official entry</th><th style="width:24%">Review cycle</th></tr></thead>
+<tbody>
+<tr><td>P01</td><td>Golden residence categories and thresholds</td><td>ICP Golden Residency Guide</td><td>event-triggered + monthly</td></tr>
+<tr><td>P02</td><td>Green card categories and thresholds</td><td>ICP Green Residence Guide</td><td>event-triggered + monthly</td></tr>
+<tr><td>P03</td><td>Federal Entry & Residence Decree-Law and its Executive Regulations</td><td>uaelegislation / ICP Laws</td><td>event-triggered</td></tr>
+<tr><td>P04</td><td>Dubai application and documentation framings (GDRFA)</td><td>gdrfad.gov.ae</td><td>event-triggered + monthly</td></tr>
+<tr><td>P05</td><td>Real-estate investment recognition (DLD / Oqood)</td><td>dubailand.gov.ae</td><td>event-triggered</td></tr>
+<tr><td>P06</td><td>Blue Residence categories and thresholds</td><td>ICP Blue Residence Guide</td><td>event-triggered + monthly</td></tr>
+</tbody>
+</table></div>
+
+<p class="small muted">Rule: items without official source text are marked "not verified"; an entry page ≠ a clause page; any change → immediately recalculate affected conclusions.</p>
+
+<h2 class="sec" id="s3">3. Dubai Long-Term Residence Framework Overview</h2>
+
+<h3>3.1 Tier map</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Tier</th><th style="width:30%">Representative channel</th><th style="width:24%">Effect</th><th style="width:30%">Monitoring focus</th></tr></thead>
+<tbody>
+<tr><td>L1 Golden Residence (mainly 10 years)</td><td>G01 public investment, G02 real estate, G03 entrepreneur, G05 scientist·expert, G07 student, G08 outstanding talent, G06 humanitarian, G04 frontline</td><td>long-term residence, automatic renewal</td><td>category validity, investment / salary thresholds, recommending body</td></tr>
+<tr><td>L2 Green Residence (5 years)</td><td>N01 skilled worker, N02 self-employed, N03 investor·partner</td><td>self-sponsored residence, renewable</td><td>occupational level, salary / annual-income thresholds, permit type</td></tr>
+<tr><td>L3 Blue Residence (10 years)</td><td>B01 environment advocate, B02 scientist·researcher, B03 investor·entrepreneur, B04 inventor·innovator, B05 elite expert</td><td>long-term residence, renewable</td><td>contribution recognition, recommending body, financial support / capital / revenue thresholds</td></tr>
+<tr><td>L4 Ordinary residence (employer-sponsored)</td><td>work visa, family residence, retirement residence</td><td>conditional residence</td><td>sponsorship obligations, contract, years of residence</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.2 Category comparison matrix</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">Channel</th><th style="width:22%">Category</th><th style="width:26%">Threshold (AED)</th><th style="width:16%">Validity</th><th style="width:17%">Sponsorship</th><th style="width:10%">Verification</th></tr></thead>
+<tbody>
+<tr><td>G01</td><td>public investment investor</td><td>2,000,000 capital / 250,000 annual tax</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>G02</td><td>real-estate investor</td><td>2,000,000 total property value</td><td>5 / 10 years (conflict)</td><td>self-sponsored</td><td>Partially verified</td></tr>
+<tr><td>G03</td><td>entrepreneur</td><td>1,000,000 annual revenue / 7,000,000 sale value</td><td>5 / 10 years (conflict)</td><td>self-sponsored</td><td>Partially verified</td></tr>
+<tr><td>G05</td><td>scientist·expert</td><td>30,000/month</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>G07</td><td>outstanding student</td><td>95% / GPA 3.5 / 3.8</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>G08</td><td>outstanding talent</td><td>award / recommendation / 5 years' experience</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>N01</td><td>Green skilled worker</td><td>15,000/month</td><td>5 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>N02</td><td>Green self-employed</td><td>360,000/year (prior two years)</td><td>5 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>N03</td><td>Green investor·partner</td><td>not specified</td><td>5 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>B01</td><td>Blue environment advocate</td><td>1,000,000 financial support</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>B02</td><td>Blue scientist·researcher</td><td>master / doctorate + FWCI / h-index (no monetary threshold)</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>B03</td><td>Blue investor·entrepreneur</td><td>2,000,000 wholly-owned capital / 1,000,000 annual revenue</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>B04</td><td>Blue inventor·innovator</td><td>environment-field patent + recommendation</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+<tr><td>B05</td><td>Blue elite expert</td><td>bachelor + leadership / professional position + nomination (no monetary threshold)</td><td>10 years</td><td>self-sponsored</td><td>Verified</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.3 Framework evolution</h3>
+
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">2019</div><div class="tl-body"><div class="t">Golden Residency scheme launched</div><div class="d">the UAE launches Golden Residency for investors, entrepreneurs, outstanding talent and outstanding students, granting 5 / 10-year long-term residence.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2021-11</div><div class="tl-body"><div class="t">ICP publishes Golden Residency service</div><div class="d">the ICP website publishes the Golden Residency service, specifying 5–10-year long-term residence, no sponsor, and automatic renewal.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2022-04</div><div class="tl-body"><div class="t">Cabinet approves Executive Regulations</div><div class="d">the UAE Cabinet approves the Executive Regulations of the Federal Decree-Law on Entry and Residence of Foreigners, revising Golden Residency eligibility and adding the Green Residence (skilled workers / self-employed) categories; real-estate investor threshold AED 2,000,000.<span class="lvl lvl-partial">Partially verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2022 onward</div><div class="tl-body"><div class="t">Green Residence takes effect</div><div class="d">the ICP Green Residence guide specifies 5-year self-sponsored residence for skilled workers, freelancers·self-employed, and investors·partners.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-09</div><div class="tl-body green"><div class="t">ICP guide update</div><div class="d">the ICP Golden / Green guides are updated (pages dated 2026-09-12); thresholds and category framings follow that version.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2024</div><div class="tl-body"><div class="t">Blue Residence launched</div><div class="d">the ICP Blue Residence guide: for outstanding contributors in environment and sustainable development, 10-year renewable, sponsor-free; five categories and thresholds.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2025-02</div><div class="tl-body"><div class="t">Blue Residence first phase</div><div class="d">announced at the World Government Summit; first 20 sustainability leaders.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-10</div><div class="tl-body"><div class="t">u.ae Blue visa page update</div><div class="d">the u.ae Blue visa page is updated (categories and application paths).<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-12-01</div><div class="tl-body green"><div class="t">This month's verification</div><div class="d">monitoring objects completed: Blue Residence items (B01–B05) and GDRFA Dubai Open Data 2025 included; no updates to Golden / Green thresholds.<span class="lvl lvl-verified">Verified</span></div></div></div>
+</div>
+
+<h3>3.4 Terminology distinctions (must not be conflated)</h3>
+
+<div class="term"><b>Golden Visa ≠ Green Visa ≠ Blue Residence ≠ Permanent Residence ≠ Citizenship</b>: the five differ in legal status, validity and rights; list them separately.<br>
+<b>Long-term residence ≠ permanent residence</b>: the UAE federation has no US-style "Permanent Residence (PR)" category; Golden / Green / Blue are all renewable long-term residence permits and must not be described as "permanent residence / PR".<br>
+<b>Self-sponsorship ≠ employer sponsorship</b>: the core feature of Golden / Green is having no in-country sponsor; ordinary work visas require employer sponsorship.<br>
+<b>Threshold framing</b>: AED 2,000,000 (total property value / net assets), AED 30,000/month, AED 15,000/month and AED 360,000/year must be labeled with currency and annual / monthly basis.<br>
+<b>Channel effective ≠ policy announced ≠ implementation rules</b>: announcement, effectiveness and supporting detailed rules are three stages; list each with its own date.</div>
+
+<h2 class="sec" id="s4">4. Key Policies Explained One by One</h2>
+
+<h3>4.1 Golden Visa · Investors (G01 / G02)</h3>
+
+<p><b>Clause summary</b>: public investment investors must hold financial deposits ≥ AED 2,000,000 in investment funds or national banks; or company capital ≥ AED 2,000,000; or a partnership share ≥ AED 2,000,000; or annual federal tax paid by their enterprise ≥ AED 250,000; the investment capital must be own funds, not loans; the applicant and family must have health insurance. Real-estate investors must hold UAE property with total value ≥ AED 2,000,000 (may be financed through approved local bank loans), or off-plan property ≥ AED 2,000,000 (approved local developer).<span class="lvl lvl-verified">Verified</span> [G01][G02]</p>
+<p><b>Interpretation</b>: the investment route is the Golden gateway to Dubai property acquisition; the threshold is framed as "total property value", which differs from "net assets (mortgage deducted)", and this must be noted in the text. There is an <u>official framing conflict</u> on the real-estate investor validity: the u.ae page (2026-07-28) says 5 years, while the ICP guide says 10 years; presented side by side.<span class="lvl lvl-partial">Partially verified</span> [U-01]</p>
+<p><b>Gap</b>: Dubai-local implementation rules such as real-estate "net-asset recognition", "spousal share combination" and "off-plan Oqood inclusion" have no authoritative English page found (U-05). In addition: the federal framing of the stay-abroad cap has been clarified by the ICP service card (see 4.9); Dubai-local applicability remains pending (U-04).</p>
+
+<h3>4.2 Golden Visa · Entrepreneurs (G03)</h3>
+
+<p><b>Clause summary</b>: SMEs registered in the UAE (in approved fields) with annual revenue ≥ AED 1,000,000; or approval of a startup plan by an accredited incubator / the Ministry of Economy / ICP / a local authority; or having previously founded and sold an enterprise with total value ≥ AED 7,000,000; health insurance for the applicant and family.<span class="lvl lvl-verified">Verified</span> [G03]</p>
+<p><b>Interpretation</b>: the entrepreneur track covers both "operating SMEs" and "exited founders"; validity likewise carries the u.ae (5 years) vs ICP (10 years) framing conflict.<span class="lvl lvl-partial">Partially verified</span> [U-01]</p>
+
+<h3>4.3 Golden Visa · Scientists & Experts (G05)</h3>
+
+<p><b>Clause summary</b>: recommended by the Emirates Scientists Council (scientists·researchers); or recommended by the Ministry of Culture·Youth / the Ministry of Industry and Advanced Technology / the Ministry of Health and Prevention / the Ministry of Education; senior occupational level (level 1 chairman·CEO, level 2 expert); valid work permit; bachelor's degree or above; monthly salary ≥ AED 30,000; health insurance.<span class="lvl lvl-verified">Verified</span> [G05]</p>
+<p><b>Interpretation</b>: the professional-talent track is tied to the MOHRE occupational classification (ISCO); the AED 30,000/month salary threshold is the core quantitative framing for this category.</p>
+
+<h3>4.4 Golden Visa · Outstanding Talent & Students (G07 / G08)</h3>
+
+<p><b>Clause summary</b>: outstanding talent covers culture·arts (international-level awards / nominations / recognition, or 5 years of professional experience, etc.), innovators·inventors, athletes, digital-technology talent, and others recognized by the government. Outstanding students: UAE high school ≥ 95%; international top-100 university bachelor's GPA ≥ 3.5 with graduation ≤ 2 years; UAE Class-A university GPA ≥ 3.5 / Class-B ≥ 3.8 with graduation ≤ 2 years; credential attestation.<span class="lvl lvl-verified">Verified</span> [G07][G08]</p>
+<p><b>Interpretation</b>: the talent category uses "recommendation / award / achievement" rather than salary as the threshold; the student category uses "ranking + GPA + years since graduation"; both must state the credential-attestation requirement.</p>
+
+<h3>4.5 Golden Visa · Humanitarian & Frontline (G04 / G06)</h3>
+
+<p><b>Clause summary</b>: first-line defense personnel 10 years; humanitarian pioneers include members or employees of international / regional organizations, members of charitable organizations, humanitarian awards, outstanding volunteers, and funders of humanitarian work, 10 years.<span class="lvl lvl-verified">Verified</span> [G04][G06]</p>
+
+<h3>4.6 Green Card · Skilled Workers / Self-Employed / Investors (N01–N03)</h3>
+
+<p><b>Clause summary</b>: skilled workers must hold a valid UAE employment contract, MOHRE occupational classification tiers 1–3, a bachelor's degree or above, and a monthly salary ≥ AED 15,000; freelancers·self-employed must hold a MOHRE freelance / self-employment permit, a bachelor's degree or above / specialized diploma, proof of stable annual income or financial solvency, and self-employment annual income ≥ AED 360,000 in the prior two years; investors·partners must provide proof of investment / equity in a UAE enterprise plus relevant licenses and approvals.<span class="lvl lvl-verified">Verified</span> [N01][N02][N03]</p>
+<p><b>Interpretation</b>: the core differences from Golden are the <b>5-year validity</b> and <b>lower thresholds</b> (skilled worker 15,000/month vs Golden expert 30,000/month); the Green self-employed track's "prior-two-year annual income of 360,000" is an audit-based figure and must be noted.</p>
+
+<h3>4.7 Legal basis and executive regulations</h3>
+
+<p><b>Legal basis</b>: the federal Decree-Law on Entry and Residence of Foreigners and its Executive Regulations (Cabinet-approved April 2022, WAM announcement); ICP administers Golden / Green / Blue residence under the federal decree-law.<span class="lvl lvl-partial">Partially verified</span> [U-02]</p>
+<p><b>Interpretation</b>: Golden / Green eligibility and thresholds are defined jointly by the Executive Regulations and the ICP guides; the specific decree numbers and articles await review in the official English legislation database (U-02); this baseline does not cite numbers directly.</p>
+
+<h3>4.8 Blue Residence · Five categories (B01–B05)</h3>
+
+<p><b>Clause summary</b>: aimed at environment and sustainable development, with a <b>10-year validity, renewable and free of an in-country sponsor</b> (self-sponsored); applications go through ICP or nomination by the competent authority. Five categories: B01 employed in the environmental field in the UAE with an employer, or holding financial support ≥ AED 1,000,000 from an accredited entity (own funds or interest-free loan), or holding a national letter of credit / bank guarantee; B02 has no explicit monetary threshold and requires proof of income and financial solvency; B03 wholly owns an enterprise in the UAE with capital ≥ AED 2,000,000 and enterprise annual revenue ≥ AED 1,000,000 in the last fiscal year, with investment capital being own funds, not loans; B04 holds a patent or invention and must provide a recommendation / nomination letter; B05 is nominated by the competent authority, holds a leadership / professional position and a bachelor's degree or equivalent. The applicant and family must have health insurance.<span class="lvl lvl-verified">Verified</span> [B01–B05][S-012]</p>
+<p><b>Family and retention conditions</b>: spouse and children may obtain 10-year residence together; retention requires continued financial-support capacity, valid health insurance and continued satisfaction of the category requirements; Golden Residence holders may transfer to Blue Residence through the prescribed procedure.<span class="lvl lvl-verified">Verified</span> [B01–B05][S-012]</p>
+<p><b>Interpretation</b>: Blue Residence is a third long-term track alongside Golden and Green, officially positioned toward "environment and sustainable-development talent / investment"; its thresholds combine "financial-support capacity + income/capital + patent/nomination" and are not directly comparable with the Golden threshold (AED 2,000,000), so each item must be labeled. The u.ae category page (updated 20 Oct 2026) and the MOCCAE first-phase announcement (2025-02-11, World Government Summit, first 20 sustainability leaders) are now included in monitoring.<span class="lvl lvl-partial">Partially verified</span> [S-013][S-014]</p>
+
+<h3>4.9 Stay-abroad cap and renewal framing (ICP service card, U-04 partially resolved)</h3>
+
+<p><b>Clause summary</b>: the ICP service card "Issuance of a Permit to Stay Outside the Country for More Than 6 Months" provides — it applies to holders of <b>federally issued residence permits</b>; application must be made <b>before 180 consecutive days abroad</b>; fees AED 100 (per 30 days) + smart-service fee AED 100; on approval the holder receives an additional entry period of up to 30 days; it <b>does not apply to residence issued by GDRFA Dubai</b>; <b>Golden / Green / Blue residence holders may enter on valid residence at any time and are not subject to this rule</b>; Service Code 377-006-003-007; committed processing 2 working days.<span class="lvl lvl-verified">Verified</span> [S-016]</p>
+<p><b>Interpretation</b>: the card clarifies the federal framing of "staying outside the country for more than 6 months": all three of Golden / Green / Blue are exempt, so the "unknown month cap for the Golden Visa" item in U-04 is <b>partially resolved</b>; however, the card expressly does not apply to Dubai residence (issued by GDRFA), so whether Dubai has a separate over-limit handling path awaits GDRFA clarification (U-04 retained).<span class="lvl lvl-partial">Partially verified</span> [U-04]</p>
+
+<h2 class="sec" id="s5">5. Affected-Party Matrix</h2>
+
+<p>The matrix is laid out as "channel / clause × affected party × direction of impact", with each cell carrying the clause basis and metric pointers; this issue is the first monthly update after the baseline, and impact magnitude awaits later backfill.</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:19%">Channel / clause</th><th style="width:17%">Affected party</th><th style="width:30%">Direction of impact</th><th style="width:34%">Basis / pointer</th></tr></thead>
+<tbody>
+<tr><td>real-estate investment threshold (K02 / RL-03)</td><td>property investors</td><td>threshold adjustment → recalculate investment threshold and eligibility</td><td>Golden real-estate G02; ICP / u.ae</td></tr>
+<tr><td>salary threshold (K03)</td><td>skilled / professional talent</td><td>threshold increase → recalculate eligibility</td><td>Golden expert G05 (AED 30,000), Green N01 (AED 15,000)</td></tr>
+<tr><td>self-employment income threshold (K03)</td><td>freelancers / self-employed</td><td>income threshold → changes eligibility</td><td>Green N02 (AED 360,000/year)</td></tr>
+<tr><td>entrepreneur revenue threshold (K05)</td><td>founders / SME owners</td><td>revenue / sale value → changes channel</td><td>Golden entrepreneur G03</td></tr>
+<tr><td>occupational level classification (K04)</td><td>level 1–3 professionals</td><td>classification adjustment → changes Green eligibility</td><td>MOHRE classification; Green N01</td></tr>
+<tr><td>self-sponsorship eligibility (RL-02)</td><td>all long-term residence applicants</td><td>tightening → recalculate settlement pathways</td><td>common Golden / Green entitlement</td></tr>
+<tr><td>framing conflict (RL-05)</td><td>real-estate / entrepreneur applicants</td><td>validity uncertain → review needed</td><td>u.ae vs ICP; [U-01]</td></tr>
+<tr><td>Blue Residence financial thresholds (K02 / RL-03 analogy)</td><td>environment investors / financial supporters</td><td>threshold adjustment → recalculate Blue eligibility</td><td>B01 / B03; ICP Blue guide [S-012]</td></tr>
+<tr><td>stay abroad / renewal (K06 / U-04)</td><td>all long-term residence holders</td><td>stay rules change → recalculate renewal and re-entry</td><td>ICP service card [S-016]</td></tr>
+<tr><td>official statistics update (K08)</td><td>monitoring post / research readers</td><td>statistical base changes → refresh status snapshot</td><td>GDRFA Open Data 2025 [S-015]</td></tr>
+</tbody>
+</table></div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">Core judgment: the Golden / Green / Blue category map is complete; thresholds follow the ICP guide, with the u.ae conflict presented side by side</span><span class="suff need">Information sufficiency: medium</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> Dubai long-term residence is carried by three main tracks — Golden (5 / 10 years), Green (5 years) and Blue (10 years, environment and sustainable development) — all self-sponsored; threshold differentiation is clear; the permanent-residence framing must be corrected to "renewable long-term residence".</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-strong">Strong</span> (ICP / u.ae official pages)</div>
+    <div><span class="k">Trigger conditions:</span> any K01–K08 yellow or above; any RL-01–RL-05 red line.</div>
+    <div><span class="k">Counter-evidence:</span> the u.ae vs ICP validity framing conflict for real estate / entrepreneurs (U-01); processing times, fees and Dubai-local implementation rules unverified (U-02 / U-03 / U-05); the federal framing of U-04 is clarified while Dubai applicability remains pending.</div>
+    <div><span class="k">Information sufficiency:</span> categories and thresholds sufficient; processing times, fees and local implementation rules insufficient.</div>
+    <div><span class="k">Confidence:</span> 0.7 (Kent: medium-high)</div>
+    <div><span class="k">Action:</span> see the action-protocol cards in Section 6.</div>
+  </div>
+</div>
+
+<h2 class="sec" id="s6">6. Compliance Response Recommendations (Advisory Chapter)</h2>
+
+<div class="note correct"><b>Conclusion boundary</b>: this chapter is "advisory" and is separated from facts; it does not constitute legal advice or investment advice; major compliance decisions must be referred to licensed immigration legal professionals. Where the source text is ambiguous, multiple readings are presented side by side, without silently choosing one.</div>
+
+<h3>6.1 Recommendation list</h3>
+
+<ul class="tight">
+<li><b>Official source-text trace-back SOP</b> (recommended): eligibility and thresholds always follow the ICP / u.ae / GDRFA official pages; an entry page is not a clause page; proposed adjustment ≠ in force.</li>
+<li><b>Separate threshold framings</b> (recommended): label AED currency, annual / monthly basis, and net assets / total value item by item; FX conversion is for reference only and is not a basis for eligibility determination.</li>
+<li><b>Correct the permanent-residence framing</b> (recommended): external communications must not describe Golden / Green as "permanent residence / PR"; UAE long-term residence is a renewable permit, and naturalization is separately adjudicated under the Federal Nationality and Passport Law.</li>
+<li><b>Review conflicting framings</b> (recommended): real-estate / entrepreneur validity is presented side by side per the ICP guide (10 years) and u.ae (5 years); verify against the GDRFA intake framing before applying.</li>
+<li><b>Blue Residence verification path</b> (recommended): for Blue Residence applications, first check the category thresholds and the "financial-support capacity" framing against two sources (ICP Blue guide + u.ae category page), and follow the competent-authority nomination / recommendation requirement; amounts serve as reference only and are not the sole basis for eligibility.</li>
+<li><b>Reserve a review channel for restricted official access</b> (recommended): build a manual review list for fetch-failed / anti-bot pages (WAM announcements, GDRFA service cards) to avoid direct snippet citation.</li>
+</ul>
+
+<h3>6.2 Action-protocol cards</h3>
+
+<div class="action-card immediate">
+  <div class="a-head"><span class="prio immediate">Immediate action</span><span class="a-title">Resolve the RL-05 framing conflict</span></div>
+  <div class="a-meta"><b>Trigger:</b> the u.ae vs ICP validity conflict remains unresolved. <b>Threshold:</b> escalate if still misaligned for 2 consecutive cycles. <b>Owner:</b> business-line lead. <b>Deadline:</b> register within 24 hours, review within 1 cycle. <b>Verification metrics:</b> ledger U-01 status + corrected-facts list.</div>
+</div>
+
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Continuous watch</span><span class="a-title">K02 / K03 threshold yellow lights</span></div>
+  <div class="a-meta"><b>Trigger:</b> new standards announced for the real-estate investment threshold or the salary threshold. <b>Threshold:</b> K02 / K03 enter yellow. <b>Owner:</b> monitoring post. <b>Deadline:</b> within 48 hours. <b>Verification metrics:</b> source URL and verification-status registration.</div>
+</div>
+
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Continuous watch</span><span class="a-title">U-04 Dubai applicability</span></div>
+  <div class="a-meta"><b>Trigger:</b> GDRFA publishes guidance or a service card on the Dubai applicability of the federal "stay outside the country for more than 6 months" rule. <b>Threshold:</b> K06 enters yellow. <b>Owner:</b> monitoring post. <b>Deadline:</b> within 48 hours. <b>Verification metrics:</b> GDRFA page URL and ledger U-04 status.</div>
+</div>
+
+<div class="action-card archive">
+  <div class="a-head"><span class="prio archive">Record / archive only</span><span class="a-title">Monthly monitoring</span></div>
+  <div class="a-meta"><b>Trigger:</b> fixed window each calendar month. <b>Threshold:</b> once per calendar month. <b>Owner:</b> monthly monitoring. <b>Deadline:</b> within the monthly window. <b>Verification metrics:</b> monthly report and the ledger's "updated" records.</div>
+</div>
+
+<h2 class="sec" id="s7">7. Effective Timeline</h2>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:24%">Policy / channel</th><th style="width:22%">Key milestone</th><th style="width:16%">Date</th><th style="width:38%">Basis</th></tr></thead>
+<tbody>
+<tr><td>Golden Residency scheme</td><td>launched</td><td>2019</td><td>ICP / u.ae</td></tr>
+<tr><td>ICP Golden Residency service</td><td>published 5–10-year sponsor-free automatic renewal</td><td>2021-11-22</td><td>ICP</td></tr>
+<tr><td>Entry & Residence Executive Regulations</td><td>Cabinet approval (number pending verification)</td><td>2022-04</td><td>WAM (U-02)</td></tr>
+<tr><td>Green Residence</td><td>takes effect, 5-year self-sponsored</td><td>2022 onward</td><td>ICP</td></tr>
+<tr><td>ICP Golden / Green guides</td><td>updated (thresholds and category framings)</td><td>2026-09-12</td><td>ICP</td></tr>
+<tr><td>Blue Residence</td><td>launched</td><td>2024</td><td>[S-012]</td></tr>
+<tr><td>Blue Residence first phase</td><td>announced at the World Government Summit; first 20 sustainability leaders</td><td>2025-02-11</td><td>MOCCAE [S-014]</td></tr>
+<tr><td>u.ae Blue visa page</td><td>page updated (categories and application paths)</td><td>2026-10-20</td><td>u.ae [S-013]</td></tr>
+<tr><td>GDRFA Open Data / ICP stay-abroad service card</td><td>included in monitoring this issue (statistics and renewal framing)</td><td>2026-12-01</td><td>[S-015][S-016]</td></tr>
+</tbody>
+</table></div>
+
+<h3>7.1 Pending-effectiveness and pending-detailed-rules list</h3>
+
+<ul class="tight">
+<li><b>Real-estate / entrepreneur validity</b>: the u.ae (5 years) and ICP (10 years) framings await alignment (U-01).</li>
+<li><b>Dubai-local implementation rules</b>: real-estate net-asset recognition, spousal share combination, and criminal-record attestation batches await English official pages (U-05).</li>
+<li><b>Processing times and fees</b>: GDRFA / ICP service cards pending review (U-03).</li>
+<li><b>Stay-abroad cap</b>: the federal framing has been clarified by the ICP service card (Golden / Green / Blue exempt, see 4.9); the Dubai-local month count still awaits GDRFA review (U-04).</li>
+</ul>
+
+<h2 class="sec" id="s8">8. Data Governance & Limitations</h2>
+
+<h3>8.1 Source tiering</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:10%">Tier</th><th style="width:22%">Type</th><th style="width:40%">Usage rule</th><th style="width:28%">Treatment this issue</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>official primary (government / immigration / regulation databases)</td><td>the only directly adoptable layer, marked "Verified"</td><td>mainly adopted (u.ae / ICP / GDRFA / MOCCAE)</td></tr>
+<tr><td>T2</td><td>industry bodies (research / data / consulting)</td><td>cross-validation direction, not a substitute for official</td><td>not cited</td></tr>
+<tr><td>T3</td><td>listed portals (databases / statistics)</td><td>used for status snapshots and leads</td><td>GDRFA Open Data (official statistics portal) used as a status snapshot (S-015)</td></tr>
+<tr><td>T4</td><td>media restatements</td><td>used only to find leads, marked "needs source-text verification"</td><td>Arab News as lead only (S-011)</td></tr>
+</tbody>
+</table></div>
+
+<h3>8.2 Text timeliness and version governance</h3>
+
+<ul class="tight">
+<li><b>Reading time</b>: 2026-12; categories and thresholds follow the official pages; dynamic statuses must be traced back to the status pages.</li>
+<li><b>Version governance</b>: this report v2.1 (previous v1.0 is the 2026-11 inaugural baseline anchor, fixed); verification / convergence runs do not bump the version number, only noting "this issue's reading time".</li>
+<li><b>Baseline attribute</b>: the 2026-11 inaugural baseline report is the comparison anchor for this report and subsequent monthly monitoring; the baseline is never re-run; structural changes affect only future new baselines.</li>
+</ul>
+
+<div class="note"><b>High-impact disclosure (impact_tier: high)</b>: key judgments carry confidence intervals (expressed via information tier + verification status, not synthesized into a single value); reading time 2026-12; disclaimer — not legal advice, not investment advice, no visa-outcome promise; non-professional advice — major compliance decisions must be referred to licensed professionals.</div>
+
+<h3>8.3 Unverified list (U-01–U-06)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:55%">Unverified item</th><th style="width:36%">Impact and handling</th></tr></thead>
+<tbody>
+<tr><td>U-01</td><td>the u.ae Golden page states real estate / entrepreneur 5 years; the ICP guide states 10 years</td><td>validity framing conflict, presented side by side; pending version-alignment review</td></tr>
+<tr><td>U-02</td><td>specific numbers and articles of the federal Entry & Residence Decree-Law and its Executive Regulations (WAM announcement fetch failed)</td><td>legal-basis names pending completion; ICP / u.ae prevail</td></tr>
+<tr><td>U-03</td><td>official figures for Golden / Green processing times and fees</td><td>pending GDRFA / ICP service-card review</td></tr>
+<tr><td>U-04</td><td>the federal "stay outside the country for more than 6 months" rule's exemption for Golden / Green / Blue has been clarified by the ICP service card; Dubai-local applicability (residence issued by GDRFA) remains unknown</td><td>partially resolved; awaiting GDRFA guidance or service card</td></tr>
+<tr><td>U-05</td><td>Dubai-local implementation rules (real-estate net-asset recognition, spousal share combination, criminal-record attestation)</td><td>no authoritative English source found, removed; pending English official-page review</td></tr>
+<tr><td>U-06</td><td>leads appearing only in Chinese sources (nomination letters / AED 150 fees / cryptocurrency, etc.)</td><td>Chinese-source-only; no authoritative English source found, removed; must not enter the main text</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Count: 16 registered categories (8 Golden + 3 Green + 5 Blue); 6 unverified items (U-01–U-06, of which U-04 is partially resolved); no new entries in the corrected-facts list this issue.</p>
+
+<h3>8.4 Interpretation limitations</h3>
+<ul class="tight">
+<li><b>Research core</b>: cycle positioning — this issue is the 2026-12 monthly reading (baseline anchor 2026-11, fixed); transmission quantification — the elasticity and lag of threshold adjustments on application volumes follow official statistics, and this report makes no estimates; policy modeling — policy variables enter the model via three factors (category status / threshold / documentation requirements), with policy multipliers pending calibration.</li>
+<li>This report handles only official texts and channel frameworks; it does not collect public-opinion reactions; it makes no predictions and cites no anonymous sources.</li>
+<li>Channel "impact magnitude" requires monthly-monitoring backfill; this issue's matrix gives only direction and clause basis.</li>
+<li>The "corrected-facts list" is empty in the inaugural issue; once corrections arise they are recorded item by item to prevent regression.</li>
+<li>Some official pages have access restrictions (WAM announcement fetch failed); related entries are downgraded to snippet / not verified and listed in the unverified list.</li>
+</ul>
+
+<h2 class="sec" id="s9">9. Reference Source List</h2>
+
+<div class="refs">
+<h3>Official primary (P0 / P1)</h3>
+<ol>
+<li>UAE Federal Government Portal · Golden visa — <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/golden-visa" target="_blank" rel="noopener">https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/golden-visa</a> [Source: full URL, 2026]</li>
+<li>ICP · Golden Residency Guide — <a href="https://icp.gov.ae/en/services/uae-golden-residency/" target="_blank" rel="noopener">https://icp.gov.ae/en/services/uae-golden-residency/</a> [Source: full URL, 2026]</li>
+<li>ICP · Green Residence Guide — <a href="https://icp.gov.ae/en/services/uae-green-residency/" target="_blank" rel="noopener">https://icp.gov.ae/en/services/uae-green-residency/</a> [Source: full URL, 2026]</li>
+<li>ICP · What is Golden Residency? — <a href="https://icp.gov.ae/en/golden-residence/" target="_blank" rel="noopener">https://icp.gov.ae/en/golden-residence/</a> [Source: full URL, 2026]</li>
+<li>ICP · Services — <a href="https://icp.gov.ae/en/services/" target="_blank" rel="noopener">https://icp.gov.ae/en/services/</a> [Source: full URL, 2026]</li>
+<li>ICP · Laws and Legislation — <a href="https://icp.gov.ae/en/about-icp/laws-and-legislation/" target="_blank" rel="noopener">https://icp.gov.ae/en/about-icp/laws-and-legislation/</a> [Source: full URL, 2026]</li>
+<li>GDRFA Dubai · Services — <a href="https://www.gdrfad.gov.ae/" target="_blank" rel="noopener">https://www.gdrfad.gov.ae/</a> [Source: full URL, 2026]</li>
+<li>u.ae · Types of visas / Residence visas — <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas" target="_blank" rel="noopener">https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas</a> [Source: full URL, 2026]</li>
+<li>u.ae · Residence visa — <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Residence-visa" target="_blank" rel="noopener">https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Residence-visa</a> [Source: full URL, 2026]</li>
+<li>WAM · UAE Cabinet approves Executive Regulations of Federal Decree-Law on Entry and Residence of Foreigners — <a href="https://wam.ae/en/details/1395303040263" target="_blank" rel="noopener">https://wam.ae/en/details/1395303040263</a> [Source: full URL, 2026]</li>
+<li>ICP · Blue Residence Guide — <a href="https://icp.gov.ae/en/services/uae-blue-residency/" target="_blank" rel="noopener">https://icp.gov.ae/en/services/uae-blue-residency/</a> [Source: full URL, 2026]</li>
+<li>u.ae · The Blue visa — <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/the-blue-visa" target="_blank" rel="noopener">https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/the-blue-visa</a> [Source: full URL, 2026]</li>
+<li>MOCCAE · UAE initiates first phase of decade-long Blue Visa system — <a href="https://moccae.gov.ae/en/media-center/news/11/2/2025/uae-initiates-first-phase-of-decade-long-blue-visa-system" target="_blank" rel="noopener">https://moccae.gov.ae/en/media-center/news/11/2/2025/uae-initiates-first-phase-of-decade-long-blue-visa-system</a> [Source: full URL, 2025]</li>
+<li>GDRFA Dubai · Open Data — <a href="https://www.gdrfad.gov.ae/en/open-data/" target="_blank" rel="noopener">https://www.gdrfad.gov.ae/en/open-data/</a> [Source: full URL, 2026]</li>
+<li>ICP · Issuance of a Permit to Stay Outside the Country for More Than 6 Months — <a href="https://icp.gov.ae/en/services-details?serviceid=68e352d65ae59b00117383fc" target="_blank" rel="noopener">https://icp.gov.ae/en/services-details?serviceid=68e352d65ae59b00117383fc</a> [Source: full URL, 2026]</li>
+</ol>
+<h3>Media leads (P3, must be marked "needs source-text verification")</h3>
+<ol>
+<li>Arab News · UAE rolls out new visa rules: All you need to know — <a href="https://www.arabnews.com/node/2066256/business-economy" target="_blank" rel="noopener">https://www.arabnews.com/node/2066256/business-economy</a> (source verification required) [Source: full URL, 2022; leads only]</li>
+</ol>
+</div>
+
+<div class="nav-url"><span class="nav-url-label">Index</span> <a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/international/immigration/dubai" target="_blank" rel="noopener">content/international/immigration/dubai</a> · <a href="../2026-12_monthly.html">Chinese edition</a></div>
+<div class="disc">
+<strong>Conclusion boundary and version governance</strong>: this report provides only framework-level explanations and verifiable information; it does not constitute legal advice or investment advice, promises no visa outcomes, and cites no anonymous sources. Report version v2.1 (previous v1.0 is the 2026-11 inaugural baseline anchor, fixed); verification / convergence runs do not bump the version number, only noting "this issue's reading time". Signal thresholds and red lines are "pre-calibrated (ex-ante)", with the first interim backtest in 2027-06. Data cutoff 2026-12; source tiering and the unverified list appear in Section 8.
+</div>
+
+<footer>Dubai Long-Term Residence Visas (Golden Visa / Green Visa / Blue Residence) · 2026-12 Monthly Report|v2.1|Content layer: content/international/immigration/dubai/reports/2026-12_monthly.html</footer>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / Corrections</a></p></footer>
+
+</body>
+</html>

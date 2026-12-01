@@ -1,0 +1,134 @@
+{
+ "schema_version": "1.0",
+ "business_line": "content/international/immigration/dubai",
+ "capture_period": "2026-12",
+ "kind": "official_source_excerpt",
+ "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未落盘摘录，不得据此认为未采信（基线期已在会话中实际打开核验，但未存档摘录）。无时间戳，按来源编号与采集期确定性可重放。",
+ "counts": {
+  "tier1_total": 15,
+  "snapshot": 5,
+  "pending_fetch": 10
+ },
+ "sources": [
+  {
+   "source_id": "S-001",
+   "tier": 1,
+   "publisher": "The Official Portal of the UAE Government (u.ae)",
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/golden-visa",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-002",
+   "tier": 1,
+   "publisher": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+   "url": "https://icp.gov.ae/en/services/uae-golden-residency/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-003",
+   "tier": 1,
+   "publisher": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+   "url": "https://icp.gov.ae/en/services/uae-green-residency/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-004",
+   "tier": 1,
+   "publisher": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+   "url": "https://icp.gov.ae/en/golden-residence/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-005",
+   "tier": 1,
+   "publisher": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+   "url": "https://icp.gov.ae/en/services/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-006",
+   "tier": 1,
+   "publisher": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+   "url": "https://icp.gov.ae/en/about-icp/laws-and-legislation/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-007",
+   "tier": 1,
+   "publisher": "General Directorate of Identity and Foreigners Affairs - Dubai (GDRFA Dubai)",
+   "url": "https://www.gdrfad.gov.ae/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-008",
+   "tier": 1,
+   "publisher": "The Official Portal of the UAE Government (u.ae)",
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-009",
+   "tier": 1,
+   "publisher": "The Official Portal of the UAE Government (u.ae)",
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Residence-visa",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-010",
+   "tier": 1,
+   "publisher": "Emirates News Agency (WAM)",
+   "url": "https://wam.ae/en/details/1395303040263",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-012",
+   "tier": 1,
+   "publisher": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+   "url": "https://icp.gov.ae/en/services/uae-blue-residency/",
+   "snapshot": "icp_blue_residence_guide_2026-12-01_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-013",
+   "tier": 1,
+   "publisher": "The Official Portal of the UAE Government (u.ae)",
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/the-blue-visa",
+   "snapshot": "uae_blue_visa_2026-10-20_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-014",
+   "tier": 1,
+   "publisher": "Ministry of Climate Change and Environment (MOCCAE)",
+   "url": "https://moccae.gov.ae/en/media-center/news/11/2/2025/uae-initiates-first-phase-of-decade-long-blue-visa-system",
+   "snapshot": "moccae_blue_visa_first_phase_2025-02-11_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-015",
+   "tier": 1,
+   "publisher": "General Directorate of Identity and Foreigners Affairs - Dubai (GDRFA Dubai)",
+   "url": "https://www.gdrfad.gov.ae/en/open-data/",
+   "snapshot": "gdrfad_open_data_statistics_2025_snapshot_2026-12-01_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-016",
+   "tier": 1,
+   "publisher": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+   "url": "https://icp.gov.ae/en/services-details?serviceid=68e352d65ae59b00117383fc",
+   "snapshot": "icp_permit_stay_outside_over_6_months_2026-12-01_excerpt.md",
+   "status": "snapshot"
+  }
+ ]
+}

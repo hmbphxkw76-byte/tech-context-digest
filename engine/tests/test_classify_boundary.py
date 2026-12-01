@@ -27,8 +27,8 @@ class TestDoubleValidation(unittest.TestCase):
         self.assertTrue(sig["cycle_ok"])
 
     def test_cycle_mismatch_is_unknown(self):
-        """地区线索命中但节拍与类型不符 -> 需人工（防误搬）。"""
-        sig = cr.owner_signals("real-estate_apartment_2026-11_weekly.html")
+        """地区线索命中但周期无法识别（项目制 / 未知节拍）-> 需人工（防误搬）。"""
+        sig = cr.owner_signals("real-estate_apartment_2026-11_bogus.html")
         self.assertTrue(sig["region_hit"])
         self.assertFalse(sig["cycle_ok"])
         self.assertIsNone(sig["owner"])
@@ -47,7 +47,7 @@ class TestDoubleValidation(unittest.TestCase):
 
     def test_region_mismatch_is_unknown(self):
         """地区线索与候选业务线 region 不一致 -> 需人工。"""
-        sig = cr.owner_signals("dubai_trends_2026-11-13_weekly.html")
+        sig = cr.owner_signals("dubai_trends_2026-11-13_bogus.html")
         self.assertEqual(sig["regions_in_name"], ["dubai"])
         self.assertEqual(sig["property_hits"], [])
         self.assertIsNone(sig["owner"])
@@ -70,7 +70,7 @@ class TestDoubleValidation(unittest.TestCase):
 
     def test_owner_of_matches_signals(self):
         self.assertIsNotNone(cr.owner_of("apartment_2026-11_monthly.html"))
-        self.assertIsNone(cr.owner_of("apartment_2026-11_weekly.html"))
+        self.assertIsNone(cr.owner_of("apartment_2026-11_bogus.html"))
         # ai-security/dubai 归位后 region 缺省，含地区词的名称被 region 一致性排除
         self.assertIsNone(cr.owner_of("dubai_security_2026-11_monthly.html"))
 

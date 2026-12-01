@@ -36,7 +36,7 @@ class TestAbsMonth(unittest.TestCase):
     def test_year_anchors_january(self):
         self.assertEqual(_load().abs_month("2026"), 2026 * 12)
 
-    def test_weekly_uses_calendar_month(self):
+    def test_date_form_uses_calendar_month(self):
         self.assertEqual(_load().abs_month("2026-11-27"), 2026 * 12 + 10)
 
     def test_invalid_returns_none(self):
