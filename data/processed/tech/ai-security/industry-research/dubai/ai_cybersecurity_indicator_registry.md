@@ -3,7 +3,7 @@
 > **格式**：md-table ｜ **用途**：存放本业务线 14 项监测指标的活值，供提示词（基线 / 年度刷新）运行前读取、运行后回写。
 > **维护规则**：单元格内数值后附 `[来源, 年份]` 与来源编号 `[S-…]`；未核实项留空并注明「待核实」；prompt 模板内严禁填写活值。
 > **初始值**：首轮运行前从基线报告 `content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html` 提取填入（2026-11 基线期）。
-> **来源登记**：`data/processed/tech/ai-security/industry-research/dubai/source_registry.json`（S-001–S-041，共 41 条）。
+> **来源登记**：`data/processed/tech/ai-security/industry-research/dubai/source_registry.json`（S-001–S-055，共 55 条）。
 > **官方来源快照**：`data/raw/tech/ai-security/industry-research/dubai/`（含 `official_snapshot_manifest.json`）。
 > **量化台账**：`quant_ai_cyber_market_size.csv`（同目录）。
 
@@ -28,3 +28,7 @@
 > **同源已核实资产**：第 1 / 6 / 7 / 8 / 9 / 10 / 11 / 13 / 14 项与 `content/tech/ai-security/dubai/` 业务线指标登记册同值；本册为行业研究型口径的独立维护副本，冲突时并列登记，不覆盖 ai-security/dubai 线。
 
 > 每次运行须逐项核对：未变动项保留本册值并注明「截至 {{CURRENT_DATE}} 无更新」；变动项更新「当前值」与「最近核实」，并在报告「数据变更摘要」中体现。
+
+## 七、运行留痕
+
+- **2026-12 月度刷新**：政策与监管 6 项新增（FedAI 综合 agentic AI 政府战略 + 内阁批准 11-25、首批 17 家伙伴 11-27、Mira 11-23、旧金山宣言 / Pax Silica 11-16、DESC–ITU 多哈签约 + 全球数字韧性论坛 12-08~09、TDRA ICT Development Forum 11-17）；行业生态 4 项（阿布扎比 × OpenAI、Adnoc × OpenAI × G42、Core42 Compass 落地 Al Wathba、defenseAI 成立）；技术与认证 3 项（MITRE ATLAS 活值复核、DESC「Don't Get Played」收官 + 7 份 MoU、伊朗攻击手段披露）。ISR v3.1 现行未修订；Mordor / GMI / OWASP 页面被 Cloudflare 阻断，规模读数无更新。CRn / 价值链分布仍「未核验（不估算）」。新增来源 S-042–S-055。

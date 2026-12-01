@@ -5,9 +5,9 @@
  "kind": "official_source_excerpt",
  "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未抓取，不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。",
  "counts": {
-  "tier1_total": 20,
+  "tier1_total": 26,
   "snapshot": 7,
-  "pending_fetch": 13
+  "pending_fetch": 19
  },
  "sources": [
   {
@@ -167,6 +167,54 @@
    "tier": 1,
    "publisher": "ADGM (Abu Dhabi Global Market)",
    "url": "https://adgm.com",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-042",
+   "tier": 1,
+   "publisher": "Dubai Electronic Security Center (DESC)",
+   "url": "https://www.desc.gov.ae/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-043",
+   "tier": 1,
+   "publisher": "Telecommunications and Digital Government Regulatory Authority",
+   "url": "https://tdra.gov.ae/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-044",
+   "tier": 1,
+   "publisher": "Core42",
+   "url": "https://www.core42.ai/resources/news/al-wathba-insurance-goes-live-with-agentic-ai-powered-by-core42-compass",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-045",
+   "tier": 1,
+   "publisher": "MITRE ATLAS",
+   "url": "https://atlas.mitre.org/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-054",
+   "tier": 1,
+   "publisher": "Dubai Electronic Security Center (DESC)",
+   "url": "https://www.desc.gov.ae/",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-055",
+   "tier": 1,
+   "publisher": "Telecommunications and Digital Government Regulatory Authority",
+   "url": "https://tdra.gov.ae/",
    "snapshot": null,
    "status": "pending_fetch"
   }

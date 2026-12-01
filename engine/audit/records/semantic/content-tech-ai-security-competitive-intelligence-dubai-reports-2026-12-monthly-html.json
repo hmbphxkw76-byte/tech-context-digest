@@ -1,0 +1,245 @@
+{
+  "report": "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+  "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "本期变更：新增 4 条 / 修正 0 条 / 无变化 21 条 ｜ 来源语言：仅英文（官方与权威英文页优先；中文源仅作线索，须标「需核实原文」）｜汇率：1 US"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 430,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "资本与活动密度上升：e& AI 眼镜（11-10）与 AI Marketing Hub（11-12）；Anthropic IPO 11-19 定价 83 美元（"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 491,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "间接Hub71 生态AI 原生初创池（第 19 批 90% AI 原生、40 家、累计融资 2.96 亿美元）初创池 / 融资"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 575,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "产品与能力第 19 批 90% AI 原生、40 家、累计融资 2.96 亿美元"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 495,
+      "message": "推断/预测未标注依据",
+      "evidence": "潜在中国开源模型厂商（Kimi、DeepSeek、GLM、Qwen）占开源支出 89%，以模型能力入模方式渗透（推断）模型能力 / 区域渗透"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 504,
+      "message": "推断/预测未标注依据",
+      "evidence": "格局演变方向（推断）"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 610,
+      "message": "推断/预测未标注依据",
+      "evidence": "定位以模型能力入模方式渗透（推断）"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 638,
+      "message": "推断/预测未标注依据",
+      "evidence": "R4模型层与直接玩家新模型 / 新产品线发布（含入模、分级开放）官方发布页矩阵登记；影响提示（标推断）"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 666,
+      "message": "推断/预测未标注依据",
+      "evidence": "② 行业机构研究 / 数据 / 咨询15 条；Gartner、Menlo Ventures、Mordor、Grand View、OWASP、ISC2、IDC 类"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 681,
+      "message": "推断/预测未标注依据",
+      "evidence": "中国开源厂商区域渗透推断标注推断；不作为确定份额"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 696,
+      "message": "推断/预测未标注依据",
+      "evidence": "「中国开源模型厂商占开源支出 89%」为 Menlo Ventures 估算，其区域网安渗透为推断，不能作为确定份额进入结论。"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 701,
+      "message": "推断/预测未标注依据",
+      "evidence": "方法：份额口径不可合并；自算值标「自算」；预测值标「预测值（F）」。"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 740,
+      "message": "推断/预测未标注依据",
+      "evidence": "Gartner · MENA 信息安全支出 2025 预测 — gartner.com"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 771,
+      "message": "推断/预测未标注依据",
+      "evidence": "口径与边界声明：本报告为竞争情报监测型月度更新（第三期），只采集公开合法英文信息；事实与推断分离，威胁 / 机会提示标「判断 / 推断」；不给买卖价位、杠杆与仓"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 427,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "主权垂直整合：G42 系覆盖算力 / 主权云 / MSSP；微软注资 15 亿美元。已核验 [FC-CI-004]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "模型层高度集中：Anthropic 55% + OpenAI 31% = 86%（全球企业 LLM API 支出）；双模型分级开放。部分核验 [FC-CI-00"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 430,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "资本与活动密度上升：e& AI 眼镜（11-10）与 AI Marketing Hub（11-12）；Anthropic IPO 11-19 定价 83 美元（"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 489,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "直接Microsoft（区域总部 + G42 投资）15 亿美元股权投资 + 10 亿美元开发者基金；Stargate UAE 生态云 / 安全产品 / 资本联"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 491,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "间接Hub71 生态AI 原生初创池（第 19 批 90% AI 原生、40 家、累计融资 2.96 亿美元）初创池 / 融资"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 495,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "潜在中国开源模型厂商（Kimi、DeepSeek、GLM、Qwen）占开源支出 89%，以模型能力入模方式渗透（推断）模型能力 / 区域渗透"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 498,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "全球企业 LLM API 支出份额Anthropic 55% / OpenAI 31% / Google 9%（合计 86%）[FC-CI-001]Menlo "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 499,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "企业 AI 部署支出2025 年 330 亿 → 2026-09 1768 亿美元（5.4 倍）[FC-CI-002]Menlo Ventures2025 / "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MENA 信息安全终端支出2025 年增长 14%（预测值 F）Gartner2025 全年预测 / 2025-04-08已核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 503,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "口径警示：以上五个口径统计域不同（全球 API 支出 / 企业 AI 部署 / MENA 终端支出 / 阿联酋网安市场 / 全球 AI in cybersecu"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 525,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "近期动作微软 2024-04 股权投资 15 亿美元 + 10 亿美元开发者基金 [FC-CI-004]；截至 2026-12-01 无更新"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 575,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "产品与能力第 19 批 90% AI 原生、40 家、累计融资 2.96 亿美元"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 611,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "产品与能力开源权重模型；占开源支出 89%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 615,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "近期动作截至 2026-12-01 无更新；无阿联酋落地一手证据（Menlo 89% 仍为估算）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 621,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "G42 集团待核实算力 / 云 / MSSP官网 + 合作披露待核实Stargate UAE 生态微软 15 亿美元微软合作未触发"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 627,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Hub71不适用初创池官网 / FAQ待核实—累计 2.96 亿美元第 19 批未触发"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 696,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "「中国开源模型厂商占开源支出 89%」为 Menlo Ventures 估算，其区域网安渗透为推断，不能作为确定份额进入结论。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 755,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Khaleej Times · 70% 国家支持威胁 — khaleejtimes.com（需核实原文）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 756,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Khaleej Times · 每日 20 万次网络攻击 — khaleejtimes.com（需核实原文）"
+    }
+  ],
+  "added": 8,
+  "removed": 0,
+  "modified": 353,
+  "changed_blocks": 361,
+  "total_blocks": 802
+}

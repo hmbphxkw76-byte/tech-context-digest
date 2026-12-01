@@ -3,7 +3,7 @@
 > **格式**：md-table ｜ **用途**：存放 11 项监测玩家的档案活值、多口径份额读数与 R1–R6 信号状态，供提示词运行前读取、运行后回写。
 > **维护规则**：单元格内数值后附 `[来源, 年份]` 与来源编号 `[S-…]`；未核实字段保留「待核实」，不补值、不外推；周期提示词模板内严禁填写活值。
 > **初始值**：首轮运行前从基线报告 `content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html` 提取填入（2026-11 基线期）。
-> **来源登记**：`data/processed/tech/ai-security/competitive-intelligence/dubai/source_registry.json`（S-001–S-045，共 45 条）。
+> **来源登记**：`data/processed/tech/ai-security/competitive-intelligence/dubai/source_registry.json`（S-001–S-049，共 49 条）。
 > **官方来源快照**：`data/raw/tech/ai-security/competitive-intelligence/dubai/`（含 `official_snapshot_manifest.json`）。
 > **量化台账**：`quant_model_layer_share.csv`、`quant_enterprise_ai_deploy_spend.csv`（同目录）。
 
@@ -12,7 +12,7 @@
 | # | 玩家 | 分层 | 定位 | 监测重点 | 优先信息渠道 | 基线期信号 |
 |---|---|---|---|---|---|---|
 | 1 | G42 集团（Core42、CPX、Khazna、M42） | 直接 | 算力—云—安全—应用垂直整合的主权 AI 平台 | 算力 / 主权云 / MSSP 交付 | g42.ai / core42.ai / cpx.net；WAM 英文 | 未触发 |
-| 2 | e& enterprise / Help AG | 直接 | 本地 MSSP 头部；IDC MarketScape 领导者（MSS 2026 / MDR 2025） | 托管安全 / 区域合作 | eand.com 新闻页；IDC MarketScape；lumitech.co 转述 | 未触发 |
+| 2 | e& enterprise / Help AG | 直接 | 本地 MSSP 头部；IDC MarketScape 领导者（MSS 2026 / MDR 2025） | 托管安全 / 区域合作 | eand.com 新闻页；IDC MarketScape；lumitech.co 转述 | R4 命中（2026-12） |
 | 3 | Moro Hub（DEWA 子公司） | 直接 | 全栈主权 AI 平台；迪拜 AI Seal Tier S（转述，待核实原文） | 主权 AI 平台 / 资质 | brief.news / lumitech.co（聚合源）；Digital Dubai 复核 | 未触发 |
 | 4 | Cloud4C | 直接 | 自由区托管 SOC / MSSP | 托管 SOC / 自由区渠道 | cloud4c.com/uae；招聘页 | 未触发 |
 | 5 | Microsoft（区域总部 + G42 投资） | 直接 | 全球云与安全厂商区域总部；G42 股权投资方 | 云 / 安全产品 / 资本联动 | blogs.microsoft.com；新闻室；SEC 文件 | 未触发 |
@@ -73,5 +73,7 @@
 
 ## 六、运行留痕
 
+
+- **2026-12 月度更新**：e& 两件官方新品（AI 眼镜 2026-11-10、AI Marketing Hub 2026-11-12，R4 命中，已核验）；联邦 Mira 礼宾智能体（2026-11-23，事件部分核验、伙伴名单单源待证）；Anthropic IPO 定价（2026-11-19，模型层单列，数值需核实 S-1 原文）。R1/R2/R3/R5 未触发。新增来源 S-046–S-049。GITEX GLOBAL 2026（12-07～11）在窗口之后，下期必覆盖。
 - **2026-12 基线首期**：本登记册由基线报告第三节 / 第四节 / 第五节提取建立；R1–R6 全部「未触发」。
 - 后续运行：未变动项注明「截至 {{CURRENT_DATE}} 无更新」；实质变化按「玩家 + 动作 + 日期 + 来源 URL」登记，并同步来源登记 `verify_status`。

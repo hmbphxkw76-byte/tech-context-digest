@@ -5,9 +5,9 @@
  "kind": "official_source_excerpt",
  "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未抓取，不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。",
  "counts": {
-  "tier1_total": 19,
+  "tier1_total": 21,
   "snapshot": 10,
-  "pending_fetch": 9
+  "pending_fetch": 11
  },
  "sources": [
   {
@@ -161,6 +161,22 @@
    "url": "https://hub71.com/faqs",
    "snapshot": "hub71_faqs_2026_excerpt.md",
    "status": "snapshot"
+  },
+  {
+   "source_id": "S-046",
+   "tier": 1,
+   "publisher": "e& (etisalat UAE)",
+   "url": "https://eand.com/en/news/10-11-26-etisalat-uae-ai-glasses.html",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-047",
+   "tier": 1,
+   "publisher": "e& (etisalat UAE)",
+   "url": "https://eand.com/en/news/12-11-26-etisalat-uae-ai-marketing-hub.html",
+   "snapshot": null,
+   "status": "pending_fetch"
   }
  ]
 }
