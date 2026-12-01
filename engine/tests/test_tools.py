@@ -134,14 +134,16 @@ class TestBuildTasks(unittest.TestCase):
         self.assertTrue(t["prompt"].endswith("prompt-monthly-monitor.md"))
 
     def test_pending_when_output_missing(self):
-        # 2026-11 月度已产出（done）；2026-12 尚未产出（pending）
+        # 2026-11 月度已产出（done）；2026-12 尚未产出的业务线应为 pending（不硬编码单条快照）
         tasks = build_tasks("2026-11", _common.iter_business_dirs())
         by_out = {t["output"]: t for t in tasks}
         self.assertEqual(
             by_out["content/economy/dubai/apartment/reports/2026-11_monthly.html"]["status"], "done")
         tasks = build_tasks("2026-12", _common.iter_business_dirs())
-        by_out = {t["output"]: t for t in tasks}
-        self.assertEqual(by_out["content/economy/dubai/apartment/reports/2026-12_monthly.html"]["status"], "pending")
+        pendings = [t for t in tasks if t["status"] == "pending"]
+        self.assertTrue(pendings, "应存在尚未产出 2026-12 月报的业务线")
+        for t in pendings:
+            self.assertFalse(Path(t["output"]).exists(), f"{t['output']} 标记 pending 却已存在")
 
     def test_moved_line_monthly_dispatch(self):
         # ai-security/dubai 月度化后按月派发主更新任务

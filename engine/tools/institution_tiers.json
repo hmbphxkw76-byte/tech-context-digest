@@ -1523,7 +1523,10 @@
     {
       "name": "IND (Netherlands)",
       "tier": 1,
-      "aliases": [],
+      "aliases": [
+        "IND — Dutch Immigration and Naturalisation Service",
+        "IND"
+      ],
       "lang": "en"
     },
     {
@@ -1803,6 +1806,51 @@
       "name": "University Admissions (Swedish Council for Higher Education)",
       "tier": 1,
       "aliases": [],
+      "lang": "en"
+    },
+    {
+      "name": "Ministry of Climate Change and Environment (MOCCAE)",
+      "tier": 1,
+      "aliases": [
+        "MOCCAE",
+        "moccae.gov.ae"
+      ],
+      "lang": "en"
+    },
+    {
+      "name": "Institute of International Education (IIE)",
+      "tier": 1,
+      "aliases": [
+        "IIE Open Doors",
+        "IIE"
+      ],
+      "lang": "en"
+    },
+    {
+      "name": "U.S. Immigration and Customs Enforcement (ICE)",
+      "tier": 1,
+      "aliases": [
+        "US ICE — SEVP / SEVIS",
+        "ICE SEVP",
+        "SEVP"
+      ],
+      "lang": "en"
+    },
+    {
+      "name": "Federal Register of Legislation (Australia)",
+      "tier": 1,
+      "aliases": [
+        "legislation.gov.au"
+      ],
+      "lang": "en"
+    },
+    {
+      "name": "Rhodium Group",
+      "tier": 2,
+      "aliases": [
+        "RHG",
+        "rhg.com"
+      ],
       "lang": "en"
     }
   ],

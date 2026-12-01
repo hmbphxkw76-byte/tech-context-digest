@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "business_line": "content/economy/china/monitoring",
+  "capture_period": "2026-12",
+  "kind": "industry_source_excerpt",
+  "note": "本目录为行业机构（tier 2）英文来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未抓取，不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。本期未新增 tier=1 来源。",
+  "counts": {
+    "tier2_total": 3,
+    "snapshot": 3,
+    "pending_fetch": 0
+  },
+  "sources": [
+    {
+      "source_id": "S-015",
+      "tier": 2,
+      "publisher": "Rhodium Group",
+      "url": "https://rhg.com/research/autos-and-materials-strong-real-estate-making-a-comeback-q3-2026-update/",
+      "snapshot": "rhg_autos_materials_real_estate_q3_2026_excerpt.md",
+      "status": "snapshot"
+    },
+    {
+      "source_id": "S-016",
+      "tier": 2,
+      "publisher": "Rhodium Group",
+      "url": "https://rhg.com/research/wonderwall-the-uk-eyes-barriers-to-chinese-car-imports/",
+      "snapshot": "rhg_uk_barriers_chinese_car_imports_2026_excerpt.md",
+      "status": "snapshot"
+    },
+    {
+      "source_id": "S-017",
+      "tier": 2,
+      "publisher": "Rhodium Group",
+      "url": "https://rhg.com/research/global-impacts-of-chinas-chemicals-buildout/",
+      "snapshot": "rhg_global_impacts_china_chemicals_buildout_2026_excerpt.md",
+      "status": "snapshot"
+    }
+  ]
+}

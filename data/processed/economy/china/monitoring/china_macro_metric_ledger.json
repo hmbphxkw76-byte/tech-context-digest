@@ -3,28 +3,43 @@
   "business_line": "content/economy/china/monitoring",
   "baseline_date": "2026-11",
   "threshold_calibration": "ex-ante（首次中期回测 2027-06）",
+  "source_counts": {
+    "total": 17,
+    "tier1": 8,
+    "tier2": 9,
+    "tier3": 0,
+    "tier4": 0
+  },
+  "run_trace": {
+    "cycle": "2026-12",
+    "reading_cutoff": "2026-12-01",
+    "k_value_updates": 0,
+    "supplementary_readings": ["2026-11 制造业 PMI 分项（生产 50.5 / 新订单 49.4 / 购进价格 49.5 / 出厂价格 46.3）", "2026-11 非制造业商务活动指数 49.7（建筑业 49.5 / 服务业 49.7）、综合 PMI 50.0"],
+    "sources_added": ["S-015", "S-016", "S-017"],
+    "assumption_check": "3/9"
+  },
   "metrics": [
-    {"id": "K01", "name": "GDP 同比（不变价）", "unit": "%", "direction": "higher_better", "green": ">=5.0", "yellow": "4.5-5.0", "red": "4.0-4.5", "hard_red": "<4.0 连续2季", "last_value": "4.5", "last_period": "2026-Q3", "source_id": "S-002"},
-    {"id": "K02", "name": "CPI 同比", "unit": "%", "direction": "target_band", "green": "1.0-2.0", "yellow": "0.5-1.0 或 2.0-3.0", "red": "0-0.5", "hard_red": "<0 连续3月", "last_value": "0.7", "last_period": "2026-10", "source_id": "S-004"},
-    {"id": "K03", "name": "PPI 同比", "unit": "%", "direction": "mild_positive", "green": "0-3", "yellow": "-1-0 或 3-6", "red": "-3--1", "hard_red": "<-3 连续3月", "last_value": "5.7", "last_period": "2026-10", "source_id": "S-004"},
-    {"id": "K04", "name": "规上工业增加值同比", "unit": "%", "direction": "higher_better", "green": ">=5.5", "yellow": "4.5-5.5", "red": "3.5-4.5", "hard_red": "<3.5 连续2季", "last_value": "4.8", "last_period": "2026-10", "source_id": "S-004"},
-    {"id": "K05", "name": "制造业 PMI", "unit": "点", "direction": "above_50", "green": ">=51", "yellow": "50-51", "red": "49-50", "hard_red": "<49 连续2月", "last_value": "49.4", "last_period": "2026-11", "source_id": "S-004"},
-    {"id": "K06", "name": "社会消费品零售总额同比", "unit": "%", "direction": "higher_better", "green": ">=4.0", "yellow": "2.0-4.0", "red": "0-2.0", "hard_red": "<0 连续2月", "last_value": "0.4", "last_period": "2026-10", "source_id": "S-005"},
-    {"id": "K07", "name": "固定资产投资同比", "unit": "%", "direction": "higher_better", "green": ">=0", "yellow": "-3-0", "red": "-8--3", "hard_red": "<-8 连续2季", "last_value": "-8.1", "last_period": "2026年1-10月", "source_id": "S-005"},
-    {"id": "K08", "name": "房地产开发投资同比", "unit": "%", "direction": "higher_better", "green": ">=-5", "yellow": "-10--5", "red": "-20--10", "hard_red": "<-20 连续2季", "last_value": "-21.6", "last_period": "2026年1-10月", "source_id": "S-006"},
-    {"id": "K09", "name": "70 城新房价格同比", "unit": "%", "direction": "higher_better", "green": ">=0", "yellow": "-2-0", "red": "-5--2", "hard_red": "<-5 连续3月", "last_value": "-1.4", "last_period": "2026-10", "source_id": "S-006"},
-    {"id": "K10", "name": "1 年期 LPR", "unit": "%", "direction": "lower_better", "green": "<=3.2", "yellow": "3.2-3.6", "red": "3.6-4.0", "hard_red": ">4.0 或连续3月未动", "last_value": "3.0", "last_period": "2026-11-20", "source_id": "S-002"},
-    {"id": "K11", "name": "USD/CNY 中间价", "unit": "元/美元", "direction": "lower_better", "green": "<=7.00", "yellow": "7.00-7.30", "red": "7.30-7.60", "hard_red": ">7.60", "last_value": "6.7080", "last_period": "2026-11-30", "source_id": "S-002"},
-    {"id": "K12", "name": "外汇储备", "unit": "亿美元", "direction": "higher_better", "green": ">=32000", "yellow": "30000-32000", "red": "28000-30000", "hard_red": "<28000", "last_value": "34051.78", "last_period": "2026-10", "source_id": "S-002"},
-    {"id": "K13", "name": "商业银行不良贷款率", "unit": "%", "direction": "lower_better", "green": "<=1.6", "yellow": "1.6-2.0", "red": "2.0-2.5", "hard_red": ">2.5", "last_value": "1.54", "last_period": "2026-Q3", "source_id": "S-007"},
-    {"id": "K14", "name": "城镇调查失业率", "unit": "%", "direction": "lower_better", "green": "<=5.0", "yellow": "5.0-5.5", "red": "5.5-6.0", "hard_red": ">6.0", "last_value": "5.0", "last_period": "2026-09", "source_id": "S-002"},
-    {"id": "K15", "name": "16-24 岁调查失业率", "unit": "%", "direction": "lower_better", "green": "<=14", "yellow": "14-17", "red": "17-20", "hard_red": ">20", "last_value": "16.5", "last_period": "2025-12", "source_id": "S-002"},
-    {"id": "K16", "name": "土地出让收入同比", "unit": "%", "direction": "higher_better", "green": ">=0", "yellow": "-10-0", "red": "-20--10", "hard_red": "<-20 连续2季", "last_value": "-25.8", "last_period": "2026年1-10月", "source_id": "S-006"}
+    {"id": "K01", "name": "GDP 同比（不变价）", "unit": "%", "direction": "higher_better", "green": ">=5.0", "yellow": "4.5-5.0", "red": "4.0-4.5", "hard_red": "<4.0 连续2季", "last_value": "4.5", "last_period": "2026-Q3", "last_verified": "2026-12-01", "source_id": "S-002"},
+    {"id": "K02", "name": "CPI 同比", "unit": "%", "direction": "target_band", "green": "1.0-2.0", "yellow": "0.5-1.0 或 2.0-3.0", "red": "0-0.5", "hard_red": "<0 连续3月", "last_value": "0.7", "last_period": "2026-10", "last_verified": "2026-12-01", "source_id": "S-004"},
+    {"id": "K03", "name": "PPI 同比", "unit": "%", "direction": "mild_positive", "green": "0-3", "yellow": "-1-0 或 3-6", "red": "-3--1", "hard_red": "<-3 连续3月", "last_value": "5.7", "last_period": "2026-10", "last_verified": "2026-12-01", "source_id": "S-004"},
+    {"id": "K04", "name": "规上工业增加值同比", "unit": "%", "direction": "higher_better", "green": ">=5.5", "yellow": "4.5-5.5", "red": "3.5-4.5", "hard_red": "<3.5 连续2季", "last_value": "4.8", "last_period": "2026-10", "last_verified": "2026-12-01", "source_id": "S-004"},
+    {"id": "K05", "name": "制造业 PMI", "unit": "点", "direction": "above_50", "green": ">=51", "yellow": "50-51", "red": "49-50", "hard_red": "<49 连续2月", "last_value": "49.4", "last_period": "2026-11", "last_verified": "2026-12-01", "source_id": "S-005"},
+    {"id": "K06", "name": "社会消费品零售总额同比", "unit": "%", "direction": "higher_better", "green": ">=4.0", "yellow": "2.0-4.0", "red": "0-2.0", "hard_red": "<0 连续2月", "last_value": "0.4", "last_period": "2026-10", "last_verified": "2026-12-01", "source_id": "S-005"},
+    {"id": "K07", "name": "固定资产投资同比", "unit": "%", "direction": "higher_better", "green": ">=0", "yellow": "-3-0", "red": "-8--3", "hard_red": "<-8 连续2季", "last_value": "-8.1", "last_period": "2026年1-10月", "last_verified": "2026-12-01", "source_id": "S-005"},
+    {"id": "K08", "name": "房地产开发投资同比", "unit": "%", "direction": "higher_better", "green": ">=-5", "yellow": "-10--5", "red": "-20--10", "hard_red": "<-20 连续2季", "last_value": "-21.6", "last_period": "2026年1-10月", "last_verified": "2026-12-01", "source_id": "S-006"},
+    {"id": "K09", "name": "70 城新房价格同比", "unit": "%", "direction": "higher_better", "green": ">=0", "yellow": "-2-0", "red": "-5--2", "hard_red": "<-5 连续3月", "last_value": "-1.4", "last_period": "2026-10", "last_verified": "2026-12-01", "source_id": "S-006"},
+    {"id": "K10", "name": "1 年期 LPR", "unit": "%", "direction": "lower_better", "green": "<=3.2", "yellow": "3.2-3.6", "red": "3.6-4.0", "hard_red": ">4.0 或连续3月未动", "last_value": "3.0", "last_period": "2026-11-20", "last_verified": "2026-12-01", "source_id": "S-002"},
+    {"id": "K11", "name": "USD/CNY 中间价", "unit": "元/美元", "direction": "lower_better", "green": "<=7.00", "yellow": "7.00-7.30", "red": "7.30-7.60", "hard_red": ">7.60", "last_value": "6.7080", "last_period": "2026-11-30", "last_verified": "2026-12-01", "source_id": "S-002"},
+    {"id": "K12", "name": "外汇储备", "unit": "亿美元", "direction": "higher_better", "green": ">=32000", "yellow": "30000-32000", "red": "28000-30000", "hard_red": "<28000", "last_value": "34051.78", "last_period": "2026-10", "last_verified": "2026-12-01", "source_id": "S-002"},
+    {"id": "K13", "name": "商业银行不良贷款率", "unit": "%", "direction": "lower_better", "green": "<=1.6", "yellow": "1.6-2.0", "red": "2.0-2.5", "hard_red": ">2.5", "last_value": "1.54", "last_period": "2026-Q3", "last_verified": "2026-12-01", "source_id": "S-007"},
+    {"id": "K14", "name": "城镇调查失业率", "unit": "%", "direction": "lower_better", "green": "<=5.0", "yellow": "5.0-5.5", "red": "5.5-6.0", "hard_red": ">6.0", "last_value": "5.0", "last_period": "2026-09", "last_verified": "2026-12-01", "source_id": "S-002"},
+    {"id": "K15", "name": "16-24 岁调查失业率", "unit": "%", "direction": "lower_better", "green": "<=14", "yellow": "14-17", "red": "17-20", "hard_red": ">20", "last_value": "16.5", "last_period": "2025-12", "last_verified": "2026-12-01", "source_id": "S-002"},
+    {"id": "K16", "name": "土地出让收入同比", "unit": "%", "direction": "higher_better", "green": ">=0", "yellow": "-10-0", "red": "-20--10", "hard_red": "<-20 连续2季", "last_value": "-25.8", "last_period": "2026年1-10月", "last_verified": "2026-12-01", "source_id": "S-006"}
   ],
   "delta": {
-    "new": 6,
-    "fixed": 3,
-    "unchanged": 7,
+    "new": 2,
+    "fixed": 0,
+    "unchanged": 16,
     "assumption_check": "3/9"
   }
 }

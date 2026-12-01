@@ -1,0 +1,94 @@
+{
+ "schema_version": "1.0",
+ "business_line": "content/international/immigration",
+ "capture_period": "2026-12",
+ "kind": "official_source_excerpt",
+ "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未抓取，不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。",
+ "counts": {
+  "tier1_total": 10,
+  "snapshot": 10,
+  "pending_fetch": 0
+ },
+ "sources": [
+  {
+   "source_id": "S-052",
+   "tier": 1,
+   "publisher": "Immigration New Zealand",
+   "url": "https://www.immigration.govt.nz/about-us/news-centre/changes-to-prioritisation-for-skilled-migrant-category-resident-visa-applications/",
+   "snapshot": "s-052_inz_smc_prioritisation_2026-11-26_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-053",
+   "tier": 1,
+   "publisher": "Immigration New Zealand",
+   "url": "https://www.immigration.govt.nz/about-us/news-centre/two-ways-of-showing-your-commitment-for-permanent-resident-visa-to-be-suspended-from-30-may-2027/",
+   "snapshot": "s-053_inz_prv_commitment_paths_2026-11-27_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-054",
+   "tier": 1,
+   "publisher": "Immigration New Zealand",
+   "url": "https://www.immigration.govt.nz/about-us/news-centre/changes-to-the-green-list-from-march-2027/",
+   "snapshot": "s-054_inz_green_list_2026-11-03_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-055",
+   "tier": 1,
+   "publisher": "Immigration New Zealand",
+   "url": "https://www.immigration.govt.nz/about-us/news-centre/",
+   "snapshot": "s-055_inz_news_centre_2026-12-01_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-056",
+   "tier": 1,
+   "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data/immigration-stats/students-workers.html",
+   "snapshot": "s-056_ircc_students_workers_2026-11-05_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-057",
+   "tier": 1,
+   "publisher": "Department of Home Affairs (Australia) / SkillSelect",
+   "url": "https://www.skillselect.gov.au/",
+   "snapshot": "s-057_skillselect_immiaccount_2026-11_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-058",
+   "tier": 1,
+   "publisher": "Department of Enterprise, Trade and Employment (Ireland)",
+   "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/latest-updates/",
+   "snapshot": "s-058_dete_latest_updates_2026-12-01_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-059",
+   "tier": 1,
+   "publisher": "Ministry of Manpower (Singapore)",
+   "url": "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/enhancements-to-work-permit-eservice-on-mymom-portal/from-november-2026-apply-for-a-tp-view-and-update-wp-holders-particulars-and-extend-ipa",
+   "snapshot": "s-059_mom_wp_tp_ipa_2026-11_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-060",
+   "tier": 1,
+   "publisher": "Ministry of Manpower (Singapore)",
+   "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility",
+   "snapshot": "s-060_mom_ep_eligibility_2026-11_excerpt.md",
+   "status": "snapshot"
+  },
+  {
+   "source_id": "S-061",
+   "tier": 1,
+   "publisher": "Direction de l'information légale et administrative (service-public.fr)",
+   "url": "https://www.service-public.fr/particuliers/vosdroits/F2300",
+   "snapshot": "s-061_service_public_smic_2026-12-01_excerpt.md",
+   "status": "snapshot"
+  }
+ ]
+}

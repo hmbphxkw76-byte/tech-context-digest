@@ -1,0 +1,1078 @@
+{
+  "report": "content/economy/dubai/apartment/reports/2026-12_monthly.html",
+  "business_line": "content/economy/dubai/apartment",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/economy/dubai/apartment/reports/en/2026-11_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 430,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "已核验 融资成本预警红延续：CBUAE 基准利率 3.900%，3M EIBOR 11 月月均 4.357426%（21 个定盘日），越预警红 0.74bp、距"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 431,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "已核验 政策外生路径转鹰：Fed 9-16 声明 12–0 票加息 25bp 至 3.75–4.00%；10 月纪要（11-18）显示年末再加息概率高，K02 "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 432,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "部分核验 价格端确认进度维持 2 个月：PIX© 203.7（10 月，−0.9% MoM / −5.5% YoY）[FC-APT-003]，公寓成交中位 1,"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 435,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "部分核验 宏观分歧并列：Brent 2026F 97.44 US$/bbl（EIA STEO），GDP 预测 CBUAE ≈5.6% 与 IMF 3.1% 分歧"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 441,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "公寓成交中位价1,659 AED/sqftPropertyIndex（DLD） · 2026-10 · 已核验 · −5.5% YoY"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 443,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "新签公寓租金中位65,000 AED/年Peak Trust（Ejari） · 2026-10 · 已核验 · 同质化 0.0%"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 445,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "银行信贷总额2,908.0 AED bnCBUAE · 2026-09 · 已核验 · +1.3% MoM"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 452,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M01CBUAE 基准利率3.900%3.900%（10-28 维持；9 月已随 Fed 加息 25bp）持平预警红（K01）CBUAE · 2026-10-2"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 453,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M023 个月 EIBOR4.394390%（11-12 定盘）4.357426%（11 月均，21 个定盘日；11-24 单日高 4.512970、11-30"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 455,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M04AED/USD 参考汇率3.67253.6725持平绿（钉住）CBUAE · 2026-11-09 · 已核验"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 459,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "触发判定：3M EIBOR 11 月月均 4.357426%，距硬红线 4.50% 为 14.26bp（≤25bp）；单月上行 +5.44bp（<20bp），第"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 467,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "期限结构：11 月均 6M 4.592551% / 1Y 4.818934%，1Y−6M = +22.64bp，无倒挂。"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 468,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "政策约束：Fed 9-16 加息 25bp 至 3.75–4.00%；10 月纪要（11-18）显示年末再加息概率高；AED/USD 钉住 3.6725 未变。"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 475,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "当前4.357%5.857%9,534—1,875,000—+0.14pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 476,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "红线4.500%6.000%9,665+1301,849,720−25,2800.00pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 477,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "+25bp4.607%6.107%9,763+2291,831,013−43,987−0.11pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 478,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "+50bp4.857%6.357%9,995+4611,788,581−86,419−0.36pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 488,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M07银行信贷总额2,871.4 AED bn（2026-08）2,908.0 AED bn（2026-09）+1.3% MoM绿CBUAE · 2026-09"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 489,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M08银行存款总额—3,567.7 AED bn（2026-09）+0.9% MoM绿CBUAE · 2026-09 · 已核验"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 490,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M09货币供应 M1/M2/M3—1,022.2 / 2,938.1 / 3,508.1 AED bnM1 −0.8% MoM绿CBUAE · 2026-09 "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 491,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M21国内信贷（Domestic Credit）—2,304.5 AED bn（2026-09）+1.6% MoM背景项CBUAE · 2026-09 · 已核"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 492,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M22货币基数 / 准备金余额—801.9 / 304.7 AED bn（2026-09）基数 −2.9% / 准备金 +31.3%背景项CBUAE · 202"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 496,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "P01公寓成交均价1,817 AED/sqft（2026Q3）1,817 AED/sqft（2026Q3）−4.8% QoQ参考（受成交结构影响）Savills"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 498,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "P03公寓成交中位价1,659 AED/sqft（2026-10）1,659 AED/sqft（8,670 笔）−5.5% YoY预警红（K07）Propert"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 501,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "P06Property Monitor 城市指数1,644 AED/sqft（9 月）1,644（9 月）；8 月 1,632−1.9% YoY参考（已降级，不"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 511,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "R01新签公寓租金中位数68,000 AED/年（2026-09）65,000 AED/年（2026-10）；同质化 0.0%（230 组）−4.4% MoM黄"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 513,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "R03平均租金77.3 AED/sqft/年77.3（+5.5% YoY）放缓黄Cavendish Maxwell · 2026-09 · 部分核验"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 516,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "R06降租续约占比 ★21.4%（Q1 4.8%）21.4%+5pp 以上硬红·方向（K06）Cavendish Maxwell · 2026Q3 · 部分核验"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 532,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M15实际 GDP 增长5.6% / 3.1%（2026F）CBUAE ≈5.6% / IMF 3.1%分歧 2.5pp硬红·完全（K15）CBUAE / IM"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 552,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K013M EIBOR>4.35% 或 3 月 +40bp / >4.50% 或 3 月 +50bp4.357426%（11 月均）预警红月均 8→11 月累计"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 557,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K06降租续约占比>15% / >20% 或单季 +5pp21.4%（2026Q3）硬红·方向补 Q2 与原始 PDF → 硬红·完全"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 565,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K14酒店入住率 / 游客<65% / <60% 连续 3 月66%（2026-08）黄仅高于预警线 1pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 566,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K15官方 GDP/CPI 分歧>1.5pp / >2pp 或方向相反GDP 5.6% vs 3.1%硬红·完全并列呈现，区间替代点值"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 573,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "反向证据：11-24 单日破线后 11-30 回落；近两个定盘日 −5.31bp；6M/1Y 未倒挂；AED/USD 钉住未变。"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 590,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M07银行信贷总额2,871.4 AED bn（2026-08）2,908.0 AED bn（2026-09）+1.3% MoM读数推进"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 595,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "R01新签公寓租金中位68,000 AED/年（2026-09）65,000 AED/年（2026-10）−4.4% MoM读数推进"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 630,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "阈值：4.50%（硬红，当前距 14.26bp）｜责任角色：宏观监测岗｜时限：触发后 5 个工作日｜验证指标：M02 月均与 M01 基准利率｜动作：重算 K0"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 746,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "xAxis:{type:'category',data:['当前 4.357%','红线 4.50%','+25bp','+50bp']},"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 761,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "图 4 · 利率敏感性（假设性测算）：假设浮动按揭利率 = 3M EIBOR + 1.50pp margin、贷款额 AED 1,500,000、期限 25 年"
+    },
+    {
+      "check": "consistency",
+      "severity": "P0",
+      "block_index": -1,
+      "message": "指标 Q1 出现冲突数值 [4.8, 253.0]",
+      "evidence": ""
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 435,
+      "message": "推断/预测未标注依据",
+      "evidence": "部分核验 宏观分歧并列：Brent 2026F 97.44 US$/bbl（EIA STEO），GDP 预测 CBUAE ≈5.6% 与 IMF 3.1% 分歧"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 448,
+      "message": "推断/预测未标注依据",
+      "evidence": "推断 综合五态：本期无红线触发；K01 处预警红，K02 由硬红·方向升为硬红·完全（10 月纪要双确认），K06 处硬红·方向；价格与融资两端尚未出清，租金端"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 661,
+      "message": "推断/预测未标注依据",
+      "evidence": "M15/M14GDP / CPI 预测5.6% vs 3.1% / 1.8% vs 2.5%硬红·完全CBUAE / IMF 并列"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 430,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "已核验 融资成本预警红延续：CBUAE 基准利率 3.900%，3M EIBOR 11 月月均 4.357426%（21 个定盘日），越预警红 0.74bp、距"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 431,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "已核验 政策外生路径转鹰：Fed 9-16 声明 12–0 票加息 25bp 至 3.75–4.00%；10 月纪要（11-18）显示年末再加息概率高，K02 "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 432,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "部分核验 价格端确认进度维持 2 个月：PIX© 203.7（10 月，−0.9% MoM / −5.5% YoY）[FC-APT-003]，公寓成交中位 1,"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 433,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "部分核验 租赁需求强于预期：JLL 口径迪拜新签租约 +48.6% QoQ、二手成交 +19.8% QoQ（2026Q3）；但降租续约占比 21.4%[FC-A"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 434,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "部分核验 供给后置与工期风险：交付兑现率 41.3%（2026H1）；JLL 指早期项目因材料成本与采购周期调整工期、部分开工推迟。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 435,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "部分核验 宏观分歧并列：Brent 2026F 97.44 US$/bbl（EIA STEO），GDP 预测 CBUAE ≈5.6% 与 IMF 3.1% 分歧"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 444,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "降租续约占比21.4%Cavendish Maxwell · 2026Q3 · 部分核验 · Q1 为 4.8%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 457,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M06FOMC 会议与纪要日历12/08–0912/08–09（含 SEP）；10 月纪要 11-18：年末再加息概率高，Desk 调查中值 12 月 +25b"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 459,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "触发判定：3M EIBOR 11 月月均 4.357426%，距硬红线 4.50% 为 14.26bp（≤25bp）；单月上行 +5.44bp（<20bp），第"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 460,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "14.26bp距硬红线（月均）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 461,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "3.27%距红线相对幅度"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 462,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "5.73bp近 5 定盘日均值距红线"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 463,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "−5.31bp近两个定盘日累计变动"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 464,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "关键区分：仪表盘距离 ≠ 风险发生点。11-24 单日曾报 4.512970%（破硬红线），11-30 回落至 4.412380%；月均口径下硬红未触发[S-0"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 466,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "斜率：8→11 月月均累计 +45.83bp；11 月内最大单日变动 +11.80bp（11-23→24）。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 467,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "期限结构：11 月均 6M 4.592551% / 1Y 4.818934%，1Y−6M = +22.64bp，无倒挂。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 468,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "政策约束：Fed 9-16 加息 25bp 至 3.75–4.00%；10 月纪要（11-18）显示年末再加息概率高；AED/USD 钉住 3.6725 未变。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 469,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "资金溢价：EIBOR 3M 月均 − Base Rate = +45.74bp，银行资金成本高于政策利率。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 471,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "A 横盘：触发条件＝月均 <4.35%；路径＝EIBOR 于 4.20–4.40% 区间；K01 回落黄灯；影响＝融资压力不再加码。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 472,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "B 触线：触发条件＝12 月月均 ≥4.50%（第 1 期）；路径＝Fed 12-09 若加息，EIBOR 中枢上移；K01 维持预警红并向硬红过渡；影响＝按揭"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 473,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "C 破线：触发条件＝连续 2 期月均 ≥4.50%；路径＝政策利率继续上行；K01 判硬红；影响＝执行「立即行动」协议。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 475,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "当前4.357%5.857%9,534—1,875,000—+0.14pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 476,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "红线4.500%6.000%9,665+1301,849,720−25,2800.00pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 477,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "+25bp4.607%6.107%9,763+2291,831,013−43,987−0.11pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "+50bp4.857%6.357%9,995+4611,788,581−86,419−0.36pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 479,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "假设：浮动按揭利率 = 3M EIBOR + 1.50pp margin；贷款额 AED 1,500,000；期限 25 年；等额本息；LTV 80%；利率全额"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 481,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "EIBOR 月均CBUAE 官方 xlsx11 月 21 个定盘日算术平均已核验确认 14.26bp 距离"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 483,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "单日极值是否确认—11-24 报 4.512970%已核验不计入月均确认"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P05ValuStrat 公寓资本价值指数公寓 168.1 / 全市 218.6公寓 168.1 / 全市 218.6−0.6% QoQ / −4.5% YoY"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 507,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P07住宅成交笔数与金额Q3 ≈34,500 笔 / AED70.8bnQ3 ≈34,500 笔 / AED70.8bn；DLD 口径 33,949 笔 / A"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 508,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P08期房成交占比72.2%（笔数）72.2%（笔数）横盘黄Cavendish Maxwell / Savills · 2026Q3 · 已核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 509,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P09二手/转售成交占比30.8% / ≈29%30.8%（DXBinteract 全物业）/ ≈29%（betterhomes）上升绿（K09）DXBinte"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 512,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R02续约公寓租金中位数59,000 AED/年59,000 / 73 AED/sqft横盘黄DXBinteract（DLD） · 2026Q3 · 部分核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 515,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R05新签 / 续约合约数—新签 77,700（+18.2% YoY）/ 续约 94,300（−10.6% YoY）迁移加速黄Cavendish Maxwell"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 516,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R06降租续约占比 ★21.4%（Q1 4.8%）21.4%+5pp 以上硬红·方向（K06）Cavendish Maxwell · 2026Q3 · 部分核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 517,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R07持平续约占比—38.7%—黄（与 R06 合并判读）Cavendish Maxwell · 2026Q3 · 部分核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 518,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R08涨租续约占比59.4%（Q1）40.0%下降黄Cavendish Maxwell · 2026Q3 · 部分核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 520,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R10公寓毛收益率（登记口径）6.0 / 6.2 / 6.6%6.0（登记 TTM）/ 6.2（23 区中位）/ 6.6（CM 问询）三口径并列黄（K10）DR"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 521,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R11净收益率（仅扣物业费）5.4% 中位5.4%（区间 4.1–7.6%）横盘黄Peak Trust · 2026Q3 · 已核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 525,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "JLL 行业证据（2026-11-05 发布）：迪拜新签租约登记 +48.6% QoQ、二手/转售成交 +19.8% QoQ，期房转静；早期项目因材料成本与采购"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 529,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M12UAE FDI 流入48,243 US$m（2025）48,243 US$m（+5.7%）绿绿灯（K11）UNCTAD WIR · 2025 · 已核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 531,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M14CPI 通胀1.8% / 2.5%（2026F）CBUAE 1.8% / IMF 2.5%分歧硬红·完全（K15）CBUAE QER / IMF WEO "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 532,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M15实际 GDP 增长5.6% / 3.1%（2026F）CBUAE ≈5.6% / IMF 3.1%分歧 2.5pp硬红·完全（K15）CBUAE / IM"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 534,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M17国际过夜游客6.97 百万人（1–8 月）8 月 0.869；1–8 月 6.97；2025 全年 19.6修复黄（K14）Dubai DET / Med"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 540,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "CBUAE 基准利率 / 3M EIBOR3.900% / 4.357426%（11 月均）K01预警红口径改月均，判定未翻转"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 541,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Fed 票型 / 点阵图2 票主张 +25bp；10 月纪要双确认K02硬红·完全由硬红·方向升级"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 542,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "建筑许可 / 许可面积+12% / +48%（Q1）K03预警红未翻转（仅 1 季）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 543,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "新推盘量−64%（9M）K05绿灯未翻转"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 544,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "FDI 流入+5.7%（2025）K11绿灯未翻转"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 545,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "人口 / 家庭形成+7.5%（2025 末）K12绿灯未翻转"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 546,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "降租续约占比21.4%（Q3）K06硬红·方向未翻转"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 552,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K013M EIBOR>4.35% 或 3 月 +40bp / >4.50% 或 3 月 +50bp4.357426%（11 月均）预警红月均 8→11 月累计"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 553,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02Fed 票型 / 点阵图≥1 票主张加息 / ≥2 票或加息倾向2 票主张 +25bp；10 月纪要（11-18）双确认硬红·完全已由硬红·方向升级；SE"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 554,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K03许可建筑面积同比>20% 单季 / >30% 连续 2 季+48%（2026Q1）预警红第 2 季 >30% → 硬红"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 555,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K04交付兑现率<50% / <45% 且计划量创高41.3%（2026H1）硬红·方向补同口径双源 → 硬红·完全"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 556,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K05新推盘量同比>+10% 单季 / >+20% 连续 2 季−64%（9M）绿灯维持"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 557,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K06降租续约占比>15% / >20% 或单季 +5pp21.4%（2026Q3）硬红·方向补 Q2 与原始 PDF → 硬红·完全"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 558,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K07公寓中位价同比<−3% 连续 2 月 / <−5% 连续 3 月−5.5% YoY（PIX 10 月）；Sep −3.9%预警红连续 2 月；再 1 月 "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 559,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K08成交量同比<−20% / <−30% 连续 2 季−38% YoY（Q3）预警红连续 2 季 → 硬红"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 560,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K09现房成交金额占比单季下滑 / 连续 2 季下滑现房 +18.5% QoQ绿灯按金额复核"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 561,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K10登记口径毛收益率<6.0% / <5.5%6.0–6.6%（中位）黄低收益区已破 5.5%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 562,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K11FDI 流入同比<+2% / <0%+5.7%（2025）绿灯2027-06/07 观察"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 563,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K12人口 / 家庭增速<5% / <3% 或家庭显著低于人口+7.5%（2025 末）绿灯家庭户数待核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 565,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K14酒店入住率 / 游客<65% / <60% 连续 3 月66%（2026-08）黄仅高于预警线 1pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 566,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K15官方 GDP/CPI 分歧>1.5pp / >2pp 或方向相反GDP 5.6% vs 3.1%硬红·完全并列呈现，区间替代点值"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 569,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "结论：融资条件处预警红，硬红线未破但距离收窄至 14.26bp；政策路径转鹰（K02 升硬红·完全），触发定向复核。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 572,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "触发条件：3M EIBOR 月均连续 2 期 ≥4.50%，或 Fed 纪要确认加息倾向（已确认，升级生效）。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 573,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "反向证据：11-24 单日破线后 11-30 回落；近两个定盘日 −5.31bp；6M/1Y 未倒挂；AED/USD 钉住未变。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 579,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "触发条件：K07 再 1 月 <−5% 且 2 指数同向 → 硬红；R06 补 Q2 与原始 PDF。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 580,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "反向证据：同质化价格变动 −1.7% QoQ 小于表观跌幅；新签中位租金 10 月回落但同质化 0.0%；JLL 新签租约 +48.6% QoQ 显示需求不弱。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 586,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M023M EIBOR4.364820%（11-10）4.357426%（11 月均）−0.74bp口径改月均；读数推进"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 587,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M036M / 1Y EIBOR6M>1Y 倒挂（11-10）6M 4.592551 / 1Y 4.818934（11 月均）利差 +22.64bp口径新增"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 589,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02Fed 票型状态2 票主张 +25bp（硬红·方向）10 月纪要双确认（硬红·完全）状态升级K02"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 590,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M07银行信贷总额2,871.4 AED bn（2026-08）2,908.0 AED bn（2026-09）+1.3% MoM读数推进"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 591,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M08银行存款总额—3,567.7 AED bn（2026-09）新增口径新增"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 595,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R01新签公寓租金中位68,000 AED/年（2026-09）65,000 AED/年（2026-10）−4.4% MoM读数推进"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 596,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P01公寓成交均价1,817 AED/sqft1,817 AED/sqft0零偏离"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 597,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P03公寓成交中位价1,659 AED/sqft1,659 AED/sqft0零偏离"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 599,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R06降租续约占比21.4%21.4%0零偏离"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 600,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M01CBUAE 基准利率3.900%3.900%0零偏离"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 601,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M05Fed 目标区间3.75–4.00%3.75–4.00%0零偏离"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 606,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "S14住宅空置率无官方序列持有成本与空置风险无法量化第三方估算 4–8% 不可采信；用 DLD 单元登记自建"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 617,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "12-09FOMC 12 月会议（含 SEP）与 CBUAE 跟进决议点阵图中位数上移 ≥25bp 或 CBUAE 跟随加息 → K02 维持硬红·完全、M01"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 619,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2027-01DLD / PropertyIndex 11 月价格K07 连续 3 月 <−5% 判定；影响 P03/P04。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 621,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2027-01JLL UAE Living 2026Q4租赁与二手成交的下一期读数；验证 +48.6% / +19.8% 是否延续。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 625,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "投资决策：融资成本与价格同向承压，持有期回报需按 K10 三套收益率口径（6.0/6.2/6.6%）、净收益率中位 5.4% 与本期敏感性表（月供 9,534→"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 626,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "政策制定：供给兑现率与许可建筑面积（+48%，仅 1 季）是中期供给与租赁压力的两个政策观察锚；JLL 提示早期项目工期普遍调整，政策观察应加入「开工推迟」信号"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 629,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "立即行动 · 融资成本复核触发条件：3M EIBOR 月均连续 2 期 ≥4.50%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 630,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "阈值：4.50%（硬红，当前距 14.26bp）｜责任角色：宏观监测岗｜时限：触发后 5 个工作日｜验证指标：M02 月均与 M01 基准利率｜动作：重算 K0"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 631,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "持续观察 · 价格确认与租赁定价权触发条件：K07 再 1 月 <−5%，或 R06 补 Q2 后仍 >20%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 632,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "阈值：K07 −5% 连续 3 月；R06 20%｜责任角色：价格与租赁监测岗｜时限：下次月度｜验证指标：P03/P04、R06/R07/R08，辅以 JLL "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 634,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "阈值：K04 兑现率 45%；K14 入住率 60%｜责任角色：供需监测岗｜时限：下次季度｜验证指标：S01/S03/S06、M17/M18｜动作：维持登记，不"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 636,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "单日破硬红线：11-24 3M EIBOR 报 4.512970%（破 4.50%），但月均 4.357426% 未达确认标准，且 11-30 回落至 4.41"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 639,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "EIBOR 期限结构：11 月均 6M 4.592551 / 1Y 4.818934，1Y−6M = +22.64bp，无倒挂；不作为银行资金压力信号。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 643,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "实质修订M02（11-12 定盘 → 11 月均 4.357426%）；M03（增 11 月均期限结构）；K02（硬红·方向 → 硬红·完全）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 650,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M01/M02利率（Base / 3M EIBOR）3.900% / 4.357426%（11 月均）预警红CBUAE 官方 xlsx；11-24 单日 4.5"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 651,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M05Fed 目标区间3.75–4.00%硬红·完全Federal Reserve 10-28 声明；10 月纪要 11-18"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 655,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R01新签租金中位65,000 AED/年黄Peak Trust（Ejari）2026-10"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 656,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R06降租续约占比21.4%硬红·方向Cavendish Maxwell 2026Q3（部分核验）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 657,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "R10/R11收益率（毛 / 净）6.0–6.6% / 5.4%黄DRED / Peak Trust / CM 2026Q3"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 658,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "S01/S03/S06供给（交付 / 计划 / 兑现率）40,400 / 60,000–162,500 / 41.3%硬红·方向C&W / CM / ValuS"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 659,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "S07新推盘≈50,000（9M，−64%）绿Savills 2026Q3"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 660,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M12FDI 流入48,243 US$m（+5.7%）绿UNCTAD WIR 2026"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 661,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M15/M14GDP / CPI 预测5.6% vs 3.1% / 1.8% vs 2.5%硬红·完全CBUAE / IMF 并列"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 662,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M16/M17/M18外需（Brent / 游客 / 入住率）97.44 / 6.97m / 66%黄EIA STEO / DET"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 716,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "{yAxis:4.35,lineStyle:{color:'#c0392b',type:'dashed'},label:{formatter:'预警红 4.35"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 717,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "{yAxis:4.50,lineStyle:{color:'#8b1a1a',type:'solid'},label:{formatter:'硬红 4.50%'"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 746,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "xAxis:{type:'category',data:['当前 4.357%','红线 4.50%','+25bp','+50bp']},"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 761,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "图 4 · 利率敏感性（假设性测算）：假设浮动按揭利率 = 3M EIBOR + 1.50pp margin、贷款额 AED 1,500,000、期限 25 年"
+    }
+  ],
+  "added": 46,
+  "removed": 0,
+  "modified": 260,
+  "changed_blocks": 306,
+  "total_blocks": 766
+}

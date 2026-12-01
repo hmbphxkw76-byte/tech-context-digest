@@ -155,13 +155,14 @@
       "url": "https://www.centralbank.ae/en/forex-eibor/eibor-rates/",
       "lang": "en",
       "verify_status": "verified",
-      "updated": "2026-11-18",
+      "updated": "2026-12-01",
       "in_synthesis": true,
       "used_in": [
         "2026-11_baseline_report.html",
         "2026-11_monthly.html",
         "2026-Q3_quarterly.html",
-        "2026_annual.html"
+        "2026_annual.html",
+        "reports/2026-12_monthly.html"
       ],
       "document_tier": "official_release",
       "statement_type": "fact",
@@ -225,13 +226,14 @@
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "lang": "en",
       "verify_status": "verified",
-      "updated": "2026-11-18",
+      "updated": "2026-12-01",
       "in_synthesis": true,
       "used_in": [
         "2026-11_baseline_report.html",
         "2026-11_monthly.html",
         "2026-Q3_quarterly.html",
-        "2026_annual.html"
+        "2026_annual.html",
+        "reports/2026-12_monthly.html"
       ],
       "document_tier": "official_release",
       "statement_type": "fact",
@@ -635,17 +637,18 @@
       "url": "https://centralbank.ae/media/zqfkpibt/eibor_2026.xlsx",
       "lang": "en",
       "verify_status": "verified",
-      "updated": "2026-11-18",
+      "updated": "2026-12-01",
       "in_synthesis": true,
       "used_in": [
-        "2026-11_monthly.html"
+        "2026-11_monthly.html",
+        "reports/2026-12_monthly.html"
       ],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {
         "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-18"
+        "note": "T-01 登记核验回填：eibor_2026_official_2026-12-01.xlsx 已归档 data/raw/economy/dubai/apartment/（2026-01～11 全定盘日）；11 月 21 次定盘算术平均 4.357426%",
+        "snapshot_date": "2026-12-01"
       }
     },
     {
@@ -698,10 +701,11 @@
       "url": "https://www.eia.gov/outlooks/steo/",
       "lang": "en",
       "verify_status": "verified",
-      "updated": "2026-11-18",
+      "updated": "2026-12-01",
       "in_synthesis": false,
       "used_in": [
-        "2026-11_monthly.html"
+        "2026-11_monthly.html",
+        "reports/2026-12_monthly.html"
       ],
       "document_tier": "official_release",
       "statement_type": "fact",
@@ -1084,16 +1088,17 @@
       "url": "https://www.jll.com/en-ae/insights/market-dynamics/uae-living",
       "lang": "en",
       "verify_status": "verified",
-      "updated": "2026-11-18",
-      "in_synthesis": false,
+      "updated": "2026-12-01",
+      "in_synthesis": true,
       "used_in": [
-        "2026-Q3_quarterly.html"
+        "2026-Q3_quarterly.html",
+        "reports/2026-12_monthly.html"
       ],
       "document_tier": "industry_report",
       "statement_type": "fact",
       "evidence": {
         "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
+        "note": "2026Q3：迪拜新签租约 +48.6% QoQ、二手成交 +19.8% QoQ；早期项目工期调整与部分开工推迟（2026-11-05 发布页直读）",
         "snapshot_date": "2026-11-18"
       }
     },
@@ -1875,6 +1880,69 @@
         "method": "web_fetch",
         "note": "2026-11-22 一手复核：国民首套 ≤AED5m 85% / >5m 75%；外籍首套 80% / 70%；二套及投资房 65%（国民）/ 60%（外籍）；期房一律 50%",
         "snapshot_date": "2026-11-22"
+      }
+    },
+    {
+      "source_id": "S-086",
+      "tier": 1,
+      "publisher": "U.S. Federal Reserve",
+      "title": "FOMC Statement 2026-09-16（加息 25bp，12–0 票）",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "2026-12-01 直连核验：12–0 票通过，目标区间上调 1/4 个百分点至 3.3/4–4%，充足准备金框架延续；确认 9 月加息及参考日 2026-09-16",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-087",
+      "tier": 1,
+      "publisher": "U.S. Federal Reserve",
+      "title": "FOMC Minutes 2026-10-28（Released 2026-11-18）",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "2026-12-01 直连核验：期货隐含年末再加息 25bp、2027 年夏前再两次概率高；Desk 调查中值 12 月 +25bp、2027-03 再 +25bp、2028 年初转向降息；长期名义联邦基金利率中值约 3.4%；9 月加息迅速传导至隔夜融资市场",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-088",
+      "tier": 3,
+      "publisher": "Trading Economics",
+      "title": "UAE Interest Rate（参考口径）",
+      "url": "https://tradingeconomics.com/united-arab-emirates/interest-rate",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": false,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "portal_reference",
+      "statement_type": "reference",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "tier 3 挂牌门户，仅作参考口径：2026-09-16 加息至 3.9%、下次决议 2026-12-09、模型预测 4.15%；不进入信号合成",
+        "snapshot_date": "2026-12-01"
       }
     }
   ]
