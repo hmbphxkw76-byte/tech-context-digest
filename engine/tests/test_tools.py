@@ -516,10 +516,12 @@ class TestBuildHubCheck(unittest.TestCase):
     def test_hub_shows_base_and_cycle_grouping(self):
         hub = build_outputs()["index.html"]
         self.assertIn("cycle-head", hub)
-        # 基期展示口径：仓库内最新月报；「本期更新 · 环比基期」仅在存在上一期报告时标注
-        self.assertIn("最新月报 2026-11", hub)
-        self.assertNotIn("环比基期 2026-12", hub)
-        self.assertNotIn("环比基期 2026-10", hub)
+        # 基期展示口径：仓库内最新月报（动态取自仓库报告清单，随期次滚动保持有效）
+        base = global_base_period(collect_topics())
+        self.assertTrue(base, "仓库应存在月报以确定基期")
+        self.assertIn(f"最新月报 {base}", hub)
+        # 最新一期不得被当作环比基期自比
+        self.assertNotIn(f"环比基期 {base}", hub)
         self.assertIn("该周期首期报告，无环比基期", hub)
 
     def test_hub_tokens_match_canonical(self):
