@@ -42,15 +42,25 @@ class TestFactCards(unittest.TestCase):
         self.assertGreaterEqual(stats["cards"], 20)
 
     def test_shared_domain_new_report_uses_cards(self):
-        # 共享事实域（动态派生自卡片库 used_by）新报告均应引用卡片
+        # 共享事实域（动态派生自卡片库 used_by）各业务线的最新报告均应引用卡片。
+        # 锚点取报告自身最大 period（确定性，不取墙钟），避免跨月漂移导致误报。
         cards, _ = m.load_cards()
         tokens = m.shared_fact_tokens(cards)
         refs = {rel: m.FC_RE.findall(text) for rel, text, _, _ in m.iter_report_refs()}
-        current = resolve_period("auto")
+        latest_period: dict[str, str] = {}
+        for rel in refs:
+            bline = rel.split("/reports/")[0]
+            if not m._in_shared(bline, tokens):
+                continue
+            per = m._period_of(Path(rel).name)
+            if per and (bline not in latest_period
+                        or m._period_key(per) > m._period_key(latest_period[bline])):
+                latest_period[bline] = per
+        self.assertGreaterEqual(len(latest_period), 4, "应覆盖多个共享事实域业务线")
         checked = 0
         for rel, found in refs.items():
             bline = rel.split("/reports/")[0]
-            if m._in_shared(bline, tokens) and current in rel:
+            if bline in latest_period and m._period_of(Path(rel).name) == latest_period[bline]:
                 self.assertTrue(found, f"{rel} 未引用事实卡片")
                 checked += 1
         self.assertGreaterEqual(checked, 4, "应覆盖多个共享事实域新报告")

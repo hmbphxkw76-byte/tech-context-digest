@@ -30,5 +30,13 @@
     "phase": "",
     "status": "pending",
     "title": "修复搜索索引路径大小写失真导致的链接校验断链"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-5",
+    "phase": "",
+    "status": "pending",
+    "title": "共享事实域用例改用各业务线最新报告期锚点（去除墙钟漂移）"
   }
 ]

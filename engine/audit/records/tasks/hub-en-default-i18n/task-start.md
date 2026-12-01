@@ -30,12 +30,13 @@
 - 端到端编排：`python engine/tools/pipeline_runner.py validate`
 - 一键闭环：`python engine/tools/local_mainline.py run --slug hub-en-default-i18n --title ...`
 
-## 任务清单（4 项，详见 tasks.json）
+## 任务清单（5 项，详见 tasks.json）
 
 - [pending] T-1 落库主题/类别/类型/业务线英文名（layout.json、template-registry、{{TOPIC_EN}}）
 - [pending] T-2 build_hub 默认英文、去 Language 标签、index+reader 双语 UI
 - [pending] T-3 重新生成 index/reader 并通过统一门禁
 - [pending] T-4 修复搜索索引路径大小写失真导致的链接校验断链
+- [pending] T-5 共享事实域用例改用各业务线最新报告期锚点（去除墙钟漂移）
 
 ## 风险登记（1 项，详见 risks.json）
 
