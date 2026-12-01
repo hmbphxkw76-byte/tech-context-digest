@@ -21,6 +21,7 @@
 
 <div class="disc">
   <strong>High-impact disclosure</strong> (INFORMATION-LAYERING-SPEC v1.1 §7): ① <strong>Confidence intervals</strong> — institutional forecasts shown as ranges with point estimates listed alongside; ② <strong>Reading time</strong> — all readings as of 2026-12-01, later revisions not retroactive; ③ <strong>Disclaimer</strong> — this report is not investment advice and gives no price levels, leverage or position guidance; ④ <strong>Not professional advice</strong> — consult licensed professionals for tax, legal and cross-border compliance matters.<br><strong>New this period</strong>: 5 readings (US Q3 GDP second estimate, October core PCE, Eurozone October HICP, Japan October core CPI, Brent/gold intra-month moves); <strong>revisions</strong>: 1 (US Q3 GDP revised up from +3.4% advance to +4.3%); <strong>unchanged</strong>: 6 (K04/K06/K07/K09/K10 maintained); <strong>assumption verification progress</strong>: 2/5. <strong>Cyclical positioning</strong>: December 2026 sits at a stage of "resilient growth with stubborn inflation, tightening risk dominant"; <strong>scenario slices</strong>: primary = policy making, secondary = investment decisions.
+<br><strong>Caliber &amp; basis</strong>: each indicator's caliber, method and basis follow the business config and the ledger; conflicting conventions are presented side by side, never silently chosen.<br><strong>Correction log</strong>: no corrections this period.
 </div>
 
 ## 一、Executive Summary
