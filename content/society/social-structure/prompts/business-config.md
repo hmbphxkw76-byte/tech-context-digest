@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 全球（多国对照，非单一地区业务线）
 {{TOPIC}}                = 社会结构与分层
+{{TOPIC_EN}}             = Social Structure & Stratification
 {{REPORT_TYPE}}          = policy-analysis
 {{CADENCE}}              = 事件触发单份解读 + 年度台账复盘
 {{BASELINE_DATE}}        = 待首期基线运行后回写

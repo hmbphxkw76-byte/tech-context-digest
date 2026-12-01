@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 迪拜（阿联酋）
 {{TOPIC}}                = AI 网络安全
+{{TOPIC_EN}}             = AI Cybersecurity
 {{REPORT_TYPE}}          = employment-research
 {{BASELINE_DATE}}        = 2026-11-11（基线报告完稿日期）
 {{REGISTRY_PATH}}        = data/processed/tech/ai-security/dubai/ai_cybersecurity_indicator_registry.md

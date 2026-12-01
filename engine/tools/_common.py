@@ -70,6 +70,9 @@ class Layout:
     optional_dimensions: dict[str, tuple[str, ...]] = field(default_factory=dict)
     # theme -> {category 段: 中文名}（分组目录展示名，如 tech 的 ai-security → AI安全）
     category_names: dict[str, dict[str, str]] = field(default_factory=dict)
+    # 英文展示名（与中文同构）：theme ID -> 英文名；theme -> {category 段: 英文名}
+    theme_names_en: dict[str, str] = field(default_factory=dict)
+    category_names_en: dict[str, dict[str, str]] = field(default_factory=dict)
     # 分类体系版本号（YYYY-MM-DD.<n>）与变更留痕；缺省空串 / 空元组表示未登记
     classification_version: str = ""
     classification_changelog: tuple[dict, ...] = ()
@@ -120,6 +123,14 @@ def load_layout() -> Layout:
         name: {str(k): str(v) for k, v in spec.get("category_names", {}).items()}
         for name, spec in data.get("themes", {}).items()
     }
+    theme_names_en = {
+        name: str(spec.get("name_en", ""))
+        for name, spec in data.get("themes", {}).items()
+    }
+    category_names_en = {
+        name: {str(k): str(v) for k, v in spec.get("category_names_en", {}).items()}
+        for name, spec in data.get("themes", {}).items()
+    }
     naming = data.get("naming", {})
     return Layout(
         root_reserved=frozenset(data.get("root_reserved", ())),
@@ -132,6 +143,8 @@ def load_layout() -> Layout:
         theme_segments=theme_segments,
         optional_dimensions=optional_dimensions,
         category_names=category_names,
+        theme_names_en=theme_names_en,
+        category_names_en=category_names_en,
         classification_version=str(data.get("classification_version", "")),
         classification_changelog=tuple(data.get("changelog", ())),
     )

@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 全球（多国对照，非单一地区业务线）
 {{TOPIC}}                = 教育体系与政策
+{{TOPIC_EN}}             = Education Systems & Policy
 {{REPORT_TYPE}}          = policy-analysis
 {{CADENCE}}              = 事件触发单份解读 + 年度台账复盘
 {{BASELINE_DATE}}        = 2026-11（首期基线报告落款周期）

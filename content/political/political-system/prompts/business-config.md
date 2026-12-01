@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 全球（多国 / 多体制对照，非单一地区业务线）
 {{TOPIC}}                = 政治制度与治理
+{{TOPIC_EN}}             = Political Systems & Governance
 {{REPORT_TYPE}}          = policy-analysis
 {{CADENCE}}              = 事件触发单份解读 + 年度台账复盘
 {{BASELINE_DATE}}        = 待首期基线运行后回写

@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 迪拜（阿联酋）
 {{TOPIC}}                = AI 应用行业
+{{TOPIC_EN}}             = AI Application Industry
 {{REPORT_TYPE}}          = industry-research
 {{BASELINE_DATE}}        = 2026-11（首份基线报告完稿日期）
 {{REGISTRY_PATH}}        = data/processed/tech/ai-application/industry-research/dubai/ai_application_industry_indicator_registry.md（运行期创建，基线可缺）

@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 跨研究线（全球 / 迪拜）
 {{TOPIC}}                = 决策仪表盘
+{{TOPIC_EN}}             = Decision Dashboard
 {{REPORT_TYPE}}         = decision-dashboard
 {{CADENCE}}              = 季（事件触发可插刷）
 {{REGISTRY_PATH}}        = data/processed/economy/insight/decision_cards.json

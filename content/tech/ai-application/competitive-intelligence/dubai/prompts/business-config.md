@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 迪拜（阿联酋）
 {{TOPIC}}                = AI 应用竞争格局
+{{TOPIC_EN}}             = AI Application Competitive Landscape
 {{REPORT_TYPE}}          = competitive-intelligence
 {{BASELINE_DATE}}        = 2026-11（首期基线报告落款周期）
 {{REGISTRY_PATH}}        = data/processed/tech/ai-application/competitive-intelligence/dubai/ai_application_competition_registry.md（运行期创建，基线可缺）

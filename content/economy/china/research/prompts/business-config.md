@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 中国
 {{TOPIC}}                = 中国经济中长期结构性问题与风险
+{{TOPIC_EN}}             = China's Long-Term Structural Challenges and Risks
 {{REPORT_TYPE}}          = whitepaper
 {{BASELINE_DATE}}        = 2026-11（首个选题研究）
 {{REGISTRY_PATH}}        = data/processed/economy/china/research/china_research_evidence_index.json

@@ -184,12 +184,13 @@ class TestHubCardDistinguishability(unittest.TestCase):
         self.assertIn('data-type="industry-research"', html)
 
     def test_missing_title_falls_back_to_type_and_period(self):
-        """标题缺失不再退化为纯期间（否则同期间卡片彼此不可区分）。"""
+        """标题缺失不再退化为纯期间（否则同期间卡片彼此不可区分）；兜底文案随语言视图。"""
         html = build_hub._render_card(
             self._group(),
             build_hub.ReportEntry("monthly", "2026-11", "p.html", ""),
             self._topic(), reader=False)
-        self.assertIn("行业研究 · 2026-11", html)
+        self.assertIn('data-zh="行业研究 · 2026-11"', html)
+        self.assertIn(">Industry Research · 2026-11</a>", html)
 
     def test_existing_title_is_preserved(self):
         html = build_hub._render_card(

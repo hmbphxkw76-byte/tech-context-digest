@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 中国
 {{TOPIC}}                = 宏观经济监测（增长 / 价格 / 金融 / 财政地产 / 人口就业）
+{{TOPIC_EN}}             = China Macro Monitoring (Growth / Prices / Finance / Fiscal-Property / Jobs & Demographics)
 {{REPORT_TYPE}}          = market-monitoring
 {{BASELINE_DATE}}        = 2026-11（首期监测月）
 {{REGISTRY_PATH}}        = data/processed/economy/china/monitoring/china_macro_metric_ledger.json

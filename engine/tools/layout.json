@@ -1,8 +1,13 @@
 {
   "version": "5.0",
-  "updated": "2026-11-26",
-  "classification_version": "2026-11-30.1",
+  "updated": "2026-12-01",
+  "classification_version": "2026-12-01.1",
   "changelog": [
+    {
+      "version": "2026-12-01.1",
+      "date": "2026-12-01",
+      "summary": "首页英文视图补齐：themes 各主题增加 name_en，tech 增加 category_names_en（AI安全→AI Security / AI应用→AI Applications），供 build_hub 默认英文视图与语言切换使用；维度与目录结构不变。"
+    },
     {
       "version": "2026-11-30.1",
       "date": "2026-11-30",
@@ -65,17 +70,19 @@
   "content_root": "content",
   "regional_segment": "",
   "themes": {
-    "economy": { "name": "经济", "dimensions": ["region", "category"], "optional_dimensions": ["region"] },
+    "economy": { "name": "经济", "name_en": "Economy", "dimensions": ["region", "category"], "optional_dimensions": ["region"] },
     "tech": {
       "name": "科技",
+      "name_en": "Technology",
       "dimensions": ["category", "subcategory", "region"],
       "optional_dimensions": ["region"],
-      "category_names": { "ai-security": "AI安全", "ai-application": "AI应用" }
+      "category_names": { "ai-security": "AI安全", "ai-application": "AI应用" },
+      "category_names_en": { "ai-security": "AI Security", "ai-application": "AI Applications" }
     },
-    "education": { "name": "教育", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
-    "international": { "name": "国际", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
-    "political": { "name": "政治", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
-    "society": { "name": "社会", "dimensions": ["category", "region"], "optional_dimensions": ["region"] }
+    "education": { "name": "教育", "name_en": "Education", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
+    "international": { "name": "国际", "name_en": "International", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
+    "political": { "name": "政治", "name_en": "Politics", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
+    "society": { "name": "社会", "name_en": "Society", "dimensions": ["category", "region"], "optional_dimensions": ["region"] }
   },
   "regions": ["dubai", "china"],
   "naming": {

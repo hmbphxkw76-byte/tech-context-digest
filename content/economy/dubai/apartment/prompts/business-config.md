@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 迪拜（阿联酋）
 {{TOPIC}}                = 公寓住宅市场
+{{TOPIC_EN}}             = Dubai Apartment Residential Market
 {{REPORT_TYPE}}          = market-monitoring
 {{BASELINE_DATE}}        = 2026-11-10（首期基线日期）
 {{REGISTRY_PATH}}        = data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_2027-01.xlsx

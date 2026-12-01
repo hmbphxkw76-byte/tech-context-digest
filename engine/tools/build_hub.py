@@ -54,9 +54,10 @@ from _common import (  # noqa: E402
     prev_period,
     report_title,
 )
-from report_style import feedback_link  # noqa: E402
+from report_style import FEEDBACK_ATTR, FEEDBACK_URL  # noqa: E402
 
 CYCLE_LABEL = {"monthly": "月度", "quarterly": "季度", "annual": "年度", "baseline": "基线", "weekly": "周报"}
+CYCLE_LABEL_EN = {"monthly": "Monthly", "quarterly": "Quarterly", "annual": "Annual", "baseline": "Baseline", "weekly": "Weekly"}
 
 # 类型标签简称（用于筛选栏 chips；完整名称见 template-registry.md，hover title 展示全称）
 TYPE_SHORT = {
@@ -76,10 +77,30 @@ TYPE_SHORT = {
     "decision-dashboard": "决策仪表盘",
 }
 
+# 类型标签英文简称（与 TYPE_SHORT 同键；用于筛选栏 chips 英文视图）
+TYPE_SHORT_EN = {
+    "market-monitoring": "Market Dynamics",
+    "trend-weekly": "Industry Trends",
+    "employment-research": "Employment",
+    "competitive-intelligence": "Competitive Intel.",
+    "sentiment-monitoring": "Sentiment",
+    "consumer-research": "Consumer Research",
+    "industry-research": "Industry Research",
+    "market-sizing": "Market Sizing",
+    "investment-research": "Investment Analysis",
+    "policy-analysis": "Policy & Regulation",
+    "feasibility-study": "Market Entry",
+    "flash-commentary": "Flash Commentary",
+    "whitepaper": "Whitepaper",
+    "decision-dashboard": "Decision Dashboard",
+}
+
 # 类型模板引用正则（与 compliance_check.TYPE_REF_RE 保持一致）
 TYPE_REF_RE = re.compile(r"engine/templates/([a-z0-9]+(?:-[a-z0-9]+)*)/")
 # template-registry.md 第二节类型清单行：| 类型 ID | 类型名称 | ...
 TYPE_ROW_RE = re.compile(r"^\|\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*\|\s*([^|]+?)\s*\|", re.MULTILINE)
+# 英文名称列（第 3 列）：| 类型 ID | 类型名称 | 英文名称 | ...
+TYPE_ROW_EN_RE = re.compile(r"^\|\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*\|\s*[^|]+\|\s*([^|]+?)\s*\|", re.MULTILINE)
 TYPE_SECTION_RE = re.compile(r"##\s*二、已注册类型清单(.*?)(?:\n##\s|\Z)", re.DOTALL)
 
 # 设计令牌与组件样式（canonical，与 content/economy/dubai/apartment 报告 / md2html 对齐）
@@ -275,11 +296,23 @@ _LANG_JS = """\
     zh: {themes:'主题', links:'业务线', reports:'报告', types:'类型',
          filterTheme:'主题', allThemes:'全部主题', allTypes:'全部类型',
          lang:'语言', latestMonth:'最新月报', search:'搜索主题 / 报告标题…',
-         noResult:'未找到匹配的报告，请调整关键词或筛选条件。'},
+         noResult:'未找到匹配的报告，请调整关键词或筛选条件。',
+         skipLink:'跳到主要内容', hotCardLabel:'专题报告', hotEmpty:'暂无热点专题',
+         readerSub:'阅读器', reportList:'报告列表',
+         emptyTitle:'请从左侧选择一份报告开始阅读',
+         emptySub:'使用搜索或筛选快速定位主题与类型',
+         backTop:'回到顶部', openMenu:'打开报告列表',
+         feedbackLabel:'反馈 / 纠错'},
     en: {themes:'Themes', links:'Topics', reports:'Reports', types:'Types',
          filterTheme:'Theme', allThemes:'All themes', allTypes:'All types',
          lang:'Language', latestMonth:'Latest monthly', search:'Search themes / report titles…',
-         noResult:'No matching reports. Adjust keywords or filters.'}
+         noResult:'No matching reports. Adjust keywords or filters.',
+         skipLink:'Skip to main content', hotCardLabel:'Topic Report', hotEmpty:'No hot topics yet',
+         readerSub:'Reader', reportList:'Reports',
+         emptyTitle:'Select a report from the left to start reading',
+         emptySub:'Use search or filters to locate themes and types',
+         backTop:'Back to top', openMenu:'Open report list',
+         feedbackLabel:'Feedback / Corrections'}
   };
   function i18nApply(lang) {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -294,6 +327,19 @@ _LANG_JS = """\
       if (el.hasAttribute('data-stat')) { return; }
       var v = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
       if (v != null) { el.textContent = v; }
+    });
+    document.querySelectorAll('[data-aria-zh][data-aria-en]').forEach(function (el) {
+      var v = lang === 'en' ? el.getAttribute('data-aria-en') : el.getAttribute('data-aria-zh');
+      if (v != null) { el.setAttribute('aria-label', v); }
+    });
+    document.querySelectorAll('[data-title-zh][data-title-en]').forEach(function (el) {
+      var v = lang === 'en' ? el.getAttribute('data-title-en') : el.getAttribute('data-title-zh');
+      if (v != null) { el.setAttribute('title', v); }
+    });
+    // HTML 级双语切换（仅用于含 <code> 等标记的固定服务端文案）
+    document.querySelectorAll('[data-html-zh][data-html-en]').forEach(function (el) {
+      var v = lang === 'en' ? el.getAttribute('data-html-en') : el.getAttribute('data-html-zh');
+      if (v != null) { el.innerHTML = v; }
     });
   }
   function statsApply(lang) {
@@ -323,7 +369,11 @@ _LANG_JS = """\
     });
     i18nApply(lang);
     statsApply(lang);
+    // 保持筛选状态语言与视图一致（state 在初始化调用时可能尚未定义）
+    if (typeof state !== 'undefined') { state.lang = lang; }
     if (!silent && history.replaceState) { history.replaceState(null, '', '#lang=' + lang); }
+    // 语言切换后刷新计数 / 空态文案与可见性（延迟到初始化变量就绪）；初始化不触发。
+    if (!silent && typeof applyFilter === 'function') { setTimeout(applyFilter, 0); }
   }
   var langWrap = document.getElementById('__LANG_WRAP__');
   if (langWrap) {
@@ -333,7 +383,7 @@ _LANG_JS = """\
     });
   }
   var langHash = (location.hash || '').match(/^#lang=(zh|en)$/);
-  setLang(langHash ? langHash[1] : 'zh', true);
+  setLang(langHash ? langHash[1] : 'en', true);
 """
 
 _SCRIPT = """\
@@ -347,7 +397,7 @@ _SCRIPT = """\
   noResult.style.display = 'none';
   document.querySelector('.main').appendChild(noResult);
 
-  var state = { q: '', theme: 'all', type: 'all', lang: document.body.getAttribute('data-lang') || 'zh' };
+  var state = { q: '', theme: 'all', type: 'all', lang: document.body.getAttribute('data-lang') || 'en' };
 
   function applyFilter() {
     var visibleReports = 0;
@@ -357,7 +407,10 @@ _SCRIPT = """\
       var okType = state.type === 'all' || topicEl.dataset.type === state.type;
       var shownInTopic = 0;
       topicEl.querySelectorAll('.rcard').forEach(function (card) {
-        var okQ = !state.q || card.dataset.search.indexOf(state.q) >= 0;
+        var idx = state.lang === 'en'
+          ? (card.dataset.searchEn || card.dataset.search || '')
+          : (card.dataset.searchZh || card.dataset.search || '');
+        var okQ = !state.q || idx.indexOf(state.q) >= 0;
         var okLang = card.dataset.lang === state.lang;
         var show = okTheme && okType && okQ && okLang;
         card.style.display = show ? '' : 'none';
@@ -567,7 +620,7 @@ _READER_SCRIPT = """\
   noResult.style.display = 'none';
   nav.appendChild(noResult);
 
-  var state = { q: '', theme: 'all', type: 'all', lang: document.body.getAttribute('data-lang') || 'zh' };
+  var state = { q: '', theme: 'all', type: 'all', lang: document.body.getAttribute('data-lang') || 'en' };
 
   function applyFilter() {
     var visibleReports = 0;
@@ -577,7 +630,10 @@ _READER_SCRIPT = """\
       var okType = state.type === 'all' || topicEl.dataset.type === state.type;
       var shownInTopic = 0;
       topicEl.querySelectorAll('.rcard').forEach(function (card) {
-        var okQ = !state.q || card.dataset.search.indexOf(state.q) >= 0;
+        var idx = state.lang === 'en'
+          ? (card.dataset.searchEn || card.dataset.search || '')
+          : (card.dataset.searchZh || card.dataset.search || '');
+        var okQ = !state.q || idx.indexOf(state.q) >= 0;
         var okLang = card.dataset.lang === state.lang;
         var show = okTheme && okType && okQ && okLang;
         card.style.display = show ? '' : 'none';
@@ -671,7 +727,9 @@ _READER_SCRIPT = """\
     if (history.replaceState) {
       history.replaceState(null, '', '?report=' + encodeURIComponent(path) + location.hash);
     }
-    if (title) { document.title = title + ' · __SITE_BRAND__ · 阅读器'; }
+    if (title) {
+      document.title = title + ' · __SITE_BRAND__' + (state.lang === 'en' ? ' · Reader' : ' · 阅读器');
+    }
     closeDrawer();
     var active = nav.querySelector('.rcard.active');
     if (active && active.scrollIntoView) { active.scrollIntoView({ block: 'nearest' }); }
@@ -736,6 +794,8 @@ class Topic:
     reports: list[ReportEntry] = field(default_factory=list)
     theme: str = ""
     category: str = ""
+    name_en: str = ""  # 业务线英文名（business-config {{TOPIC_EN}}），供 hub 英文视图
+    type_name_en: str = ""  # 类型英文全称（template-registry 英文名称列）
 
 
 @dataclass
@@ -820,7 +880,7 @@ def has_previous_period(topic: Topic, report: ReportEntry) -> bool:
 
 
 def parse_type_names() -> dict[str, str]:
-    """从 template-registry.md 第二节解析 类型 ID -> 类型名称。"""
+    """从 template-registry.md 第二节解析 类型 ID -> 类型名称（中文）。"""
     f = TEMPLATE_DIR / "template-registry.md"
     if not f.exists():
         return {}
@@ -828,6 +888,17 @@ def parse_type_names() -> dict[str, str]:
     m = TYPE_SECTION_RE.search(text)
     section = m.group(1) if m else text
     return {tid: name.strip() for tid, name in TYPE_ROW_RE.findall(section)}
+
+
+def parse_type_names_en() -> dict[str, str]:
+    """从 template-registry.md 第二节解析 类型 ID -> 英文名称（第 3 列）。"""
+    f = TEMPLATE_DIR / "template-registry.md"
+    if not f.exists():
+        return {}
+    text = f.read_text(encoding="utf-8", errors="replace")
+    m = TYPE_SECTION_RE.search(text)
+    section = m.group(1) if m else text
+    return {tid: name.strip() for tid, name in TYPE_ROW_EN_RE.findall(section)}
 
 
 def report_lang(rel: str) -> str:
@@ -876,30 +947,35 @@ def visible_types(topics: list[Topic]) -> list[tuple[str, str]]:
     return [(tid, tname) for tid, tname in parse_type_names().items() if tid in active]
 
 
-def parse_business_meta(config_path: Path) -> tuple[str | None, str | None, str | None]:
-    """解析 business-config.md 的 {{REGION}} / {{TOPIC}} / 类型模板引用。"""
+def parse_business_meta(config_path: Path) -> tuple[str | None, str | None, str | None, str | None]:
+    """解析 business-config.md 的 {{REGION}} / {{TOPIC}} / {{TOPIC_EN}} / 类型模板引用。"""
     if not config_path.exists():
-        return None, None, None
+        return None, None, None, None
     text = config_path.read_text(encoding="utf-8", errors="replace")
     m = re.search(r"\{\{REGION\}\}\s*=\s*(.+)", text)
     region = m.group(1).strip() if m else None
     m = re.search(r"\{\{TOPIC\}\}\s*=\s*(.+)", text)
     topic = m.group(1).strip() if m else None
+    m = re.search(r"\{\{TOPIC_EN\}\}\s*=\s*(.+)", text)
+    topic_en = m.group(1).strip() if m else None
     m = TYPE_REF_RE.search(text)
     type_id = m.group(1) if m else None
-    return region, topic, type_id
+    return region, topic, type_id, topic_en
 
 
 def collect_topics() -> list[Topic]:
     """自动发现全部业务线（主题）与其报告。"""
     type_names = parse_type_names()
+    type_names_en = parse_type_names_en()
     topics: list[Topic] = []
     for b in iter_business_dirs():
-        region, name, type_id = parse_business_meta(b.path / "prompts" / "business-config.md")
+        region, name, type_id, name_en = parse_business_meta(b.path / "prompts" / "business-config.md")
         region = region or b.region
         name = name or b.property_type
+        name_en = name_en or ""
         type_id = type_id or ""
         type_name = type_names.get(type_id, type_id or "未分类")
+        type_name_en = type_names_en.get(type_id, "")
         reports: list[ReportEntry] = []
         for ref in iter_business_reports(b, include_archives=False, include_legacy=False):
             if ref.category != "report" or not ref.cycle:
@@ -909,7 +985,8 @@ def collect_topics() -> list[Topic]:
                                        lang=report_lang(ref.rel)))
         reports.sort(key=lambda e: e.period, reverse=True)
         topics.append(Topic(b.rel, region, name, type_id, type_name, reports,
-                            theme=b.theme, category=b.category))
+                            theme=b.theme, category=b.category, name_en=name_en,
+                            type_name_en=type_name_en))
     return topics
 
 
@@ -938,6 +1015,11 @@ def category_label(theme: str, category: str) -> str:
     return load_layout().category_names.get(theme, {}).get(category, category)
 
 
+def category_label_en(theme: str, category: str) -> str:
+    """分组展示英文名：layout.json 的 category_names_en 优先，缺省回退 category 段。"""
+    return load_layout().category_names_en.get(theme, {}).get(category, category)
+
+
 def group_by_category(topics: list[Topic]) -> list[tuple[str, list[Topic]]]:
     """主题内按 category 分组，保留业务线出现顺序。"""
     groups: list[tuple[str, list[Topic]]] = []
@@ -962,11 +1044,20 @@ def _reader_script() -> str:
     return _READER_SCRIPT.replace("__SITE_BRAND__", _esc(SITE_BRAND))
 
 
-def _search_text(topic: Topic, report: ReportEntry) -> str:
-    return " ".join([
+def _search_text(topic: Topic, report: ReportEntry) -> tuple[str, str]:
+    """搜索索引（按语言）：zh 用中文专有名，en 用英文专有名；标题 / 路径随报告自身语言。"""
+    # 文本段统一小写以支持大小写不敏感搜索；路径段保持原始大小写
+    # （文件名含 2026-Q3 等大小写敏感写法，且供链接校验精确匹配）。
+    zh = (" ".join([
         topic.region, topic.name, topic.type_name, topic.rel,
-        CYCLE_LABEL.get(report.cycle, report.cycle), report.period, report.title, report.path,
-    ]).lower()
+        CYCLE_LABEL.get(report.cycle, report.cycle), report.period, report.title,
+    ]).lower() + " " + report.path)
+    en = (" ".join([
+        topic.region, topic.name_en or topic.name,
+        topic.type_name_en or topic.type_name, topic.rel,
+        CYCLE_LABEL_EN.get(report.cycle, report.cycle), report.period, report.title,
+    ]).lower() + " " + report.path)
+    return zh, en
 
 
 def _render_card(group: CycleGroup, report: ReportEntry, topic: Topic, reader: bool) -> str:
@@ -976,46 +1067,75 @@ def _render_card(group: CycleGroup, report: ReportEntry, topic: Topic, reader: b
     卡片须仅凭自身即可区分——row1 常驻「类型」标签，标题缺失时以「类型 · 期间」
     兜底，并把 region / type 写入 data 属性供筛选与机器判读。
     """
-    label = CYCLE_LABEL.get(report.cycle, report.cycle)
-    type_short = TYPE_SHORT.get(topic.type_id, topic.type_name)
-    title = _esc(report.title or f"{type_short} · {report.period}")
+    label_zh = CYCLE_LABEL.get(report.cycle, report.cycle)
+    label_en = CYCLE_LABEL_EN.get(report.cycle, report.cycle)
+    short_zh = TYPE_SHORT.get(topic.type_id, topic.type_name)
+    short_en = TYPE_SHORT_EN.get(topic.type_id, topic.type_name_en or topic.type_name)
+    full_zh = topic.type_name
+    full_en = topic.type_name_en or topic.type_name
+    if report.title:
+        link_text = _esc(report.title)
+        link_attrs = ""
+    else:
+        # 标题缺失：按类型 + 期间兜底，并随语言视图切换（默认英文）
+        zh_fb = _esc(f"{short_zh} · {report.period}")
+        en_fb = _esc(f"{short_en} · {report.period}")
+        link_text = en_fb
+        link_attrs = f' data-zh="{zh_fb}" data-en="{en_fb}"'
+    title = link_text
     badge = ""
     if group.current and report.period == group.latest:
         if has_previous_period(topic, report):
             prev = _esc(prev_period(report.period))
-            badge = (f'<span class="tag tag-updated" title="本期更新 · 环比基期 {prev}">'
-                     f"本期更新</span>")
+            badge = (
+                f'<span class="tag tag-updated" data-zh="本期更新" data-en="Updated this cycle" '
+                f'data-title-zh="本期更新 · 环比基期 {prev}" '
+                f'data-title-en="Updated this cycle · prior period {prev}">Updated this cycle</span>'
+            )
         else:
-            badge = ('<span class="tag" title="该周期首期报告，无环比基期">首期</span>')
+            badge = (
+                '<span class="tag" data-zh="首期" data-en="First issue" '
+                'data-title-zh="该周期首期报告，无环比基期" '
+                'data-title-en="First report for this cycle; no prior-period comparison">'
+                "First issue</span>"
+            )
     row1 = (f'<div class="row1">{badge}'
-            f'<span class="tag tag-type" title="{_esc(topic.type_name)}">'
-            f'{_esc(type_short)}</span>'
-            f'<span class="tag">{_esc(label)}</span>'
+            f'<span class="tag tag-type" data-zh="{_esc(short_zh)}" '
+            f'data-en="{_esc(short_en)}" data-title-zh="{_esc(full_zh)}" '
+            f'data-title-en="{_esc(full_en)}">{_esc(short_en)}</span>'
+            f'<span class="tag" data-zh="{_esc(label_zh)}" '
+            f'data-en="{_esc(label_en)}">{_esc(label_en)}</span>'
             f'<span class="period">{_esc(report.period)}</span></div>')
+    search_zh, search_en = _search_text(topic, report)
     attrs = (f'data-region="{_esc(topic.region)}" data-type="{_esc(topic.type_id)}" '
              f'data-lang="{_esc(report.lang)}" '
-             f'data-search="{_esc(_search_text(topic, report))}"')
+             f'data-search="{_esc(search_zh)}" data-search-zh="{_esc(search_zh)}" '
+             f'data-search-en="{_esc(search_en)}"')
     if reader:
         return (f'<article class="rcard" data-path="{_esc(report.path)}" {attrs}>'
                 f"{row1}"
-                f'<h4><a href="?report={_esc(report.path)}" title="{title}">{title}</a></h4>'
+                f'<h4><a href="?report={_esc(report.path)}" title="{title}"'
+                f'{link_attrs}>{link_text}</a></h4>'
                 f'<div class="path">{_esc(report.path)}</div></article>')
     return (f'<article class="rcard" {attrs}>'
             f"{row1}"
             f'<h4><a href="{_esc(report.path)}" target="_blank" rel="noopener" '
-            f'title="{title}">{title}</a></h4>'
+            f'title="{title}"{link_attrs}>{link_text}</a></h4>'
             f'<div class="path">{_esc(report.path)}</div></article>')
 
 
 def _render_cycle_group(group: CycleGroup, topic: Topic, reader: bool) -> list[str]:
     """一个周期分组：直接展示 + 「更多」折叠（原生 details，无 JS 可用）。"""
+    label_zh = CYCLE_LABEL.get(group.cycle, group.cycle)
+    label_en = CYCLE_LABEL_EN.get(group.cycle, group.cycle)
     flag = ""
     if group.current and group.direct and group.direct[0].period == group.latest:
-        flag = '<span class="cycle-flag">本期更新</span>'
+        flag = ('<span class="cycle-flag" data-zh="本期更新" '
+                'data-en="Updated this cycle">Updated this cycle</span>')
     parts = [
         '<div class="cycle">',
-        f'<div class="cycle-head"><span class="cycle-name">'
-        f'{_esc(CYCLE_LABEL.get(group.cycle, group.cycle))}</span>{flag}</div>',
+        f'<div class="cycle-head"><span class="cycle-name" data-zh="{_esc(label_zh)}" '
+        f'data-en="{_esc(label_en)}">{_esc(label_en)}</span>{flag}</div>',
         '<div class="reports">',
     ]
     for r in group.direct:
@@ -1023,8 +1143,10 @@ def _render_cycle_group(group: CycleGroup, topic: Topic, reader: bool) -> list[s
     parts.append("</div>")
     if group.more:
         lo, hi = group.more[-1].period, group.more[0].period
-        parts.append(f'<details class="more"><summary>更多 {len(group.more)} 份 · '
-                     f'{_esc(lo)} ~ {_esc(hi)}</summary><div class="reports">')
+        summary_zh = f"更多 {len(group.more)} 份 · {_esc(lo)} ~ {_esc(hi)}"
+        summary_en = f"More: {len(group.more)} reports · {_esc(lo)} ~ {_esc(hi)}"
+        parts.append(f'<details class="more"><summary data-zh="{summary_zh}" '
+                     f'data-en="{summary_en}">{summary_en}</summary><div class="reports">')
         for r in group.more:
             parts.append(_render_card(group, r, topic, reader))
         parts.append("</div></details>")
@@ -1043,25 +1165,33 @@ def _render_topic(t: Topic, reader: bool) -> list[str]:
         f'data-has-en="{1 if counts["en"] else 0}">'
     ]
     groups = [g for g in group_topic_reports(t) if g.direct or g.more]
-    n_show = sum(len(g.direct) + len(g.more) for g in groups)
+    name_zh, name_en = t.name, (t.name_en or t.name)
+    tn_zh, tn_en = t.type_name, (t.type_name_en or t.type_name)
     parts.append(
-        f'<div class="topic-head"><h3>{_esc(t.name)}</h3>'
-        f'<span class="badge">{_esc(t.type_name)}</span>'
+        f'<div class="topic-head"><h3 data-zh="{_esc(name_zh)}" '
+        f'data-en="{_esc(name_en)}">{_esc(name_en)}</h3>'
+        f'<span class="badge" data-zh="{_esc(tn_zh)}" '
+        f'data-en="{_esc(tn_en)}">{_esc(tn_en)}</span>'
         f'<span class="count js-topic-count" data-zh="{counts["zh"]}" '
-        f'data-en="{counts["en"]}">{n_show} 份报告</span></div>'
+        f'data-en="{counts["en"]}">{counts["en"]} reports</span></div>'
     )
     if groups:
         for g in groups:
             parts.extend(_render_cycle_group(g, t, reader=reader))
     else:
-        parts.append('<div class="noresult">该业务线暂无已产出报告。</div>')
+        parts.append('<div class="noresult" data-zh="该业务线暂无已产出报告。" '
+                     'data-en="No reports yet for this topic.">'
+                     'No reports yet for this topic.</div>')
     parts.append("</section>")
     return parts
 
 
 def _missing_list(theme_topics: list[Topic], lang: str) -> str:
     """当前语言缺失报告的业务线清单（占位提示，按语言视图显示）。"""
-    names = [t.name for t in theme_topics if not any(r.lang == lang for r in t.reports)]
+    def _name(t: Topic) -> str:
+        return t.name if lang == "zh" else (t.name_en or t.name)
+
+    names = [_name(t) for t in theme_topics if not any(r.lang == lang for r in t.reports)]
     if not names:
         return ""
     label = (f'以下业务线暂无中文报告：{"、".join(names)}。'
@@ -1078,44 +1208,56 @@ def i18n_static(key: str) -> str:
 
 
 def _lang_switch(wrap_id: str) -> str:
+    """语言切换控件（默认英文高亮；不再显示「语言 / Language」文字标签）。"""
     return (
         f'<div class="lang-switch" id="{wrap_id}" role="group" '
-        'aria-label="语言 / Language">'
-        '<span class="chips-label" data-i18n="lang">语言</span>'
-        '<button class="chip lang-chip on" data-lang="zh" aria-pressed="true">中文</button>'
-        '<button class="chip lang-chip" data-lang="en" aria-pressed="false">English</button>'
+        'data-aria-zh="语言 / Language" data-aria-en="Language / 语言" '
+        'aria-label="Language / 语言">'
+        '<button class="chip lang-chip" data-lang="zh" aria-pressed="false">中文</button>'
+        '<button class="chip lang-chip on" data-lang="en" aria-pressed="true">English</button>'
         "</div>"
     )
 
 
-def _theme_ph(theme_id: str, theme_name: str, lang: str) -> str:
-    """整个主题在当前语言下无报告时的占位区块（对侧语言视图可见）。"""
-    text = "该主题暂无中文报告。" if lang == "zh" else "No reports in this language yet."
-    cls = "ph-zh" if lang == "zh" else "ph-en"
+def _theme_ph(theme_id: str, theme_name: str, theme_name_en: str, lang: str) -> str:
+    """整个主题在当前语言下无报告时的占位区块（对侧语言视图可见）。
+
+    文本固定为对应语言（该区块只在相应 body[data-lang] 下显示），不参与 JS 文案切换。
+    """
+    if lang == "zh":
+        name, text, cls = theme_name, "该主题暂无中文报告。", "ph-zh"
+    else:
+        name, text, cls = (theme_name_en or theme_name), "No reports in this language yet.", "ph-en"
     return (f'<section class="theme-ph {cls}" data-theme="{_esc(theme_id)}">'
-            f"<h2>{_esc(theme_name)}</h2><p>{text}</p></section>")
+            f"<h2>{_esc(name)}</h2><p>{text}</p></section>")
 
 
-def _render_theme(theme_id: str, theme_name: str, theme_topics: list[Topic],
-                 reader: bool) -> list[str]:
+def _render_theme(theme_id: str, theme_name: str, theme_name_en: str,
+                  theme_topics: list[Topic], reader: bool) -> list[str]:
     """一级主题区块：主题头 +（可选）category 分组 + 业务线。"""
     stats = theme_lang_stats(theme_topics)
+    name_zh = theme_name
+    name_en = theme_name_en or theme_name
     parts = [
         f'<section class="theme" data-theme="{_esc(theme_id)}" '
         f'data-has-zh="{1 if stats["zh"][0] else 0}" '
         f'data-has-en="{1 if stats["en"][0] else 0}">',
-        f'<div class="theme-head"><h2>{_esc(theme_name)}</h2>'
+        f'<div class="theme-head"><h2 data-zh="{_esc(name_zh)}" '
+        f'data-en="{_esc(name_en)}">{_esc(name_en)}</h2>'
         f'<span class="rcount js-theme-count" data-zh="{stats["zh"][0]}" '
-        f'data-en="{stats["en"][0]}">{len(theme_topics)} 个业务线</span></div>',
+        f'data-en="{stats["en"][0]}">{stats["en"][0]} topics</span></div>',
     ]
     if theme_has_grouping(theme_id):
         cat_order = list(load_layout().category_names.get(theme_id, {}))
         cat_groups = group_by_category(theme_topics)
         cat_groups.sort(key=lambda c: cat_order.index(c[0]) if c[0] in cat_order else len(cat_order))
         for cat, cat_topics in cat_groups:
+            cat_zh = category_label(theme_id, cat)
+            cat_en = category_label_en(theme_id, cat)
             parts.append(f'<section class="group" data-category="{_esc(cat)}">')
             parts.append(
-                f'<div class="group-head"><h3>{_esc(category_label(theme_id, cat))}</h3></div>'
+                f'<div class="group-head"><h3 data-zh="{_esc(cat_zh)}" '
+                f'data-en="{_esc(cat_en)}">{_esc(cat_en)}</h3></div>'
             )
             for t in cat_topics:
                 parts.extend(_render_topic(t, reader))
@@ -1154,13 +1296,14 @@ def _render_hot_marquee() -> list[str]:
     cards = [
         f'<a class="hot-card" href="{_esc(h)}" title="{_esc(t)}"'
         + (f' data-expires="{_esc(e)}"' if e else '')
-        + f'><b>{_esc(t)}</b><span>专题报告</span></a>'
+        + f'><b>{_esc(t)}</b><span data-i18n="hotCardLabel">Topic Report</span></a>'
         for t, h, e in briefs
     ]
     if not briefs:
-        cards.append('<span class="hot-strip-empty">暂无热点专题</span>')
+        cards.append('<span class="hot-strip-empty" data-i18n="hotEmpty">No hot topics yet</span>')
     return [
-        '<div class="hot-marquee" id="hotMarquee" aria-label="热点事件追踪">',
+        '<div class="hot-marquee" id="hotMarquee" data-aria-zh="热点事件追踪" '
+        'data-aria-en="Hot Topics Tracker" aria-label="Hot Topics Tracker">',
         '<div class="hm-view">',
         '<div class="hm-track" id="hmTrack">',
         *cards,
@@ -1170,63 +1313,95 @@ def _render_hot_marquee() -> list[str]:
     ]
 
 
+def _base_note(base: str) -> str:
+    """最新月报提示（双语；tooltip 同步切换）。"""
+    return (
+        f'<span class="base-note" data-zh="最新月报 {_esc(base)}" '
+        f'data-en="Latest monthly {_esc(base)}" '
+        f'data-title-zh="仓库内最新一期月报；「本期更新 · 环比基期」仅在存在上一期报告时标注" '
+        f'data-title-en="Latest monthly report in the repository; the prior-period comparison '
+        f'label appears only when a previous issue exists" '
+        f'title="Latest monthly {_esc(base)}">Latest monthly {_esc(base)}</span>'
+    )
+
+
+def _footer_html() -> str:
+    """页脚（index / reader 共用）：生成说明用 HTML 级双语切换，反馈入口文本切换。"""
+    gen = (
+        '<p data-html-zh="由 <code>engine/tools/build_hub.py</code> 自动生成 · '
+        '报告源文件见各业务线 <code>reports/</code> 目录" '
+        'data-html-en="Generated by <code>engine/tools/build_hub.py</code> · '
+        'Report sources live in each topic\'s <code>reports/</code> directory">'
+        'Generated by <code>engine/tools/build_hub.py</code> · '
+        'Report sources live in each topic\'s <code>reports/</code> directory</p>'
+    )
+    fb = (
+        f'<a class="feedback-link" data-feedback="{FEEDBACK_ATTR}" href="{FEEDBACK_URL}" '
+        'target="_blank" rel="noopener" data-i18n="feedbackLabel" data-zh="反馈 / 纠错">'
+        "Feedback / Corrections</a>"
+    )
+    return f'<footer class="footer">{gen}<p>{fb}</p></footer>'
+
+
 def render_hub(topics: list[Topic]) -> str:
     theme_groups = group_by_theme(topics)
     layout = load_layout()
-    n_topics = len(topics)
-    n_reports = displayed_report_count(topics)
-    n_themes = len(theme_groups)
-    n_types = len({t.type_id for t in topics if t.type_id})
     base = global_base_period(topics)
-    base_note = (
-        f'<span class="base-note" title="仓库内最新一期月报；「本期更新 · 环比基期」仅在存在上一期报告时标注" '
-        f'data-zh="最新月报 {_esc(base)}" data-en="Latest monthly {_esc(base)}">'
-        f"最新月报 {_esc(base)}</span>"
-    ) if base else ""
+    base_note = _base_note(base) if base else ""
     stats = global_lang_stats(topics)
+    type_names_en = parse_type_names_en()
 
     # 类型清单：仅有报告的类型（无报告类型不展示，产出报告后自动出现）
     all_types = visible_types(topics)
 
     parts = [
-        "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">",
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">",
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
         f"<title>{_esc(SITE_BRAND)}</title>",
-        f"<style>{_STYLE}</style>\n</head>\n<body data-lang=\"zh\">",
-        '<a class="skip-link" href="#main-content">跳到主要内容</a>',
+        f"<style>{_STYLE}</style>\n</head>\n<body data-lang=\"en\">",
+        '<a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>',
         '<section class="hero">',
         '<div class="stats">',
-        f'<div class="stat"><b data-stat="themes" data-zh="{stats["zh"]["themes"]}" data-en="{stats["en"]["themes"]}">{n_themes}</b><span data-i18n="themes">主题</span></div>',
-        f'<div class="stat"><b data-stat="links" data-zh="{stats["zh"]["links"]}" data-en="{stats["en"]["links"]}">{n_topics}</b><span data-i18n="links">业务线</span></div>',
-        f'<div class="stat"><b data-stat="reports" data-zh="{stats["zh"]["reports"]}" data-en="{stats["en"]["reports"]}">{n_reports}</b><span data-i18n="reports">报告</span></div>',
-        f'<div class="stat"><b data-stat="types" data-zh="{stats["zh"]["types"]}" data-en="{stats["en"]["types"]}">{n_types}</b><span data-i18n="types">类型</span></div>',
+        f'<div class="stat"><b data-stat="themes" data-zh="{stats["zh"]["themes"]}" data-en="{stats["en"]["themes"]}">{stats["en"]["themes"]}</b><span data-i18n="themes">Themes</span></div>',
+        f'<div class="stat"><b data-stat="links" data-zh="{stats["zh"]["links"]}" data-en="{stats["en"]["links"]}">{stats["en"]["links"]}</b><span data-i18n="links">Topics</span></div>',
+        f'<div class="stat"><b data-stat="reports" data-zh="{stats["zh"]["reports"]}" data-en="{stats["en"]["reports"]}">{stats["en"]["reports"]}</b><span data-i18n="reports">Reports</span></div>',
+        f'<div class="stat"><b data-stat="types" data-zh="{stats["zh"]["types"]}" data-en="{stats["en"]["types"]}">{stats["en"]["types"]}</b><span data-i18n="types">Types</span></div>',
         "</div>",
         *_render_hot_marquee(),
         "</section>",
         '<div class="filterbar">',
         _lang_switch("hub-lang-switch"),
-        '<input id="hub-search" type="search" placeholder="搜索主题 / 报告标题…" '
-        'data-i18n-placeholder="search" aria-label="搜索主题或报告">',
-        '<div class="chips" id="chips-topic" role="group" aria-label="主题筛选">',
-        '<span class="chips-label" data-i18n="filterTheme">主题</span>',
-        '<button class="chip on" data-theme="all" aria-pressed="true" data-i18n="allThemes">全部主题</button>',
+        '<input id="hub-search" type="search" placeholder="Search themes / report titles…" '
+        'data-i18n-placeholder="search" data-aria-zh="搜索主题或报告" '
+        'data-aria-en="Search themes or reports" aria-label="Search themes or reports">',
+        '<div class="chips" id="chips-topic" role="group" '
+        'data-aria-zh="主题筛选" data-aria-en="Filter by theme" aria-label="Filter by theme">',
+        '<span class="chips-label" data-i18n="filterTheme">Theme</span>',
+        '<button class="chip on" data-theme="all" aria-pressed="true" data-i18n="allThemes">All themes</button>',
     ]
     for theme_id, _theme_topics in theme_groups:
         theme_name = layout.themes.get(theme_id, (theme_id,))[0]
+        theme_name_en = layout.theme_names_en.get(theme_id, "")
         parts.append(
-            f'<button class="chip" data-theme="{_esc(theme_id)}" aria-pressed="false">'
-            f'{_esc(theme_name)}</button>'
+            f'<button class="chip" data-theme="{_esc(theme_id)}" aria-pressed="false" '
+            f'data-zh="{_esc(theme_name)}" data-en="{_esc(theme_name_en)}">'
+            f'{_esc(theme_name_en)}</button>'
         )
     parts += [
         "</div>",
-        '<div class="chips chips-type" id="chips-type" role="group" aria-label="类型筛选">',
-        '<button class="chip on" data-type="all" aria-pressed="true" data-i18n="allTypes">全部类型</button>',
+        '<div class="chips chips-type" id="chips-type" role="group" '
+        'data-aria-zh="类型筛选" data-aria-en="Filter by type" aria-label="Filter by type">',
+        '<button class="chip on" data-type="all" aria-pressed="true" data-i18n="allTypes">All types</button>',
     ]
     for tid, tname in all_types:
-        short = TYPE_SHORT.get(tid, tname)
+        short_zh = TYPE_SHORT.get(tid, tname)
+        full_en = type_names_en.get(tid, "")
+        short_en = TYPE_SHORT_EN.get(tid, full_en or tname)
         parts.append(
             f'<button class="chip" data-type="{_esc(tid)}" aria-pressed="false" '
-            f'title="{_esc(tname)}">{_esc(short)}</button>'
+            f'data-zh="{_esc(short_zh)}" data-en="{_esc(short_en)}" '
+            f'data-title-zh="{_esc(tname)}" data-title-en="{_esc(full_en)}">'
+            f'{_esc(short_en)}</button>'
         )
     parts += [
         "</div>",
@@ -1237,25 +1412,23 @@ def render_hub(topics: list[Topic]) -> str:
     ]
 
     if not topics:
-        parts.append("<p>暂无已产出报告。</p>")
+        parts.append('<p data-zh="暂无已产出报告。" data-en="No reports yet.">No reports yet.</p>')
 
     for theme_id, theme_topics in theme_groups:
         theme_name = layout.themes.get(theme_id, (theme_id,))[0]
+        theme_name_en = layout.theme_names_en.get(theme_id, "")
         tstats = theme_lang_stats(theme_topics)
         if not tstats["zh"][0]:
-            parts.append(_theme_ph(theme_id, theme_name, "zh"))
-        parts.extend(_render_theme(theme_id, theme_name, theme_topics, reader=False))
+            parts.append(_theme_ph(theme_id, theme_name, theme_name_en, "zh"))
+        parts.extend(_render_theme(theme_id, theme_name, theme_name_en, theme_topics, reader=False))
         if not tstats["en"][0]:
-            parts.append(_theme_ph(theme_id, theme_name, "en"))
+            parts.append(_theme_ph(theme_id, theme_name, theme_name_en, "en"))
 
     parts += [
         "</main>",
-        '<footer class="footer">',
-        "<p>由 <code>engine/tools/build_hub.py</code> 自动生成 · "
-        "报告源文件见各业务线 <code>reports/</code> 目录</p>",
-        f"<p>{feedback_link()}</p>",
-        "</footer>",
-        '<button class="totop" id="totop" aria-label="回到顶部">↑</button>',
+        _footer_html(),
+        '<button class="totop" id="totop" data-aria-zh="回到顶部" '
+        'data-aria-en="Back to top" aria-label="Back to top">↑</button>',
         f"<script>window.HUB_STATS={json.dumps(stats, ensure_ascii=False, sort_keys=True)};</script>",
         f"<script>{_SCRIPT.replace('__LANG_WRAP__', 'hub-lang-switch')}</script>",
         "</body>\n</html>",
@@ -1268,68 +1441,71 @@ def render_reader(topics: list[Topic]) -> str:
     侧栏报告列表 + iframe 阅读区），复用主页公共组件与交互逻辑。"""
     theme_groups = group_by_theme(topics)
     layout = load_layout()
-    n_topics = len(topics)
-    n_reports = displayed_report_count(topics)
-    n_themes = len(theme_groups)
-    n_types = len({t.type_id for t in topics if t.type_id})
     all_types = visible_types(topics)
     base = global_base_period(topics)
-    base_note = (
-        f'<span class="base-note" title="仓库内最新一期月报；「本期更新 · 环比基期」仅在存在上一期报告时标注" '
-        f'data-zh="最新月报 {_esc(base)}" data-en="Latest monthly {_esc(base)}">'
-        f"最新月报 {_esc(base)}</span>"
-    ) if base else ""
+    base_note = _base_note(base) if base else ""
     stats = global_lang_stats(topics)
+    type_names_en = parse_type_names_en()
 
     parts = [
-        "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">",
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">",
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
-        f"<title>{_esc(SITE_BRAND)} · 阅读器</title>",
-        f"<style>{_STYLE}{_READER_STYLE}</style>\n</head>\n<body data-lang=\"zh\">",
-        '<a class="skip-link" href="#main-content">跳到主要内容</a>',
+        f"<title>{_esc(SITE_BRAND)} · Reader</title>",
+        f"<style>{_STYLE}{_READER_STYLE}</style>\n</head>\n<body data-lang=\"en\">",
+        '<a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>',
         '<header class="reader-head">',
         '<div class="reader-head-inner">',
         '<div class="reader-brand">',
         f'<a class="brand-link" href="index.html">{_esc(SITE_BRAND)}</a>',
-        '<span class="brand-sep">·</span><span class="brand-sub">阅读器</span>',
+        '<span class="brand-sep">·</span><span class="brand-sub" data-i18n="readerSub">Reader</span>',
         "</div>",
         f'<div class="reader-head-stats" id="reader-head-stats">'
-        f'<span data-stat="themes" data-zh="{stats["zh"]["themes"]}" data-en="{stats["en"]["themes"]}">{n_themes}</span> '
-        f'<span data-i18n="themes">主题</span> · '
-        f'<span data-stat="links" data-zh="{stats["zh"]["links"]}" data-en="{stats["en"]["links"]}">{n_topics}</span> '
-        f'<span data-i18n="links">业务线</span> · '
-        f'<span data-stat="reports" data-zh="{stats["zh"]["reports"]}" data-en="{stats["en"]["reports"]}">{n_reports}</span> '
-        f'<span data-i18n="reports">报告</span> · '
-        f'<span data-stat="types" data-zh="{stats["zh"]["types"]}" data-en="{stats["en"]["types"]}">{n_types}</span> '
-        f'<span data-i18n="types">类型</span></div>',
-        '<button class="menu-btn" id="menuBtn" aria-label="打开报告列表" '
+        f'<span data-stat="themes" data-zh="{stats["zh"]["themes"]}" data-en="{stats["en"]["themes"]}">{stats["en"]["themes"]}</span> '
+        f'<span data-i18n="themes">Themes</span> · '
+        f'<span data-stat="links" data-zh="{stats["zh"]["links"]}" data-en="{stats["en"]["links"]}">{stats["en"]["links"]}</span> '
+        f'<span data-i18n="links">Topics</span> · '
+        f'<span data-stat="reports" data-zh="{stats["zh"]["reports"]}" data-en="{stats["en"]["reports"]}">{stats["en"]["reports"]}</span> '
+        f'<span data-i18n="reports">Reports</span> · '
+        f'<span data-stat="types" data-zh="{stats["zh"]["types"]}" data-en="{stats["en"]["types"]}">{stats["en"]["types"]}</span> '
+        f'<span data-i18n="types">Types</span></div>',
+        '<button class="menu-btn" id="menuBtn" data-aria-zh="打开报告列表" '
+        'data-aria-en="Open report list" aria-label="Open report list" '
         'aria-expanded="false" aria-controls="sidebar">☰</button>',
         "</div>",
         "</header>",
         '<div class="filterbar">',
         _lang_switch("reader-lang-switch"),
-        '<input id="reader-search" type="search" placeholder="搜索主题 / 报告标题…" '
-        'data-i18n-placeholder="search" aria-label="搜索主题或报告">',
-        '<div class="chips" id="reader-chips-topic" role="group" aria-label="主题筛选">',
-        '<span class="chips-label" data-i18n="filterTheme">主题</span>',
-        '<button class="chip on" data-theme="all" aria-pressed="true" data-i18n="allThemes">全部主题</button>',
+        '<input id="reader-search" type="search" placeholder="Search themes / report titles…" '
+        'data-i18n-placeholder="search" data-aria-zh="搜索主题或报告" '
+        'data-aria-en="Search themes or reports" aria-label="Search themes or reports">',
+        '<div class="chips" id="reader-chips-topic" role="group" '
+        'data-aria-zh="主题筛选" data-aria-en="Filter by theme" aria-label="Filter by theme">',
+        '<span class="chips-label" data-i18n="filterTheme">Theme</span>',
+        '<button class="chip on" data-theme="all" aria-pressed="true" data-i18n="allThemes">All themes</button>',
     ]
     for theme_id, _theme_topics in theme_groups:
         theme_name = layout.themes.get(theme_id, (theme_id,))[0]
+        theme_name_en = layout.theme_names_en.get(theme_id, "")
         parts.append(
             f'<button class="chip" data-theme="{_esc(theme_id)}" '
-            f'aria-pressed="false">{_esc(theme_name)}</button>'
+            f'aria-pressed="false" data-zh="{_esc(theme_name)}" '
+            f'data-en="{_esc(theme_name_en)}">{_esc(theme_name_en)}</button>'
         )
     parts += [
         "</div>",
-        '<div class="chips chips-type" id="reader-chips-type" role="group" aria-label="类型筛选">',
-        '<button class="chip on" data-type="all" aria-pressed="true" data-i18n="allTypes">全部类型</button>',
+        '<div class="chips chips-type" id="reader-chips-type" role="group" '
+        'data-aria-zh="类型筛选" data-aria-en="Filter by type" aria-label="Filter by type">',
+        '<button class="chip on" data-type="all" aria-pressed="true" data-i18n="allTypes">All types</button>',
     ]
     for tid, tname in all_types:
-        short = TYPE_SHORT.get(tid, tname)
+        short_zh = TYPE_SHORT.get(tid, tname)
+        full_en = type_names_en.get(tid, "")
+        short_en = TYPE_SHORT_EN.get(tid, full_en or tname)
         parts.append(
             f'<button class="chip" data-type="{_esc(tid)}" aria-pressed="false" '
-            f'title="{_esc(tname)}">{_esc(short)}</button>'
+            f'data-zh="{_esc(short_zh)}" data-en="{_esc(short_en)}" '
+            f'data-title-zh="{_esc(tname)}" data-title-en="{_esc(full_en)}">'
+            f'{_esc(short_en)}</button>'
         )
     parts += [
         "</div>",
@@ -1337,43 +1513,44 @@ def render_reader(topics: list[Topic]) -> str:
         '<span class="count" id="reader-count"></span>',
         "</div>",
         '<div class="reader-body">',
-        '<aside class="sidebar" id="sidebar" aria-label="报告列表">',
-        '<div class="sidebar-head"><span>报告列表</span>'
+        '<aside class="sidebar" id="sidebar" data-aria-zh="报告列表" '
+        'data-aria-en="Reports" aria-label="Reports">',
+        '<div class="sidebar-head"><span data-i18n="reportList">Reports</span>'
         '<span class="count" id="sidebar-count"></span></div>',
         '<nav class="sidebar-nav" id="sidebar-nav">',
     ]
 
     if not topics:
-        parts.append('<div class="noresult">暂无已产出报告。</div>')
+        parts.append('<div class="noresult" data-zh="暂无已产出报告。" '
+                     'data-en="No reports yet.">No reports yet.</div>')
 
     for theme_id, theme_topics in theme_groups:
         theme_name = layout.themes.get(theme_id, (theme_id,))[0]
+        theme_name_en = layout.theme_names_en.get(theme_id, "")
         tstats = theme_lang_stats(theme_topics)
         if not tstats["zh"][0]:
-            parts.append(_theme_ph(theme_id, theme_name, "zh"))
-        parts.extend(_render_theme(theme_id, theme_name, theme_topics, reader=True))
+            parts.append(_theme_ph(theme_id, theme_name, theme_name_en, "zh"))
+        parts.extend(_render_theme(theme_id, theme_name, theme_name_en, theme_topics, reader=True))
         if not tstats["en"][0]:
-            parts.append(_theme_ph(theme_id, theme_name, "en"))
+            parts.append(_theme_ph(theme_id, theme_name, theme_name_en, "en"))
 
     parts += [
         "</nav>",
         "</aside>",
         '<div class="overlay" id="overlay"></div>',
         '<main class="reader-main" id="main-content">',
-        '<iframe id="frame" title="报告内容"></iframe>',
+        '<iframe id="frame" title="Report content" data-aria-zh="报告内容" '
+        'data-aria-en="Report content"></iframe>',
         '<div class="empty" id="empty">',
         '<div class="empty-icon">📄</div>',
-        "<p>请从左侧选择一份报告开始阅读</p>",
-        "<p>使用搜索或筛选快速定位主题与类型</p>",
+        '<p data-i18n="emptyTitle">Select a report from the left to start reading</p>',
+        '<p data-i18n="emptySub">Use search or filters to locate themes and types</p>',
         "</div>",
         "</main>",
         "</div>",
-        '<footer class="footer">',
-        "<p>由 <code>engine/tools/build_hub.py</code> 自动生成 · "
-        "报告源文件见各业务线 <code>reports/</code> 目录</p>",
-        f"<p>{feedback_link()}</p>",
-        "</footer>",
-        '<button class="totop" id="totop" aria-label="回到顶部">↑</button>',
+        _footer_html(),
+        '<button class="totop" id="totop" data-aria-zh="回到顶部" '
+        'data-aria-en="Back to top" aria-label="Back to top">↑</button>',
         f"<script>window.HUB_STATS={json.dumps(stats, ensure_ascii=False, sort_keys=True)};</script>",
         f"<script>{_reader_script().replace('__LANG_WRAP__', 'reader-lang-switch')}</script>",
         "</body>\n</html>",

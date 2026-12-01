@@ -10,6 +10,7 @@
 ```
 {{REGION}}               = 全球
 {{TOPIC}}                = 全球宏观经济趋势（主要经济体视角）
+{{TOPIC_EN}}             = Global Macro Trends (Major Economies)
 {{REPORT_TYPE}}          = trend-weekly
 {{CADENCE}}              = 周（weekly，日历节拍）
 {{REGISTRY_PATH}}        = data/processed/economy/trends/economy_trend_ledger.md
