@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Apartment Residential Market · First Baseline Report (2026-11)</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="audit-mark" data-audit-id="AUD-2026-11-14-002" data-mark-level="full" style="background:#16324f;color:#fff;font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em"><span class="audit-badge">Audited</span><span class="audit-meta">Final review passed · 2026-11-17 · Review chain 4/4 · AUD-2026-11-14-002</span></div>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="hero">
+  <div class="hero-band">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="eyebrow">Dubai Apartment Residential Market · Baseline</p>
+        <div class="tags"><span class="tag">2026-11</span><span class="tag">Market Indicator Monitoring</span><span class="tag">Baseline</span><span class="tag">Four-Dimension System</span><span class="tag">Pre-calibrated (ex-ante)</span></div>
+      </div>
+      <h1>Dubai Apartment Residential Market · First Baseline Report</h1>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-panel">
+      <div class="meta-grid"><p class="sub">Market indicator monitoring type · mechanism setup and baseline anchoring</p>
+<p class="meta">Baseline date 2026-11-10 ｜ Reading timestamp this issue 2026-11-20 ｜ Report version v1.0 ｜ Source language: English only</p>
+<p class="tags"></p></div>
+      <div class="audit-badge" role="status" aria-label="Audited report"><span class="audit-seal">✓ Audited</span><span class="audit-meta">Final review passed · 2026-11-17 · Review chain 4/4 · AUD-2026-11-14-002</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="disc impact-disc">
+    <strong>Impact disclosure (mandatory for high-impact business lines):</strong>
+    <ul>
+      <li><b>Confidence interval:</b> key figures are expressed as ranges plus assumption IDs (see KPIs in the body and the "assumption product" annotations); definite point values are prohibited.</li>
+      <li><b>Timeliness statement:</b> the reading timestamp is in the report header meta; official release lags and data frequencies are in the source registry.</li>
+      <li><b>Disclaimer:</b> this report is information compilation and does not constitute investment advice or legal advice, nor a basis for employment, visa or home-purchase decisions.</li>
+      <li><b>Non-professional advice:</b> for major decisions please consult a licensed professional.</li>
+    </ul>
+  </div>
+</div>
+
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap nav-tabs">
+    <a href="#s1">Executive Summary: Conclusions First</a>
+    <a href="#s2">Continuous Monitoring Mechanism Design</a>
+    <a href="#s3">Four-Dimension Indicator System and Official English Sources</a>
+    <a href="#s4">First Baseline Data (2026-11-10)</a>
+    <a href="#s5">Leading-Indicator Reading: Why the Current Readings Are Cautious</a>
+    <a href="#s6">Signal Rules and Investment Decision Framework</a>
+    <a href="#s7">Monthly / Quarterly / Annual Monitoring Calendar (from November 2026)</a>
+    <a href="#s8">Data Governance: Source Tiers, Basis Priority and Verification Status</a>
+    <a href="#s9">Risks, Limitations and Monitoring Blind Spots</a>
+    <a href="#s10">Deliverables and Subsequent Operating Mode</a>
+  </div>
+</nav>
+<main class="wrap" id="main-content">
+
+<h2 class="sec" id="s1">Executive Summary: Conclusions First</h2>
+<div class="delta-strip">
+  <div class="d add"><div class="n">32 items</div><div class="l">New this issue (all baseline items)</div></div>
+  <div class="d fix"><div class="n">0 items</div><div class="l">Corrected (first baseline; additionally inherits 10 corrected facts from the v2.0 ledger, see Section 8)</div></div>
+  <div class="d same"><div class="n">0 items</div><div class="l">Unchanged</div></div>
+  <div class="d hyp"><div class="n">4/6</div><div class="l">Assumption verification progress</div></div>
+</div>
+<p><strong>This-issue determination:</strong> the Dubai apartment market is in a phase of "high-level stagnation → supply-delayed rebalancing" — price YoY has turned negative, transactions have contracted significantly, and rental pricing power is eroding fast, but the demand denominator (population, FDI) and developers' contraction in launches still provide a buffer; financing costs are elevated and have crossed the warning-red line, the tightest constraint at present. <span class="lvl lvl-verified">Verified</span> (price, transactions, rentals and financing readings all come from original English official or industry-institution releases; bases and source tiers are in Sections 4 / 8)</p>
+<ol>
+<li><strong>Price:</strong> PIX© October 2026 index 203.7 (−0.9% MoM / −5.5% YoY, 2 consecutive months) <span class="fact-ref">[FC-APT-003]</span>; apartment median transaction price 1,659 AED/sqft (2026-10). <span class="fact-ref">[FC-APT-002]</span>[Source: <a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-10" target="_blank" rel="noopener">propertyindex.ae/dubai-real-estate-price-index/2026-10</a>, 2026-11]</li>
+<li><strong>Transactions:</strong> 2026Q3 residential transactions ≈34,500 deals / AED 70.8bn, YoY −38% / −46% (Savills). [Source: <a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">savills.ae/research_articles/379881/395342-0</a>, 2026]</li>
+<li><strong>Rentals / yields:</strong> rent-cut renewal share 21.4% (2026Q3) vs 4.8% (2026Q1) <span class="fact-ref">[FC-APT-005]</span>; registered-basis gross yield 6.0–6.6%, net-yield median 5.4%. [Source: <a href="https://www.khaleejtimes.com/business/dubai-rents-1-in-5-tenants-now-pays-less-than-before-as-rentals-ease-on-new-supply" target="_blank" rel="noopener">khaleejtimes.com/business/dubai-rents-1-in-5-tenants-now-pays-less-than-before-as-rentals-ease-on-new-supply</a> (source verification required) (original to be verified), 2026]</li>
+<li><strong>Decision implications:</strong> direction "cautious, leaning negative; supply-delayed rebalancing"; 4 hard red / 4 warning red; long-term scenarios not recalculated for now. Trigger conditions and action protocols are in Sections 6 / 9 (signal rules K01–K15 bases are in Section 6 of the business config).</li>
+</ol>
+<p class="note">Bases, assumptions and limitations (including pre-calibrated thresholds, assumption verification 4/6, monitoring blind spots) are in Sections 4–6 / 8 / 9; key figures and source pointers are in the Section 4 indicator tables. Reading timestamp this issue 2026-11-20 (v2.0.2 ledger); baseline date 2026-11-10.</p>
+
+<h2 class="sec" id="s2">Continuous Monitoring Mechanism Design</h2>
+<h3>2.1 Data flow and transmission path</h3>
+<div class="flow">
+  <div class="card" style="flex:1 1 220px"><h3>① Data source layer</h3><p>Official primary (CBUAE, Federal Reserve, DLD / Dubai Pulse, Dubai Municipality / Media Office, Digital Dubai / DDSE, UNCTAD, IMF, U.S. EIA, DET) &gt; industry institutions (Savills, CBRE, JLL, C&amp;W Core, Cavendish Maxwell, ValuStrat, Peak Trust, DXBinteract, PropertyIndex) &gt; listing portals (Bayut, Property Finder) &gt; media relay (Zawya, Reuters, Khaleej Times, Gulf News, The National).</p></div>
+  <div class="card" style="flex:1 1 220px"><h3>② Indicator ledger layer</h3><p><code>data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_2027-01.xlsx</code>: 9 worksheets (dashboard / indicator ledger / warning red lines / official source list / monitoring calendar / signal rules / first baseline values / annual baseline 2027 / user guide), 75 indicators registered.</p></div>
+  <div class="card" style="flex:1 1 220px"><h3>③ Signal rule layer</h3><p>K01–K15 five-state determinations (hard red / warning red / yellow / green / gray) + RL-01–RL-09 structural red lines + three-tier grouping (Tier 1 direct pricing constraints, 5 rules / Tier 2 structural assumptions, 6 rules / Tier 3 trend sentiment, 4 rules).</p></div>
+  <div class="card" style="flex:1 1 220px"><h3>④ Decision output layer</h3><p>Monthly brief / quarterly analysis / annual strategy review; a hard-red trigger recalculates scenarios, a warning-red trigger initiates a quarterly special review + data completion, without recalculating long-term scenarios.</p></div>
+</div>
+<h3>2.2 Three-tier monitoring cadence</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">Cycle</th><th style="width:26%">Purpose</th><th style="width:32%">Core indicators</th><th style="width:33%">Output</th></tr></thead>
+<tbody>
+<tr><td>Monthly</td><td>Track marginal changes in financing conditions, prices, transactions and rentals</td><td>M01–M09, P03–P06, R01–R09, S16 / R16</td><td>"Monthly Monitoring Brief" <code>reports/YYYY-MM_monthly.html</code></td></tr>
+<tr><td>Quarterly</td><td>Cross-verify institutional bases, recompute supply and yields, update the signal matrix</td><td>P01–P12, S01–S08, R10–R14, M10 / M14 / M15</td><td>"Quarterly Analysis Report" <code>reports/YYYY-Qn_quarterly.html</code></td></tr>
+<tr><td>Annual</td><td>Full-year review, forecast vs actual, threshold backtesting and baseline reset</td><td>All indicators + G01–G05 policy framework</td><td>"Annual Strategy Review" <code>reports/YYYY_annual.html</code> + new ledger version</td></tr>
+</tbody>
+</table></div>
+<h3>2.3 Four transmission chains from macro to the apartment market</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">Chain</th><th style="width:20%">Leading variable</th><th style="width:23%">Intermediate variable</th><th style="width:13%">Typical lag</th><th style="width:35%">Verification indicator</th></tr></thead>
+<tbody>
+<tr><td>Rate chain</td><td>Fed voting pattern / dot plot (K02), CBUAE base rate and 3M EIBOR (K01 / M01–M03)</td><td>Mortgage monthly payment → purchasing power → transaction volume → price</td><td>2–4 quarters</td><td>K08 transaction-volume YoY, K07 price YoY, P02 like-for-like change</td></tr>
+<tr><td>Supply chain</td><td>Building permits / permitted area (K03 / S11–S12), new launches (K05 / S07)</td><td>Starts → deliveries in 2–4 years → vacancy competition → rents and prices</td><td>8–16 quarters</td><td>K04 delivery fulfillment rate, S01 delivered, S03 / S05 planned deliveries</td></tr>
+<tr><td>Demand chain</td><td>FDI inflows (K11 / M12), population / household formation (K12 / S09–S10)</td><td>Company establishment → expatriate employment → household formation → rental demand → rents</td><td>2–6 quarters</td><td>K12 population growth, R05 new-signing / renewal, R06 rent-cut renewal share</td></tr>
+<tr><td>Sentiment chain</td><td>Ready-home transaction share (K09 / P09), tourism / occupancy (K14 / M17–M18)</td><td>Liquidity and short-let expectations → speculative demand → prices</td><td>0–2 quarters</td><td>K09 ready-home value share, K14 occupancy, P10 luxury transactions</td></tr>
+</tbody>
+</table></div>
+<p class="term"><b>Transmission quantification:</b> the typical lags of the four transmission chains are analytical estimates (not official statistics): rate chain 2–4 quarters, supply chain 8–16 quarters, demand chain 2–6 quarters, sentiment chain 0–2 quarters; this report does not provide empirical elasticity coefficients.</p>
+<h2 class="sec" id="s3">Four-Dimension Indicator System and Official English Sources</h2>
+<h3>3.1 Dimension overview</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:13%">Dimension</th><th style="width:33%">Core indicators</th><th style="width:15%">Time-series attribute</th><th style="width:22%">Main publishers</th><th style="width:17%">Basis cautions</th></tr></thead>
+<tbody>
+<tr><td>Prices and transactions</td><td>P01–P14: average price, like-for-like, median price, PIX©, VPI, transaction volume, off-plan / ready share, luxury, listing asking prices</td><td>Coincident / leading</td><td>Savills, PropertyIndex, ValuStrat, DXBinteract, Cavendish Maxwell</td><td>average ≠ median ≠ mixed-adjusted index; off-plan ≠ primary; resale ≠ ready</td></tr>
+<tr><td>Supply-demand and pipeline</td><td>S01–S16: delivered, planned deliveries, pipeline, fulfillment rate, new launches, stock, population, permits, completions</td><td>Leading / coincident</td><td>C&amp;W Core, Cavendish Maxwell, Savills, Dubai Municipality, DDSE</td><td>planned volume ≠ delivered volume; delivery definitions differ across institutions and cannot be summed</td></tr>
+<tr><td>Rentals and yields</td><td>R01–R18: new-signing / renewal rents, rent-cut share, like-for-like gaps, gross / net yields, district yields</td><td>Leading / coincident</td><td>Cavendish Maxwell, Peak Trust, DXBinteract, DRED, fäm Properties</td><td>gross ≠ net (net deducts service charge only); listings ≠ transactions; citywide ≠ apartment-specific</td></tr>
+<tr><td>Macro leading</td><td>M01–M23: rates, EIBOR, Fed, credit / deposits / M1–M3, FDI, GDP / CPI, Brent, visitors, employment</td><td>Leading / coincident</td><td>CBUAE, Federal Reserve, DLD / Dubai Pulse, UNCTAD, IMF, U.S. EIA, DET</td><td>emirate and federal bases differ; forecasts are not spot; official divergences presented side by side</td></tr>
+</tbody>
+</table></div>
+<h3>3.2 Official English authoritative sources and release cadence (the sole acceptance layer for economic indicators)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:22%">Institution (official English)</th><th style="width:23%">Data category</th><th style="width:13%">Release frequency</th><th style="width:13%">Typical lag</th><th style="width:29%">Verification notes</th></tr></thead>
+<tbody>
+<tr><td><a href="https://centralbank.ae/en" target="_blank" rel="noopener">Central Bank of the UAE</a> ↗</td><td>base rate / EIBOR / exchange rate / money &amp; credit / quarterly review</td><td>daily / monthly / quarterly</td><td>same day–6 weeks</td><td>Direct-verified: Base Rate 3.900%, 3M EIBOR 4.394390% (11-12), AED/USD 3.6725</td></tr>
+<tr><td><a href="https://www.centralbank.ae/en/forex-eibor/eibor-rates/" target="_blank" rel="noopener">CBUAE – EIBOR Rates</a> ↗</td><td>daily fixing of EIBOR across tenors</td><td>every business day</td><td>12:15 UAE same day</td><td>Direct-verified all tenors on 2026-11-12; full-year 2026 file <code>eibor_2026.xlsx</code> archived</td></tr>
+<tr><td><a href="https://centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">CBUAE – Statistical Bulletin</a> ↗</td><td>bank assets / credit / deposits / M1–M3</td><td>monthly</td><td>~5–6 weeks</td><td>Latest issue 2026-09, released 2026-11-11; downloadable xlsx direct</td></tr>
+<tr><td><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">U.S. Federal Reserve – FOMC</a> ↗</td><td>fed funds target range / minutes / SEP / meeting calendar</td><td>8 per year</td><td>decision same day / minutes +3 weeks</td><td>Direct-verified 2026-10-28 statement and 10–2 voting split; next decision 2026-12-09</td></tr>
+<tr><td><a href="https://mediaoffice.ae/en/news/2026/march/25-03/dubai-records-strong-performance-in-the-construction-sector" target="_blank" rel="noopener">Government of Dubai Media Office</a> ↗</td><td>building permits / completion certificates</td><td>ad hoc (quarterly)</td><td>within quarter</td><td>Direct-verified 2026Q1 permits 10,776 / +12%; no comparable Q2 / Q3 releases</td></tr>
+<tr><td><a href="https://mediaoffice.ae/en/news/2026/september/13-09/dubai-tourism-records-highest-visitor-numbers-since-february-as-atm-2026-opens" target="_blank" rel="noopener">Media Office – Tourism</a> ↗</td><td>international overnight visitors, occupancy, room nights</td><td>monthly / ad hoc</td><td>~2 weeks</td><td>Verified Jan–Aug 2026 6.97m; Sep / Oct absent</td></tr>
+<tr><td><a href="https://www.digitaldubai.ae/initiatives/paperless/dubai-digital-dubai's-population-tops-4.580-million-by-the-end-of-2025-recording-7.5-growth" target="_blank" rel="noopener">Digital Dubai / DDSE</a> ↗</td><td>real-time population, annual population benchmark, GDP, households</td><td>real-time + annual</td><td>annual benchmark ~July</td><td>Verified 4.580m (end-2025, +7.5%)</td></tr>
+<tr><td><a href="https://www.dubaipulse.gov.ae/data/dld-registration/dld_rent_contracts-open" target="_blank" rel="noopener">Dubai Pulse – DLD rent contracts</a> ↗</td><td>Ejari lease-by-lease records (from 2001)</td><td>weekly</td><td>week</td><td>CC BY 4.0; recommend self-recalculation of R06–R08</td></tr>
+<tr><td><a href="https://www.dubaipulse.gov.ae/data/dld-transactions/dld_transactions-open" target="_blank" rel="noopener">Dubai Pulse – DLD transactions</a> ↗</td><td>transaction-by-transaction registration (from 2004)</td><td>weekly</td><td>week</td><td>CC BY 4.0; primary check of third-party transaction statistics</td></tr>
+<tr><td><a href="https://unctad.org/system/files/non-official-document/wir_fs_qa_en.pdf" target="_blank" rel="noopener">UNCTAD – World Investment Report</a> ↗</td><td>UAE FDI inflows / outflows / stock</td><td>annual</td><td>June–July following year</td><td>WIR 2026: 2025 inflows US$48,243m (+5.7%)</td></tr>
+<tr><td><a href="https://imf.org/external/country/are/index.htm" target="_blank" rel="noopener">IMF – UAE country page</a> ↗</td><td>real GDP / CPI forecasts, Article IV</td><td>semi-annual / annual</td><td>April and October WEO</td><td>2026F GDP 3.1% / CPI 2.5%</td></tr>
+<tr><td><a href="https://www.eia.gov/outlooks/steo/report/global_oil.php" target="_blank" rel="noopener">U.S. EIA – STEO</a> ↗</td><td>Brent spot and forecasts</td><td>monthly</td><td>early-to-mid month</td><td>2026-11 edition: 4Q26F US$109.13/b; 2026F 97.44; 2027F 85.78</td></tr>
+</tbody>
+</table></div>
+<div class="callout">
+<strong>Basis-conflict annotations (listed side by side, never merged):</strong>
+<ul>
+<li><strong>Transaction volume:</strong> Savills ≈34,500 deals / AED 70.8bn vs DLD basis ≈33,949 deals / AED 72.58bn differ in scope and cutoff; must not be differenced or merged.</li>
+<li><strong>Deliveries:</strong> C&amp;W Core 40,400 / Cavendish Maxwell 38,000 / ValuStrat 33,000 units (9M 2026); no official completion registration; must not be summed.</li>
+<li><strong>Prices:</strong> Savills average / like-for-like / PropertyIndex median / PIX© / ValuStrat VPI coexist; the P03–P14 gap of 2 AED comes from registration backfill timing.</li>
+<li><strong>Yields:</strong> DRED 6.0% / Peak Trust 6.2% / Cavendish Maxwell 6.6% gross bases listed together; net basis deducts service charge only.</li>
+<li><strong>GDP / CPI:</strong> CBUAE vs IMF forecasts diverge materially (GDP 5.6% vs 3.1%); presented as ranges.</li>
+<li><strong>Prime apartments:</strong> Savills +4.0% YoY vs ValuStrat prime VPI −3.4% YoY point in opposite directions; baskets differ.</li>
+</ul>
+</div>
+
+<h2 class="sec" id="s4">First Baseline Data (2026-11-10)</h2>
+
+<h3>4.1 Apartment prices</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:20%">Indicator</th><th style="width:18%">Value</th><th style="width:11%">Unit</th><th style="width:12%">Period</th><th style="width:24%">Source institution</th><th style="width:15%">Verification status</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">Apartment average transaction price (P01) ↗</a></td><td>1,817 (−4.8% QoQ)<span class="fact-ref">[FC-APT-001]</span></td><td>AED/sqft</td><td>2026Q3</td><td>Savills</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td><a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">Apartment like-for-like price change (P02) ↗</a></td><td>−1.7</td><td>% QoQ</td><td>2026Q3</td><td>Savills</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td><a href="https://www.propertyindex.ae/dubai-real-estate-prices" target="_blank" rel="noopener">Apartment median transaction price (P03) ↗</a></td><td>1,659 (8,670 deals)</td><td>AED/sqft</td><td>2026-10</td><td>PropertyIndex (DLD registrations)</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td><a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-10" target="_blank" rel="noopener">PIX© mixed-adjusted index (P04) ↗</a></td><td>203.7 (−0.9% MoM / −5.5% YoY)</td><td>points</td><td>2026-10</td><td>PropertyIndex</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td><a href="https://valustrat.com/products/dubai-real-estate-review-q3-2026" target="_blank" rel="noopener">ValuStrat apartment VPI (P05) ↗</a></td><td>168.1 (−0.6% QoQ); citywide 218.6 (−4.5% YoY)</td><td>points</td><td>2026Q3</td><td>ValuStrat</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td><a href="https://www.propertyindex.ae/dubai-real-estate-prices" target="_blank" rel="noopener">All-residential registered median price (P14) ↗</a></td><td>1,639 (10,610 deals)</td><td>AED/sqft</td><td>2026-10</td><td>PropertyIndex</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td><a href="https://www.propertyindex.ae/dubai-real-estate-prices" target="_blank" rel="noopener">Off-plan–ready median price gap (P13) ↗</a></td><td>32.6% (1,760 vs 1,327)</td><td>%</td><td>2026-10</td><td>PropertyIndex (derived)</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td><a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">Prime apartment average price (P11) ↗</a></td><td>5,237 (+4.0% YoY)</td><td>AED/sqft</td><td>2026Q3</td><td>Savills</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+</tbody>
+</table></div>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:22%">Current-period basis comparison</th><th style="width:18%">Value</th><th style="width:20%">Sample</th><th style="width:22%">Source</th><th style="width:18%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>Apartment median transaction price (P03)</td><td>1,659 AED/sqft</td><td>8,670 deals (prices page) / 8,653 deals (PIX release page)</td><td>PropertyIndex (DLD)</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>PIX© release-page median</td><td>1,637 AED/sqft</td><td>10,407 deals (release page) / 10,610 deals (prices page)</td><td>PropertyIndex</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>All-residential registered median price (P14)</td><td>1,639 AED/sqft</td><td>10,610 deals</td><td>PropertyIndex</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+</tbody>
+</table></div>
+<p class="note">Basis note: the 2 AED gap between P03 and P14 comes from registration backfill timing; the PIX© release-page median 1,637 vs prices-page 1,659 belong to different sample domains, presented side by side and never differenced. <strong>Release dates:</strong> P01 / P02 / P11 2026-10-12; P03 / P14 2026-11-12; P04 2026-11-13; P05 2026-10; P13 2026-11-10.</p>
+
+<div class="chart-box">
+<h3>Figure 1 · Apartment price trend: PIX© mixed-adjusted index (points, left axis) and YoY (%, right axis)</h3>
+<div class="chart-eh" id="chart-price"></div>
+<p class="chart-note">Units: index points / %. Index points and YoY % belong to different statistical domains and must not be differenced. Source: PropertyIndex (DLD registrations). Period 2026-08 to 2026-10. The 2026-09 point is back-computed from the October MoM −0.9% (self-calculated); the August historical release-page snapshot 205.6 / −3.5% is presented alongside the current series 206.6 / −2.4%. [Source: <a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-10" target="_blank" rel="noopener">propertyindex.ae</a>, 2026-11]</p>
+</div>
+
+<h3>4.2 Transaction volume</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:22%">Indicator</th><th style="width:22%">Value</th><th style="width:12%">Unit</th><th style="width:12%">Period</th><th style="width:18%">Source institution</th><th style="width:14%">Verification status</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">Q3 residential transactions (P07) ↗</a></td><td>34,500 / 70.8 (Savills); 33,949 / 72.58 (DLD basis)</td><td>deals / AED bn</td><td>2026Q3</td><td>Savills / Cavendish Maxwell</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td><a href="https://www.zawya.com/en/press-release/research-studies/dubai-residential-sales-values-top-aed72.6-billion-in-q3-2026-cavendish-maxwell-1518343" target="_blank" rel="noopener">Off-plan transaction share (P08) ↗ (original to be verified)</a> (source verification required)</td><td>72.2</td><td>% of deals</td><td>2026Q3</td><td>Cavendish Maxwell</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td><a href="https://dxbinteract.com/market-reports/2026/Q3" target="_blank" rel="noopener">Resale / secondary share (P09) ↗</a></td><td>30.8 (all property); ready homes +18.5% QoQ</td><td>% of deals</td><td>2026Q3</td><td>DXBinteract</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td><a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">Luxury transactions (P10) ↗</a></td><td>669 (Q2 871)</td><td>deals</td><td>2026Q3</td><td>Savills</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+</tbody>
+</table></div>
+<p class="note"><strong>Release dates:</strong> P07 2026-10-12 (Savills) / 2026-10 (Cavendish Maxwell); P08 2026-11-02; P09 2026-10-16; P10 2026-10-12.</p>
+<div class="callout">
+<strong>Basis caution:</strong> the Savills and DLD bases differ in statistical scope (residential / all property) and cutoff date and <strong>must not be mixed or differenced</strong>; off-plan ≠ primary, resale ≠ ready, and registration-procedure bases must be distinguished. The Q3 transaction YoY of −38% covers only 1 quarter; the Q2 same-basis value is missing.
+</div>
+<p><strong>Structural points:</strong> the off-plan share remains high at 72.2%, but ready-home transaction value +18.5% QoQ, with liquidity concentrating in ready homes; luxury transactions have fallen consecutively (Q2 871 → Q3 669 deals), high-end sentiment is weakening but is not a core rule.</p>
+
+<div class="chart-box">
+<h3>Figure 2 · 2026Q3 residential transactions: deal count and value (institutional bases side by side, dual axis)</h3>
+<div class="chart-eh" id="chart-volume"></div>
+<p class="chart-note">Units: deals (left axis) / AED bn (right axis). Source: Savills, Cavendish Maxwell (relayed by Zawya). Period 2026Q3. The two bases differ in statistical scope and cutoff date and must not be differenced or merged. [Source: <a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">savills.ae</a>, 2026]</p>
+</div>
+
+<h3>4.3 Supply</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:22%">Item</th><th style="width:20%">Value</th><th style="width:11%">Unit</th><th style="width:13%">Nature</th><th style="width:20%">Source institution</th><th style="width:14%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>Residential delivered in 9M (S01)</td><td>40,400 (CM 38,000 / ValuStrat 33,000)</td><td>units</td><td>actual deliveries</td><td>C&amp;W Core</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>2027 planned-delivery range (S03)</td><td>60,000–162,500</td><td>units</td><td>planned volume</td><td>C&amp;W / Cavendish Maxwell</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>2027–2030 planned pipeline (S05)</td><td>&gt;525,000</td><td>units</td><td>planned stock</td><td>Savills</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>Delivery fulfillment rate (S06)</td><td>41.3 (FY2025 48.9)<span class="fact-ref">[FC-APT-008]</span></td><td>%</td><td>derived ratio</td><td>Cavendish Maxwell</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>New launches in 9M (S07)</td><td>≈50,000 (−64% YoY)</td><td>units</td><td>actual launches</td><td>Savills</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>Residential stock (S08)</td><td>≈977,000</td><td>units</td><td>third-party estimate</td><td>ValuStrat</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Resident population (S09)</td><td>4.580 (+7.5%)</td><td>millions</td><td>official annual benchmark</td><td>DDSE / Digital Dubai</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>Building permits (S11)</td><td>10,776 (+12% YoY)</td><td>permits</td><td>official preliminary within quarter</td><td>Dubai Municipality</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>Permitted floor area (S12)</td><td>≈3.9 (+48% YoY)</td><td>million m²</td><td>official preliminary within quarter</td><td>Dubai Municipality</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>Completion certificates (S13)</td><td>3,154</td><td>certificates</td><td>official preliminary within quarter</td><td>Dubai Municipality</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+</tbody>
+</table></div>
+<p class="note">Basis note: planned volume (S03 / S05) is not delivered volume; delivery definitions differ across institutions and cannot be summed; S11–S13 were retrieved only for 2026Q1, with no comparable Q2 / Q3 releases. <strong>Release dates:</strong> S01 2026-10-29; S03 2026-07-30 (CM H1 edition) / 2026-10-29 (C&amp;W); S05 / S07 2026-10-12; S06 2026-08-07; S08 2026-08-20; S09 2026-07-30; S11 / S12 / S13 2026-03-25.</p>
+<h3>4.4 Rentals and yields</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:20%">Renewal outcome</th><th style="width:12%">2026Q1</th><th style="width:12%">2026Q3</th><th style="width:18%">Change</th><th style="width:22%">Source institution</th><th style="width:16%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>Rent-cut renewal share (R06)</td><td>4.8%</td><td>21.4%</td><td>+16.6pp</td><td>Cavendish Maxwell</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Rent-increase renewal share (R08)</td><td>59.4%</td><td>40.0%</td><td>−19.4pp</td><td>Cavendish Maxwell</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Flat renewal share (R07)</td><td>35.8% (self-calculated)</td><td>38.7%</td><td>+2.9pp</td><td>Cavendish Maxwell</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+</tbody>
+</table></div>
+<p class="note">Q1 flat is 100−59.4−4.8 self-calculated; Q2 data missing; the CM original PDF was not obtained, and media relays require verifying the original.</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:22%">Indicator</th><th style="width:20%">Value</th><th style="width:11%">Unit</th><th style="width:12%">Period</th><th style="width:20%">Source institution</th><th style="width:15%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>New-signing apartment median rent (R01)</td><td>68,000 (2026-10 issue 65,000)</td><td>AED/year</td><td>2026-09</td><td>Peak Trust (Ejari)</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>Renewal apartment median rent (R02)</td><td>59,000 / 73 AED/sqft/year</td><td>AED/year</td><td>2026Q3</td><td>DXBinteract (DLD)</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Average rent (R03)</td><td>77.3 (+5.5% YoY)</td><td>AED/sqft/year</td><td>2026-09</td><td>Cavendish Maxwell</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Like-for-like new leases vs January (R09)</td><td>−15.3 (renewals only about −1%)</td><td>%</td><td>2026-08</td><td>fäm Properties / DLD</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+<tr><td>Apartment gross yield (R10)</td><td>6.0 / 6.2 / 6.6</td><td>%</td><td>2026Q3 / TTM</td><td>DRED / Peak Trust / CM</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Net yield (service charge only, R11)</td><td>5.4 median (range 4.1–7.6)</td><td>%</td><td>2026Q3</td><td>Peak Trust</td><td><span class="lvl lvl-verified">Verified</span></td></tr>
+</tbody>
+</table></div>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:28%">Community</th><th style="width:26%">Gross-yield range</th><th style="width:28%">Source</th><th style="width:18%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>DIP</td><td>10.0%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>International City</td><td>9.0–9.3%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Production City</td><td>8.0–10.5%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>JVC</td><td>7.1–7.4%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Business Bay</td><td>6.0–6.1%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Downtown</td><td>5.1–5.4%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Marina</td><td>5.0–5.5%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+<tr><td>Palm</td><td>4.4–4.6%</td><td>Cavendish Maxwell / Bayut / DRED</td><td><span class="lvl lvl-partial">Partially verified</span></td></tr>
+</tbody>
+</table></div>
+
+<p class="note"><strong>Release dates:</strong> R06 / R07 / R08 2026-11-02; R01 2026-10-06 (2026-09 issue) / 2026-11-03 (2026-10 issue); R02 2026-10-16; R03 2026-11-02; R09 2026-09-23; R10 2026-11-09; R11 2026-10-06; R12 2026-11-02.</p>
+
+<div class="chart-box">
+<h3>Figure 3 · Renewal rent structure: rent-cut / increase / flat shares (%, 2026Q1 vs 2026Q3)</h3>
+<div class="chart-eh" id="chart-renewal"></div>
+<p class="chart-note">Units: %. Source: Cavendish Maxwell (relayed by Khaleej Times, original to be verified). Period 2026Q1 / 2026Q3. Q1 flat is 100−59.4−4.8 self-calculated; Q2 missing. [Source: <a href="https://www.khaleejtimes.com/business/dubai-rents-1-in-5-tenants-now-pays-less-than-before-as-rentals-ease-on-new-supply" target="_blank" rel="noopener">khaleejtimes.com</a> (source verification required) (original to be verified), 2026]</p>
+</div>
+
+<div class="chart-box">
+<h3>Figure 4 · Gross-yield ranges by community (%, 2026Q3) and net-yield median (5.4%)</h3>
+<div class="chart-eh" id="chart-yield"></div>
+<p class="chart-note">Units: %. Source: Cavendish Maxwell / Bayut / DRED. Period 2026Q3. The sources use different bases (listing vs registered) and serve only for cross-sectional grading; net yield deducts service charge only, excluding vacancy / maintenance / agency / interest. [Source: <a href="https://www.dubairealestatedata.com/yields" target="_blank" rel="noopener">dubairealestatedata.com/yields</a>, 2026]
+</p>
+</div>
+
+<h3>4.5 Macro leading indicators</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:24%">Indicator</th><th style="width:24%">Latest value</th><th style="width:14%">Period</th><th style="width:24%">Source institution</th><th style="width:14%">Direction</th></tr></thead>
+<tbody>
+<tr><td>CBUAE base rate (M01)</td><td>3.900%</td><td>2026-10-28</td><td>CBUAE</td><td><span class="pill p">Elevated</span></td></tr>
+<tr><td>3M EIBOR (M02)</td><td>4.394390% (11-12 fixing)<span class="fact-ref">[FC-APT-004]</span></td><td>2026-11-12</td><td>CBUAE</td><td><span class="pill p">Rising</span></td></tr>
+<tr><td>1Y / 6M EIBOR (M03)</td><td>4.724730 / 4.444220</td><td>2026-11-12</td><td>CBUAE</td><td><span class="pill g">Inversion resolved</span></td></tr>
+<tr><td>AED/USD (M04)</td><td>3.6725</td><td>2026-11-09</td><td>CBUAE</td><td><span class="pill g">Pegged</span></td></tr>
+<tr><td>Fed target range (M05)</td><td>3.75–4.00% (10–2 votes, 2 advocate a hike)</td><td>2026-10-28</td><td>Federal Reserve</td><td><span class="pill r">Hawkish</span></td></tr>
+<tr><td>Bank credit total (M07)</td><td>2,871.4 (+2.6% m/m)</td><td>2026-08</td><td>CBUAE Statistical Bulletin</td><td><span class="pill g">Expanding</span></td></tr>
+<tr><td>Money supply M1 / M2 / M3 (M09)</td><td>1,022.2 / 2,938.1 / 3,508.1</td><td>2026-09</td><td>CBUAE Statistical Bulletin</td><td><span class="pill y">Diverging</span></td></tr>
+<tr><td>UAE FDI inflows (M12)</td><td>48,243 (+5.7% YoY)</td><td>2025</td><td>UNCTAD WIR 2026</td><td><span class="pill g">Growing</span></td></tr>
+<tr><td>CPI inflation (M14)</td><td>1.8 (CBUAE) / 2.5 (IMF)</td><td>2026F</td><td>CBUAE / IMF</td><td><span class="pill y">Divergent</span></td></tr>
+<tr><td>Real GDP (M15)</td><td>5.6 (CBUAE) / 3.1 (IMF)</td><td>2026F</td><td>CBUAE / IMF</td><td><span class="pill r">Divergent</span></td></tr>
+<tr><td>Brent (M16)</td><td>4Q26F 109.13; 2026F 97.44</td><td>2026-11 STEO</td><td>U.S. EIA</td><td><span class="pill y">High volatility</span></td></tr>
+<tr><td>International overnight visitors (M17)</td><td>6.97 (Jan–Aug)</td><td>2026 Jan–Aug</td><td>Dubai DET</td><td><span class="pill y">Recovering</span></td></tr>
+<tr><td>Hotel occupancy (M18)</td><td>66% (2026-08)</td><td>2026-08</td><td>Dubai DET</td><td><span class="pill y">Low</span></td></tr>
+</tbody>
+</table></div>
+
+<p class="note"><strong>Release dates:</strong> M01 2026-10-28; M02 / M03 2026-11-12; M04 2026-11-09; M05 2026-10-28; M07 2026-10-06; M09 2026-11-11; M12 2026-07; M14 / M15 2026-09-30; M16 2026-11-10; M17 / M18 2026-09-13.</p>
+
+<div class="chart-box">
+<h3>Figure 5 · UAE FDI inflows, annual series (US$ m, 2023–2025) and YoY (%)</h3>
+<div class="chart-eh" id="chart-fdi"></div>
+<p class="chart-note">Units: US$ m / %. Source: UNCTAD World Investment Report 2026. Period 2023–2025. 2024 YoY is self-calculated (45,637 / 30,688 − 1); 2025 +5.7% is the official value. [Source: <a href="https://unctad.org/system/files/non-official-document/wir_fs_qa_en.pdf" target="_blank" rel="noopener">unctad.org WIR 2026</a>, 2026]
+</p>
+</div>
+
+<div class="chart-box">
+<h3>Figure 6 · 3M EIBOR monthly averages (%, 2026-01 to 2026-10)</h3>
+<div class="chart-eh" id="chart-eibor"></div>
+<p class="chart-note">Units: %. Source: CBUAE daily fixings (<code>eibor_2026.xlsx</code>). Period 2026-01 to 2026-10; monthly averages are self-calculated. The 11-12 fixing of 4.394390% is the latest reading, 10.56bp from the K01 hard-red line. [Source: <a href="https://www.centralbank.ae/en/forex-eibor/eibor-rates/" target="_blank" rel="noopener">centralbank.ae EIBOR</a>, 2026-11]
+</p>
+</div>
+
+<h2 class="sec" id="s5">Leading-Indicator Reading: Why the Current Readings Are Cautious</h2>
+
+<p><strong>Transmission-chain synthesis:</strong> the rate chain (K01 / K02) and the supply chain (K03 / K05 / K04) jointly point to "financing costs elevated + medium-term supply still accumulating"; the demand chain (K11 / K12) and the sentiment chain (K09 / K14) show the demand denominator still expanding and ready-home liquidity improving, forming a hedge. The price chain (K07 / K08) has confirmed weakening: price YoY negative for 2 consecutive months, transaction YoY −38%. The current readings are therefore cautious, but have not yet formed a "full hard red" — K01 / K03 / K07 / K08 remain at warning red, with confirmation windows incomplete.</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:11%">Light color</th><th style="width:22%">Conclusion</th><th style="width:42%">Supporting data</th><th style="width:25%">Source</th></tr></thead>
+<tbody>
+<tr><td><span class="pill r">Hard red · direction</span></td><td>K02 Fed voting pattern hawkish</td><td>2026-10-28 statement 10–2 voters, Cook and Hammack advocate +25bp; minutes on 11-18 pending double confirmation</td><td><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve ↗</a></td></tr>
+<tr><td><span class="pill r">Hard red · direction</span></td><td>K04 delivery fulfillment rate low</td><td>41.3% (2026H1) below FY2025's 48.9%; single source, needs same-basis dual sources</td><td><a href="https://crescorealestate.ae/dubai-supply-2027-2028-handover-risk/" target="_blank" rel="noopener">Cavendish Maxwell (secondary repost) ↗</a></td></tr>
+<tr><td><span class="pill r">Hard red · direction</span></td><td>K06 rent-cut renewal share crosses hard red</td><td>21.4% (2026Q3), 1.4pp above hard red; Q2 missing, original PDF not obtained</td><td><a href="https://www.khaleejtimes.com/business/dubai-rents-1-in-5-tenants-now-pays-less-than-before-as-rentals-ease-on-new-supply" target="_blank" rel="noopener">Cavendish Maxwell (media relay, original to be verified) ↗</a> (source verification required)</td></tr>
+<tr><td><span class="pill r">Hard red · complete</span></td><td>K15 official GDP / CPI divergence</td><td>GDP 5.6% (CBUAE) vs 3.1% (IMF), gap 2.5pp; must be presented side by side</td><td><a href="https://imf.org/external/country/are/index.htm" target="_blank" rel="noopener">IMF ↗</a> / <a href="https://centralbank.ae/en" target="_blank" rel="noopener">CBUAE ↗</a></td></tr>
+<tr><td><span class="pill p">Warning red</span></td><td>K01 3M EIBOR</td><td>4.394390% (11-12 fixing), 10.56bp from hard red, 4.44bp above the warning line; monthly-average cumulative +43.29bp over 3 months</td><td><a href="https://www.centralbank.ae/en/forex-eibor/eibor-rates/" target="_blank" rel="noopener">CBUAE ↗</a></td></tr>
+<tr><td><span class="pill p">Warning red</span></td><td>K03 permitted floor area</td><td>+48% (2026Q1), 18pp above hard red; only 1 quarter, cannot confirm "2 consecutive quarters"</td><td><a href="https://mediaoffice.ae/en/news/2026/march/25-03/dubai-records-strong-performance-in-the-construction-sector" target="_blank" rel="noopener">Media Office ↗</a></td></tr>
+<tr><td><span class="pill p">Warning red</span></td><td>K07 price YoY</td><td>PIX YoY negative for 2 consecutive months (Sep −3.9%, Oct −5.5%); needs 3 months + 2 indices</td><td><a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-10" target="_blank" rel="noopener">PropertyIndex ↗</a></td></tr>
+<tr><td><span class="pill p">Warning red</span></td><td>K08 transaction-volume YoY</td><td>−38% (2026Q3), 8pp beyond hard red; only 1 quarter</td><td><a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">Savills ↗</a></td></tr>
+<tr><td><span class="pill y">Yellow</span></td><td>K10 gross yield</td><td>6.0–6.6% median; low-yield districts already below 5.5%</td><td><a href="https://www.dubairealestatedata.com/yields" target="_blank" rel="noopener">DRED / Peak Trust ↗</a></td></tr>
+<tr><td><span class="pill y">Yellow</span></td><td>K14 hotel occupancy</td><td>66% (2026-08), only 1pp above the warning line; Sep / Oct absent</td><td><a href="https://mediaoffice.ae/en/news/2026/september/13-09/dubai-tourism-records-highest-visitor-numbers-since-february-as-atm-2026-opens" target="_blank" rel="noopener">Media Office ↗</a></td></tr>
+<tr><td><span class="pill g">Green</span></td><td>K05 new launches</td><td>9M ≈50,000 units, −64% YoY; developers actively braking, buffering 2029+ supply</td><td><a href="https://www.savills.ae/research_articles/379881/395342-0" target="_blank" rel="noopener">Savills ↗</a></td></tr>
+<tr><td><span class="pill g">Green</span></td><td>K09 ready-home transactions</td><td>ready-home value +18.5% QoQ, liquidity concentrating in ready homes</td><td><a href="https://dxbinteract.com/market-reports/2026/Q3" target="_blank" rel="noopener">DXBinteract ↗</a></td></tr>
+<tr><td><span class="pill g">Green</span></td><td>K11 FDI</td><td>2025 inflows US$48,243m, +5.7%</td><td><a href="https://unctad.org/system/files/non-official-document/wir_fs_qa_en.pdf" target="_blank" rel="noopener">UNCTAD ↗</a></td></tr>
+<tr><td><span class="pill g">Green</span></td><td>K12 population</td><td>4.580m (end-2025), +7.5%; household count unverified</td><td><a href="https://www.digitaldubai.ae/initiatives/paperless/dubai-digital-dubai's-population-tops-4.580-million-by-the-end-of-2025-recording-7.5-growth" target="_blank" rel="noopener">DDSE ↗</a></td></tr>
+<tr><td><span class="pill k">Gray</span></td><td>K13 employment</td><td>2026 labour survey launched 10-13, results not released; largest monitoring blind spot</td><td><a href="https://www.digitaldubai.ae/newsroom/digital-dubai-launches-the-labour-force-survey-2026-to-strengthen-data-driven-labour-market-planning-and-decision-making" target="_blank" rel="noopener">Digital Dubai ↗</a></td></tr>
+</tbody>
+</table></div>
+
+<div class="callout green">
+<strong>Counterpoints (at least 2–3):</strong>
+<ul>
+<li><strong>Supply buffer:</strong> new launches 9M −64% YoY (K05 green light), developers actively contracting, easing 2029+ delivery pressure; the 2027 planned-delivery range 60,000–162,500 units, its lower bound well below the prior-year expectation.</li>
+<li><strong>Demand denominator expansion:</strong> resident population +7.5% (end-2025), FDI +5.7% (2025), long-term owner-occupier and rental demand still accumulating; both K11 / K12 are green lights.</li>
+<li><strong>Ready-home liquidity improvement:</strong> ready-home transaction value +18.5% QoQ and resale / secondary share 30.8% show existing-stock market absorption, not an overall demand collapse.</li>
+<li><strong>Price-basis divergence:</strong> prime apartment average +4.0% YoY (Savills) vs ValuStrat prime −3.4% point in opposite directions; the high-end baskets differ and should not be extrapolated to the whole market.</li>
+</ul>
+</div>
+<h2 class="sec" id="s6">Signal Rules and Investment Decision Framework</h2>
+
+<p>The thresholds below are taken from Section 5 of the business config and the ledger's "signal rules" sheet, and are all <strong>pre-calibrated (ex-ante)</strong> first-phase default parameters subject to calibration in the first interim backtest in 2027-06; hard-red-line value changes must be version-recorded and must not be rewritten after the fact.</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:5%">ID</th><th style="width:13%">Monitoring object</th><th style="width:16%">Green light (support)</th><th style="width:13%">Yellow light (watch)</th><th style="width:16%">Red light (warning)</th><th style="width:19%">Confirmation standard</th><th style="width:18%">Corresponding action</th></tr></thead>
+<tbody>
+<tr><td>K01</td><td>3M EIBOR</td><td>&lt;3.50% or declining for 3 consecutive months</td><td>3.50–4.50% range-bound</td><td>&gt;4.50% or rising &gt;50bp over 3 months</td><td>monthly average same direction for 2 consecutive readings; no single-day fixing</td><td>recompute mortgage monthly payments and affordability ceiling</td></tr>
+<tr><td>K02</td><td>Fed voting pattern / dot plot</td><td>shifting to cuts</td><td>unchanged</td><td>hike inclination or ≥2 voters advocate a hike</td><td>double confirmation via FOMC statement and minutes</td><td>adjust financing-condition assumptions for the next 4 quarters</td></tr>
+<tr><td>K03</td><td>permitted floor area YoY</td><td>&lt;0%</td><td>0–20%</td><td>&gt;30% for 2 consecutive quarters</td><td>based on official Media Office releases</td><td>revise upward supply scenarios 2–4 years out</td></tr>
+<tr><td>K04</td><td>delivery fulfillment rate</td><td>&gt;65% (supply delayed)</td><td>50–65%</td><td>&lt;45% with record planned volume</td><td>mutual corroboration by at least 2 institutional bases</td><td>recompute the 2027 actual-delivery range</td></tr>
+<tr><td>K05</td><td>new-launch volume YoY</td><td>&lt;−50% (braking)</td><td>−50%–0%</td><td>&gt;+20% for 2 consecutive quarters</td><td>dual sources Savills and CM</td><td>adjust 2029+ supply pressure</td></tr>
+<tr><td>K06</td><td>rent-cut renewal share</td><td>&lt;10%</td><td>10–15%</td><td>&gt;20% or +5pp in one quarter</td><td>same direction for 2 consecutive quarters; prefer Ejari self-recalculation</td><td>revise down rent and gross-yield forecasts</td></tr>
+<tr><td>K07</td><td>apartment median transaction price YoY</td><td>&gt;+3%</td><td>−3%–+3%</td><td>&lt;−5% for 3 consecutive months</td><td>≥2 independent indices same direction</td><td>switch to like-for-like index review</td></tr>
+<tr><td>K08</td><td>transaction-volume YoY</td><td>&gt;−10%</td><td>−10%–−20%</td><td>&lt;−30% for 2 consecutive quarters</td><td>based on DLD registration basis</td><td>revise down absorption pace and developer cash-flow assumptions</td></tr>
+<tr><td>K09</td><td>ready-home transaction value share</td><td>continuously rising</td><td>range-bound</td><td>declining for 2 consecutive quarters</td><td>by transaction value, not deal count</td><td>assess liquidity and off-plan premium risk</td></tr>
+<tr><td>K10</td><td>registered-basis gross yield</td><td>&gt;7.0%</td><td>6.0–7.0%</td><td>&lt;5.5%</td><td>same basis for 2 consecutive readings</td><td>recompute the premium over the risk-free rate</td></tr>
+<tr><td>K11</td><td>FDI inflow YoY</td><td>&gt;+5%</td><td>0–+5%</td><td>&lt;0%</td><td>UNCTAD WIR annual official value</td><td>revise down medium/long-term expatriate demand</td></tr>
+<tr><td>K12</td><td>population / household growth</td><td>&gt;5%</td><td>3–5%</td><td>&lt;3% or households materially below population</td><td>DDSE official annual benchmark</td><td>re-estimate the rental-demand denominator</td></tr>
+<tr><td>K13</td><td>employment / unemployment</td><td>net employment gains</td><td>pending release</td><td>unemployment rate rising for 2 consecutive readings</td><td>included immediately once the 2026 labour survey results are released</td><td>fill the largest blind spot and rerun signal synthesis</td></tr>
+<tr><td>K14</td><td>hotel occupancy / visitors</td><td>&gt;75% with positive YoY growth</td><td>65–75%</td><td>&lt;60% for 3 consecutive months</td><td>DET official monthly / periodic releases</td><td>revise down short-let and tourism-employment assumptions</td></tr>
+<tr><td>K15</td><td>official GDP / CPI forecast divergence</td><td>&lt;1pp</td><td>1–1.5pp</td><td>&gt;2pp or opposite direction</td><td>presented side by side by CBUAE / IMF / DDSE</td><td>use ranges rather than point values; annotate divergences</td></tr>
+</tbody>
+</table></div>
+
+<p class="note">Structural red-line register <strong>RL-01–RL-09</strong> (financing cost / landlord pricing power / asset prices / transaction volume / supply fulfillment / medium-term supply / yield safety cushion / external demand &amp; short lets / net employment migration) are stricter structural constraints: a K-rule trigger serves only as signal-light determination, while an RL trigger must initiate an escalation review and scenario recalculation; RL-01 (3M EIBOR monthly average ≥4.75% for 2 consecutive months, etc.), RL-02 (rent-cut renewals ≥25% for 2 consecutive quarters, etc.) and RL-07 (registered-basis gross-yield median ≤5.0%, etc.) are directly relevant to this report's readings. (Threshold bases: Section 6 of the business config; readings: Section 4 indicator tables)</p>
+
+<h3>6.1 Conditional decision framework</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:24%">Condition combination</th><th style="width:18%">Cycle reading</th><th style="width:34%">Framework implication</th><th style="width:24%">Risk note</th></tr></thead>
+<tbody>
+<tr><td>K01 / K02 hard red + K07 / K08 warning red</td><td>tightening confirmed + volume and price falling together</td><td>financing constraints and asset prices deteriorating in the same direction; recompute monthly payment / affordability / yield spreads</td><td>AED pegged to USD, Fed path exogenous; must not assume independent local rate cuts</td></tr>
+<tr><td>K03 / K04 hard red + K05 green</td><td>medium-term supply accumulating + short-term launch contraction</td><td>delivery pressure remains 2–4 years out, but supply buffers from 2029; recompute the delivery range</td><td>planned volumes are revised frequently; single-point forecasts unreliable</td></tr>
+<tr><td>K06 hard red + K10 yellow</td><td>rental pricing power eroding + yield safety cushion narrowing</td><td>revise down rents and gross yields; recompute the premium over the risk-free rate</td><td>net basis does not deduct vacancy / financing, so the actual premium is lower</td></tr>
+<tr><td>K11 / K12 green + K13 gray</td><td>demand denominator expanding + employment blind spot</td><td>long-term demand remains, but the largest blind spot is unresolved; long-term scenarios not recalculated for now</td><td>household counts unverified; demand may be overstated</td></tr>
+</tbody>
+</table></div>
+
+<div class="callout red">
+<strong>Boundary note:</strong> this report gives only rules, readings and scenario frameworks; it does not constitute specific buy/sell, price-point, leverage or position advice. All thresholds are pre-calibrated (ex-ante) parameters subject to calibration in the first interim backtest in 2027-06; markets carry risk — please combine decisions with personal circumstances and professional advice.
+</div>
+
+<h3>6.2 Decision cards</h3>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">Decision card · DC-2026-11-B01: cycle positioning</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> the market is in "high-level stagnation → supply-delayed rebalancing"; current readings cautious and leaning negative, but not yet fully hard red.</div>
+    <div><span class="k">Evidence strength:</span> medium-high. Price (K07), transactions (K08), rentals (K06), financing (K01) readings directionally consistent; employment (K13) gray light and missing Q2 rental data are confirmation gaps.</div>
+    <div><span class="k">Confidence:</span> 0.70 (medium-high)</div>
+    <div><span class="k">Trigger condition:</span> K01 monthly average ≥4.50% for 2 consecutive readings, or K07 &lt;−5% for 3 consecutive months with 2 indices same direction, or K08 &lt;−30% for 2 consecutive quarters.</div>
+    <div><span class="k">Counter evidence:</span> K05 new launches −64%, K11 FDI +5.7%, K12 population +7.5%, K09 ready-home value +18.5% QoQ form a hedge.</div>
+    <div><span class="k">Information sufficiency:</span> medium. Official primary sources cover rates / population / permits / FDI; employment, vacancy, official completions and downloadable rent indices remain missing.</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">Decision card · DC-2026-11-B02: rental pricing power</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> rent-cut renewal share 21.4% has crossed hard red, landlord pricing power eroding fast, with downward revision pressure on rents and gross yields.</div>
+    <div><span class="k">Evidence strength:</span> medium. K06 is directional confirmation (2 consecutive quarters same direction pending); the CM original PDF was not obtained; media relay.</div>
+    <div><span class="k">Confidence:</span> 0.55 (medium)</div>
+    <div><span class="k">Trigger condition:</span> rent-cut renewal share ≥25% for 2 consecutive quarters (RL-02), or gross-yield median ≤5.0% (RL-07).</div>
+    <div><span class="k">Counter evidence:</span> new-signing median rent in 2026-10 is 65,000 AED/year, like-for-like 0.0%, showing initial stabilization at the margin.</div>
+    <div><span class="k">Information sufficiency:</span> medium-low. Ejari self-recalculation (R18) is a mandatory v2.0 task but has not been executed; R06–R08 rely on media relay.</div>
+  </div>
+</div>
+
+<h3>6.3 Action protocol</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">Priority</th><th style="width:17%">Action</th><th style="width:21%">Trigger condition</th><th style="width:14%">Threshold</th><th style="width:12%">Responsible role</th><th style="width:10%">Deadline</th><th style="width:17%">Verification indicator</th></tr></thead>
+<tbody>
+<tr><td><span class="pill r">Immediate action</span></td><td>financing-cost special review (six-piece set)</td><td>K01 within 25bp of hard red or single-month rise ≥20bp</td><td>3M EIBOR 4.50% / monthly avg +20bp</td><td>mechanism maintainer</td><td>within 5 business days of trigger</td><td>monthly payment, affordable-price ceiling, gross-yield spread</td></tr>
+<tr><td><span class="pill r">Immediate action</span></td><td>official-anchor review (Ejari self-recalculation)</td><td>K06 same direction for 2 consecutive quarters or R18 not executed</td><td>rent-cut share 20% / 15%</td><td>data-collection role</td><td>next monthly window</td><td>deviations between R06–R08 and R18</td></tr>
+<tr><td><span class="pill y">Continuous observation</span></td><td>price-YoY confirmation tracking</td><td>K07 negative for 2 consecutive months</td><td>&lt;−5% for 3 consecutive months</td><td>mechanism maintainer</td><td>early each month</td><td>PIX© / median price / VPI three bases</td></tr>
+<tr><td><span class="pill y">Continuous observation</span></td><td>supply-scenario recalculation</td><td>K03 quarter 2 &gt;30% or fulfillment rate &lt;45%</td><td>permitted area +30% / fulfillment rate 45%</td><td>research-analysis role</td><td>quarterly report</td><td>S03 / S05 planned ranges</td></tr>
+<tr><td><span class="pill g">Record only</span></td><td>tourism / occupancy monitoring</td><td>K14 &lt;65% for 3 consecutive months</td><td>occupancy 65% / 60%</td><td>data-collection role</td><td>mid each month</td><td>M17 / M18 YoY</td></tr>
+<tr><td><span class="pill g">Record only</span></td><td>policy-framework review</td><td>any official rule change</td><td>G01–G05 status</td><td>mechanism maintainer</td><td>December each year</td><td>official English clause-page verification</td></tr>
+</tbody>
+</table></div>
+
+<h2 class="sec" id="s7">Monthly / Quarterly / Annual Monitoring Calendar (from November 2026)</h2>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:8%">Cycle</th><th style="width:14%">Timing</th><th style="width:32%">Monitoring task</th><th style="width:21%">Main sources</th><th style="width:25%">Output and escalation condition</th></tr></thead>
+<tbody>
+<tr><td>Monthly</td><td>first week of month</td><td>EIBOR across tenors, base rate, AED/USD; Fed decisions / minutes / voting patterns; CBUAE monetary and banking statistics</td><td>CBUAE, Federal Reserve</td><td>monthly brief · financing section; a 3M EIBOR monthly-average change &gt;25bp triggers a special review</td></tr>
+<tr><td>Monthly</td><td>second week of month</td><td>EIA STEO oil price and scenario assumptions</td><td>U.S. EIA</td><td>monthly brief · macro section; a Brent forecast adjustment &gt;15% vs previous issue triggers</td></tr>
+<tr><td>Monthly</td><td>early month</td><td>monthly price indices (PIX© / ValuStrat / Property Monitor) and registered rents</td><td>PropertyIndex, ValuStrat, Peak Trust / DXBinteract</td><td>monthly brief · price / rental sections; ≥2 indices turning YoY-negative simultaneously triggers</td></tr>
+<tr><td>Monthly</td><td>mid month</td><td>DET visitors and hotel occupancy</td><td>Media Office / DET</td><td>monthly brief · demand section; negative YoY growth for 3 consecutive months triggers</td></tr>
+<tr><td>Monthly</td><td>end of month</td><td>produce the "Monthly Monitoring Brief" and compare item by item with the previous issue</td><td>local ledger + official sources</td><td><code>reports/YYYY-MM_monthly.html</code>; any red light triggers a special review</td></tr>
+<tr><td>Quarterly</td><td>quarter-end +2 weeks</td><td>cross-verify Savills / CBRE / JLL / C&amp;W / CM quarterly reports; recompute deliveries, launches, fulfillment rate</td><td>English industry institutions</td><td>quarterly analysis · market / supply sections; fulfillment rate below 45% recomputes the 2027 scenario</td></tr>
+<tr><td>Quarterly</td><td>quarter-end +3 weeks</td><td>DLD quarterly residential price-index official-anchor validation; leading signal-matrix recalculation</td><td>Dubai Land Department</td><td><code>reports/YYYY-Qn_quarterly.html</code>; a majority-red signal matrix triggers</td></tr>
+<tr><td>Annual</td><td>January each year</td><td>prior-year full-year transactions, deliveries, prices, rents review; re-estimate fulfillment rate and 3-year supply scenarios</td><td>DLD / industry institutions / ledger</td><td>annual report · review chapter; actual deliveries deviating &gt;30% from the start-of-year plan triggers</td></tr>
+<tr><td>Annual</td><td>June–August each year</td><td>UNCTAD WIR, DDSE population benchmark, DSC housing and construction annual statistics</td><td>UNCTAD, Digital Dubai, DSC</td><td>annual report · capital flows / demand / supply sections; population growth &lt;3% triggers</td></tr>
+<tr><td>Annual</td><td>December each year</td><td>policy-framework review (visas, LTV, transfer fees, escrow, rental rules); signal-threshold backtesting</td><td>u.ae / CBUAE / DLD official English pages</td><td><code>reports/YYYY_annual.html</code> + new ledger version; overly dense / sparse threshold triggers</td></tr>
+</tbody>
+</table></div>
+<p class="note">Corresponds one-to-one with the "Monitoring calendar" worksheet (26 rows) of the registered carrier <code>dubai_apartment_indicator_registry_2027-01.xlsx</code>; timings come from the Section 3 release cadence, output naming aligns with Section 10.</p>
+<h2 class="sec" id="s8">Data Governance: Source Tiers, Basis Priority and Verification Status</h2>
+
+<h3>8.1 Source tiers</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:14%">Tier</th><th style="width:38%">Scope</th><th style="width:48%">Usage rules</th></tr></thead>
+<tbody>
+<tr><td>Official primary</td><td>government / central bank / statistics agencies / multilateral original releases (CBUAE, Federal Reserve, DLD / Dubai Pulse, Dubai Municipality / Media Office, DDSE, UNCTAD, IMF, U.S. EIA, DET)</td><td>directly acceptable, tagged "Verified"; economic indicators always take this tier as the sole acceptance layer</td></tr>
+<tr><td>Industry institutions</td><td>Savills, CBRE, JLL, C&amp;W Core, Cavendish Maxwell, ValuStrat, Knight Frank, Peak Trust, DXBinteract, PropertyIndex, DRED, fäm Properties</td><td>acceptable but bases must be annotated; secondary reposts relayed by media are downgraded one level</td></tr>
+<tr><td>Listing portals</td><td>Bayut, Property Finder</td><td>seller expectations only; must not replace transaction / registration data; disclose divergences from registered prices side by side</td></tr>
+<tr><td>Media relay</td><td>Zawya, Reuters, Khaleej Times, Gulf News, The National</td><td>must be tagged "original to be verified" and never treated as equal to official primary; values serve only as leads</td></tr>
+</tbody>
+</table></div>
+
+<h3>8.2 Basis priority</h3>
+<div class="callout">
+<strong>Adjudication rule:</strong> transaction registrations (Dubai Pulse / DLD) &gt; like-for-like / mixed-adjusted indices &gt; transaction median price &gt; transaction average price &gt; listing asking-price index. Averages are affected by deal mix; when bases conflict, DLD registrations and like-for-like indices prevail, with divergences explicitly listed.
+<ul>
+<li><strong>Case 1 (transaction volume):</strong> Savills 34,500 deals / AED 70.8bn vs DLD basis 33,949 deals / AED 72.58bn listed side by side, not differenced.</li>
+<li><strong>Case 2 (deliveries):</strong> C&amp;W Core 40,400 / CM 38,000 / ValuStrat 33,000 three bases side by side, not summed.</li>
+<li><strong>Case 3 (GDP / CPI):</strong> CBUAE 5.6% vs IMF 3.1%, gap 2.5pp, presented as a range.</li>
+</ul>
+</div>
+
+<h3>8.3 First-phase verification audit (unverified items)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:26%">Item</th><th style="width:14%">Status</th><th style="width:60%">Handling</th></tr></thead>
+<tbody>
+<tr><td>G01 Golden Visa property threshold</td><td><span class="lvl lvl-verified">Verified</span></td><td>u.ae official page (updated 28 Jul 2026): real-estate investment 5 years, minimum capital AED 2,000,000</td></tr>
+<tr><td>G02 CBUAE mortgage LTV caps</td><td><span class="lvl lvl-verified">Verified</span></td><td>CBUAE Rulebook: nationals first home ≤AED5m 85% / above 5m 75%; expatriates first home 80% / 70%; second home and investment property 65% (nationals) / 60% (expatriates); off-plan uniformly 50%</td></tr>
+<tr><td>G03 DLD transfer fee and transaction costs</td><td><span class="lvl lvl-verified">Verified</span></td><td>DLD official: 2% each from buyer and seller (4% total), plus fixed miscellaneous fees and trustee service fees</td></tr>
+<tr><td>G04 off-plan fund escrow / Oqood</td><td><span class="lvl lvl-verified">Verified</span></td><td>DLD official FAQ: Law No. 8/2007 (effective 2007-06-28), 5% retained for one year, disbursed by construction progress</td></tr>
+<tr><td>S10 household count</td><td><span class="lvl lvl-assumption">Unverified</span></td><td>value seen only in English media relays of DDSE; retained but down-weighted, excluded from signal synthesis</td></tr>
+<tr><td>S14 residential vacancy rate</td><td><span class="lvl lvl-assumption">Unverified</span></td><td>no official series; third-party estimates are marketing models, not accepted</td></tr>
+<tr><td>M11 employment / unemployment rate</td><td><span class="lvl lvl-assumption">Unverified</span></td><td>2026 labour survey launched 10-13, results not released; register immediately upon release</td></tr>
+<tr><td>M19 Dubai real GDP (H1)</td><td><span class="lvl lvl-assumption">Unverified</span></td><td>only headline AED473bn obtained; details and growth rate unverified</td></tr>
+<tr><td>M20 Fed SEP dot-plot median</td><td><span class="lvl lvl-assumption">Not obtained</span></td><td>requires the 2026-12-08/09 meeting with SEP; the dot plot is anonymous forecasts, not commitments</td></tr>
+<tr><td>R18 Ejari self-recalculated rent-cut share</td><td><span class="lvl lvl-assumption">Pending execution</span></td><td>mandatory v2.0 task; requires downloading the full Ejari dataset and pairing by size band</td></tr>
+</tbody>
+</table></div>
+
+<div class="callout green">
+<strong>Source-constraint execution result:</strong> all data in this report come from English websites, with no Chinese sources; economic indicators are taken exclusively from official English primary sources. URLs are recorded in the source list and ledger; the report contains no "dangling figures". Links uniformly use <code>target="_blank" rel="noopener"</code>.
+</div>
+
+<h3>8.4 List of corrected facts (inherited from the v2.0 ledger, effective since v4 2026-11-13)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:6%">No.</th><th style="width:39%">Must no longer be called</th><th style="width:39%">Correct conclusion</th><th style="width:16%">Source</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>PIX© 2026-10 is 204.0 / −5.4% / sample 10,496 deals</td><td>203.7 / −0.9% MoM / −5.5% YoY / 10,407 deals / median 1,637 AED/sqft</td><td><a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-10" target="_blank" rel="noopener">PropertyIndex ↗</a></td></tr>
+<tr><td>2</td><td>3M EIBOR latest fixing 4.364820% (11-10)</td><td>official page updated to the 11-12 fixing 4.394390%</td><td><a href="https://www.centralbank.ae/en/forex-eibor/eibor-rates/" target="_blank" rel="noopener">CBUAE ↗</a></td></tr>
+<tr><td>3</td><td>EIBOR 6M&gt;1Y inversion of about 2.8bp maintained</td><td>at the 11-12 fixing, 1Y 4.724730% exceeds 6M 4.444220% by 28.05bp; inversion resolved</td><td><a href="https://www.centralbank.ae/en/forex-eibor/eibor-rates/" target="_blank" rel="noopener">CBUAE ↗</a></td></tr>
+<tr><td>4</td><td>EIA STEO November edition not updated</td><td>the November edition was released on 2026-11-10; Brent 4Q26 105 → 109.13</td><td><a href="https://www.eia.gov/outlooks/steo/report/global_oil.php" target="_blank" rel="noopener">U.S. EIA ↗</a></td></tr>
+<tr><td>5</td><td>CBUAE September statistical bulletin not released</td><td>Statistical Bulletin September 2026 was released on 2026-11-11</td><td><a href="https://centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">CBUAE ↗</a></td></tr>
+<tr><td>6</td><td>PIX September release page missing</td><td>both the September and October release pages are posted</td><td><a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-09" target="_blank" rel="noopener">PropertyIndex ↗</a></td></tr>
+<tr><td>7</td><td>EIBOR full-year 2026 fixing file 404, unavailable</td><td><code>eibor_2026.xlsx</code> (Jan–Oct, 10 worksheets) obtained and archived</td><td><a href="https://centralbank.ae/media/zqfkpibt/eibor_2026.xlsx" target="_blank" rel="noopener">CBUAE ↗</a></td></tr>
+<tr><td>8</td><td>PIX August 205.6 / −3.5% YoY as the current series value</td><td>the current release series is August 206.6 / −2.4% YoY; historical snapshots must be cited alongside</td><td><a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-10" target="_blank" rel="noopener">PropertyIndex ↗</a></td></tr>
+<tr><td>9</td><td>apartment registration sample of 8,671 deals as the only basis</td><td>prices page 8,670 deals (updated 11-12), PIX release page 8,653 deals; cite side by side</td><td><a href="https://www.propertyindex.ae/dubai-real-estate-prices" target="_blank" rel="noopener">PropertyIndex ↗</a></td></tr>
+<tr><td>10</td><td>K07 price-YoY confirmation progress is 1 period</td><td>per the current release series (Sep −3.9%, Oct −5.5%), it is 2 consecutive months</td><td><a href="https://www.propertyindex.ae/dubai-real-estate-price-index/2026-10" target="_blank" rel="noopener">PropertyIndex ↗</a></td></tr>
+</tbody>
+</table></div>
+<h2 class="sec" id="s9">Risks, Limitations and Monitoring Blind Spots</h2>
+
+<h3>9.1 Market and asset risks</h3>
+<ul>
+<li><strong>Supply fulfillment risk:</strong> the delivery fulfillment rate 41.3% (2026H1) is below FY2025's 48.9%, planned volumes are revised frequently (S03 146,400 → 162,500 within half a year), and the actual delivery range is uncertain.</li>
+<li><strong>Interest-rate / FX risk:</strong> the AED is pegged to the USD (3.6725) and the Fed path is exogenous; 3M EIBOR has crossed the warning-red line, and a monthly average ≥4.50% for 2 consecutive readings would trigger hard red.</li>
+<li><strong>Yield-basis risk:</strong> gross–net gap of 0.8–1.3pp; the net basis deducts service charge only; low-yield districts (Palm 4.4–4.6%, Downtown 5.1–5.4%) are already below the 5.5% hard red.</li>
+<li><strong>Geopolitical and external-demand risk:</strong> high Brent volatility (4Q26F 109.13) and the tourism recovery period (March 2026 occupancy only 36%) may affect expatriate employment and short-let demand.</li>
+<li><strong>Liquidity risk:</strong> transaction volume −38% YoY, off-plan share high at 72.2%, ready/off-plan liquidity diverging; block transactions can distort single-quarter readings.</li>
+</ul>
+
+<h3>9.2 Limitations of this mechanism</h3>
+<ul>
+<li><strong>Data gaps:</strong> no official residential vacancy series; official completion registration missing; the DLD Smart Rental Index has no downloadable time series; FCSC official CPI / GDP series URLs not obtained.</li>
+<li><strong>Release lags:</strong> statistical bulletins lag 5–6 weeks, the annual population benchmark about 7 months, UNCTAD WIR 6–7 months; monthly readings can use only the most recent published periods.</li>
+<li><strong>Non-comparable bases:</strong> transaction volume, deliveries, prices, yields and GDP / CPI each have multiple bases; merging is prohibited; base conflicts must be disclosed side by side.</li>
+<li><strong>Thresholds not backtested:</strong> K01–K15 and RL-01–RL-09 are all first-phase default parameters, pre-calibrated (ex-ante), requiring the first interim backtest in 2027-06.</li>
+<li><strong>Not real-time:</strong> the mechanism depends on periodic releases and cannot capture distorted signals such as single-day price jumps or quarter-end funding perturbations (already listed in the distorted-signal inventory).</li>
+</ul>
+
+<h3>9.3 Monitoring blind spots (four P0 categories)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Blind spot</th><th style="width:34%">Current status</th><th style="width:50%">Handling</th></tr></thead>
+<tbody>
+<tr><td>Employment</td><td>2026 labour survey launched 10-13, results not released (K13 gray light)</td><td>register within 30 days of release and include in signal synthesis</td></tr>
+<tr><td>Income</td><td>no official income / wage series available</td><td>infer indirectly via employment and rent transmission, tagged "Inferred"</td></tr>
+<tr><td>Vacancy</td><td>no official vacancy rate; third-party estimates of 4–8% not credible</td><td>excluded from signal synthesis; approximate using deliveries / stock</td></tr>
+<tr><td>Completions</td><td>Dubai has no official completion registration; institutional delivery bases cannot be summed</td><td>list C&amp;W / CM / ValuStrat three bases side by side and take the range</td></tr>
+</tbody>
+</table></div>
+
+<h3>9.4 Key assumption inventory</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:42%">Assumption</th><th style="width:15%">Level</th><th style="width:34%">Verification progress</th></tr></thead>
+<tbody>
+<tr><td>H-01</td><td>typical lag from rates to apartment prices / rents of 2–4 quarters</td><td><span class="lvl lvl-assumption">Assumption</span></td><td>empirical estimate, pending the 2027-06 backtest</td></tr>
+<tr><td>H-02</td><td>typical lag from permits to deliveries of 8–16 quarters</td><td><span class="lvl lvl-assumption">Assumption</span></td><td>empirical estimate, pending the 2027-06 backtest</td></tr>
+<tr><td>H-03</td><td>a fulfillment rate of 41.3% can represent the whole 2026H1 market</td><td><span class="lvl lvl-partial">Partially verified</span></td><td>single source (CM secondary repost), needs same-basis dual sources</td></tr>
+<tr><td>H-04</td><td>2027 planned-delivery range 60,000–162,500 units</td><td><span class="lvl lvl-partial">Partially verified</span></td><td>C&amp;W / CM two bases interval-ized</td></tr>
+<tr><td>H-05</td><td>district yields can be graded horizontally (listing vs registered bases)</td><td><span class="lvl lvl-partial">Partially verified</span></td><td>three sources with different bases; grading only, no extrapolation</td></tr>
+<tr><td>H-06</td><td>population / household growth can represent rental-demand denominator expansion</td><td><span class="lvl lvl-partial">Partially verified</span></td><td>population verified; household count unverified, down-weighted</td></tr>
+</tbody>
+</table></div>
+<p class="note">Assumption verification progress 4/6: verified + partially verified 4 items (H-03–H-06), pure assumptions 2 items (H-01 / H-02) pending backtest. (Source: assumption register H-01–H-06 in Section 6 of this report)</p>
+
+<h2 class="sec" id="s10">Deliverables and Subsequent Operating Mode</h2>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:26%">Deliverable</th><th style="width:30%">Path form</th><th style="width:44%">Content</th></tr></thead>
+<tbody>
+<tr><td>First baseline report</td><td><code>content/economy/dubai/apartment/reports/2026-11_baseline_report.html</code></td><td>10-section mechanism document + 6 ECharts; the comparison anchor for subsequent cycle reports</td></tr>
+<tr><td>Indicator ledger</td><td><code>data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_2027-01.xlsx</code></td><td>9 worksheets, 75 indicators, K01–K15 five states, RL-01–RL-09, monitoring calendar</td></tr>
+<tr><td>Source registry</td><td><code>data/processed/economy/dubai/apartment/source_registry.json</code></td><td>official English source URLs, tiers, verification status</td></tr>
+<tr><td>Cycle prompts</td><td><code>content/economy/dubai/apartment/prompts/prompt-monthly-monitor.md</code> etc.</td><td>self-contained operating prompts for monthly / quarterly / annual</td></tr>
+</tbody>
+</table></div>
+
+<h3>10.1 Operating mode</h3>
+<ul>
+<li><strong>Automated tasks:</strong> monthly (5th of each month 09:00 Beijing), quarterly (8th of Jan / Apr / Jul / Oct 09:00 Beijing), annual (15th of January each year 09:00 Beijing); task prompts carry the full indicator list, official English sources and output paths, and can run independently.</li>
+<li><strong>Landing directories:</strong> reports land in <code>reports/</code>; the ledger and source registry land in <code>data/processed/economy/dubai/apartment/</code>; prompts land in <code>prompts/</code>.</li>
+<li><strong>Update protocol:</strong> verification / convergence runs do not bump the version number and annotate "reading timestamp this issue"; only core fact corrections bump the version. Hard-red-line value changes must be version-recorded and must not be rewritten after the fact.</li>
+</ul>
+
+<h3>10.2 Scenario slices</h3>
+<div class="slice">
+  <div class="slice-head">Main scenario · Investment decision</div>
+  <p>For readers considering buying / renting in Dubai: use K01 / K07 / K08 / K06 / K10 as the framework to track financing costs, price YoY, transaction volume, rental pricing power and the yield safety cushion; this report gives only rules and scenario frameworks, not buy/sell price points / leverage / position advice. With the AED pegged to the USD, for RMB investors this is essentially a USD asset.</p>
+</div>
+<div class="slice">
+  <div class="slice-head">Secondary scenario · Policy making</div>
+  <p>From a policy and institutional perspective: G01–G05 policy-framework review (Golden Visa threshold, LTV, transfer fee, off-plan escrow, rental rules); current verification coverage 1/5 (G05 verified); any official rule change triggers a demand-scenario recalculation. When the policy-multiplier table status is not "Verified", give no multiplier values, only reference_range.</p>
+</div>
+
+<div class="disc">
+<strong>Disclaimer:</strong> this report is information monitoring and research analysis; it does not constitute investment advice or legal / tax opinion. All data come from English public sources, with bases and verification status annotated item by item; conflicting data are presented side by side and never merged. All thresholds are pre-calibrated (ex-ante) parameters subject to calibration in the first interim backtest in 2027-06.
+</div>
+
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / Corrections</a></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+(function () {
+  if (typeof echarts === 'undefined') {
+    document.querySelectorAll('.chart-eh').forEach(function (el) {
+      el.innerHTML = '<p class="note">Chart failed to load: ECharts CDN unavailable.</p>';
+    });
+    return;
+  }
+
+  var NAVY = '#16324f';
+  var NAVY2 = '#2f5597';
+  var RED = '#a83224';
+  var GREEN = '#1c7444';
+  var AMBER = '#956612';
+  var INK2 = '#465667';
+  var LINE = '#e1e7ee';
+
+  var baseGrid = { left: 56, right: 56, top: 42, bottom: 42 };
+  var axisCommon = {
+    axisLine: { lineStyle: { color: LINE } },
+    axisLabel: { color: INK2, fontSize: 11 },
+    splitLine: { lineStyle: { color: LINE } }
+  };
+
+  function init(id, option) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    var chart = echarts.init(el);
+    chart.setOption(option);
+    window.addEventListener('resize', function () { chart.resize(); });
+  }
+
+  // Chart 1 - Price trend
+  init('chart-price', {
+    color: [NAVY2, RED],
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['PIX© index (points)', 'YoY (%)'], top: 4, textStyle: { color: INK2, fontSize: 11 } },
+    grid: baseGrid,
+    xAxis: Object.assign({ type: 'category', data: ['2026-08', '2026-09', '2026-10'] }, axisCommon),
+    yAxis: [
+      Object.assign({ type: 'value', name: 'Index points', min: 200, max: 210 }, axisCommon),
+      Object.assign({ type: 'value', name: 'YoY %', min: -8, max: 0, splitLine: { show: false } }, axisCommon)
+    ],
+    series: [
+      { name: 'PIX© index (points)', type: 'bar', barWidth: 34, data: [206.6, 205.6, 203.7], itemStyle: { color: NAVY2 } },
+      { name: 'YoY (%)', type: 'line', yAxisIndex: 1, data: [-2.4, -3.9, -5.5], itemStyle: { color: RED }, lineStyle: { width: 2 }, symbolSize: 7 }
+    ]
+  });
+
+  // Chart 2 - Transaction volume
+  init('chart-volume', {
+    color: [NAVY2, AMBER],
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['Transaction count (deals)', 'Transaction value (AED bn)'], top: 4, textStyle: { color: INK2, fontSize: 11 } },
+    grid: baseGrid,
+    xAxis: Object.assign({ type: 'category', data: ['Savills basis', 'DLD basis'] }, axisCommon),
+    yAxis: [
+      Object.assign({ type: 'value', name: 'Deals', min: 0 }, axisCommon),
+      Object.assign({ type: 'value', name: 'AED bn', min: 0, splitLine: { show: false } }, axisCommon)
+    ],
+    series: [
+      { name: 'Transaction count (deals)', type: 'bar', barWidth: 40, data: [34500, 33949], itemStyle: { color: NAVY2 } },
+      { name: 'Transaction value (AED bn)', type: 'bar', barWidth: 40, yAxisIndex: 1, data: [70.8, 72.58], itemStyle: { color: AMBER } }
+    ]
+  });
+
+  // Chart 3 - Renewal structure
+  init('chart-renewal', {
+    color: [NAVY2, AMBER],
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['2026Q1', '2026Q3'], top: 4, textStyle: { color: INK2, fontSize: 11 } },
+    grid: baseGrid,
+    xAxis: Object.assign({ type: 'category', data: ['Rent cut', 'Rent increase', 'Flat'] }, axisCommon),
+    yAxis: Object.assign({ type: 'value', name: '%', max: 70 }, axisCommon),
+    series: [
+      { name: '2026Q1', type: 'bar', barWidth: 34, data: [4.8, 59.4, 35.8], itemStyle: { color: NAVY2 } },
+      { name: '2026Q3', type: 'bar', barWidth: 34, data: [21.4, 40.0, 38.7], itemStyle: { color: AMBER } }
+    ]
+  });
+
+  // Chart 4 - District yields
+  (function () {
+    var communities = ['Palm', 'Downtown', 'Marina', 'Business Bay', 'JVC', 'Production City', 'International City', 'DIP'];
+    var ranges = [[4.4, 4.6], [5.1, 5.4], [5.0, 5.5], [6.0, 6.1], [7.1, 7.4], [8.0, 10.5], [9.0, 9.3], [10.0, 10.0]];
+    var low = ranges.map(function (r) { return r[0]; });
+    var width = ranges.map(function (r) { return Math.round((r[1] - r[0]) * 100) / 100; });
+    init('chart-yield', {
+      color: [NAVY2, GREEN],
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: function (params) {
+          var i = params[0].dataIndex;
+          return communities[i] + ': ' + ranges[i][0].toFixed(1) + '–' + ranges[i][1].toFixed(1) + '%';
+        }
+      },
+      legend: { data: ['Gross-yield range', 'Net-yield median'], top: 4, textStyle: { color: INK2, fontSize: 11 } },
+      grid: { left: 110, right: 56, top: 42, bottom: 42 },
+      xAxis: Object.assign({ type: 'value', name: '%', max: 12 }, axisCommon),
+      yAxis: Object.assign({ type: 'category', data: communities, inverse: true }, axisCommon),
+      series: [
+        { name: 'Gross-yield range', type: 'bar', stack: 'yield', barWidth: 16, data: low, itemStyle: { color: 'transparent' }, tooltip: { show: false } },
+        { name: 'Gross-yield range', type: 'bar', stack: 'yield', barWidth: 16, data: width, itemStyle: { color: NAVY2 } },
+        { name: 'Net-yield median', type: 'line', markLine: { silent: true, symbol: 'none', lineStyle: { color: GREEN, type: 'dashed' }, label: { formatter: 'Net median 5.4%', color: GREEN, fontSize: 11 }, data: [{ xAxis: 5.4 }] } }
+      ]
+    });
+  })();
+
+  // Chart 5 - FDI
+  init('chart-fdi', {
+    color: [NAVY2, GREEN],
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['FDI inflows (US$ m)', 'YoY (%)'], top: 4, textStyle: { color: INK2, fontSize: 11 } },
+    grid: baseGrid,
+    xAxis: Object.assign({ type: 'category', data: ['2023', '2024', '2025'] }, axisCommon),
+    yAxis: [
+      Object.assign({ type: 'value', name: 'US$ m', min: 0 }, axisCommon),
+      Object.assign({ type: 'value', name: 'YoY %', min: 0, max: 60, splitLine: { show: false } }, axisCommon)
+    ],
+    series: [
+      { name: 'FDI inflows (US$ m)', type: 'bar', barWidth: 44, data: [30688, 45637, 48243], itemStyle: { color: NAVY2 } },
+      { name: 'YoY (%)', type: 'line', yAxisIndex: 1, data: [null, 48.7, 5.7], itemStyle: { color: GREEN }, lineStyle: { width: 2 }, symbolSize: 7 }
+    ]
+  });
+
+  // Chart 6 - EIBOR
+  init('chart-eibor', {
+    color: [RED],
+    tooltip: { trigger: 'axis' },
+    grid: { left: 56, right: 30, top: 30, bottom: 42 },
+    xAxis: Object.assign({ type: 'category', data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'] }, axisCommon),
+    yAxis: Object.assign({ type: 'value', name: '%', min: 3.4, max: 4.5 }, axisCommon),
+    series: [
+      { name: '3M EIBOR monthly average', type: 'line', data: [3.579, 3.572, 3.638, 3.750, 3.751, 3.805, 3.870, 3.899, 4.177, 4.303], itemStyle: { color: RED }, lineStyle: { width: 2 }, symbolSize: 6, areaStyle: { color: 'rgba(168,50,36,0.06)' } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

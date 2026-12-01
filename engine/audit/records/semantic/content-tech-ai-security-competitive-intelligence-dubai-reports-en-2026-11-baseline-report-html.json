@@ -1,0 +1,77 @@
+{
+  "report": "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Source language: English only (official and authoritative English pages preferre"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 486,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (19th batch 90% AI-native, 40 comp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 564,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Products & Capabilities19th batch 90% AI-native, 40 companies, cumulative fundin"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 615,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Hub71Not applicableStartup poolWebsite / FAQTo be verified—USD 296M cumulative19"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 425,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "High model-layer concentration: Anthropic 55% + OpenAI 31% = 86% of global enter"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 486,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (19th batch 90% AI-native, 40 comp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 493,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global enterprise LLM API spending shareAnthropic 55% / OpenAI 31% / Google 9% ("
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 495,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MENA information security end-user spending+14% growth in 2025 (forecast value F"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 564,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Products & Capabilities19th batch 90% AI-native, 40 companies, cumulative fundin"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 345,
+  "changed_blocks": 345,
+  "total_blocks": 786
+}

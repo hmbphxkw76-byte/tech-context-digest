@@ -1,0 +1,196 @@
+{
+  "report": "content/tech/ai-application/industry-research/dubai/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/tech/ai-application/industry-research/dubai",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Source language: English only (official and authoritative English pages preferre"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 422,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Strong strategic drive: the Dubai Universal Blueprint for AI targets annual cont"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 423,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Market size: multiple measures cannot be merged: UAE AI (IMARC) grew from USD 70"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 426,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Startup pool and procurement: Hub71 cohort 19 is 90% AI-native, 40 companies, cu"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 478,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UAE AI market (full measure, incl. software / hardware / services)USD 705.7 M in"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 480,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Global enterprise AI marketUSD 23.9 bn in 2024 → USD 155.2 bn in 2030, CAGR 37.6"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 481,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Global AI market (overall)USD 245.34 bn in 2025 → USD 919.62 bn in 2030, CAGR 30"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 500,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (cohort 19: 90% AI-native, 40 comp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 525,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Scale measureCohort 19 (2026-10): 90% AI-native, 40 startups, cumulative funding"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 534,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Strategy and policy: the Dubai Universal Blueprint for AI targets annual contrib"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 541,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Startup pool and vehicles: Hub71 cohort 19 is 90% AI-native, 40 companies, cumul"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 551,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Basis: the Dubai Universal Blueprint for AI targets AED 100 bn/year and a 50% pr"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 422,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Strong strategic drive: the Dubai Universal Blueprint for AI targets annual cont"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 423,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Market size: multiple measures cannot be merged: UAE AI (IMARC) grew from USD 70"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 425,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Cloud vendors landing regionally: Azure UAE North / UAE Central and AWS Middle E"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Startup pool and procurement: Hub71 cohort 19 is 90% AI-native, 40 companies, cu"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE AI market (full measure, incl. software / hardware / services)USD 705.7 M in"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 479,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE AI market structure (IMARC)Software 48.7%, Narrow/Weak AI 78.6%, Dubai 45.6%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 480,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global enterprise AI marketUSD 23.9 bn in 2024 → USD 155.2 bn in 2030, CAGR 37.6"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 481,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global AI market (overall)USD 245.34 bn in 2025 → USD 919.62 bn in 2030, CAGR 30"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (cohort 19: 90% AI-native, 40 comp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 525,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Scale measureCohort 19 (2026-10): 90% AI-native, 40 startups, cumulative funding"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 534,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Strategy and policy: the Dubai Universal Blueprint for AI targets annual contrib"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 541,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Startup pool and vehicles: Hub71 cohort 19 is 90% AI-native, 40 companies, cumul"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 551,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Basis: the Dubai Universal Blueprint for AI targets AED 100 bn/year and a 50% pr"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 559,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Basis: Hub71 cohort 19 is 90% AI-native; Dubai AI Campus and Prompt Engineering "
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 237,
+  "changed_blocks": 237,
+  "total_blocks": 666
+}

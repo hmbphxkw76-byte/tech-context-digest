@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global · International Relations and Diplomacy · First Baseline Report (2026-11)</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="audit-mark" data-audit-id="AUD-2026-11-19-008" data-mark-level="full" style="background:#16324f;color:#fff;font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em"><span class="audit-badge">✓ Audited</span><span class="audit-meta">Final review passed · 2026-11-19 · Review chain 4/4 · AUD-2026-11-19-008</span></div>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="hero">
+  <div class="hero-band">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="tags"><span class="tag">2026-11</span><span class="tag">Report</span></div>
+      </div>
+      <h1>Global · International Relations and Diplomacy · First Baseline Report (2026-11)</h1>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-panel">
+      <div class="meta-grid"><p class="sub">Nine-section fixed anchors · Policy &amp; Regulation Interpretation · Pre-calibrated (ex-ante)</p>
+<p class="meta"><b>Data cut-off</b>: 2026-11 (baseline period) | <b>Report version</b>: v1.0 (first baseline locked) | <b>Reading date this issue</b>: 2026-11-20<br>
+<b>Source language</b>: official first-hand sources take English as authoritative; non-English official documents are annotated with the original language and the official URL attached</p></div>
+      <div class="audit-badge" role="status" aria-label="Audited report"><span class="audit-seal">✓ Audited</span><span class="audit-meta">Final review passed · 2026-11-19 · Review chain 4/4 · AUD-2026-11-19-008</span></div>
+    </div>
+  </div>
+</header>
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-url"><span class="nav-url-label">Report URL:</span><a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/international/international-relations/reports/2026-11_baseline_report.html" target="_blank" rel="noopener">https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/international/international-relations/reports/2026-11_baseline_report.html</a></div>
+    <div class="nav-tabs">
+<a href="#s1">1. Executive Summary</a>
+<a href="#s2">2. Policy Ledger and Monitoring Mechanism</a>
+<a href="#s3">3. International Mechanism Framework Overview</a>
+<a href="#s4">4. Key Treaties and Mechanisms Interpreted Item by Item</a>
+<a href="#s5">5. Affected-Party Matrix</a>
+<a href="#s6">6. Compliance Response Recommendations (recommendation chapter)</a>
+<a href="#s7">7. Entry-into-Force Timeline</a>
+<a href="#s8">8. Data Governance and Limitations</a>
+<a href="#s9">9. Reference Source List</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="main-content">
+<div class="delta-strip">
+  <div class="d add"><div class="n">Full set</div><div class="l">New this issue (baseline first issue = all baseline items)</div></div>
+  <div class="d fix"><div class="n">0 items</div><div class="l">Corrected (corrected-fact ledger in Section 8)</div></div>
+  <div class="d same"><div class="n">0 items</div><div class="l">Unchanged (no prior report)</div></div>
+  <div class="d hyp"><div class="n">0/7</div><div class="l">Assumption verification progress (7 assumptions/gaps registered)</div></div>
+</div>
+
+<p class="small muted">Baseline first issue: new this issue = all baseline items; the "corrected-fact ledger" is empty and will be appended item by item once corrections occur. This report is the <strong>rolling baseline</strong> (comparison anchor) for subsequent event interpretations and annual ledgers; the baseline itself is never re-run.</p>
+
+<h2 class="sec" id="s1">1. Executive Summary</h2>
+
+<div class="card leadbox">
+<h3>Core Judgments</h3>
+<ol class="tight">
+<li><b>Mechanism baseline</b>: the United Nations system, whose top-level legal framework is the Charter of the United Nations (signed 1945-06-26, entered into force 1945-10-24), is the backbone of international-relations monitoring; its six principal organs and the ICJ Statute (an integral part of the Charter) are the mechanism anchors.<span class="lvl lvl-verified">Verified</span> [G03][G04]</li>
+<li><b>Treaty baseline</b>: the two Vienna Conventions on Diplomatic and Consular Relations (1961/1963), UNCLOS (1982), the NPT (1968), and the Paris Agreement (2015) constitute the high-universality baseline; real-time State Party counts follow the UN Treaty Collection status pages.<span class="lvl lvl-verified">Verified</span> [G03]</li>
+<li><b>Monitoring cadence</b>: event-triggered single interpretations plus annual ledger reviews; K01–K08 signal thresholds and RL-01–RL-05 red lines are ex-ante pre-calibrated, with the first interim backtest in 2027-06.<span class="lvl lvl-verified">Verified</span> [K01][RL-01]</li>
+<li><b>Data gaps</b>: UN Treaty Collection status pages, ICC/ICJ official websites, and non-English official originals could not be automatically verified during this issue; 7 unverified items are registered.<span class="lvl lvl-partial">Partially verified</span> [G02]</li>
+<li><b>Conclusion boundary</b>: only framework-level explanations and verifiable information are provided; nothing constitutes diplomatic, legal, or security advice, and no predictions of other countries' policy intentions are made.<span class="lvl lvl-verified">Verified</span> [K07]</li>
+<li><b>Scenario slices</b>: primary scenario policymaking, secondary scenario compliance response; this issue establishes mechanisms, and event interpretation awaits triggering.<span class="lvl lvl-verified">Verified</span> [G01]</li>
+</ol>
+<p><b>One-sentence positioning</b>: international-relations and diplomacy monitoring takes official texts as the sole adoption layer; the baseline locks the mechanism framework and treaty status, while event interpretation and annual ledgers roll forward on top of the baseline.</p>
+<p class="small muted">Sources and dates: data cut-off 2026-11; tiering in Section 8, URLs in Section 9.</p>
+</div>
+
+<div class="preline">Thresholds and signal rules are "Pre-calibrated (ex-ante)"; the first interim backtest is 2027-06.</div>
+
+<h2 class="sec" id="s2">2. Policy Ledger and Monitoring Mechanism</h2>
+
+<h3>2.1 Ledger structure (field definitions)</h3>
+
+<p>The ledger is a live-value registration carrier (<code>data/processed/international/international-relations/international_relations_ledger.md</code>), and source registration lives in <code>source_registry.json</code>. Fields are as follows:</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Field</th><th style="width:44%">Definition</th><th style="width:40%">Caliber / example</th></tr></thead>
+<tbody>
+<tr><td>Indicator ID</td><td>K01–K08 (signals) / RL-01–RL-05 (red lines) / G01–G05 (policy framework)</td><td>One-to-one mapping; no mixing</td></tr>
+<tr><td>Prior value / current value / change</td><td>Rolling-baseline comparison</td><td>No prior value in the baseline first issue</td></tr>
+<tr><td>Source</td><td>Official original-text URL + version date</td><td>Media restatements serve only as clues, marked "original text to be verified"</td></tr>
+<tr><td>Caliber</td><td>Signature / ratification / entry into force listed separately; sanctions / export controls / investment restrictions listed separately</td><td>Diplomatic-relations level ≠ diplomatic recognition</td></tr>
+<tr><td>Updated?</td><td>Yes / no + update time</td><td>Verification-type runs do not bump the version number</td></tr>
+<tr><td>Corrected-fact ledger</td><td>Regression prevention: old conclusions conflicting with the ledger must not revive</td><td>Empty in the first issue</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.2 Monitoring cadence and triggers</h3>
+
+<ul class="tight">
+<li><b>Primary cadence (event-triggered single interpretations)</b>: foreign-ministry statements / spokesperson remarks by countries → diplomatic-relations topic; new sanctions, export controls, or investment restrictions → sanctions-compliance topic; treaty signature / ratification / withdrawal → treaty topic; summits, resolutions, and seat changes in international organizations → multilateral-mechanism topic; conflict escalation / ceasefire negotiations → conflict topic (multiple parties' accounts presented side by side).</li>
+<li><b>Annual</b>: UN Treaty Collection annual updates → treaty-status baseline; countries' foreign-policy white papers / strategic documents → policy baseline; international organizations' annual reports → mechanism-operation baseline; annual ledger review → updates to caliber conflicts and the corrected-fact ledger.</li>
+<li><b>Leading-signal standard matrix</b>: ① official statements and communiqués; ② treaty and resolution texts; ③ sanctions and compliance lists; ④ organizational seats and voting records; ⑤ diplomatic and consular missions and personnel flows; ⑥ conflict and ceasefire developments.</li>
+<li><b>Distorted-signal list</b>: anonymous reports, single-media leaks, treating remarks as policy, treating signature as entry into force, treating think-tank reports as official positions.</li>
+</ul>
+
+<h3>2.3 Official publication channel list (P0–P5)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:8%">Priority</th><th style="width:20%">Channel</th><th style="width:34%">Official URL</th><th style="width:20%">Update mechanism</th><th style="width:18%">Verified this issue</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>UN Treaty Collection</td><td><a href="https://treaties.un.org/" target="_blank" rel="noopener">https://treaties.un.org/</a></td><td>Depositary notifications / status page</td><td>Verified (homepage captured)</td></tr>
+<tr><td>P0</td><td>United Nations Charter and convention pages</td><td><a href="https://www.un.org/en/about-us/un-charter" target="_blank" rel="noopener">https://www.un.org/en/about-us/un-charter</a></td><td>Static + amendments</td><td>Verified</td></tr>
+<tr><td>P0</td><td>UNFCCC (Paris Agreement)</td><td><a href="https://unfccc.int/process-and-meetings/the-paris-agreement" target="_blank" rel="noopener">https://unfccc.int/process-and-meetings/the-paris-agreement</a></td><td>Ratification status page</td><td>Verified</td></tr>
+<tr><td>P0</td><td>UNODA (NPT)</td><td><a href="https://www.un.org/disarmament/wmd/nuclear/npt/" target="_blank" rel="noopener">https://www.un.org/disarmament/wmd/nuclear/npt/</a></td><td>Review-conference cycle</td><td>Verified</td></tr>
+<tr><td>P0</td><td>China Ministry of Foreign Affairs</td><td><a href="https://www.mfa.gov.cn/eng/" target="_blank" rel="noopener">https://www.mfa.gov.cn/eng/</a></td><td>Statements / regular press briefings</td><td>Verified (entry)</td></tr>
+<tr><td>P0</td><td>US OFAC</td><td><a href="https://ofac.treasury.gov/" target="_blank" rel="noopener">https://ofac.treasury.gov/</a></td><td>Recent Actions / lists</td><td>Verified (entry)</td></tr>
+<tr><td>P0</td><td>US Department of State</td><td><a href="https://www.state.gov/" target="_blank" rel="noopener">https://www.state.gov/</a></td><td>Statements / briefings</td><td>Unverified (not captured)</td></tr>
+<tr><td>P0</td><td>UK FCDO</td><td><a href="https://www.gov.uk/government/organisations/foreign-commonwealth-development-office" target="_blank" rel="noopener">https://www.gov.uk/government/organisations/foreign-commonwealth-development-office</a></td><td>Statements / guidance</td><td>Unverified</td></tr>
+<tr><td>P0</td><td>Japan Ministry of Foreign Affairs</td><td><a href="https://www.mofa.go.jp/" target="_blank" rel="noopener">https://www.mofa.go.jp/</a></td><td>Statements / speeches</td><td>Unverified</td></tr>
+<tr><td>P0</td><td>South Korea Ministry of Foreign Affairs</td><td><a href="https://www.mofa.go.kr/eng/index.do" target="_blank" rel="noopener">https://www.mofa.go.kr/eng/index.do</a></td><td>Statements / press briefings</td><td>Unverified</td></tr>
+<tr><td>P0</td><td>EU EEAS</td><td><a href="https://www.eeas.europa.eu/" target="_blank" rel="noopener">https://www.eeas.europa.eu/</a></td><td>Statements / sanctions</td><td>Unverified (entry temporarily unavailable)</td></tr>
+<tr><td>P1</td><td>UN Digital Library</td><td><a href="https://digitallibrary.un.org/" target="_blank" rel="noopener">https://digitallibrary.un.org/</a></td><td>Resolutions / documents</td><td>Unverified</td></tr>
+<tr><td>P1</td><td>International Court of Justice (ICJ)</td><td><a href="https://www.icj-cij.org/en" target="_blank" rel="noopener">https://www.icj-cij.org/en</a></td><td>Judgments / orders</td><td>Unverified (anti-bot protection)</td></tr>
+<tr><td>P1</td><td>International Criminal Court (ICC)</td><td><a href="https://www.icc-cpi.int/about/the-court" target="_blank" rel="noopener">https://www.icc-cpi.int/about/the-court</a></td><td>Decisions / status</td><td>Unverified (anti-bot protection)</td></tr>
+<tr><td>P2</td><td>WTO legal texts</td><td><a href="https://www.wto.org/english/docs_e/legal_e/legal_e.htm" target="_blank" rel="noopener">https://www.wto.org/english/docs_e/legal_e/legal_e.htm</a></td><td>Agreements / disputes</td><td>Unverified</td></tr>
+<tr><td>P2</td><td>ICRC</td><td><a href="https://www.icrc.org/" target="_blank" rel="noopener">https://www.icrc.org/</a></td><td>Treaties and customary law</td><td>Unverified</td></tr>
+<tr><td>P4</td><td>ICG / Chatham House / IISS / CFR</td><td>Each institution's official website</td><td>Analysis reports</td><td>Not cited in this baseline</td></tr>
+</tbody>
+</table></div>
+
+<div class="note">Channel tiering follows business-config Section 4: P0 official statements / treaty texts / official gazettes are the only directly adoptable layer; P1 official PDFs / meeting records / resolution texts; P2 international-organization databases; P3 English-language media (clues only); P4 think tanks and industry bodies (cross-check direction); P5 official treaty collections / legal texts (final adjudication of treaty status and effect calibers).</div>
+
+<h3>2.4 Signal rule thresholds (K01–K08, ex-ante pre-calibration)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:7%">ID</th><th style="width:16%">Monitoring object</th><th style="width:7%">Tier</th><th style="width:15%">Green</th><th style="width:15%">Amber</th><th style="width:19%">Warning red line</th><th style="width:14%">Hard red line</th><th style="width:7%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>K01</td><td>Change in diplomatic-relations level</td><td>Tier 1</td><td>No change</td><td>Leadership remarks</td><td>Recall of ambassador / downgrade</td><td>Severance of diplomatic relations</td><td>Not triggered</td></tr>
+<tr><td>K02</td><td>Sanctions / export controls</td><td>Tier 1</td><td>No additions</td><td>Roster-expansion discussions</td><td>New unilateral sanctions</td><td>Comprehensive sanctions / secondary sanctions</td><td>Not triggered</td></tr>
+<tr><td>K03</td><td>Treaty signature / withdrawal</td><td>Tier 1</td><td>None</td><td>Negotiations launched</td><td>Signed pending ratification</td><td>Ratification and entry into force, or formal withdrawal</td><td>Not triggered</td></tr>
+<tr><td>K04</td><td>International-organization seat / voting</td><td>Tier 2</td><td>Normal</td><td>Membership dispute</td><td>Suspension of rights</td><td>Withdrawal from organization</td><td>Not triggered</td></tr>
+<tr><td>K05</td><td>Diplomatic mission changes</td><td>Tier 2</td><td>No change</td><td>Temporary closure</td><td>Mission withdrawn</td><td>Large-scale closures</td><td>Not triggered</td></tr>
+<tr><td>K06</td><td>Major summit / joint statement</td><td>Tier 2</td><td>Routine</td><td>Agenda dispute</td><td>No joint communiqué</td><td>Public disagreement</td><td>Not triggered</td></tr>
+<tr><td>K07</td><td>Conflict / ceasefire</td><td>Tier 1</td><td>No escalation</td><td>Localized friction</td><td>Full-scale conflict</td><td>Ceasefire breakdown</td><td>Not triggered</td></tr>
+<tr><td>K08</td><td>International judicial / arbitration decisions</td><td>Tier 3</td><td>None</td><td>Proceedings initiated</td><td>Provisional measures</td><td>Merits decision</td><td>Not triggered</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.5 Structural red-line register (RL-01–RL-05)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:16%">Monitoring object</th><th style="width:33%">Hard threshold</th><th style="width:28%">Action after trigger</th><th style="width:14%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>RL-01</td><td>Diplomatic relations</td><td>Severance of diplomatic relations or downgrade to chargé d'affaires level</td><td>Recompute bilateral-cooperation and personnel-flow assumptions</td><td>Not triggered</td></tr>
+<tr><td>RL-02</td><td>Sanctions compliance</td><td>Comprehensive / secondary sanctions in force</td><td>Recompute trade, financial, and supply-chain compliance boundaries</td><td>Not triggered</td></tr>
+<tr><td>RL-03</td><td>Treaty effect</td><td>Formal withdrawal from an in-force multilateral treaty</td><td>Recompute related rights and obligations and alternative mechanisms</td><td>Not triggered</td></tr>
+<tr><td>RL-04</td><td>Conflict status</td><td>Full-scale conflict or ceasefire breakdown</td><td>Recompute personnel safety and operational continuity</td><td>Not triggered</td></tr>
+<tr><td>RL-05</td><td>International judiciary</td><td>Adverse merits decision with no appeal remedy</td><td>Recompute legal risk and compliance response</td><td>Not triggered</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.6 Policy framework review checklist (G01–G05)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:22%">Policy item</th><th style="width:45%">Official entry</th><th style="width:24%">Review cycle</th></tr></thead>
+<tbody>
+<tr><td>G01</td><td>Diplomatic relations and missions</td><td>Foreign ministries of each country</td><td>Event-triggered + annual</td></tr>
+<tr><td>G02</td><td>Sanctions and export controls</td><td>National governments + OFAC / EU official lists</td><td>Event-triggered + annual</td></tr>
+<tr><td>G03</td><td>Treaties and multilateral mechanisms</td><td>UN Treaty Collection</td><td>Annual</td></tr>
+<tr><td>G04</td><td>International organizations and seats</td><td>Official sites of each organization</td><td>Event-triggered + annual</td></tr>
+<tr><td>G05</td><td>International law and arbitration</td><td>Official texts of ICJ / arbitral tribunals</td><td>Event-triggered + annual</td></tr>
+</tbody>
+</table></div>
+
+<p class="small muted">Rule: items without official originals are marked "unverified"; an entry page ≠ a clauses page; any change → immediately recompute affected conclusions.</p>
+
+<h3>2.7 Research core: cycle positioning and transmission quantification</h3>
+<p><b>Cycle positioning</b>: international-mechanism monitoring is in the "mechanism-baseline establishment phase" — official texts as the sole adoption layer, event interpretation awaiting triggers (inference, basis in Section 1).</p>
+<p><b>Transmission quantification (pre-calibrated ex-ante)</b>: the transmission lag from policy / event signals to compliance response is an analytical estimate (inference, basis in Section 1, not official statistics), to be backfilled after events are triggered; this report gives no empirical elasticity coefficients.</p>
+<p><b>Policy modeling</b>: the policy framework is modeled via the G01–G05 official-entry review checklist; the policy multiplier has no verifiable source and is not modeled.</p>
+
+<h2 class="sec" id="s3">3. International Mechanism Framework Overview</h2>
+
+<h3>3.1 Hierarchy map</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:14%">Level</th><th style="width:30%">Representative instruments</th><th style="width:26%">Effect</th><th style="width:30%">Monitoring points</th></tr></thead>
+<tbody>
+<tr><td>L1 Charter / multilateral conventions</td><td>Charter of the United Nations; the two Vienna Conventions; UNCLOS; NPT; Paris Agreement</td><td>Legally binding on States Parties</td><td>Signature / ratification / entry into force / reservations listed separately</td></tr>
+<tr><td>L2 Organizational resolutions / rules</td><td>Security Council resolutions, General Assembly resolutions, WTO panel reports, UNFCCC decisions</td><td>Depends on mandate and constituent instrument</td><td>Resolution number, voting, implementation and follow-up</td></tr>
+<tr><td>L3 Official statements / guidance</td><td>Foreign-ministry statements, spokesperson remarks, sanctions guidance, white papers</td><td>Policy signals, not legally binding</td><td>Distinguished from policy documents; remarks are not treated as policy</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.2 Mechanism map</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:15%">Mechanism</th><th style="width:22%">Legal basis</th><th style="width:27%">Official entry</th><th style="width:36%">Monitoring points</th></tr></thead>
+<tbody>
+<tr><td>United Nations</td><td>Charter of the United Nations</td><td><a href="https://www.un.org/en/about-us/un-charter" target="_blank" rel="noopener">un.org/en/about-us/un-charter</a></td><td>Six principal organs; Chapter VII enforcement action, Chapter VIII regional arrangements</td></tr>
+<tr><td>International Court of Justice (ICJ)</td><td>ICJ Statute (annex to the Charter)</td><td><a href="https://www.icj-cij.org/en" target="_blank" rel="noopener">icj-cij.org</a></td><td>Cases, advisory opinions, judgment enforcement (unverified this issue)</td></tr>
+<tr><td>International Criminal Court (ICC)</td><td>Rome Statute</td><td><a href="https://www.icc-cpi.int/about/the-court" target="_blank" rel="noopener">icc-cpi.int</a></td><td>States Parties, jurisdiction and investigations (unverified this issue)</td></tr>
+<tr><td>International Tribunal for the Law of the Sea (ITLOS)</td><td>Annex VI to UNCLOS</td><td><a href="https://www.itlos.org/" target="_blank" rel="noopener">itlos.org</a></td><td>Exclusive jurisdiction over deep-seabed-mining disputes (unverified this issue)</td></tr>
+<tr><td>WTO</td><td>Marrakesh Agreement / WTO Agreement</td><td><a href="https://www.wto.org/english/docs_e/legal_e/legal_e.htm" target="_blank" rel="noopener">wto.org legal texts</a></td><td>Dispute settlement, Appellate Body (unverified this issue)</td></tr>
+<tr><td>Climate regime</td><td>UNFCCC / Paris Agreement</td><td><a href="https://unfccc.int/process-and-meetings/the-paris-agreement" target="_blank" rel="noopener">unfccc.int</a></td><td>Five-year NDC cycle, global stocktake</td></tr>
+<tr><td>ASEAN</td><td>ASEAN Charter</td><td><a href="https://asean.org/asean-charter/" target="_blank" rel="noopener">asean.org</a></td><td>Three communities, summits and statements</td></tr>
+<tr><td>African Union</td><td>Constitutive Act of the African Union</td><td><a href="https://au.int/en/constitutive-act" target="_blank" rel="noopener">au.int</a></td><td>Peace and Security Architecture (unverified this issue)</td></tr>
+<tr><td>League of Arab States</td><td>Charter of the League of Arab States</td><td><a href="https://www.leagueofarabstates.net/" target="_blank" rel="noopener">leagueofarabstates.net</a></td><td>Member-state statements (unverified this issue)</td></tr>
+<tr><td>Humanitarian law</td><td>The four Geneva Conventions</td><td><a href="https://www.icrc.org/" target="_blank" rel="noopener">icrc.org</a></td><td>Universal ratification, Common Article 1 (unverified this issue)</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.3 Framework evolution</h3>
+
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">1945</div><div class="tl-body"><div class="t">Charter of the United Nations signed and enters into force</div><div class="d">Signed in San Francisco 1945-06-26; entered into force 1945-10-24; amended three times in 1963 / 1965 / 1973.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1949</div><div class="tl-body"><div class="t">The four Geneva Conventions</div><div class="d">Adopted 1949-08-12; universally ratified (number of states not verified).<span class="lvl lvl-partial">Partially verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1961 / 1963</div><div class="tl-body"><div class="t">Vienna Conventions on Diplomatic and Consular Relations</div><div class="d">Diplomatic: adopted 1961-04-18, entered into force 1964-04-24; Consular: adopted 1963-04-24, entered into force 1967-03-19.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1968 / 1970</div><div class="tl-body"><div class="t">Treaty on the Non-Proliferation of Nuclear Weapons</div><div class="d">Opened for signature 1968, entered into force 1970; extended indefinitely 1995-05-11; 191 states.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1982 / 1994</div><div class="tl-body"><div class="t">United Nations Convention on the Law of the Sea</div><div class="d">Opened for signature in Montego Bay 1982-12-10; entered into force 1994-11-16; 320 articles + 9 annexes.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2008</div><div class="tl-body"><div class="t">ASEAN Charter enters into force</div><div class="d">Entered into force 2008-12-15; ratified by all 10 member states; Timor-Leste acceded 2025-10-26 (11th member state).<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2015 / 2016</div><div class="tl-body"><div class="t">Paris Agreement</div><div class="d">Adopted by 195 parties on 2015-12-12; entered into force 2016-11-04; 194 parties (as of 2026-01-27).<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2023 / 2026</div><div class="tl-body green"><div class="t">BBNJ Agreement</div><div class="d">Adopted 2023-06-19; conditions for entry into force met 2025-09-19; entered into force 2026-01-17.<span class="lvl lvl-verified">Verified</span></div></div></div>
+</div>
+
+<h3>3.4 Terminology distinctions (must not be conflated)</h3>
+
+<div class="term"><b>Diplomatic-relations level ≠ diplomatic recognition</b>: establishment / chargé d'affaires level / ambassadorial level / severance must be checked item by item against official wording.<br>
+<b>Sanctions ≠ export controls ≠ investment restrictions</b>: different legal instruments and targets; listed separately.<br>
+<b>Treaty signature ≠ ratification ≠ entry into force</b>: three stages listed separately, each with its own date.<br>
+<b>International-organization member ≠ observer ≠ dialogue partner</b>: different status and rights.<br>
+<b>Ceasefire ≠ peace agreement ≠ declaration of end of war</b>: different legal effects.<br>
+<b>Statement ≠ joint communiqué ≠ action plan</b>: different binding force.</div>
+
+<h2 class="sec" id="s4">4. Key Treaties and Mechanisms Interpreted Item by Item</h2>
+
+<h3>4.1 Charter of the United Nations</h3>
+
+<p><b>Provision excerpt</b>: Article 2(4) prohibits the threat or use of force; Article 2(7) the principle of non-intervention in internal affairs; Article 51 the inherent right of individual or collective self-defence; Chapter VII (Articles 39–51) action by the Security Council with respect to threats to the peace, breaches of the peace, and acts of aggression; Chapter VIII (Articles 52–54) regional arrangements. The Charter was signed 1945-06-26 and entered into force 1945-10-24, amended three times in 1963 / 1965 / 1973; the ICJ Statute forms an integral part of the Charter.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: for monitoring, distinguish enforcement layers between "Chapter VII enforcement action" and "Chapter VIII regional arrangements"; resolution-type signals must record the resolution number, voting outcome, and implementation provisions, with textual basis traced back to the UN Digital Library or official gazettes.</p>
+<p><b>Official Q&amp;A / companion</b>: full Charter text, amendment page, ICJ Statute page.<span class="src-inline">Source: <a href="https://www.un.org/en/about-us/un-charter" target="_blank" rel="noopener">https://www.un.org/en/about-us/un-charter</a>; <a href="https://www.un.org/en/about-us/un-charter/full-text" target="_blank" rel="noopener">https://www.un.org/en/about-us/un-charter/full-text</a></span></p>
+
+<h3>4.2 Vienna Convention on Diplomatic Relations</h3>
+
+<p><b>Provision excerpt</b>: Article 2 (establishment of diplomatic relations and permanent missions by agreement); Article 22 (inviolability of mission premises); Article 29 (inviolability of the person of a diplomatic agent); Article 31 (immunity from criminal jurisdiction and exceptions to immunity from civil / administrative jurisdiction); Article 45 (protection of premises, property, and archives upon severance of relations or recall of a mission). Adopted and opened for signature 1961-04-18, entered into force 1964-04-24 under Article 51.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: this Convention is the provision basis for K01 (changes in diplomatic-relations level) and K05 (mission changes); "persona non grata" (Article 9) and waiver of immunity (Article 32) must be checked item by item against official wording.</p>
+<p><b>Official Q&amp;A / companion</b>: two Optional Protocols (acquisition of nationality, compulsory settlement of disputes); real-time State Party counts and reservations follow the UN Treaty Collection status page (unverified this issue).<span class="src-inline">Source: <a href="https://www.un.org/zh/documents/treaty/UNCITRAL-1961" target="_blank" rel="noopener">https://www.un.org/zh/documents/treaty/UNCITRAL-1961</a>; status page <a href="https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-3&amp;chapter=3&amp;clang=_en" target="_blank" rel="noopener">treaties.un.org III-3</a></span></p>
+
+<h3>4.3 Vienna Convention on Consular Relations</h3>
+
+<p><b>Provision excerpt</b>: Article 2 (consular relations established by agreement; <b>the severance of diplomatic relations does not ipso jure involve the severance of consular relations</b>); Article 5 (consular functions); Article 36 (freedom of communication with and access to nationals of the sending State, including notification and visits in case of detention); Article 27 (protection of premises and archives upon severance of consular relations). Adopted 1963-04-24, entered into force 1967-03-19 under Article 77.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: Article 36 consular notification and access are key points for citizen services and compliance; K05 mission changes must distinguish "temporary closure / mission withdrawn / large-scale closures" and assess the impact on citizen services.</p>
+<p><b>Official Q&amp;A / companion</b>: real-time State Party counts and reservations follow the UN Treaty Collection status page (unverified this issue).<span class="src-inline">Source: <a href="https://www.un.org/zh/node/182171" target="_blank" rel="noopener">https://www.un.org/zh/node/182171</a>; status page <a href="https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-4&amp;chapter=3&amp;clang=_en" target="_blank" rel="noopener">treaties.un.org III-4</a></span></p>
+
+<h3>4.4 United Nations Convention on the Law of the Sea and the BBNJ Agreement</h3>
+
+<p><b>Provision excerpt</b>: UNCLOS was opened for signature in Montego Bay, Jamaica, on 1982-12-10 and entered into force on 1994-11-16 under Article 308; comprising 320 articles and 9 annexes, it establishes the regimes of territorial sea, exclusive economic zone (200 nautical miles), continental shelf, and high seas; disputes may be submitted to ITLOS, the ICJ, or arbitration.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: maritime-rights claims and dispute-settlement proceedings fall under K03 / K08 monitoring objects; the BBNJ Agreement (conservation and sustainable use of marine biological diversity of areas beyond national jurisdiction) was adopted 2023-06-19, met the conditions for entry into force 2025-09-19, and entered into force 2026-01-17 — a new mechanism added within the baseline period.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Official Q&amp;A / companion</b>: UNCLOS overview and full text; the BBNJ entry-into-force announcement is on the UN Treaty Collection homepage.<span class="src-inline">Source: <a href="https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm" target="_blank" rel="noopener">https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm</a>; <a href="https://treaties.un.org/" target="_blank" rel="noopener">https://treaties.un.org/</a></span></p>
+
+<h3>4.5 Treaty on the Non-Proliferation of Nuclear Weapons (NPT)</h3>
+
+<p><b>Provision excerpt</b>: the NPT opened for signature in 1968 and entered into force in 1970; extended indefinitely on 1995-05-11 under Article X, paragraph 2; 191 States Parties (including the five nuclear-weapon states). Three pillars: preventing nuclear proliferation, pursuing nuclear disarmament, promoting peaceful uses of nuclear energy; the IAEA is responsible for safeguards supervision.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: the NPT Review Conference meets every five years and is the annual anchor for the mechanism-operation baseline; the eleventh Review Conference in 2026 was held in New York from 2026-04-27 to 05-22, and its outcome document and consensus situation must be checked item by item (not tracked this issue; awaits event interpretation).<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Official Q&amp;A / companion</b>: UNODA treaty page and 2026 Review Conference page.<span class="src-inline">Source: <a href="https://www.un.org/disarmament/wmd/nuclear/npt/" target="_blank" rel="noopener">https://www.un.org/disarmament/wmd/nuclear/npt/</a></span></p>
+
+<h3>4.6 Paris Agreement</h3>
+
+<p><b>Provision excerpt</b>: adopted by 195 parties at COP21 on 2015-12-12; entered into force 2016-11-04; 194 Parties as of 2026-01-27. Core objectives: holding the increase in the global average temperature to well below 2°C and pursuing efforts to limit it to 1.5°C; establishing the five-year NDC (nationally determined contributions) cycle and the global stocktake.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: climate diplomacy intersects with trade and sanctions instruments (e.g., the carbon border adjustment mechanism), falling under cross-monitoring objects K02 / K03; States Party ratification status follows the UNFCCC status page and the UN Treaty Collection.<span class="lvl lvl-partial">Partially verified</span></p>
+<p><b>Official Q&amp;A / companion</b>: UNFCCC Paris Agreement page and ratification status page.<span class="src-inline">Source: <a href="https://unfccc.int/process-and-meetings/the-paris-agreement" target="_blank" rel="noopener">https://unfccc.int/process-and-meetings/the-paris-agreement</a>; <a href="https://unfccc.int/process/the-paris-agreement/status-of-ratification" target="_blank" rel="noopener">https://unfccc.int/process/the-paris-agreement/status-of-ratification</a></span></p>
+
+<h3>4.7 ASEAN Charter (regional mechanism example)</h3>
+
+<p><b>Provision excerpt</b>: the ASEAN Charter entered into force 2008-12-15, constituting a legally binding agreement among the 10 member states; ASEAN now comprises three communities — political-security, economic, and socio-cultural. ASEAN was founded on 1967-08-08; Timor-Leste acceded on 2025-10-26, bringing membership to 11.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: the degree of legalization of regional mechanisms and the membership caliber must be registered separately (membership count and charter ratification count use different calibers); this baseline presents it only as a regional-mechanism example and does not expand regional events.<span class="lvl lvl-partial">Partially verified</span></p>
+<p><b>Official Q&amp;A / companion</b>: ASEAN Charter page.<span class="src-inline">Source: <a href="https://asean.org/asean-charter/" target="_blank" rel="noopener">https://asean.org/asean-charter/</a></span></p>
+
+<h3>4.8 The four Geneva Conventions (1949) and the Rome Statute (1998)</h3>
+
+<p><b>Provision excerpt</b>: the four Geneva Conventions were adopted 1949-08-12 and are universally ratified (exact state count not verified this issue); Common Article 1 obliges each High Contracting Party to respect and ensure respect for the Conventions in all circumstances. The Rome Statute was adopted 1998-07-17 and entered into force 2002-07-01, published in volume 2187 of the United Nations Treaty Series; the number of States Parties and the current jurisdictional situation were not verified this issue.<span class="lvl lvl-partial">Partially verified</span></p>
+<p><b>Interpretation</b>: humanitarian law and international criminal justice form the provision basis for K07 / K08; because the ICC and ICJ official websites had anti-bot protection this issue, related real-time status is registered as unverified (U-03 / U-04) and will be backfilled after manual traceability to the originals.</p>
+<p><b>Official Q&amp;A / companion</b>: ICRC publications on the Geneva Conventions; ICC official website.<span class="src-inline">Source: <a href="https://www.icrc.org/en/doc/assets/files/publications/icrc-002-0173.pdf" target="_blank" rel="noopener">ICRC Geneva Conventions</a>; <a href="https://www.icc-cpi.int/about/the-court" target="_blank" rel="noopener">https://www.icc-cpi.int/about/the-court</a></span></p>
+
+<h2 class="sec" id="s5">5. Affected-Party Matrix</h2>
+
+<p>The matrix unfolds along "mechanism / provision × affected party × direction of impact", with a provision basis and indicator pointer attached to each cell; this issue is the baseline, and impact magnitudes await backfill after events are triggered.</p>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:19%">Mechanism / provision</th><th style="width:17%">Affected party</th><th style="width:30%">Direction of impact</th><th style="width:34%">Basis / pointer</th></tr></thead>
+<tbody>
+<tr><td>Diplomatic-relations level (K01 / RL-01)</td><td>Policymakers</td><td>Severance or downgrade → recompute bilateral-cooperation and personnel-flow assumptions</td><td>Vienna Convention on Diplomatic Relations Articles 2 / 45; [G01]</td></tr>
+<tr><td>Sanctions / export controls (K02 / RL-02)</td><td>Foreign-affairs compliance teams</td><td>New unilateral sanctions / roster expansion → recompute trade, financial, and supply-chain compliance boundaries</td><td>OFAC lists / EU restrictive measures; [G02]</td></tr>
+<tr><td>Treaty signature / ratification / withdrawal (K03 / RL-03)</td><td>Researchers / compliance teams</td><td>Signature ≠ entry into force; reservations affect rights and obligations</td><td>The two Vienna Conventions, UNCLOS, NPT; [G03]</td></tr>
+<tr><td>International-organization seats / voting (K04)</td><td>Policymakers</td><td>Rights differ across member / observer / dialogue partner status</td><td>Constituent instruments of each organization; [G04]</td></tr>
+<tr><td>Mission changes (K05)</td><td>Citizens / businesses</td><td>Temporary closure / mission withdrawn → consular services and personnel flows obstructed</td><td>Vienna Convention on Consular Relations Article 27; [G01]</td></tr>
+<tr><td>Summits / joint statements (K06)</td><td>Researchers</td><td>Clues only; no standalone conclusions</td><td>Statement ≠ joint communiqué ≠ action plan</td></tr>
+<tr><td>Conflict / ceasefire (K07 / RL-04)</td><td>Compliance / security teams</td><td>Full-scale conflict or ceasefire breakdown → recompute personnel safety and operational continuity</td><td>Multiple parties' accounts presented side by side; a single side not adopted; [G05]</td></tr>
+<tr><td>International judiciary / arbitration (K08 / RL-05)</td><td>Legal compliance teams</td><td>Provisional measures / merits decision → recompute legal risk</td><td>ICJ / ICC / ITLOS official texts; [G05]</td></tr>
+</tbody>
+</table></div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">Core judgment: mechanism framework locked; event interpretation awaiting triggers</span><span class="suff need">Information sufficiency: Medium</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> the UN system topped by the Charter of the United Nations together with highly universal multilateral treaties form the monitoring baseline; event-triggered interpretation and annual ledgers roll forward on top of it.</div>
+    <div><span class="k">Evidence strength:</span><span class="ev-strong">Strong</span> (official originals / treaty texts)</div>
+    <div><span class="k">Confidence:</span>0.80 (High)</div>
+    <div><span class="k">Trigger condition:</span>any amber signal or above among K01–K08; any red line among RL-01–RL-05.</div>
+    <div><span class="k">Counter-evidence:</span>official status pages and reservations unverified (U-01 / U-07); non-English original-text gap (U-02).</div>
+    <div><span class="k">Information sufficiency:</span>mechanism framework sufficient; real-time status and event level insufficient.</div>
+    <div><span class="k">Action:</span>see the action protocol cards in Section 6.</div>
+  </div>
+</div>
+
+<h2 class="sec" id="s6">6. Compliance Response Recommendations (recommendation chapter)</h2>
+
+<div class="note correct"><b>Conclusion boundary</b>: this chapter is "recommendations" and is separated from the facts; it does not constitute diplomatic, legal, or security advice; major compliance decisions require consultation with licensed legal professionals. Where originals are ambiguous, multiple readings are presented side by side rather than silently choosing one.</div>
+
+<h3>6.1 Recommendation list</h3>
+
+<ul class="tight">
+<li><b>Official-original traceability SOP</b> (recommendation): treaty status always follows the UN Treaty Collection status page; statements and policy documents are listed separately; an entry page is not a clauses page.</li>
+<li><b>Separate legal instruments</b> (recommendation): sanctions, export controls, and investment restrictions are recorded item by item with legal basis, applicable targets, effective date, and exception provisions, and must not be merged in the register.</li>
+<li><b>Relations level and recognition listed separately</b> (recommendation): establishment / chargé d'affaires level / ambassadorial level / severance are checked item by item against official wording; mission changes affecting citizen services trigger escalation review (K05).</li>
+<li><b>Treaty three stages listed separately</b> (recommendation): signature, ratification, and entry into force each carry their own date; reservations are listed separately; signature is not treated as entry into force (K03 / RL-03).</li>
+<li><b>Multiple-party conflict accounts</b> (recommendation): accounts from the parties and third-party monitors are presented side by side, and a single side is not adopted; ceasefires, peace agreements, and declarations of end of war are registered separately (K07).</li>
+</ul>
+
+<h3>6.2 Action protocol cards</h3>
+
+<div class="action-card immediate">
+  <div class="a-head"><span class="prio immediate">Immediate action</span><span class="a-title">RL red-line trigger</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> any RL-01–RL-05 red line triggered. <b>Threshold:</b> RL-01 severance or downgrade to chargé d'affaires level; RL-02 comprehensive / secondary sanctions in force; RL-03 formal withdrawal from an in-force multilateral treaty; RL-04 full-scale conflict or ceasefire breakdown; RL-05 adverse merits decision with no appeal remedy. <b>Action:</b> recompute affected conclusions within 24 hours and write back to the ledger. <b>Owner role:</b> business line lead. <b>Deadline:</b> completed within 24 hours of trigger. <b>Verification metric:</b> ledger update record + corrected-fact ledger.</div>
+</div>
+
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Continuous watch</span><span class="a-title">K01–K03 amber</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> diplomatic-relations remarks, sanctions-roster expansion discussions, treaty negotiations launched. <b>Threshold:</b> K01 leadership remarks; K02 roster-expansion discussions; K03 negotiations launched (all amber level). <b>Action:</b> complete official-original traceability within 48 hours and decide whether to escalate to an event interpretation. <b>Owner role:</b> monitoring post. <b>Deadline:</b> completed within 48 hours of trigger. <b>Verification metric:</b> original-text URL and verification status registration.</div>
+</div>
+
+<div class="action-card archive">
+  <div class="a-head"><span class="prio archive">Archive only</span><span class="a-title">Annual ledger review</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> annual review milestone. <b>Threshold:</b> at least 1 annual review every 12 months. <b>Action:</b> refresh the treaty-status baseline and policy framework, update the corrected-fact ledger, and archive. <b>Owner role:</b> annual retrospective. <b>Deadline:</b> completed within each annual cycle. <b>Verification metric:</b> ledger version and archive record.</div>
+</div>
+
+<h2 class="sec" id="s7">7. Entry-into-Force Timeline</h2>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:26%">Policy / mechanism</th><th style="width:22%">Key milestone</th><th style="width:16%">Date</th><th style="width:36%">Basis</th></tr></thead>
+<tbody>
+<tr><td>Charter of the United Nations</td><td>Signed / entered into force</td><td>1945-06-26 / 1945-10-24</td><td>UN Charter page</td></tr>
+<tr><td>The four Geneva Conventions</td><td>Adopted</td><td>1949-08-12</td><td>ICRC</td></tr>
+<tr><td>Vienna Convention on Diplomatic Relations</td><td>Adopted / entered into force</td><td>1961-04-18 / 1964-04-24</td><td>UN treaty page</td></tr>
+<tr><td>Vienna Convention on Consular Relations</td><td>Adopted / entered into force</td><td>1963-04-24 / 1967-03-19</td><td>UN treaty page</td></tr>
+<tr><td>Treaty on the Non-Proliferation of Nuclear Weapons</td><td>Opened for signature / entered into force / indefinite extension</td><td>1968 / 1970 / 1995-05-11</td><td>UNODA</td></tr>
+<tr><td>United Nations Convention on the Law of the Sea</td><td>Opened for signature / entered into force</td><td>1982-12-10 / 1994-11-16</td><td>UN DOALOS</td></tr>
+<tr><td>ASEAN Charter</td><td>Entered into force</td><td>2008-12-15</td><td>ASEAN</td></tr>
+<tr><td>Paris Agreement</td><td>Adopted / entered into force</td><td>2015-12-12 / 2016-11-04</td><td>UNFCCC</td></tr>
+<tr><td>BBNJ Agreement</td><td>Adopted / conditions met / entered into force</td><td>2023-06-19 / 2025-09-19 / 2026-01-17</td><td>UN Treaty Collection</td></tr>
+<tr><td>United Nations Convention on the Assignment of Claims in International Trade (Accra)</td><td>Adopted / opened for signature</td><td>2025-12-15 / 2026-10-26</td><td>UN Treaty Collection</td></tr>
+<tr><td>Convention on the Judicial Sale of Ships (Beijing)</td><td>Adopted / entered into force</td><td>2022-12-07 / 2026-02-17</td><td>UN Treaty Collection</td></tr>
+<tr><td>United Nations Convention against Cybercrime</td><td>Adopted / opened for signature</td><td>2024-12-24 / awaiting depositary notification</td><td>UN Treaty Collection</td></tr>
+</tbody>
+</table></div>
+
+<h3>7.1 Pending entry into force and pending details list</h3>
+
+<ul class="tight">
+<li><b>BBNJ Agreement</b>: institutional arrangements and first decisions after its 2026-01-17 entry into force (unverified).</li>
+<li><b>NPT 2026 Review Conference</b> (2026-04-27 to 05-22, New York): outcome document and consensus situation pending tracking.</li>
+<li><b>United Nations Convention against Cybercrime</b>: signature-opening date and signing arrangements await depositary notification.</li>
+<li><b>Paris Agreement global stocktake and NDC cycle</b>: next-round NDC submissions and stocktake results pending tracking.</li>
+</ul>
+
+<h2 class="sec" id="s8">8. Data Governance and Limitations</h2>
+
+<h3>8.1 Source tiering</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:10%">Tier</th><th style="width:22%">Type</th><th style="width:40%">Use rule</th><th style="width:28%">Treatment in this baseline</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>Official first-hand (government / multilateral body / official release)</td><td>Sole directly adoptable layer, marked "verified"</td><td>Primarily adopted</td></tr>
+<tr><td>T2</td><td>Industry bodies (research / data / consulting)</td><td>Cross-check direction; does not replace official sources</td><td>Not cited</td></tr>
+<tr><td>T3</td><td>Listed portals (database / statistics)</td><td>Used for status snapshots and clues</td><td>UN Treaty Collection / UN Digital Library entries</td></tr>
+<tr><td>T4</td><td>Media restatements</td><td>Used only for discovering clues, marked "original text to be verified"</td><td>Not directly cited in this baseline</td></tr>
+</tbody>
+</table></div>
+
+<h3>8.2 Text timeliness and version governance</h3>
+
+<ul class="tight">
+<li><b>Reading date</b>: 2026-11-20; treaty and mechanism status follows official pages, and dynamic status must be traced back to the status page.</li>
+<li><b>Version governance</b>: this report is v1.0 (first baseline locked); verification / convergence-type runs do not bump the version number and only annotate the "reading date this issue".</li>
+<li><b>Baseline attribute</b>: this report is the comparison anchor for subsequent event interpretations and annual ledgers; the baseline is never re-run, and structural changes affect only subsequent new baselines.</li>
+</ul>
+
+<h3>8.3 Unverified list (U-01–U-07)</h3>
+
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:55%">Unverified item</th><th style="width:36%">Impact and disposition</th></tr></thead>
+<tbody>
+<tr><td>U-01</td><td>Real-time State Party counts and reservation provisions for each treaty on the UN Treaty Collection (status page is dynamic; not automatically captured this issue)</td><td>Treaty status can yield structural conclusions only; the status page must be checked manually</td></tr>
+<tr><td>U-02</td><td>Non-English official originals (Chinese / Japanese / Korean / Arabic foreign-ministry first-hand texts) not covered</td><td>Non-English statements must be annotated with the original language and the official URL attached</td></tr>
+<tr><td>U-03</td><td>Number of States Parties to the ICC Rome Statute and current jurisdictional situation (official site anti-bot protection)</td><td>Pending manual traceability to official ICC texts</td></tr>
+<tr><td>U-04</td><td>Current ICJ cases and judgment-enforcement status (official site Cloudflare verification)</td><td>Pending manual traceability to official ICJ texts</td></tr>
+<tr><td>U-05</td><td>Official pages of regional organizations (AU / LAS / EU EEAS) not successfully captured this issue</td><td>Entries only; used for no factual citation</td></tr>
+<tr><td>U-06</td><td>Follow-up calibers for 2026 major summits / events (event-triggered interpretation not yet launched)</td><td>To be interpreted item by item after events are triggered</td></tr>
+<tr><td>U-07</td><td>Item-by-item checking of treaty reservation provisions incomplete</td><td>Reservations affect the caliber of rights and obligations</td></tr>
+</tbody>
+</table></div>
+
+<h3>8.4 Interpretation limitations</h3>
+
+<ul class="tight">
+<li>This baseline processes only official texts and the mechanism framework, does not collect public-opinion reactions; makes no predictions and cites no anonymous messages.</li>
+<li>The "impact magnitude" of the mechanism framework requires backfill after events are triggered; this issue's matrix gives only direction and provision bases.</li>
+<li>The "corrected-fact ledger" is empty in the first issue; corrections will be appended item by item once they occur, preventing regression.</li>
+</ul>
+
+<h2 class="sec" id="s9">9. Reference Source List</h2>
+
+<div class="refs">
+<h3>Official first-hand (P0 / P1)</h3>
+<ol>
+<li>Charter of the United Nations — <a href="https://www.un.org/en/about-us/un-charter" target="_blank" rel="noopener">https://www.un.org/en/about-us/un-charter</a> [Source: full URL, 2026]</li>
+<li>Full text of the Charter of the United Nations — <a href="https://www.un.org/en/about-us/un-charter/full-text" target="_blank" rel="noopener">https://www.un.org/en/about-us/un-charter/full-text</a> [Source: full URL, 2026]</li>
+<li>Vienna Convention on Diplomatic Relations (UN treaty page) — <a href="https://www.un.org/zh/documents/treaty/UNCITRAL-1961" target="_blank" rel="noopener">https://www.un.org/zh/documents/treaty/UNCITRAL-1961</a> [Source: full URL, 2026]</li>
+<li>Vienna Convention on Consular Relations (UN treaty page) — <a href="https://www.un.org/zh/node/182171" target="_blank" rel="noopener">https://www.un.org/zh/node/182171</a> [Source: full URL, 2026]</li>
+<li>UN Treaty Collection — <a href="https://treaties.un.org/" target="_blank" rel="noopener">https://treaties.un.org/</a> [Source: full URL, 2026]</li>
+<li>UN Treaty Collection status page (diplomatic, III-3) — <a href="https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-3&amp;chapter=3&amp;clang=_en" target="_blank" rel="noopener">https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-3&amp;chapter=3&amp;clang=_en</a> [Source: full URL, 2026]</li>
+<li>UN Treaty Collection status page (consular, III-4) — <a href="https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-4&amp;chapter=3&amp;clang=_en" target="_blank" rel="noopener">https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-4&amp;chapter=3&amp;clang=_en</a> [Source: full URL, 2026]</li>
+<li>UNCLOS overview — <a href="https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm" target="_blank" rel="noopener">https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm</a> [Source: full URL, 2026]</li>
+<li>NPT (UNODA) — <a href="https://www.un.org/disarmament/wmd/nuclear/npt/" target="_blank" rel="noopener">https://www.un.org/disarmament/wmd/nuclear/npt/</a> [Source: full URL, 2026]</li>
+<li>Paris Agreement (UNFCCC) — <a href="https://unfccc.int/process-and-meetings/the-paris-agreement" target="_blank" rel="noopener">https://unfccc.int/process-and-meetings/the-paris-agreement</a> [Source: full URL, 2026]</li>
+<li>Paris Agreement ratification status — <a href="https://unfccc.int/process/the-paris-agreement/status-of-ratification" target="_blank" rel="noopener">https://unfccc.int/process/the-paris-agreement/status-of-ratification</a> [Source: full URL, 2026]</li>
+<li>ASEAN Charter — <a href="https://asean.org/asean-charter/" target="_blank" rel="noopener">https://asean.org/asean-charter/</a> [Source: full URL, 2026]</li>
+<li>China Ministry of Foreign Affairs — <a href="https://www.mfa.gov.cn/eng/" target="_blank" rel="noopener">https://www.mfa.gov.cn/eng/</a> [Source: full URL, 2026]</li>
+<li>US OFAC — <a href="https://ofac.treasury.gov/" target="_blank" rel="noopener">https://ofac.treasury.gov/</a> [Source: full URL, 2026]</li>
+<li>UN Digital Library — <a href="https://digitallibrary.un.org/" target="_blank" rel="noopener">https://digitallibrary.un.org/</a> [Source: full URL, 2026]</li>
+<li>UN News — <a href="https://news.un.org/en/" target="_blank" rel="noopener">https://news.un.org/en/</a> [Source: full URL, 2026]</li>
+</ol>
+<h3>International organizations / mechanism entries (P1 / P2)</h3>
+<ol start="17">
+<li>International Court of Justice (ICJ) — <a href="https://www.icj-cij.org/en" target="_blank" rel="noopener">https://www.icj-cij.org/en</a> [Source: full URL, 2026]</li>
+<li>International Criminal Court (ICC) — <a href="https://www.icc-cpi.int/about/the-court" target="_blank" rel="noopener">https://www.icc-cpi.int/about/the-court</a> [Source: full URL, 2026]</li>
+<li>International Tribunal for the Law of the Sea (ITLOS) — <a href="https://www.itlos.org/" target="_blank" rel="noopener">https://www.itlos.org/</a> [Source: full URL, 2026]</li>
+<li>WTO legal texts — <a href="https://www.wto.org/english/docs_e/legal_e/legal_e.htm" target="_blank" rel="noopener">https://www.wto.org/english/docs_e/legal_e/legal_e.htm</a> [Source: full URL, 2026]</li>
+<li>ICRC — <a href="https://www.icrc.org/" target="_blank" rel="noopener">https://www.icrc.org/</a> [Source: full URL, 2026]</li>
+<li>EU EEAS — <a href="https://www.eeas.europa.eu/" target="_blank" rel="noopener">https://www.eeas.europa.eu/</a> [Source: full URL, 2026]</li>
+<li>US Department of State — <a href="https://www.state.gov/" target="_blank" rel="noopener">https://www.state.gov/</a> [Source: full URL, 2026]</li>
+<li>UK FCDO — <a href="https://www.gov.uk/government/organisations/foreign-commonwealth-development-office" target="_blank" rel="noopener">https://www.gov.uk/government/organisations/foreign-commonwealth-development-office</a> [Source: full URL, 2026]</li>
+<li>Japan Ministry of Foreign Affairs — <a href="https://www.mofa.go.jp/" target="_blank" rel="noopener">https://www.mofa.go.jp/</a> [Source: full URL, 2026]</li>
+<li>South Korea Ministry of Foreign Affairs — <a href="https://www.mofa.go.kr/eng/index.do" target="_blank" rel="noopener">https://www.mofa.go.kr/eng/index.do</a> [Source: full URL, 2026]</li>
+<li>Constitutive Act of the African Union — <a href="https://au.int/en/constitutive-act" target="_blank" rel="noopener">https://au.int/en/constitutive-act</a> [Source: full URL, 2026]</li>
+<li>League of Arab States — <a href="https://www.leagueofarabstates.net/" target="_blank" rel="noopener">https://www.leagueofarabstates.net/</a> [Source: full URL, 2026]</li>
+</ol>
+</div>
+
+<div class="disc">
+<strong>Conclusion boundary and version governance</strong>: this report provides only framework-level explanations and verifiable information; it does not constitute diplomatic, legal, or security advice, does not predict other countries' policy intentions, and cites no anonymous messages. Report version v1.0 (first baseline locked); verification / convergence-type runs do not bump the version number and only annotate the "reading date this issue". Signal thresholds and red lines are "Pre-calibrated (ex-ante)", with the first interim backtest in 2027-06. Data cut-off 2026-11; source tiering and the unverified list are in Section 8.
+</div>
+
+<footer>Global · International Relations and Diplomacy · First Baseline Report (2026-11) | v1.0 | Content layer: content/international/international-relations/reports/2026-11_baseline_report.html</footer>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / Corrections</a></p></footer>
+</body>
+</html>

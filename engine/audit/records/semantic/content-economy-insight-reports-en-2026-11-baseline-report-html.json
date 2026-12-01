@@ -1,0 +1,287 @@
+{
+  "report": "content/economy/insight/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/economy/insight",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/economy/insight/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 441,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K01 3M EIBOR breaks the 4.50% hard red line (currently 10.56bp away); K07 price "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 442,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Transaction volume YoY −38% reflects base and structural effects; new launches d"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 480,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Evidence source: K01 3M EIBOR 4.394390%, 10.56bp from the 4.50% hard red line; K"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 481,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Counter-evidence: Transaction volume YoY −38% reflects base and structural effec"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 492,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Evidence source: 87% of firms report hiring difficulty, time-to-fill 3–6 months,"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 514,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "First interim backtest of threshold calibration is 2027-06 and full-period backt"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 520,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "DC-ECO-APT-01K01 3M EIBOR breaks the 4.50% hard red line4.394390%10.56bp (approa"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 606,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Trigger conditionK01 3M EIBOR breaks 4.50% (10.56bp away); K07 price YoY below −"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 607,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Counter-evidenceTransaction volume −38% has base / structural effects; new launc"
+    },
+    {
+      "check": "consistency",
+      "severity": "P0",
+      "block_index": -1,
+      "message": "指标 K01 出现冲突数值 [3.0, 4.5]",
+      "evidence": ""
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 441,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01 3M EIBOR breaks the 4.50% hard red line (currently 10.56bp away); K07 price "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 442,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Transaction volume YoY −38% reflects base and structural effects; new launches d"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 447,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Core CPI MoM ≥0.3% for consecutive months; Fed December rate-hike probability ≥9"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 448,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Growth remains positive (US Q3 GDP +3.4% annualized), not yet in recession; ener"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 453,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "87% of firms report hiring difficulty; average time-to-fill 3–6 months; AI is th"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 463,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The model layer is highly concentrated (Anthropic + OpenAI together account for "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 469,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The AI security attack surface continues to expand (poisoning ASR 78%, sleeper a"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 471,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Microsoft poisoning study (90 samples → 78% ASR); OWASP Agentic Top 10 released"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 472,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "ASR decays sharply after chain-of-thought removal (94.8%→1.0%); sleeper agents n"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 481,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Counter-evidence: Transaction volume YoY −38% reflects base and structural effec"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 487,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Counter-evidence: US Q3 GDP annualized +3.4%, still positive; Brent retraced wit"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 502,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Conclusion: The model layer is highly concentrated (Anthropic + OpenAI together "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 511,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Counter-evidence: ASR decays sharply after chain-of-thought removal (94.8%→1.0%)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 514,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "First interim backtest of threshold calibration is 2027-06 and full-period backt"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 520,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DC-ECO-APT-01K01 3M EIBOR breaks the 4.50% hard red line4.394390%10.56bp (approa"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 521,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DC-ECO-APT-01K07 price YoY below −5% for 3 consecutive monthsBelow −5% for 2 con"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 522,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DC-ECO-TRD-01Core CPI MoM ≥0.3% for consecutive months+0.3% for 3 consecutive mo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 523,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DC-ECO-TRD-01Fed December rate-hike probability ≥95%Market probability to be ver"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 524,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DC-AI-SEC-0187% of firms report hiring difficulty / time-to-fill 3–6 months / AI"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 526,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DC-AI-CI-01Menlo share 86% / enterprise AI deployment spending 5.4xSatisfiedTrig"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 527,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DC-AI-TRD-01Poisoning ASR 78% / OWASP Agentic Top 10 releasedSatisfiedTriggeredR"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 530,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Assumption The transmission elasticity of rates → rents → capitalization is take"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 552,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Threshold: 3M EIBOR within ≤25bp of the K01 hard red line (currently 10.56bp)."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 558,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Threshold: Base monthly salary ≥30,000 AED."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 606,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger conditionK01 3M EIBOR breaks 4.50% (10.56bp away); K07 price YoY below −"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 607,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Counter-evidenceTransaction volume −38% has base / structural effects; new launc"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 616,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger condition87% of firms report hiring difficulty; time-to-fill 3–6 months;"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 618,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Key thresholdGolden Visa base monthly salary ≥30,000 AED; CISSP / ISO 27001 LI /"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 653,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "B072026-09 rate-hike effective date (3.65%→3.90%)P1Interest-rate path timing2026"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 281,
+  "changed_blocks": 281,
+  "total_blocks": 702
+}

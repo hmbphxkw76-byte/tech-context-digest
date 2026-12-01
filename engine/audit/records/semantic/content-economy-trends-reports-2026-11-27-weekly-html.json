@@ -3,11 +3,320 @@
   "business_line": "content/economy/trends",
   "cycle": "weekly",
   "period": "2026-11-27",
-  "previous": "content/economy/trends/reports/2026-11-20_weekly.html",
-  "findings": [],
-  "added": 7,
-  "removed": 2,
-  "modified": 41,
-  "changed_blocks": 48,
+  "previous": "content/economy/trends/reports/en/2026-11-20_weekly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 446,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Q3 GDP 同比 +4.5%（前值 +4.3%），不变价同比，净出口拉动升至 1.2pp。已核验（中国国家统计局，2026Q3；K06）"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 455,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "英国政策利率 4.00%（2026-11-05 加息 25bp），为 2023-08 以来首次加息。已核验（BoE；K09）"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 456,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "澳大利亚政策利率 4.85%（2026-11-03 加息 25bp）。已核验（RBA；K10）"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 497,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "美国 CPI（环比）K01+0.6%（2026-09）+0.4%（2026-10）回落 0.2pp、超预期BLS季调环比；同比因 2025-10 基期缺失不公布"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 499,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "美国 Q3 GDP（年化）K03+2.2%（2026Q2）+3.4%（2026Q3 初值）+1.2ppBEA实际 GDP 年化季率是"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 500,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "美国 2Y 美债收益率 K04—（首期）升破 4.7%（2026-11-10）单日 +15bp市场2025-04 以来最大单日涨幅是（首期新增）"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 502,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "中国 Q3 GDP（同比）K06+4.3%（2026Q2）+4.5%（2026Q3）+0.2pp国家统计局不变价同比；净出口拉动升至 1.2pp是"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 505,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "英国政策利率 K093.75%4.00%（2026-11-05）加息 25bpBoE银行利率；2023-08 以来首次是"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 506,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "澳大利亚政策利率 K104.60%4.85%（2026-11-03）加息 25bpRBA现金利率是"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 434,
+      "message": "推断/预测未标注依据",
+      "evidence": "推断 全球宏观处于「过热—滞胀过渡带」：再通胀固化（欧元区同比三年新高、日本核心再超 2%）与主要央行集体转鹰同步出现，而增长仍为正（美国 Q3 GDP +3."
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 471,
+      "message": "推断/预测未标注依据",
+      "evidence": "推断 关税豁免延期与反制暂停为「竞争 + 有限缓和」并存格局，供应链重构（友岸 / 近岸）趋势未逆转；部分核验（新华网，转述，需核实原文）。"
+    },
+    {
+      "check": "inference",
+      "severity": "P1",
+      "block_index": 525,
+      "message": "推断/预测未标注依据",
+      "evidence": "预测分歧"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "触发条件：核心 CPI 环比连续 ≥0.3%（K02 已触及）；布伦特突破 90–100 美元/桶区间（K11 当前 95.21）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 434,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "推断 全球宏观处于「过热—滞胀过渡带」：再通胀固化（欧元区同比三年新高、日本核心再超 2%）与主要央行集体转鹰同步出现，而增长仍为正（美国 Q3 GDP +3."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 439,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "10 月 CPI 环比 +0.4%（前值 +0.6%），超预期回落；核心 CPI 环比 +0.3%，连续第 3 个月。已核验（BLS，2026-10，季调环比；"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 440,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Q3 GDP 年化 +3.4%（初值，前值 +2.2%），实际 GDP 年化季率。已核验（BEA，2026Q3；K03）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 441,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2Y 美债收益率升破 4.7%（2026-11-10），单日 +15bp，为 2025-04 以来最大单日涨幅。部分核验（市场口径；K04）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 446,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Q3 GDP 同比 +4.5%（前值 +4.3%），不变价同比，净出口拉动升至 1.2pp。已核验（中国国家统计局，2026Q3；K06）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 447,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "10 月 CPI 同比 +0.7%（前值 +0.9%，食品 −2.9%）、PPI 同比 +5.7%（前值 +5.0%），PPI 创 52 个月新高。已核验（中国"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 453,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "日本全国核心 CPI 同比 +2.1%（2026-09，前值 +1.7%），含鲜食核心口径再超 2%；BOJ 10-30 议息维持。已核验（总务省 / 日本银行"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 455,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "英国政策利率 4.00%（2026-11-05 加息 25bp），为 2023-08 以来首次加息。已核验（BoE；K09）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 456,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "澳大利亚政策利率 4.85%（2026-11-03 加息 25bp）。已核验（RBA；K10）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 462,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "中方宣布暂停 24% 反制关税 2 个月。已核验（中国政府网）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 463,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "「300 亿对 300 亿」安排进入实施沟通。部分核验（中国商务部）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 466,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "美国 BIS 50% 穿透规则延续适用，影响供应链合规审查。已核验（BIS）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 480,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "布伦特原油 95.21 美元/桶（2026-11-13），较 11-10 收盘 91.49 上涨 3.72 美元（+4.1%）；台账口径注记：9 月均价 114"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 497,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "美国 CPI（环比）K01+0.6%（2026-09）+0.4%（2026-10）回落 0.2pp、超预期BLS季调环比；同比因 2025-10 基期缺失不公布"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 498,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "美国核心 CPI（环比）K02+0.3%（2026-09）+0.3%（2026-10）连续第 3 个月 0.3%BLS季调环比；年化约 3.6%（媒体口径）是"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 499,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "美国 Q3 GDP（年化）K03+2.2%（2026Q2）+3.4%（2026Q3 初值）+1.2ppBEA实际 GDP 年化季率是"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "美国 2Y 美债收益率 K04—（首期）升破 4.7%（2026-11-10）单日 +15bp市场2025-04 以来最大单日涨幅是（首期新增）"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 502,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "中国 Q3 GDP（同比）K06+4.3%（2026Q2）+4.5%（2026Q3）+0.2pp国家统计局不变价同比；净出口拉动升至 1.2pp是"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 503,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "中国 10 月 CPI / PPI（同比）K07+0.9% / +5.0%（2026-09）+0.7% / +5.7%CPI 回落、PPI 创 52 个月新高国"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 504,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "日本全国核心 CPI（同比）K08+1.7%（2026-08）+2.1%（2026-09）再超 2%总务省含鲜食核心是"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 505,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "英国政策利率 K093.75%4.00%（2026-11-05）加息 25bpBoE银行利率；2023-08 以来首次是"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 506,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "澳大利亚政策利率 K104.60%4.85%（2026-11-03）加息 25bpRBA现金利率是"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 508,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "黄金 K124070.75（2026-11-06 收盘）3897.30（2026-11-13）−173.45 美元（−4.3%）Kitco美元/盎司；央行购金延"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 518,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "美国 Q3 GDP 年化 +3.4% 仍为正，未进入衰退——对「滞胀」定性构成反向证据。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 519,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "核心 CPI 环比连续 3 个月 +0.3% 显示粘性而非加速，与「再通胀加速」表述存在张力。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 523,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "核心 CPI 年化约 3.6% 为媒体口径，与官方环比口径并列，不合并。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 535,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "阈值：核心 CPI 环比 ≥0.3% 连续 3 个月（K02 已触及）。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 538,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "可观测验证指标：K01 / K02 环比方向（期望：回落至 <0.3%）。"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 574,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "中国政府网 ↗1暂停 24% 反制关税公告已核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 575,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "中国商务部 ↗1「300 亿对 300 亿」实施沟通部分核验"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 577,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "美国工业与安全局（BIS） ↗150% 穿透规则已核验"
+    }
+  ],
+  "added": 5,
+  "removed": 0,
+  "modified": 199,
+  "changed_blocks": 204,
   "total_blocks": 618
 }

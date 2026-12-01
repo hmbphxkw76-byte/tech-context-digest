@@ -1,0 +1,42 @@
+{
+  "report": "content/education/education-system/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/education/education-system",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/education/education-system/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 421,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Investment baseline: OECD countries spend an average of 4.2% of GDP and 9.8% of "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 422,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Enrollment and structure: OECD enrollment rate for ages 3–5 is 86% (2024); 48% o"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 438,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Magnitude / ratios: EAG 2026 readings — OECD countries spend an average of 4.2% "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 497,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Provision excerpt: OECD annual education indicators report; EAG 2025 (focused on"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 234,
+  "changed_blocks": 234,
+  "total_blocks": 635
+}

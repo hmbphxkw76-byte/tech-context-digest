@@ -1,0 +1,1505 @@
+{
+  "report": "content/economy/dubai/apartment/reports/en/2026_annual.html",
+  "business_line": "content/economy/dubai/apartment",
+  "cycle": "annual",
+  "period": "2026",
+  "previous": "content/economy/dubai/apartment/reports/2026_annual.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 414,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "ConclusionHolds directionally, level unconfirmed; the supply shock holds but its"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 426,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Financial conditions: CBUAE +150bp YTD; 3M EIBOR 11-12 fixing 4.394390%, 10.56bp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 427,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Volume and price: 9M new launches ≈50,000 units (−64%) — a deliberate brake; Q3 "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 428,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Prices: apparent average +4.8% diverges from median −5.5%, PIX −3.9%, VPI −4.1% "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 429,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Supply: 2026H1 fulfillment rate 41.3% (<45%, RL-05 red light) [FC-APT-008]; the "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 435,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment apparent average priceAED 1,480/sqft2026-09+4.8% YoYSavills Verified"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 436,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment transaction median priceAED 1,454/sqft2026-09−5.5% YoYSavills Verified"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 437,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment registered median price (monthly)AED 1,659/sqft (8,670 deals) [FC-APT-"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 438,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment registered median price (YTD)AED 1,714/sqft2026-01-01 to 11-10−1.1% vs"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 440,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Q3 residential transaction volume / value≈34,500 deals / AED 70.8bn2026Q3−38% / "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 441,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Q3 ready vs off-plan transaction valueAED 39.5bn / AED 31.2bn2026Q3+18.5% / +11."
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 467,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "CBUAE base rate3.900%2026-10-28 decision+150bp YTDCBUAE Verified"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 468,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "3M EIBOR (monthly avg / latest fixing)4.303% / 4.394390%2026-10 / 11-12Monthly a"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 473,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Dubai GDP (city basis)+5.4% / AED 573.6bn2025DDSE annual report Verified"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 478,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Bases are listed side by side and never merged: the apparent average is affected"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 490,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Note: for the two supply rows, B is the latest plan reading (not actual deliveri"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 493,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Fulfillment rate changed from one tier to three: from the single tier \"most rece"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 498,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Prices show a mix-effect-dominated pattern of \"apparent up, like-for-like down\":"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 500,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apparent average↑+4.8% YoY2026-09Savills Verified"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 507,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Supply shows a combination of \"permits surging, launches plunging, deliveries de"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 517,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Rent growth is slowing but absolute levels have not fallen: apartment overall re"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 526,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "The policy rate and EIBOR are this issue's dominant variables: CBUAE +150bp YTD;"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 529,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Transmission quantification (elasticity and lags): the policy-rate → EIBOR elast"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 530,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Dominant transmission chain (policy rate → EIBOR → monthly payment → affordabili"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 533,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "High-end and ready segments are not falling in sync: top-tier apartment average "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 534,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "The −64% in new launches is developers' deliberate brake (trading supply for pri"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 537,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Partially priced inSupply delay and slower rent growthFulfillment 41.3%; rent +5"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 538,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Not priced in2027–2030 supply shock and employment / income blind spotsPipeline "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 557,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "M19Dubai GDP (city basis)+5.4% / AED 573.6bnDemand side20252026-10-13VerifiedDDS"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 561,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "2026F GDP growthCBUAE 5.6%IMF WEO 3.1%2.5ppRange 3.1–5.6%, not ranked by agency "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 562,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "2026F CPIIMF WEO 1.8%FCSC 2.5%0.7ppRange 1.8–2.5%IMF / FCSC"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 563,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Full-year 2025 GDP (Dubai)+5.4% / AED 573.6bn (city)UAE national basis +5.6% (20"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 564,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Prices (2026-09)Apparent average +4.8%Median −5.5%10.3ppMix effect, listed side "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 565,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Supply (2027 plan)CM H1 edition 162,500 unitsC&W ≈60,000 units−63.1%Range 60,000"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 569,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment registered median price (YTD)AED 1,714/sqft2026-01-01 to 11-10DXBinter"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 571,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment apparent average priceAED 1,480/sqft2026-09Savills+4.8% YoY"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 572,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment transaction median priceAED 1,454/sqft2026-09Savills−5.5% YoY"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 575,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Apartment median rentAED 95,000 / year2026-10ValuStratOverall rent +5.5% YoY"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 576,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "3M EIBOR4.394390%2026-11-12CBUAE fixing10.56bp below the hard red line"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 577,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "CBUAE base rate3.900%2026-10-28CBUAE+150bp YTD"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 592,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "High60.0%Knight Frank 2022–2024 range ≈60%Upper bound of historical range; Assum"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 603,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "B: Status quo maintainedFed 3.75–4.00% flat → EIBOR around 4.39%Monthly payment "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 604,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "C: Further hikesFed hikes → CBUAE follows → EIBOR ≥4.50%Monthly payment rises; a"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 606,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Assumption products The table below is a mechanism-calculated range estimate, no"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 607,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Interest rateMonthly payment (AED / month)Affordable price (AED)vs currentYield "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 608,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "3.900% (Base Rate)10,4472,000,000Baseline+2.10pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 609,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "4.394% (latest 3M EIBOR)10,9921,900,800−4.9%+1.61pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 610,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "4.500% (hard red line)11,1171,879,300−6.0%+1.50pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 611,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "4.750% (stress)11,4021,832,400−8.4%+1.25pp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 615,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Fulfillment rate <45% and 2027 plan anchor ≥150,000 unitsRL-05 red lightRecalcul"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 621,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Immediate actionRecalculate the 2027–2030 supply scenarios and plan-anchor range"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 629,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Investment decisionsFinancial tightening persists (EIBOR ≥4.25%)Directional decl"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 638,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "G04Off-plan escrow / Oqood statutesLaw No. 8/2007; 5% retained for one yearVerif"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 668,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K01Base rate / 3M EIBOR3.900% / 4.394390%Warning red10.56bp below the hard red l"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 675,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K08Effective mortgage rate3M EIBOR 4.394%Warning red0.11pp from the hard red lin"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 677,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K10GDP real growth+5.4% (2025, city basis)Amber light1.2pp below trendDDSE / IMF"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 688,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "RL-01Financing cost3M EIBOR monthly average ≥4.75% for 2 consecutive months; or "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 692,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "RL-05Supply deliveryFulfillment rate ≤35% and next-year plan ≥150,000 units41.3%"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 693,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "RL-06Medium-term supplyPermitted construction area YoY ≥+60% for 2 consecutive q"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 694,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "RL-07Yield safety cushionRegistered-basis gross yield median ≤5.0%; or gross-to-"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 698,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Red lines: hard red line 4.50%, warning red line 4.25%, green light line 3.50% ("
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 756,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K01 reading updated to the 11-12 fixing of 4.394390%, 10.56bp below the hard red"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 414,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "ConclusionHolds directionally, level unconfirmed; the supply shock holds but its"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 416,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger conditionsEIBOR monthly average ≥4.50% for 2 consecutive periods; transa"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 417,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Contrary evidencePopulation +7.5%, FDI +5.7%, households 858,000, top-tier apart"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 424,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Key changes in the previous issue: added P13/R18/M20; the 2027 plan anchor chang"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Financial conditions: CBUAE +150bp YTD; 3M EIBOR 11-12 fixing 4.394390%, 10.56bp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 427,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Volume and price: 9M new launches ≈50,000 units (−64%) — a deliberate brake; Q3 "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Prices: apparent average +4.8% diverges from median −5.5%, PIX −3.9%, VPI −4.1% "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 429,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Supply: 2026H1 fulfillment rate 41.3% (<45%, RL-05 red light) [FC-APT-008]; the "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 430,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Contrary evidence: population +7.5%, FDI +5.7%; P0 blind spots 0/4 cleared (K13)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 435,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment apparent average priceAED 1,480/sqft2026-09+4.8% YoYSavills Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 436,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment transaction median priceAED 1,454/sqft2026-09−5.5% YoYSavills Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 437,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment registered median price (monthly)AED 1,659/sqft (8,670 deals) [FC-APT-"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 438,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment registered median price (YTD)AED 1,714/sqft2026-01-01 to 11-10−1.1% vs"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 439,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Homogenized price index VPI (apartment)—2026-10−4.1% YoY / +0.9% QoQValuStrat Pa"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 440,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Q3 residential transaction volume / value≈34,500 deals / AED 70.8bn2026Q3−38% / "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 441,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Q3 ready vs off-plan transaction valueAED 39.5bn / AED 31.2bn2026Q3+18.5% / +11."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 442,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Q3 tier structureReady 14,740 deals / off-plan 19,283 deals2026Q3−18% / −48% YoY"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 443,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Top-tier apartment average priceUS$1,853/sqft2026-10+4.0% YoYKnight Frank Partia"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 446,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "New launches (9M)≈50,000 units2026-01 to 09−64% YoYCM Q3 citing media / DXBinter"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 447,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Building permits (count / thousand sqm)26,926 / 98.122026-10+54% / +48% YoYDubai"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 450,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Delivery fulfillment rate41.3%2026H1Previous full year 48.9%Cavendish Maxwell Pa"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 451,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2027 planned deliveries60,000–162,500 unitsYear 2027Cross-agency divergence −63."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 452,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2028 planned deliveries128,200–155,700 unitsYear 2028+21.4% (H1→Q3 citation)CM H"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 457,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment overall rent YoY+5.5%2026-10+11.5% in 2025-10ValuStrat Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 459,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Villa overall rent YoY+1.1%2026-10—ValuStrat Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 460,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment gross yield (three bases)6.0% / 6.2% / 6.6%2026Q3—DRED / Peak Trust / "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 461,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment net yield (median)5.4%2026-09Range 4.5–7.0%ValuStrat Partially verifie"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 462,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Net yield by unit type1BR 6.2% / 2BR 5.4% / 3BR 4.8%2026Q2—CM R1 edition Partial"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 463,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Rent-cut renewal share (media citation)21.4%2026-10—ValuStrat regional-sample re"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 467,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "CBUAE base rate3.900%2026-10-28 decision+150bp YTDCBUAE Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 468,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "3M EIBOR (monthly avg / latest fixing)4.303% / 4.394390%2026-10 / 11-12Monthly a"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 469,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Fed target rate range3.75–4.00%2026-10-2810–2 voteFederal Reserve Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 471,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE CPI (national)1.3%2025IMF WEO Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 472,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE GDP (national basis)+5.6%2026FIMF WEO Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 473,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Dubai GDP (city basis)+5.4% / AED 573.6bn2025DDSE annual report Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 474,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE FDI inflowsUS$48,243mFull-year 2025+5.7% YoYUNCTAD WIR 2026 Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 475,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Population / households4.580m / 858,000End-2025 / 2023+7.5%DDSE / media-relayed "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Bases are listed side by side and never merged: the apparent average is affected"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 480,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Method: deviation = (actual ÷ benchmark) − 1; benchmark = agency forecast / plan"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 482,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2027 planned deliveriesCM H1 edition 162,500 units (2026-07-30)C&W Core ≈60,000 "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 483,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2028 planned deliveriesCM H1 edition 128,200 units (2026-07-30)CM Q3 citation 15"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 484,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Delivery fulfillment rateFY2025 48.9% (previous full year)2026H1 41.3%−15.5%NoKe"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 485,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Brent 2026 annualEIA STEO 2026-11 edition 97.44 US$/bSep 2026 spot 114 US$/b+17."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 486,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Dubai populationEnd-2025 official benchmark 4.580mSep 2026 media relay ≈4.8m+4.8"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 487,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE FDI inflows2024 45,637 US$m2025 48,243 US$m+5.7%NoMaintainUNCTAD WIR 2026"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 488,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Residential transaction volumeNo agency annual forecast available as benchmarkQ3"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 489,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "New launches (9M)No agency annual forecast available as benchmark≈50,000 units ("
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 490,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Note: for the two supply rows, B is the latest plan reading (not actual deliveri"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 493,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Fulfillment rate changed from one tier to three: from the single tier \"most rece"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 498,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Prices show a mix-effect-dominated pattern of \"apparent up, like-for-like down\":"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apparent average↑+4.8% YoY2026-09Savills Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 501,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Transaction median↓−5.5% YoY2026-09Savills Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 502,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Registered median (monthly)↓−3.9% YoY2026-10PropertyIndex.ae Partially verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 503,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Homogenized VPI↓−4.1% YoY / +0.9% QoQ2026-10ValuStrat Partially verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 504,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Ready transaction value↑+18.5% QoQ2026Q3Savills Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 505,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Top-tier apartment average↑+4.0% YoY2026-10Knight Frank Partially verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 507,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Supply shows a combination of \"permits surging, launches plunging, deliveries de"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 510,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Building permits (count / thousand sqm)↑+54% / +48% YoY2026-10Dubai Pulse / DLD "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 511,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "New launches↓−64% YoY2026-01 to 09CM Q3 citing media Partially verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 512,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Delivery fulfillment rate↓41.3% (<45%)2026H1Cavendish Maxwell Partially verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 517,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Rent growth is slowing but absolute levels have not fallen: apartment overall re"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 519,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment overall rent YoY↑+5.5% (prior year +11.5%)2026-10ValuStrat Verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 521,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Gross yield (three bases)↑6.0% / 6.2% / 6.6%2026Q3DRED / Peak / CM Partially ver"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 522,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Net yield (median)↑5.4% (range 4.5–7.0%)2026-09ValuStrat Partially verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 523,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Rent-cut renewal share↑21.4% (media citation)2026-10ValuStrat regional-sample re"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 526,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The policy rate and EIBOR are this issue's dominant variables: CBUAE +150bp YTD;"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 529,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Transmission quantification (elasticity and lags): the policy-rate → EIBOR elast"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 530,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Dominant transmission chain (policy rate → EIBOR → monthly payment → affordabili"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 532,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The demand denominator is still expanding: population +7.5%, UAE FDI inflows +5."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 533,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "High-end and ready segments are not falling in sync: top-tier apartment average "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 534,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The −64% in new launches is developers' deliberate brake (trading supply for pri"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 536,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Priced inTransaction contraction with like-for-like price declineQ3 deals −38%; "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 537,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially priced inSupply delay and slower rent growthFulfillment 41.3%; rent +5"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 538,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Not priced in2027–2030 supply shock and employment / income blind spotsPipeline "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 542,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M013M EIBOR4.394390%Policy-sensitive2026-11-122026-11-12VerifiedCBUAE"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 543,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M02CBUAE base rate3.900%Policy-sensitive2026-10-282026-10-28VerifiedCBUAE"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 546,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M07Broad money M2AED 3,512,100 mInput side2026-092026-11VerifiedCBUAE"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 550,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M12CPI (national)1.3%Demand side20252026-04VerifiedIMF WEO"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 552,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M14CPI (forecast range)1.8% / 2.5%Demand side2026F2026-10VerifiedIMF / FCSC"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 553,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M15GDP growth (forecast)5.6% / 3.1%Demand side2026F2026-10VerifiedIMF WEO / CBUA"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 557,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M19Dubai GDP (city basis)+5.4% / AED 573.6bnDemand side20252026-10-13VerifiedDDS"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 561,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2026F GDP growthCBUAE 5.6%IMF WEO 3.1%2.5ppRange 3.1–5.6%, not ranked by agency "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 562,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2026F CPIIMF WEO 1.8%FCSC 2.5%0.7ppRange 1.8–2.5%IMF / FCSC"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 563,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Full-year 2025 GDP (Dubai)+5.4% / AED 573.6bn (city)UAE national basis +5.6% (20"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 564,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Prices (2026-09)Apparent average +4.8%Median −5.5%10.3ppMix effect, listed side "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 565,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Supply (2027 plan)CM H1 edition 162,500 unitsC&W ≈60,000 units−63.1%Range 60,000"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 569,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment registered median price (YTD)AED 1,714/sqft2026-01-01 to 11-10DXBinter"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 571,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment apparent average priceAED 1,480/sqft2026-09Savills+4.8% YoY"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 572,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment transaction median priceAED 1,454/sqft2026-09Savills−5.5% YoY"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 573,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment gross yield6.0%2026Q3Dubai Real Estate Data6.2% / 6.6% listed side by "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 574,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment net yield (median)5.4%2026-09ValuStratRange 4.5–7.0%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 575,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Apartment median rentAED 95,000 / year2026-10ValuStratOverall rent +5.5% YoY"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 576,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "3M EIBOR4.394390%2026-11-12CBUAE fixing10.56bp below the hard red line"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 577,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "CBUAE base rate3.900%2026-10-28CBUAE+150bp YTD"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 578,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Delivery fulfillment rate41.3%2026H1Cavendish Maxwell<45% threshold"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 590,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Low41.3%2026H1 (Cavendish Maxwell)Most recent half-year; <45% threshold"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 591,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Mid48.9%FY2025 (Cavendish Maxwell)Previous full year"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 592,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "High60.0%Knight Frank 2022–2024 range ≈60%Upper bound of historical range; Assum"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 595,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Pessimistic41.3%24,78052,94792,058"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 596,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Base48.9%71,59076,137108,998"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 597,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Optimistic60.0%97,50093,420133,740"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 603,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "B: Status quo maintainedFed 3.75–4.00% flat → EIBOR around 4.39%Monthly payment "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 604,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "C: Further hikesFed hikes → CBUAE follows → EIBOR ≥4.50%Monthly payment rises; a"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 607,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Interest rateMonthly payment (AED / month)Affordable price (AED)vs currentYield "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 608,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "3.900% (Base Rate)10,4472,000,000Baseline+2.10pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 609,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "4.394% (latest 3M EIBOR)10,9921,900,800−4.9%+1.61pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 610,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "4.500% (hard red line)11,1171,879,300−6.0%+1.50pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 611,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "4.750% (stress)11,4021,832,400−8.4%+1.25pp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 614,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "EIBOR monthly average ≥4.50% for 2 consecutive periods and the Fed remains hawki"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 615,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Fulfillment rate <45% and 2027 plan anchor ≥150,000 unitsRL-05 red lightRecalcul"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 616,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Share of rent-reduced renewals ≥25% for 2 consecutive quartersRL-02 red lightRev"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 617,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "FDI YoY <0% or population growth <3%K11 / K12 turn redRevise down medium- and lo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 621,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Immediate actionRecalculate the 2027–2030 supply scenarios and plan-anchor range"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 622,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Immediate actionComplete full-year 2026 readings (volume / price / delivery)Full"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 623,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Continuous observationMonthly review of the five-state matrix and EIBOR fixingMo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 629,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Investment decisionsFinancial tightening persists (EIBOR ≥4.25%)Directional decl"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 636,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "G02CBUAE mortgage LTV capsCitizens first home 85% / expatriates 80%; second home"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 637,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "G03DLD transfer fee and transaction costs2% each for buyer and seller (4% total)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 638,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "G04Off-plan escrow / Oqood statutesLaw No. 8/2007; 5% retained for one yearVerif"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 644,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2CBUAE mortgage LTV rulesB05G02Verified (CBUAE Rulebook): citizens first home ≤5"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 645,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "3DLD transfer fee and transaction costs ≈4%B05G03Verified (DLD official): 2% eac"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 646,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "4Off-plan escrow / Oqood statutesB05G04Verified (DLD FAQ): Law No. 8/2007, effec"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 651,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "9Effective date of the 2026-09 rate increase (3.65%→3.90%)B07K01Under verificati"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 668,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01Base rate / 3M EIBOR3.900% / 4.394390%Warning red10.56bp below the hard red l"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 669,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02Fed policy-rate direction3.75–4.00%Hard red · directionalDirection breached; "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 670,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K03Building permits / permitted area26,926 / 98.12 thousand sqmWarning redArea +"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 673,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K06Rent / price YoYRent +5.5%; PIX −5.5%Hard red · directionalDirection breached"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 675,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K08Effective mortgage rate3M EIBOR 4.394%Warning red0.11pp from the hard red lin"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 676,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K09Delivery fulfillment rate41.3%RL-05 red light<45% thresholdCavendish Maxwell"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 677,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K10GDP real growth+5.4% (2025, city basis)Amber light1.2pp below trendDDSE / IMF"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 678,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K11FDI inflowUS$48,243mGreen lightYoY >0%UNCTAD WIR 2026"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 679,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K12Population / households4.580m / 858,000Green lightGrowth ≥3%DDSE / DSC"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 681,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K14CPI inflation1.3% (2025)Amber lightWithin the 1.3–2.0% bandIMF WEO"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 682,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K15Rent / price direction (directional)Rent +5.5% / price −3.9%Hard red · fullDi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 688,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-01Financing cost3M EIBOR monthly average ≥4.75% for 2 consecutive months; or "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 689,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-02Landlord pricing powerShare of rent-reduced renewals ≥25% for 2 consecutive"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 690,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-03Asset pricesPIX YoY ≤−8% for 3 consecutive months; or homogenized MoM ≤−3% "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 691,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-04Transaction volumeQuarterly transaction YoY ≤−45% for 2 consecutive quarter"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 692,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-05Supply deliveryFulfillment rate ≤35% and next-year plan ≥150,000 units41.3%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 693,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-06Medium-term supplyPermitted construction area YoY ≥+60% for 2 consecutive q"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 694,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-07Yield safety cushionRegistered-basis gross yield median ≤5.0%; or gross-to-"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 695,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-08External demand / short-term rentalsHotel occupancy <55% for 3 consecutive "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 696,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-09Employment / net migrationSurveyed unemployment rate >4.0% for 2 consecutiv"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 698,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Red lines: hard red line 4.50%, warning red line 4.25%, green light line 3.50% ("
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 754,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K07 confirmation progress is 2 consecutive months (Sep −3.9%, Oct −5.5%); the di"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 755,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The K06 lead of 6 months was confirmed by Q1 data (February +9.6% / March −0.9%)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 756,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01 reading updated to the 11-12 fixing of 4.394390%, 10.56bp below the hard red"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 757,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Population data added: 4,580,000 at end-2025 (+7.5%)."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 832,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "{ yAxis: 4.50, lineStyle: { color: '#b23b3b', type: 'solid', width: 2 }, label: "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 833,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "{ yAxis: 4.25, lineStyle: { color: '#d98a2b', type: 'dashed', width: 2 }, label:"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 834,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "{ yAxis: 3.50, lineStyle: { color: '#3f7d4e', type: 'dotted', width: 2 }, label:"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 380,
+  "changed_blocks": 380,
+  "total_blocks": 840
+}

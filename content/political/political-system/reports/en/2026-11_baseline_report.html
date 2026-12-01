@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global · Political Systems and Governance · Inaugural Baseline Report (2026-11)</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="audit-mark" data-audit-id="AUD-2026-11-19-009" data-mark-level="full" style="background:#16324f;color:#fff;font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em"><span class="audit-badge">✓ Audited</span><span class="audit-meta">Final review passed · 2026-11-19 · Review chain 4/4 · AUD-2026-11-19-009</span></div>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="hero">
+  <div class="hero-band">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="eyebrow">Policy & Regulation Interpretation · Baseline Report</p>
+        <div class="tags"><span class="tag">2026-11</span><span class="tag">Policy & Regulation Interpretation</span><span class="tag">Nine-section fixed anchor</span><span class="tag">Pre-calibrated (ex-ante)</span><span class="tag">Official-source boundary</span></div>
+      </div>
+      <h1>Global · Political Systems and Governance · Inaugural Baseline Report (2026-11)</h1>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-panel">
+      <div class="meta-grid"><p class="sub">Nine-section fixed anchor · Baseline fixed (the comparison anchor for subsequent event-triggered interpretation)</p>
+<p class="meta">
+<b>Data as of</b>: 2026-11 (baseline period)｜<b>Report version</b>: v1.0 (first baseline fixed)｜<b>Reading time of this issue</b>: 2026-11-20<br>
+<b>Source language</b>: Official primary sources in English prevail; non-English official legal and electoral documents are labeled with the original language and an official URL attached｜<b>Coverage</b>: Multi-country global comparison (not a single-region business line)
+</p>
+<p>
+</p></div>
+      <div class="audit-badge" role="status" aria-label="Audited report"><span class="audit-seal">✓ Audited</span><span class="audit-meta">Final review passed · 2026-11-19 · Review chain 4/4 · AUD-2026-11-19-009</span></div>
+    </div>
+  </div>
+</header>
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-url"><span class="nav-url-label">Report URL:</span><a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/political/political-system/reports/2026-11_baseline_report.html" target="_blank" rel="noopener">github.com/hmbphxkw76-byte/tech-context-digest · content/political/political-system/reports/2026-11_baseline_report.html</a></div>
+    <div class="nav-tabs">
+      <a href="#s1">1. Executive Summary</a>
+      <a href="#s2">2. Policy Ledger & Monitoring Mechanism</a>
+      <a href="#s3">3. Institutional Framework Overview</a>
+      <a href="#s4">4. Key Institutions Explained One by One</a>
+      <a href="#s5">5. Impact-Object Matrix</a>
+      <a href="#s6">6. Compliance Response Recommendations (Advisory Chapter)</a>
+      <a href="#s7">7. Effective Timeline</a>
+      <a href="#s8">8. Data Governance & Limitations</a>
+      <a href="#s9">9. Reference Source List</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap" id="main-content">
+
+<div class="delta-strip">
+  <div class="d add"><div class="n">Full</div><div class="l">New this issue (inaugural baseline = all baseline items)</div></div>
+  <div class="d fix"><div class="n">0 items</div><div class="l">Corrections (corrected-facts list in Section 8)</div></div>
+  <div class="d same"><div class="n">0 items</div><div class="l">Unchanged (no prior issue)</div></div>
+  <div class="d hyp"><div class="n">0/6</div><div class="l">Assumption verification progress (6 assumptions/gaps registered)</div></div>
+</div>
+<p class="small muted">Inaugural baseline: new = all baseline items; the “corrected-facts list” is empty, and corrections will be recorded item by item once they arise. This report is the rolling baseline (comparison anchor) for subsequent event-triggered interpretation and the annual ledger; the baseline is never rerun.</p>
+
+<h2 class="sec" id="s1">1. Executive Summary</h2>
+<div class="card leadbox">
+  <h3>Core Judgments</h3>
+  <ol class="tight">
+    <li><b>Measurement baseline</b>: the V-Dem Dataset v16 (released 2026-03; 531 indicators / 251 indices) is the primary anchor for cross-national democracy and governance measurement; cross-country comparisons must place regime type and year side by side, with no single “ranking” column.<span class="lvl lvl-verified">Verified</span> (K01 / K02 / G02)</li>
+    <li><b>Electoral-system baseline</b>: Japan's House of Representatives has 465 seats (289 single-member districts, 176 proportional representation) under the parallel single-member district + PR system (1994 reform); the House of Councillors has 248 seats. Electoral system ≠ party system; they must be listed separately.<span class="lvl lvl-verified">Verified</span> (K01 / G01)</li>
+    <li><b>Legislature-composition baseline</b>: UK House of Commons 650 seats (single-member plurality), US House of Representatives 435 / Senate 100, German Bundestag statutory base 598 seats and an actual 630 seats in the 21st term (after the 2025-02 election); a single-party majority immediately triggers K02 yellow-light review.<span class="lvl lvl-verified">Verified</span> (K02 / RL-02)</li>
+    <li><b>Integrity baseline</b>: Transparency International's Corruption Perceptions Index (CPI) is a 0–100 perception-type score covering about 180 economies; integrity index ≠ corruption case count—the two calibers are presented side by side.<span class="lvl lvl-verified">Verified</span> (K05 / RL-03)</li>
+    <li><b>Digital-governance baseline</b>: UN E-Government Survey 2024 covers 193 member states; EGDI improved significantly, and the share of the population left behind in digital government fell from 45.0% in 2022 to 22.4% in 2024.<span class="lvl lvl-verified">Verified</span> (K08)</li>
+    <li><b>Monitoring cadence</b>: event-triggered standalone interpretations + annual ledger reviews; K01–K08 and RL-01–RL-05 are pre-calibrated (ex-ante), with the first interim backtest in 2027-06.<span class="lvl lvl-verified">Verified</span> (G01–G05)</li>
+    <li><b>Data gaps</b>: non-English official legal originals and real-time seat / election status were not verified item by item against originals this issue; 6 unverified items are registered.<span class="lvl lvl-partial">Partially verified</span> (G03 / G05)</li>
+    <li><b>Conclusion boundary</b>: framework-level explanations and verifiable information only; not a political position, legal, or electoral advice, and no election-outcome predictions.<span class="lvl lvl-verified">Verified</span> (K07)</li>
+    <li><b>Scenario slices</b>: primary scenario policymaking, secondary scenario compliance response; this issue establishes mechanisms, with event-triggered interpretation pending.<span class="lvl lvl-verified">Verified</span> (G01)</li>
+  </ol>
+  <p><b>One-line positioning</b>: political-systems and governance monitoring takes official legal texts, election announcements, and governance statistics as its sole admissible layer; the baseline locks institutional frameworks and measurement calibers, while event-triggered interpretation and the annual ledger roll forward on top of it.</p>
+  <p class="small muted">Sources and timing: data as of 2026-11; tiering in Section 8 and URLs in Section 9.</p>
+</div>
+<div class="note">Interpretation note: the textual basis is official legal texts / election announcements / official statistics and methodology documents, each with a URL (Section 9); timeliness follows the reading time of 2026-11-20; the summary contains only Verified and Partially verified items, while inferences and assumptions move down to the evidence layer. Threshold and signal rules are “pre-calibrated (ex-ante)”, with the first interim backtest in 2027-06.</div>
+
+<h2 class="sec" id="s2">2. Policy Ledger and Monitoring Mechanism</h2>
+
+<h3>2.1 Ledger Structure (Field Definitions)</h3>
+<p>The ledger is the living-value registration vehicle (<code>data/processed/political/political-system/political_system_ledger.md</code>), and the source registry is <code>source_registry.json</code>. Fields:</p>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Field</th><th style="width:44%">Definition</th><th style="width:40%">Caliber / Example</th></tr></thead>
+<tbody>
+<tr><td>Indicator ID</td><td>K01–K08 (signals) / RL-01–RL-05 (red lines) / G01–G05 (policy framework)</td><td>one-to-one correspondence, never mixed</td></tr>
+<tr><td>Prior value / current value / change</td><td>rolling-baseline comparison</td><td>no prior value in the inaugural baseline</td></tr>
+<tr><td>Source</td><td>official original URL + version date</td><td>media restatements serve only as leads, marked “original must be verified”</td></tr>
+<tr><td>Caliber</td><td>textual provisions / actual operation listed separately; electoral system / party system listed separately</td><td>turnout ≠ vote share; integrity index ≠ case count</td></tr>
+<tr><td>Updated?</td><td>yes / no + update time</td><td>verification-type runs do not bump the version number</td></tr>
+<tr><td>Corrected-facts list</td><td>anti-rollback: old conclusions conflicting with the list may not be revived</td><td>empty in the inaugural issue</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.2 Monitoring Cadence and Triggers</h3>
+<ul class="tight">
+  <li><b>Primary cadence (event-triggered standalone interpretation)</b>: election announcement / result / dispute → elections topic; constitutional amendment / judicial reform → institutions topic; government formation / no-confidence motion / dissolution → political situation topic; major corruption verdict / integrity-index release → integrity topic; changes to assembly and association regulation → civil society topic.</li>
+  <li><b>Annual ledger review</b>: V-Dem Dataset annual update → cross-national governance baseline; OECD Government at a Glance release → governance-structure baseline; national election calendars → political-cycle baseline; annual ledger review → caliber conflicts and corrected-facts list updates.</li>
+  <li><b>Leading-signal standard matrix</b>: ① legal and constitutional-amendment texts; ② election announcements and results; ③ seat and cabinet-formation developments; ④ integrity indices and cases; ⑤ civil-society regulation; ⑥ digital-governance institutions.</li>
+  <li><b>Distortion-signal list</b>: single-poll swings, anonymous leaks, treating statements as legislation, treating indices as cases, treating textual provisions as actual operation.</li>
+</ul>
+
+<h3>2.3 Official Publication Channel List (P0–P5)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:8%">Priority</th><th style="width:22%">Channel</th><th style="width:34%">Official URL</th><th style="width:18%">Update mechanism</th><th style="width:18%">Verified this issue</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>House of Representatives of Japan</td><td><a href="https://www.shugiin.go.jp/" target="_blank" rel="noopener">https://www.shugiin.go.jp/</a></td><td>seats / bills / elections</td><td>Verified (entry point)</td></tr>
+<tr><td>P0</td><td>House of Councillors of Japan</td><td><a href="https://www.sangiin.go.jp/" target="_blank" rel="noopener">https://www.sangiin.go.jp/</a></td><td>seats / bills</td><td>Verified (entry point)</td></tr>
+<tr><td>P0</td><td>MIC Election Department</td><td><a href="https://www.soumu.go.jp/senkyo/" target="_blank" rel="noopener">https://www.soumu.go.jp/senkyo/</a></td><td>election announcements / results</td><td>Verified (entry point)</td></tr>
+<tr><td>P0</td><td>German Bundestag</td><td><a href="https://www.bundestag.de/en" target="_blank" rel="noopener">https://www.bundestag.de/en</a></td><td>seats / legislation / constitution</td><td>Verified (entry point)</td></tr>
+<tr><td>P0</td><td>UK Parliament</td><td><a href="https://www.parliament.uk/" target="_blank" rel="noopener">https://www.parliament.uk/</a></td><td>seats / legislation</td><td>Verified (entry point)</td></tr>
+<tr><td>P0</td><td>US Congress</td><td><a href="https://www.congress.gov/" target="_blank" rel="noopener">https://www.congress.gov/</a></td><td>seats / legislation</td><td>Verified (entry point)</td></tr>
+<tr><td>P1</td><td>V-Dem Institute</td><td><a href="https://www.v-dem.net/" target="_blank" rel="noopener">https://www.v-dem.net/</a></td><td>annual dataset / reports</td><td>Verified</td></tr>
+<tr><td>P1</td><td>Transparency International</td><td><a href="https://www.transparency.org/en/cpi" target="_blank" rel="noopener">https://www.transparency.org/en/cpi</a></td><td>annual CPI</td><td>Verified</td></tr>
+<tr><td>P2</td><td>UN E-Government Survey</td><td><a href="https://publicadministration.un.org/egovkb/en-us/" target="_blank" rel="noopener">https://publicadministration.un.org/egovkb/en-us/</a></td><td>biennial</td><td>Verified</td></tr>
+<tr><td>P2</td><td>OECD Government at a Glance</td><td><a href="https://www.oecd.org/en/publications/government-at-a-glance.html" target="_blank" rel="noopener">https://www.oecd.org/en/publications/government-at-a-glance.html</a></td><td>biennial</td><td>Not verified (entry point)</td></tr>
+<tr><td>P2</td><td>World Bank WGI</td><td><a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators" target="_blank" rel="noopener">https://www.worldbank.org/en/publication/worldwide-governance-indicators</a></td><td>annual</td><td>Not verified (entry point)</td></tr>
+<tr><td>P4</td><td>International IDEA</td><td><a href="https://www.idea.int/" target="_blank" rel="noopener">https://www.idea.int/</a></td><td>democracy-status reports</td><td>Not verified</td></tr>
+<tr><td>P4</td><td>IPU (Inter-Parliamentary Union)</td><td><a href="https://www.ipu.org/" target="_blank" rel="noopener">https://www.ipu.org/</a></td><td>seats / election observation</td><td>Not verified</td></tr>
+<tr><td>Lead</td><td>Freedom House</td><td><a href="https://freedomhouse.org/" target="_blank" rel="noopener">https://freedomhouse.org/</a></td><td>annual Freedom report</td><td>Lead only; must verify against official sources</td></tr>
+</tbody>
+</table></div>
+<div class="note">Channel grading follows business-config Section 4: P0 official laws / election announcements / parliamentary records are the only directly admissible layer; P1 official PDFs / statistical yearbooks; P2 international governance databases (extraction date and version must be noted); P3 English-language media (leads only); P4 think tanks and industry bodies (cross-validation direction); P5 official legal databases / constitutional texts (final arbiter of institutional and procedural calibers).</div>
+
+<h3>2.4 Signal Rule Thresholds (K01–K08, ex-ante pre-calibration)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:7%">ID</th><th style="width:16%">Monitored object</th><th style="width:6%">Level</th><th style="width:15%">Green light</th><th style="width:16%">Yellow light</th><th style="width:19%">Warning red line</th><th style="width:13%">Hard red line</th><th style="width:8%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>K01</td><td>Elections & turnout</td><td>Level 1</td><td>normal cycle</td><td>significant turnout decline</td><td>election postponed / cancelled</td><td>electoral-system change</td><td>not triggered</td></tr>
+<tr><td>K02</td><td>Legislature composition & seats</td><td>Level 2</td><td>normal rotation</td><td>single-party majority</td><td>coalition breakdown</td><td>snap election</td><td>not triggered</td></tr>
+<tr><td>K03</td><td>Constitution / judicial reform</td><td>Level 1</td><td>no change</td><td>amendment debate</td><td>draft submitted</td><td>amendment passed</td><td>not triggered</td></tr>
+<tr><td>K04</td><td>Administrative divisions & devolution</td><td>Level 2</td><td>no change</td><td>redistricting debate</td><td>merger / abolition of divisions</td><td>recentralization of authority</td><td>not triggered</td></tr>
+<tr><td>K05</td><td>Integrity & transparency</td><td>Level 2</td><td>index stable</td><td>index decline</td><td>major corruption verdict</td><td>systemic integrity regression</td><td>not triggered</td></tr>
+<tr><td>K06</td><td>Civil society & assembly</td><td>Level 2</td><td>normal</td><td>restriction debate</td><td>new permit requirements</td><td>de facto ban</td><td>not triggered</td></tr>
+<tr><td>K07</td><td>Government formation & no-confidence</td><td>Level 1</td><td>stable</td><td>cabinet reshuffle</td><td>no-confidence motion tabled</td><td>government dissolved</td><td>not triggered</td></tr>
+<tr><td>K08</td><td>Digital governance & data institutions</td><td>Level 3</td><td>normal</td><td>legislative debate</td><td>new rules in force</td><td>cross-border data restrictions</td><td>not triggered</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.5 Structural Red-Line Register (RL-01–RL-05)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:16%">Monitored object</th><th style="width:33%">Hard threshold</th><th style="width:28%">Post-trigger action</th><th style="width:14%">Baseline status</th></tr></thead>
+<tbody>
+<tr><td>RL-01</td><td>Constitutional order</td><td>amendment altering the power structure or term rules</td><td>recompute institutional-stability and policy-continuity assumptions</td><td>not triggered</td></tr>
+<tr><td>RL-02</td><td>Electoral system</td><td>substantive change to electoral law or election cancellation</td><td>recompute political-cycle and representation assumptions</td><td>not triggered</td></tr>
+<tr><td>RL-03</td><td>Integrity governance</td><td>systemic integrity regression (dual evidence from index and cases)</td><td>recompute compliance-risk and transparency scores</td><td>not triggered</td></tr>
+<tr><td>RL-04</td><td>Civil society</td><td>de facto restrictions on association / assembly / press freedom</td><td>recompute civic-participation and sentiment-environment assumptions</td><td>not triggered</td></tr>
+<tr><td>RL-05</td><td>Judicial independence</td><td>reorganization or mandate change of the constitutional court / judiciary</td><td>recompute legal-certainty assumptions</td><td>not triggered</td></tr>
+</tbody>
+</table></div>
+
+<h3>2.6 Policy Framework Review List (G01–G05)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:22%">Policy item</th><th style="width:45%">Official entry point</th><th style="width:24%">Review cycle</th></tr></thead>
+<tbody>
+<tr><td>G01</td><td>Electoral systems & election calendars</td><td>national election commissions (MIC Election Department, Japan, etc.)</td><td>event-triggered + annual</td></tr>
+<tr><td>G02</td><td>Parliaments & legislative procedure</td><td>official sites of national parliaments (House of Representatives / House of Councillors / Bundestag / parliament.uk)</td><td>event-triggered + annual</td></tr>
+<tr><td>G03</td><td>Administrative divisions & local governance</td><td>official government sites</td><td>event-triggered + annual</td></tr>
+<tr><td>G04</td><td>Integrity & transparency</td><td>Transparency International official methodology documents</td><td>annual</td></tr>
+<tr><td>G05</td><td>Judiciary & constitution</td><td>national constitutional courts / legal databases (Bundestag constitutional-law pages, etc.)</td><td>event-triggered + annual</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Rule: items without an official original are marked “Not verified”; an entry page ≠ a clause page; any change → immediately recompute affected conclusions.</p>
+
+<h3>2.7 Research Core: Cycle Positioning and Transmission Quantification</h3>
+<p><b>Cycle positioning</b>: political-systems and governance monitoring is in the “measurement-baseline establishment phase”—official legal texts / election announcements / governance statistics form the admissible layer, with event-triggered interpretation pending (inference; see Section 1 for the basis).</p>
+<p><b>Transmission quantification (pre-calibrated ex-ante)</b>: the transmission lag from institutional / electoral signals → compliance response is an analytical estimate (inference; see Section 1; not official statistics), to be backfilled after events trigger; this report provides no empirical elasticity coefficients.</p>
+<p><b>Policy in-model</b>: the policy framework enters the model via the G01–G05 official-entry-point review list; policy multipliers lack a verifiable source and are not in the model.</p>
+
+<h2 class="sec" id="s3">3. Institutional Framework Overview</h2>
+
+<h3>3.1 Hierarchy Map</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:14%">Level</th><th style="width:30%">Representative instruments</th><th style="width:24%">Force</th><th style="width:32%">Monitoring focus</th></tr></thead>
+<tbody>
+<tr><td>L1 Constitution / basic law</td><td>Constitution of Japan (1947); German Grundgesetz (1949); US Constitution (1787); uncodified UK constitution</td><td>supreme legal force</td><td>textual provisions and actual operation side by side</td></tr>
+<tr><td>L2 Electoral / parliamentary acts</td><td>Public Offices Election Act (Japan); German Federal Electoral Act; UK Representation of the People Act; US electoral laws</td><td>statutory force</td><td>electoral system / party system listed separately</td></tr>
+<tr><td>L3 Party / political-funding acts</td><td>Political Funds Control Act (Japan); German Political Parties Act; US FECA</td><td>statutory force</td><td>party thresholds, funding, and donation calibers</td></tr>
+<tr><td>L4 International / regional regimes</td><td>UN E-Government Survey; OECD governance indicators; V-Dem dataset</td><td>measurement and comparison frameworks</td><td>version, extraction date, and caliber side by side</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.2 Regime Map (Multi-Country Comparison)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:12%">Country</th><th style="width:16%">Regime type</th><th style="width:16%">Parliament / lower-house seats</th><th style="width:20%">Electoral system</th><th style="width:18%">Most recent election</th><th style="width:18%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>Japan</td><td>parliamentary cabinet (constitutional monarchy)</td><td>House of Representatives 465 / House of Councillors 248</td><td>parallel single-member district + PR system</td><td>2024-10 50th House of Representatives election</td><td>Verified</td></tr>
+<tr><td>Germany</td><td>parliamentary republic (federal)</td><td>Bundestag base 598 / actual 630 in the 21st term</td><td>personalized proportional representation (two votes)</td><td>2025-02 Bundestag election</td><td>Partially verified</td></tr>
+<tr><td>United Kingdom</td><td>parliamentary monarchy (unitary)</td><td>Commons 650</td><td>single-member plurality (FPTP)</td><td>2024-07 general election</td><td>Verified</td></tr>
+<tr><td>United States</td><td>presidential republic (federal)</td><td>House 435 / Senate 100</td><td>single-member plurality (FPTP)</td><td>2024-11 general election</td><td>Verified</td></tr>
+<tr><td>China</td><td>people's congress system</td><td>NPC deputies (allocation to be verified)</td><td>indirect election + competitive election</td><td>National Two Sessions (annual)</td><td>Not verified</td></tr>
+</tbody>
+</table></div>
+<div class="note">Cross-country comparisons set no single “ranking” column; seat numbers are statutory / base allocations, and actual seats may float with election outcomes and overhang seats (Überhang); citations must state the year and caliber (business-config Section 12).</div>
+
+<h3>3.3 Framework Evolution</h3>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">1787</div><div class="tl-body"><div class="t">US Constitution</div><div class="d">One of the world's earliest codified federal constitutions, establishing separation of powers and federalism; the amendment mechanism continues to this day.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1889 / 1947</div><div class="tl-body"><div class="t">Japan's Constitution</div><div class="d">The Constitution of the Empire of Japan was promulgated in 1889; the Constitution of Japan took effect on 1947-05-03, establishing popular sovereignty, fundamental human rights, and pacifism.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1949</div><div class="tl-body"><div class="t">German Grundgesetz</div><div class="d">Effective 1949-05-23, the Basic Law of the Federal Republic of Germany, establishing federalism, the rule-of-law state, and militant democracy.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1994</div><div class="tl-body"><div class="t">Japan Electoral Reform</div><div class="d">The four political-reform acts passed, switching House of Representatives elections to the parallel single-member district + PR system.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">1995</div><div class="tl-body"><div class="t">Transparency International CPI First Released</div><div class="d">The CPI became the cross-national baseline for perceived-integrity measurement; its caliber is a 0–100 perception score.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2004</div><div class="tl-body"><div class="t">UN E-Government Survey First Released</div><div class="d">Biennial, forming the EGDI / OSI / LOSI measurement system.<span class="lvl lvl-verified">Verified</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-03</div><div class="tl-body green"><div class="t">V-Dem Dataset v16 Released</div><div class="d">531 indicators / 251 indices, the latest baseline for cross-national democracy measurement.<span class="lvl lvl-verified">Verified</span></div></div></div>
+</div>
+
+<h3>3.4 Terminology Distinctions (Must Not Be Conflated)</h3>
+<div class="term"><b>Electoral system ≠ party system</b>: majority / proportional / mixed systems listed separately from one-party / multi-party / two-party.<br>
+<b>Turnout ≠ vote share</b>: registered-electorate basis and actual-vote basis listed separately.<br>
+<b>Central government ≠ local government</b>: the division of authority and fiscal power must state the tier.<br>
+<b>Integrity index ≠ corruption case count</b>: perception indices and judicial case statistics follow different calibers.<br>
+<b>Civil society ≠ NGOs</b>: association, assembly, and press freedom listed separately.<br>
+<b>Constitutional order ≠ actual operation</b>: textual provisions and actual practice side by side, not substitutes.</div>
+
+<h2 class="sec" id="s4">4. Key Institutions Explained One by One</h2>
+
+<h3>4.1 Japan's National Diet and Bicameral System</h3>
+<p><b>Clause extract</b>: Japan's National Diet consists of the House of Representatives and the House of Councillors; Representatives number 465 (289 single-member districts, 176 proportional representation) with 4-year terms; Councillors number 248 with 6-year terms, half elected every 3 years. The Constitution of Japan took effect on 1947-05-03, establishing the Diet as the highest organ of state power and the sole legislature.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: the clause basis for K02 (legislature composition & seats) and K07 (government formation & no-confidence); the House of Councillors' fixed 248 seats followed the 2022 apportionment revision—citations must state the year.</p>
+<p><b>Official Q&A / supporting material</b>: official sites of the House of Representatives / House of Councillors.<span class="src-inline">Source: <a href="https://www.shugiin.go.jp/" target="_blank" rel="noopener">https://www.shugiin.go.jp/</a>; <a href="https://www.sangiin.go.jp/" target="_blank" rel="noopener">https://www.sangiin.go.jp/</a></span></p>
+
+<h3>4.2 Japan's House of Representatives Electoral System (Parallel Single-Member District + PR)</h3>
+<p><b>Clause extract</b>: after the 1994 four political-reform acts, House of Representatives elections use the parallel single-member district + PR system: voters cast two ballots simultaneously—single-member district (single vote) and proportional representation (party)—counted separately with no conversion; 289 single-member-district seats and 176 PR seats (11 PR blocks).<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: under the parallel system, single-member-district and PR seats are allocated independently, easily producing a “one-vote disparity” and dual candidacy; K01 election monitoring must record single-member-district and PR vote structures separately, not blended with vote share.</p>
+<p><b>Ambiguity side by side</b>: supporting rules such as the “parallel system” and “dual candidacy / revival election after defeat” must be checked clause by clause against MIC Election Department texts; this baseline does not elaborate on the post-2025 apportionment-adjustment debate (interpretation after trigger).</p>
+<p><b>Official Q&A / supporting material</b>: MIC Election Department electoral-system page.<span class="src-inline">Source: <a href="https://www.soumu.go.jp/senkyo/" target="_blank" rel="noopener">https://www.soumu.go.jp/senkyo/</a></span></p>
+
+<h3>4.3 Germany's Bundestag and the Grundgesetz</h3>
+<p><b>Clause extract</b>: Germany's Basic Law (Grundgesetz) took effect on 1949-05-23, establishing federalism, the rule-of-law state, the social state, and militant democracy; the Bundestag has a statutory base of 598 seats and an actual 630 seats in the 21st term (after the 2025-02 election), using personalized proportional representation (two votes); specific seats may exceed the base through overhang seats and leveling seats.<span class="lvl lvl-partial">Partially verified</span></p>
+<p><b>Interpretation</b>: K02 / K03 monitoring must distinguish “base allocation” from “actual seats”; amendments are constrained by Article 79 of the Basic Law (federalism and core principles are unamendable).</p>
+<p><b>Official Q&A / supporting material</b>: Bundestag constitutional and electoral pages.<span class="src-inline">Source: <a href="https://www.bundestag.de/en" target="_blank" rel="noopener">https://www.bundestag.de/en</a></span></p>
+
+<h3>4.4 UK Parliament and US Congress</h3>
+<p><b>Clause extract</b>: the UK House of Commons has 650 constituencies under single-member plurality (FPTP), most votes wins; the US House of Representatives has 435 seats (apportioned by population) and the Senate 100 seats (2 per state), both single-member plurality / statewide plurality.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: under FPTP, “vote share ≠ seat share” is the norm; K02 must present vote share and seat share side by side; seat-allocation changes (e.g., redistricting) are K02 yellow-light triggers.</p>
+<p><b>Official Q&A / supporting material</b>: UK Parliament / US Congress.<span class="src-inline">Source: <a href="https://www.parliament.uk/" target="_blank" rel="noopener">https://www.parliament.uk/</a>; <a href="https://www.congress.gov/" target="_blank" rel="noopener">https://www.congress.gov/</a></span></p>
+
+<h3>4.5 V-Dem Democratic-Measurement Framework</h3>
+<p><b>Clause extract</b>: the V-Dem Dataset v16 (released 2026-03) contains 531 indicators and 251 indices, centered on five high-level democracy indices (electoral, liberal, egalitarian, participatory, deliberative); based on “Regimes of the World” and annual coding, covering 179+ countries / territories.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: cross-country comparisons present four categories side by side—“electoral democracy / liberal democracy / electoral autocracy / closed autocracy”—with no single ranking; citations must state the dataset version (v16) and extraction date (K01 / K02).</p>
+<p><b>Official Q&A / supporting material</b>: V-Dem dataset and reference documentation.<span class="src-inline">Source: <a href="https://www.v-dem.net/data/the-v-dem-dataset/" target="_blank" rel="noopener">https://www.v-dem.net/data/the-v-dem-dataset/</a></span></p>
+
+<h3>4.6 Transparency International Corruption Perceptions Index (CPI)</h3>
+<p><b>Clause extract</b>: the CPI is Transparency International's public-sector corruption-perception score, 0–100 points covering about 180 economies, based on 13 independent data sources and expert / business surveys; CPI 2024 Denmark 90; CPI 2025 (released 2026) Denmark 89.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: K05 (integrity & transparency) must present “perception indices” and “judicial case counts” side by side; the CPI's caliber is perception—not a corruption-case statistic—and when the two conflict, they are presented together, not merged.</p>
+<p><b>Official Q&A / supporting material</b>: CPI homepage and methodology documents.<span class="src-inline">Source: <a href="https://www.transparency.org/en/cpi" target="_blank" rel="noopener">https://www.transparency.org/en/cpi</a></span></p>
+
+<h3>4.7 UN E-Government Survey and Digital Governance</h3>
+<p><b>Clause extract</b>: UN E-Government Survey 2024 (13th edition) covers 193 member states; the global EGDI mean improved significantly, and the share of the population left behind in digital government fell from 45.0% in 2022 to 22.4% in 2024; a new digital-government model framework and an AI appendix were added.<span class="lvl lvl-verified">Verified</span></p>
+<p><b>Interpretation</b>: K08 (digital governance & data institutions) monitoring anchors on the three-tier EGDI / OSI / LOSI indicators; digital-governance legislative debate and cross-border data restrictions are listed separately, not merged into one conclusion.</p>
+<p><b>Official Q&A / supporting material</b>: UN E-Government Survey knowledge base and data center.<span class="src-inline">Source: <a href="https://publicadministration.un.org/egovkb/en-us/" target="_blank" rel="noopener">https://publicadministration.un.org/egovkb/en-us/</a></span></p>
+
+<h2 class="sec" id="s5">5. Impact-Object Matrix</h2>
+<p>The matrix unfolds along “institution / mechanism × affected party × impact direction”, each cell with clause basis and indicator pointers; this issue is a baseline—impact magnitudes await backfill after event triggers.</p>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:19%">Institution / mechanism</th><th style="width:17%">Affected party</th><th style="width:30%">Impact direction</th><th style="width:34%">Basis / pointer</th></tr></thead>
+<tbody>
+<tr><td>Electoral system (K01 / RL-02)</td><td>Policymakers / parties</td><td>Substantive change to electoral law → recompute political-cycle and representation assumptions</td><td>Public Offices Election Act; MIC Election Department; [G01]</td></tr>
+<tr><td>Legislature composition & seats (K02)</td><td>Policymakers / researchers</td><td>Single-party majority / coalition breakdown → recompute legislation and cabinet-formation assumptions</td><td>House of Representatives / House of Councillors / Bundestag / parliament.uk; [G02]</td></tr>
+<tr><td>Constitution / judicial reform (K03 / RL-01 / RL-05)</td><td>Legal & compliance teams</td><td>Amendment or judicial reorganization → recompute institutional stability and legal certainty</td><td>Article 79 of the Grundgesetz; [G05]</td></tr>
+<tr><td>Integrity index (K05 / RL-03)</td><td>Compliance / international teams</td><td>Index decline or major corruption verdict → recompute compliance risk</td><td>CPI methodology documents; [G04]</td></tr>
+<tr><td>Civil society (K06 / RL-04)</td><td>Researchers / civil organizations</td><td>Association / assembly / media restrictions → recompute participation and sentiment assumptions</td><td>UN OHCHR; [G03]</td></tr>
+<tr><td>Government formation / no-confidence (K07)</td><td>Policymakers</td><td>Cabinet reshuffle / no-confidence motion / dissolution → recompute policy continuity</td><td>Constitution of Japan; House of Representatives; [G02]</td></tr>
+<tr><td>Digital governance (K08)</td><td>Compliance / data teams</td><td>New rules in force / cross-border data restrictions → recompute compliance boundaries</td><td>UN E-Government Survey; [G04]</td></tr>
+</tbody>
+</table></div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-1 Institutional measurement baseline locked; event-triggered interpretation pending</span><span class="suff need">Information sufficiency: Medium</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> taking official legal texts and official V-Dem / CPI / EGDI measurements as the baseline, the institutional framework and calibers are locked; event-triggered interpretation and the annual ledger roll forward on this foundation.</div>
+    <div><span class="k">Evidence strength:</span><span class="ev-strong">Strong</span> (official originals / official measurement methods)</div>
+    <div><span class="k">Confidence:</span> 0.80 (High)</div>
+    <div><span class="k">Trigger condition:</span> any K01–K08 yellow light or above; any RL-01–RL-05 red line.</div>
+    <div><span class="k">Counter-evidence:</span> non-English official legal originals and real-time seat / election status unverified (U-01 / U-02 / U-06).</div>
+    <div><span class="k">Information sufficiency:</span> institutional framework sufficient; country-level real-time status and event-level detail insufficient.</div>
+    <div><span class="k">Action:</span> see Section 6 action-protocol cards.</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-2 Electoral system and party system must be listed separately</span><span class="suff ok">Direction decidable</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> the electoral system (majority / proportional / mixed) and the party system (one-party / multi-party / two-party) must not be conflated; under the parallel system the two ballots are counted separately (Verified).</div>
+    <div><span class="k">Evidence strength:</span><span class="ev-strong">Strong</span> (MIC Election Department / official parliamentary texts)</div>
+    <div><span class="k">Confidence:</span> 0.80 (High)</div>
+    <div><span class="k">Trigger condition:</span> electoral-law revision, redistricting, party-threshold adjustment.</div>
+    <div><span class="k">Counter-evidence:</span> media restatements often merge calibers; must return to originals.</div>
+    <div><span class="k">Information sufficiency:</span> caliber rules directly decidable; country mapping to be completed.</div>
+  </div>
+</div>
+
+<h2 class="sec" id="s6">6. Compliance Response Recommendations (Advisory Chapter)</h2>
+<div class="note correct"><b>Conclusion boundary</b>: this chapter is “recommendations”, separated from facts; it is not a political position, legal, or electoral advice; major compliance decisions require consulting licensed legal professionals. Where the original text is ambiguous, multiple readings are presented side by side—no silent picking.</div>
+
+<h3>6.1 Recommendation List</h3>
+<ul class="tight">
+  <li><b>Official-original trace-back SOP</b> (recommendation): institutional and electoral conclusions always trace back to official legal texts / original election announcements; an entry page is not a clause page.</li>
+  <li><b>Caliber separation</b> (recommendation): electoral system, party system, turnout, vote share, integrity index, and case counts are listed item by item and must not be registered merged.</li>
+  <li><b>Measurement version labeling</b> (recommendation): V-Dem / CPI / EGDI citations must state the version and extraction date; cross-country comparisons place regime type and year side by side, with no single ranking.</li>
+  <li><b>Seat-count calibers</b> (recommendation): statutory allocation and actual seats presented side by side, noting overhang seats / redistricting and other variable factors.</li>
+  <li><b>Conclusion boundary</b> (recommendation): no election-outcome predictions and no political positions; event-triggered interpretation starts after triggers.</li>
+</ul>
+
+<h3>6.2 Open-Items List</h3>
+<ul class="tight">
+  <li>China's NPC deputy allocation and electoral-procedure official-original calibers (Not verified).</li>
+  <li>Germany's actual seats and overhang-seat scale after the 2025 Bundestag election.</li>
+  <li>Legislative progress of Japan's post-2025 House of Representatives apportionment-adjustment debate (interpretation after trigger).</li>
+  <li>Clause-by-clause comparison of non-English official legal originals (Japanese / Chinese / German).</li>
+</ul>
+
+<h3>6.3 Scenario Slices</h3>
+<div class="slice">
+  <p class="slice-head">Scenario slice · Policymaking</p>
+  <p>Taking official legal texts and official measurements as the policy baseline, prioritize tracking electoral-system change (K01 / RL-02), single-party legislative majority (K02), and integrity-index decline (K05); thresholds and signal rules are “pre-calibrated (ex-ante)”, with the first interim backtest in 2027-06. (Source: business-config Section 13, pointer)</p>
+</div>
+<div class="slice">
+  <p class="slice-head">Scenario slice · Compliance response</p>
+  <p>Institutional and electoral calibers registered side by side, legal instruments and political signals listed separately; for cross-border compliance, official legal texts are the final arbitration layer (P5), and media restatements serve only as leads. (Source: business-config Sections 3 / 4, pointer)</p>
+</div>
+
+<h3>6.4 Action-Protocol Cards</h3>
+<div class="action-card immediate">
+  <div class="a-head"><span class="prio immediate">Immediate action</span><span class="a-title">A1 RL Red-Line Trigger</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> any RL-01–RL-05 red line triggered. <b>Threshold:</b> RL-01–RL-05 hard thresholds (see Section 2.4). <b>Action:</b> recompute affected conclusions within 24 hours and write back to the ledger. <b>Responsible role:</b> business-line owner. <b>Time limit:</b> starts immediately upon trigger. <b>Verification metrics:</b> ledger update records + corrected-facts list.</div>
+</div>
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Continuous watch</span><span class="a-title">A2 K01–K03 Yellow Lights</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> election postponement / debate, single-party majority, amendment debate, cabinet reshuffle. <b>Threshold:</b> K01–K03 yellow-light thresholds (see Section 2.4). <b>Action:</b> complete official-original trace-back within 48 hours and decide whether to escalate to an event interpretation. <b>Responsible role:</b> monitoring desk. <b>Time limit:</b> starts immediately upon trigger. <b>Verification metrics:</b> original-text URL and verification-status registration.</div>
+</div>
+<div class="action-card archive">
+  <div class="a-head"><span class="prio archive">Record / archive only</span><span class="a-title">A3 Annual Ledger Review</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> annual review node / V-Dem annual update. <b>Threshold:</b> one review per year. <b>Action:</b> refresh the measurement baselines and policy framework, update the corrected-facts list, and archive. <b>Responsible role:</b> annual retrospective. <b>Time limit:</b> annual. <b>Verification metrics:</b> ledger version and archive records.</div>
+</div>
+
+<h2 class="sec" id="s7">7. Effective Timeline</h2>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:26%">Policy / mechanism</th><th style="width:22%">Key milestone</th><th style="width:20%">Date</th><th style="width:32%">Basis</th></tr></thead>
+<tbody>
+<tr><td>US Constitution</td><td>signed / effective</td><td>1787-09 / 1788-06</td><td>congress.gov (entry point)</td></tr>
+<tr><td>Constitution of the Empire of Japan</td><td>promulgated</td><td>1889-02-11</td><td>House of Representatives (entry point)</td></tr>
+<tr><td>Constitution of Japan</td><td>took effect</td><td>1947-05-03</td><td>House of Representatives / House of Councillors</td></tr>
+<tr><td>German Grundgesetz</td><td>effective</td><td>1949-05-23</td><td>bundestag.de</td></tr>
+<tr><td>Japan's four political-reform acts (parallel system)</td><td>passed / in force</td><td>1994</td><td>MIC Election Department</td></tr>
+<tr><td>Transparency International CPI</td><td>first released</td><td>1995</td><td>transparency.org</td></tr>
+<tr><td>UN E-Government Survey</td><td>first released</td><td>2004</td><td>publicadministration.un.org</td></tr>
+<tr><td>V-Dem Dataset v16</td><td>released</td><td>2026-03</td><td>v-dem.net</td></tr>
+<tr><td>UN E-Government Survey 2024</td><td>13th edition released</td><td>2024</td><td>publicadministration.un.org</td></tr>
+</tbody>
+</table></div>
+<h3>7.1 Pending-Effectiveness and Pending-Detail List</h3>
+<ul class="tight">
+  <li>Legislative progress and effectiveness arrangements for Japan's House of Representatives apportionment-adjustment debate (Not verified; interpretation after trigger).</li>
+  <li>Overhang seats and coalition-formation details after Germany's 2025 Bundestag election (Not verified).</li>
+  <li>V-Dem's next release (v17) and the OECD Government at a Glance release cadence (to track).</li>
+  <li>UN E-Government Survey 2026 edition and AI-appendix updates (to track).</li>
+</ul>
+
+<h2 class="sec" id="s8">8. Data Governance and Limitations</h2>
+<h3>8.1 Source Grading (Pointer)</h3>
+<p>Sources follow the four-layer grading of business-config Section 4 and the P0–P5 acquisition priorities (pointer; body text not reproduced): <b>official primary</b> (official legal texts / election announcements / parliamentary records / official statistics) is the only directly admissible layer; <b>industry bodies</b> (V-Dem / International IDEA / IPU); <b>listed portals / databases</b> (V-Dem Dataset, OECD governance indicators, World Bank WGI, UN E-Government Survey; extraction date and version required); <b>media restatements</b> (must be marked “original must be verified”, not treated as equal to official primary). Freedom House / commercial rating agencies serve only as leads.</p>
+<h3>8.2 Text Timeliness and Version Governance</h3>
+<ul class="tight">
+  <li><b>Reading time</b>: 2026-11-20; legal and electoral status follows official pages; dynamic status must be traced back to status pages.</li>
+  <li><b>Version governance</b>: this report is v1.0 (first baseline fixed); verification / convergence-type runs do not bump the version number, only annotating “reading time of this issue”.</li>
+  <li><b>Baseline nature</b>: this report is the comparison anchor for subsequent event-triggered interpretation and the annual ledger; the baseline is never rerun, and structural changes affect only future new baselines.</li>
+</ul>
+<h3>8.3 Verification-Status Statistics</h3>
+<ul class="tight">
+  <li><b>Verified</b>: Japan's House of Representatives / Councillors seats and the parallel system, V-Dem v16, CPI calibers, UN E-Government Survey 2024, UK/US seat allocations.</li>
+  <li><b>Partially verified</b>: Germany's post-election actual Bundestag seats, China's NPC calibers, OECD governance indicators.</li>
+  <li><b>Inference</b>: the “direction / magnitude” in the impact-object matrix is directional judgment.</li>
+  <li><b>Assumptions</b>: 6 registered, unverified during the baseline period (0/6).</li>
+</ul>
+<h3>8.4 Unverified List (U-01–U-06)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:9%">ID</th><th style="width:55%">Unverified item</th><th style="width:36%">Impact and disposition</th></tr></thead>
+<tbody>
+<tr><td>U-01</td><td>Clause-by-clause comparison of non-English official legal originals (Japanese / Chinese / German)</td><td>must return to originals, noting clause numbers and language; this baseline uses only entry pages and public summaries</td></tr>
+<tr><td>U-02</td><td>China's NPC deputy allocation and electoral-procedure official originals</td><td>entry registered only, not used as factual citation</td></tr>
+<tr><td>U-03</td><td>Germany's actual seats and overhang seats after the 2025 Bundestag election</td><td>pending verification against the bundestag.de seat table</td></tr>
+<tr><td>U-04</td><td>Legislative progress of Japan's post-2025 House of Representatives apportionment-adjustment debate</td><td>clause-by-clause interpretation after trigger (K02 / RL-02)</td></tr>
+<tr><td>U-05</td><td>Specific values of OECD Government at a Glance / World Bank WGI</td><td>entry registered only this issue, no point-value citations</td></tr>
+<tr><td>U-06</td><td>Freedom House / commercial rating-agency values</td><td>leads only; usable only after verification against official sources or methodology documents</td></tr>
+</tbody>
+</table></div>
+<h3>8.5 Interpretation Limitations</h3>
+<ul class="tight">
+  <li>This baseline addresses official texts and institutional frameworks only; it does not collect public-opinion reactions; no predictions, no anonymous sourcing.</li>
+  <li>The “impact magnitude” of the institutional framework awaits backfill after event triggers; this issue's matrix gives only direction and clause basis.</li>
+  <li>The corrected-facts list is empty in the inaugural issue; once corrections arise, they are recorded item by item to prevent rollback.</li>
+  <li>This theme has no fact-card library yet (engine/fact_cards/); the body cites via indicator IDs + pointers (K / RL / G); no fabricated [FC-…] pointers.</li>
+</ul>
+
+<h2 class="sec" id="s9">9. Reference Source List</h2>
+<p class="small muted">Grouped by source tier, full URLs, each traceable; media restatements marked “original must be verified”.</p>
+<div class="refs">
+<h4>Official primary (P0 / P1)</h4>
+<ol>
+<li>House of Representatives of Japan — <a href="https://www.shugiin.go.jp/" target="_blank" rel="noopener">https://www.shugiin.go.jp/</a></li>
+<li>House of Councillors of Japan — <a href="https://www.sangiin.go.jp/" target="_blank" rel="noopener">https://www.sangiin.go.jp/</a></li>
+<li>MIC Election Department — <a href="https://www.soumu.go.jp/senkyo/" target="_blank" rel="noopener">https://www.soumu.go.jp/senkyo/</a></li>
+<li>German Bundestag (English) — <a href="https://www.bundestag.de/en" target="_blank" rel="noopener">https://www.bundestag.de/en</a></li>
+<li>UK Parliament — <a href="https://www.parliament.uk/" target="_blank" rel="noopener">https://www.parliament.uk/</a></li>
+<li>US Congress — <a href="https://www.congress.gov/" target="_blank" rel="noopener">https://www.congress.gov/</a></li>
+<li>UN OHCHR — <a href="https://www.ohchr.org/" target="_blank" rel="noopener">https://www.ohchr.org/</a></li>
+<li>Inter-Parliamentary Union (IPU) — <a href="https://www.ipu.org/" target="_blank" rel="noopener">https://www.ipu.org/</a></li>
+</ol>
+<h4>Industry bodies / think tanks (P4)</h4>
+<ol>
+<li>V-Dem Dataset — <a href="https://www.v-dem.net/data/the-v-dem-dataset/" target="_blank" rel="noopener">https://www.v-dem.net/data/the-v-dem-dataset/</a></li>
+<li>Transparency International · CPI — <a href="https://www.transparency.org/en/cpi" target="_blank" rel="noopener">https://www.transparency.org/en/cpi</a></li>
+<li>International IDEA — <a href="https://www.idea.int/" target="_blank" rel="noopener">https://www.idea.int/</a></li>
+</ol>
+<h4>Listed portals (reference only)</h4>
+<ol>
+<li>UN E-Government Survey knowledge base — <a href="https://publicadministration.un.org/egovkb/en-us/" target="_blank" rel="noopener">https://publicadministration.un.org/egovkb/en-us/</a> (reference)</li>
+<li>UN E-Government Survey Data Center — <a href="https://publicadministration.un.org/egovkb/en-us/data-center" target="_blank" rel="noopener">https://publicadministration.un.org/egovkb/en-us/data-center</a> (reference)</li>
+<li>OECD · Government at a Glance — <a href="https://www.oecd.org/en/publications/government-at-a-glance.html" target="_blank" rel="noopener">https://www.oecd.org/en/publications/government-at-a-glance.html</a> (reference)</li>
+<li>World Bank · Worldwide Governance Indicators — <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators" target="_blank" rel="noopener">https://www.worldbank.org/en/publication/worldwide-governance-indicators</a> (reference)</li>
+</ol>
+<h4>Leads (must verify against official sources)</h4>
+<ol>
+<li>Freedom House — <a href="https://freedomhouse.org/" target="_blank" rel="noopener">https://freedomhouse.org/</a></li>
+</ol>
+</div>
+
+<div class="disc">
+  <strong>Conclusion boundary and version governance</strong>: this report provides framework-level explanations and verifiable information only; it is not a political position, legal, or electoral advice, predicts no election outcomes, and cites no anonymous messages. Report version v1.0 (first baseline fixed); verification / convergence-type runs do not bump the version number and only annotate “reading time of this issue”. Signal thresholds and red lines are “pre-calibrated (ex-ante)”, with the first interim backtest in 2027-06. Data as of 2026-11; source grading and the unverified list appear in Section 8.
+</div>
+<footer>tech-context-digest · Political Systems & Governance baseline · Nine-section fixed anchor · 2026-11</footer>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / Corrections</a></p></footer>
+</body>
+</html>
