@@ -114,7 +114,8 @@ ALLOWED_BROKEN = {
     # 已合并 / 已拆分 / 已迁移 / 已停用的历史业务线（仅在历史审计记录中引用，不得作为活跃链接）：
     # trends/ai-security、trends/ai-agent → content/tech/weekly-roundup → 拆分为 ai-security / ai-application（已停用）；
     # content/tech/{security,competitive-intelligence,industry-research}/dubai → content/tech/ai-security/...；
-    # content/tech/ai-security/security/dubai → content/tech/ai-security/dubai。
+    # content/tech/ai-security/security/dubai → content/tech/ai-security/dubai；
+    # 2026-12-01 周报类型退役：engine/templates/trend-weekly、engine/prompts/trend-weekly 已删除。
     "trends/ai-security",
     "trends/ai-agent",
     "content/tech/weekly-roundup",
@@ -131,6 +132,15 @@ ALLOWED_BROKEN = {
     "data/processed/tech/ai-security/security/dubai",
     "data/processed/tech/ai-security/weekly-roundup",
     "data/processed/tech/ai-application/weekly-roundup",
+    "engine/templates/trend-weekly",
+    "engine/prompts/trend-weekly",
+    # 2026-12-01 trends 月度化：删除的周报产物仅在历史审计记录中引用。
+    "content/economy/trends/reports/2026-11-13_weekly.html",
+    "content/economy/trends/reports/2026-11-20_weekly.html",
+    "content/economy/trends/reports/2026-11-27_weekly.html",
+    "content/economy/trends/sources/2026-11-13_weekly.md",
+    "content/economy/trends/sources/archives",
+    "prompts/prompt-weekly-monitor.md",
     "content/tech/ai-application/trends",
     "data/processed/tech/ai-application/trends",
     "data/raw/tech/competitive-intelligence/dubai",

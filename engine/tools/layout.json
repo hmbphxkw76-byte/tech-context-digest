@@ -1,8 +1,13 @@
 {
   "version": "5.0",
   "updated": "2026-12-01",
-  "classification_version": "2026-12-01.1",
+  "classification_version": "2026-12-01.2",
   "changelog": [
+    {
+      "version": "2026-12-01.2",
+      "date": "2026-12-01",
+      "summary": "周期收敛与业务线增删：① content/economy/trends（全球宏观经济趋势）由 trend-weekly 周报型迁移为 market-monitoring 月度型，删除全部周报产物与 engine 层 weekly / trend-weekly 支持（模板、提示词、注册表、compliance-rules、_common.py 等）；全仓周期保留月 / 季 / 年。② 新增迪拜经济观察业务线 content/economy/dubai/economy-observation（region=dubai，category=economy-observation；市场指标监测型，基线 + 月度）：四条主线 G1 宏观与政策 / G2 航空与旅游 / G3 房地产与交易 / G4 外资与财政；仅英文信源，双语交付（中文正文 + reports/en/ 英文单语版）。"
+    },
     {
       "version": "2026-12-01.1",
       "date": "2026-12-01",

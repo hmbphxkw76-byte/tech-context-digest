@@ -112,6 +112,13 @@
       "slug": "consumer-feedback",
       "task": "consumer-feedback"
     },
+    "task/cycle-convergence-dubai-econ-e6e1b322": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e6e1b3221f8f44ebb0187e6649fa91ee",
+      "session_short": "e6e1b322",
+      "slug": "cycle-convergence-dubai-econ",
+      "task": "cycle-convergence-dubai-econ"
+    },
     "task/data-hygiene-r7r8-b76ddf44": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "b76ddf4411584ff187a2ae9268aa96a3",

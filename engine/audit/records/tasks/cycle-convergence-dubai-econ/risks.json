@@ -1,0 +1,14 @@
+[
+  {
+    "description": "weekly 清理波及共享规范与测试引发门禁失败",
+    "id": "R-1",
+    "mitigation": "逐项跑 optimization_gate 与单测并修复",
+    "owner": ""
+  },
+  {
+    "description": "两份实质报告需英文权威来源",
+    "id": "R-2",
+    "mitigation": "按 source-language-policy 采集并登记可核验 URL",
+    "owner": ""
+  }
+]

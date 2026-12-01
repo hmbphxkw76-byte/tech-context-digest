@@ -805,45 +805,6 @@
         }
       }
     },
-    "content/economy/trends/reports/2026-11-13_weekly.html": {
-      "title": "全球宏观经济趋势周报（2026-11-13）｜经济趋势周报",
-      "kind": "business",
-      "category": "report",
-      "business_line": "content/economy/trends",
-      "status": "audited",
-      "stages": {
-        "draft": true,
-        "initial": true,
-        "second": true,
-        "final": true
-      },
-      "mark": true,
-      "first_seen_at": "2026-11-17",
-      "evidence": {
-        "report": "content/economy/trends/reports/2026-11-13_weekly.html",
-        "business_line": "content/economy/trends",
-        "plans": [],
-        "gate": {
-          "entry": "engine/tools/optimization_gate.py",
-          "probe": true
-        },
-        "audit": {
-          "review": "engine/audit/records/reviews/content-economy-trends-reports-2026-11-13-weekly-html.json",
-          "status": "audited",
-          "stages": {
-            "draft": true,
-            "initial": true,
-            "second": true,
-            "final": true
-          },
-          "mark_level": "full",
-          "audit_id": "AUD-2026-11-18-002"
-        }
-      },
-      "audit_id": "AUD-2026-11-18-002",
-      "mark_level": "full",
-      "audited_at": "2026-11-19T13:30:26+00:00"
-    },
     "engine/report-audits/goal-alignment-optimization-plan-2026-11-18.md": {
       "title": "tech-context-digest 目标对齐优化解决方案（GOAL-ALIGNMENT-PLAN v1.0）",
       "kind": "audit",
@@ -1024,45 +985,6 @@
         }
       }
     },
-    "content/economy/trends/reports/2026-11-20_weekly.html": {
-      "title": "全球宏观经济趋势周报（2026-11-20）｜经济趋势周报",
-      "kind": "business",
-      "category": "report",
-      "business_line": "content/economy/trends",
-      "status": "audited",
-      "stages": {
-        "draft": true,
-        "initial": true,
-        "second": true,
-        "final": true
-      },
-      "mark": true,
-      "first_seen_at": "2026-11-19",
-      "evidence": {
-        "report": "content/economy/trends/reports/2026-11-20_weekly.html",
-        "business_line": "content/economy/trends",
-        "plans": [],
-        "gate": {
-          "entry": "engine/tools/optimization_gate.py",
-          "probe": true
-        },
-        "audit": {
-          "review": "engine/audit/records/reviews/content-economy-trends-reports-2026-11-20-weekly-html.json",
-          "status": "audited",
-          "stages": {
-            "draft": true,
-            "initial": true,
-            "second": true,
-            "final": true
-          },
-          "mark_level": "full",
-          "audit_id": "AUD-2026-11-19-002"
-        }
-      },
-      "audit_id": "AUD-2026-11-19-002",
-      "mark_level": "full",
-      "audited_at": "2026-11-19T13:30:26+00:00"
-    },
     "engine/report-audits/goal-alignment-gap-checklist-2026-11-19.md": {
       "title": "目标对齐优化方案 · 剩余缺口对齐清单（2026-11-19）",
       "kind": "audit",
@@ -1098,45 +1020,6 @@
           "audit_id": ""
         }
       }
-    },
-    "content/economy/trends/reports/2026-11-27_weekly.html": {
-      "title": "全球宏观经济趋势周报（2026-11-27）｜经济趋势周报",
-      "kind": "business",
-      "category": "report",
-      "business_line": "content/economy/trends",
-      "status": "audited",
-      "stages": {
-        "draft": true,
-        "initial": true,
-        "second": true,
-        "final": true
-      },
-      "mark": true,
-      "first_seen_at": "2026-11-19",
-      "evidence": {
-        "report": "content/economy/trends/reports/2026-11-27_weekly.html",
-        "business_line": "content/economy/trends",
-        "plans": [],
-        "gate": {
-          "entry": "engine/tools/optimization_gate.py",
-          "probe": true
-        },
-        "audit": {
-          "review": "engine/audit/records/reviews/content-economy-trends-reports-2026-11-27-weekly-html.json",
-          "status": "audited",
-          "stages": {
-            "draft": true,
-            "initial": true,
-            "second": true,
-            "final": true
-          },
-          "mark_level": "full",
-          "audit_id": "AUD-2026-11-19-006"
-        }
-      },
-      "audit_id": "AUD-2026-11-19-006",
-      "mark_level": "full",
-      "audited_at": "2026-11-19T13:30:26+00:00"
     },
     "content/international/international-relations/reports/2026-11_baseline_report.html": {
       "title": "全球 · 国际关系与外交 · 首期基线报告（2026-11）",

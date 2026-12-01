@@ -15,7 +15,7 @@
 - **生产节奏**——日历周期固定、周期＋专题、事件触发，还是一次性立项；
 - **数据性质**——官方一手结构化数据、公开二手信息、主动采集的一手样本，还是自建模型假设。
 
-据此归纳为**六大族十二类**。**口径说明**：「六族十二类」是行业主流分类体系（领域口径）；模板注册表登记的是**已注册类型**，含十二类对应的 12 个类型 ID，另含扩展类型（A4 行业趋势周报型、决策仪表盘型），当前注册总数 **14**（以 [template-registry.md](../templates/template-registry.md) 第二节为准）。**十二类 ≠ 注册类型总数**，映射见 §二。
+据此归纳为**六大族十二类**。**口径说明**：「六族十二类」是行业主流分类体系（领域口径）；模板注册表登记的是**已注册类型**，含十二类对应的 12 个类型 ID，另含扩展类型（决策仪表盘型），当前注册总数 **13**（以 [template-registry.md](../templates/template-registry.md) 第二节为准）。**十二类 ≠ 注册类型总数**，映射见 §二。
 
 ---
 
@@ -42,10 +42,9 @@
 
 | 类别 | 类型 ID | 注册状态 | 已接入业务线 |
 |---|---|---|---|
-| A1 市场指标监测型 | `market-monitoring` | 已注册 | `content/economy/dubai/apartment` |
+| A1 市场指标监测型 | `market-monitoring` | 已注册 | `content/economy/dubai/apartment`；`content/economy/china/monitoring`；`content/economy/trends`；`content/economy/dubai/economy-observation` |
 | A2 竞争情报监测型 | `competitive-intelligence` | 已注册 | `content/tech/ai-security/competitive-intelligence/dubai`；`content/tech/ai-application/competitive-intelligence/dubai` |
 | A3 舆情传播监测型 | `sentiment-monitoring` | 已注册 | 暂无 |
-| A4 行业趋势周报型（扩展） | `trend-weekly` | 已注册 | `content/economy/trends` |
 | B1 职业就业调研型 | `employment-research` | 已注册 | `content/tech/ai-security/dubai`；`content/tech/ai-application/dubai` |
 | B2 消费者·用户调研型 | `consumer-research` | 已注册 | 暂无 |
 | C1 行业深度研究型 | `industry-research` | 已注册 | `content/tech/ai-security/industry-research/dubai`；`content/tech/ai-application/industry-research/dubai` |

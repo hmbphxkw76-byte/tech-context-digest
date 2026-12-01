@@ -263,7 +263,7 @@ class TestResearchKernelCheck(unittest.TestCase):
 
     def test_period_gate(self):
         self.assertEqual(research_kernel_check._period_of("2026-11_monthly.html"), "2026-11")
-        self.assertEqual(research_kernel_check._period_of("2026-11-13_weekly.html"), "2026-11-13")
+        self.assertEqual(research_kernel_check._period_of("2026-11_baseline_report.html"), "2026-11")
         self.assertEqual(research_kernel_check._period_of("foo.html"), "")
 
     def test_period_key_compare(self):

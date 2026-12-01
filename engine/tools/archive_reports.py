@@ -28,7 +28,6 @@ KEEP = {
     "quarterly": CYCLE_WINDOWS["quarterly"]["retention"] // 3,
     "annual": CYCLE_WINDOWS["annual"]["retention"] // 12,
     "baseline": 3,
-    "weekly": 12,
 }
 
 # 审计文档轮转（Phase 3.2）：`engine/report-audits/` 根只保留最近 12 个月，

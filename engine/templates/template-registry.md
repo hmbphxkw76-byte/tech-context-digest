@@ -1,6 +1,6 @@
 # 报告模板类型注册表（template-registry）
 
-> **定位**：`engine/templates/` 通用层的**类型分类注册表**。记录已注册的报告类型维度、各类型的模板清单与适用业务线，并规定新增类型 / 新增业务线的动态接入步骤。通用基座与跨类型渲染规范常驻本目录根部，类型专属模板按类型 ID 分目录存放——新增类型只加目录、不改既有结构。行业主流类型的**全谱系分类与选型参考**见 [report-classification.md](./report-classification.md)（六族十二类领域口径；本注册表登记已注册类型：十二类对应 12 个类型 ID + 扩展类型，当前总数 13+，含 A4 行业趋势周报型与决策仪表盘型）。
+> **定位**：`engine/templates/` 通用层的**类型分类注册表**。记录已注册的报告类型维度、各类型的模板清单与适用业务线，并规定新增类型 / 新增业务线的动态接入步骤。通用基座与跨类型渲染规范常驻本目录根部，类型专属模板按类型 ID 分目录存放——新增类型只加目录、不改既有结构。行业主流类型的**全谱系分类与选型参考**见 [report-classification.md](./report-classification.md)（六族十二类领域口径；本注册表登记已注册类型：十二类对应 12 个类型 ID + 扩展类型，当前总数 13，含决策仪表盘型）。
 
 ---
 
@@ -18,11 +18,6 @@ engine/templates/
 │   ├── prompt-monthly-monitor-template.md
 │   ├── prompt-quarterly-analysis-template.md
 │   └── prompt-annual-review-template.md
-├── trend-weekly/                 # 类型十三：行业趋势周报型
-│   ├── prompt-baseline-setup-template.md
-│   ├── prompt-weekly-monitor-template.md
-│   ├── operations-guide.md        # 通用运维手册（生命周期/校验/异常/Agent 约定）
-│   └── README.md                 # 通用接入与使用指南
 ├── decision-dashboard/           # 类型十四：决策仪表盘型
 │   └── prompt-baseline-setup-template.md
 ├── employment-research/          # 类型二：职业就业调研型
@@ -63,7 +58,6 @@ engine/templates/
     └── prompt-topic-study-template.md
 
 engine/prompts/                    # 泛用版业务提示词（每类型一目录，建业务线时整目录复制填值）
-├── trend-weekly/                 # prompt-baseline-setup.md · prompt-weekly-monitor.md
 ├── competitive-intelligence/     # prompt-baseline-setup.md · prompt-monthly-monitor.md · prompt-flash-update.md
 ├── sentiment-monitoring/         # prompt-baseline-setup.md · prompt-monthly-monitor.md · prompt-flash-warning.md
 ├── consumer-research/            # prompt-baseline-setup.md · prompt-study.md
@@ -78,14 +72,13 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 
 - **根部共享**：通用基座定义跨类型质量规则、变量框架、来源分级、锚定与台账协议；渲染规范定义 HTML 报告的最低渲染标准；合规规则文件登记各类型各周期的结构骨架校验规则（节数 / 必填字段 / 内容格式），供 `engine/tools/compliance_check.py` 的 CI 阻断式校验关卡与定期合规审计消费。任何类型的模板与业务提示词均继承根部文件。
 - **类型目录**：目录名 = 类型 ID（小写 kebab-case）；每类型必备一份基线类型模板（`prompt-baseline-setup-template.md`），周期模板按类型的节拍设计自定（文件名以 `prompt-` 开头、以 `-template.md` 结尾）。
-  - **泛用版业务提示词（`engine/prompts/<类型ID>/`）**：11 个类型各有独立可运行的泛用版业务提示词目录（`prompt-baseline-setup.md` + 各周期提示词 + 可选事件触发专项，共 24 份），位于通用层 `engine/prompts/`，不再存放于类型目录内。泛用版 = 绑定类型的业务提示词母版（变量区 + 类型模板引用 + TODO 业务项）；**修改周期提示词内容时须同步类型模板与 `engine/prompts/` 泛用版两处**。
+  - **泛用版业务提示词（`engine/prompts/<类型ID>/`）**：10 个类型各有独立可运行的泛用版业务提示词目录（`prompt-baseline-setup.md` + 各周期提示词 + 可选事件触发专项，共 23 份），位于通用层 `engine/prompts/`，不再存放于类型目录内。泛用版 = 绑定类型的业务提示词母版（变量区 + 类型模板引用 + TODO 业务项）；**修改周期提示词内容时须同步类型模板与 `engine/prompts/` 泛用版两处**。
 
 ## 二、已注册类型清单
 
 | 类型 ID | 类型名称 | 英文名称 | 基线模板 | 周期模板 | 节拍设计 | 已接入业务线 |
 |---|---|---|---|---|---|---|
-| market-monitoring | 市场指标监测型 | Market Indicator Monitoring | prompt-baseline-setup-template.md | monthly / quarterly / annual（三份独立） | 月 / 季 / 年三周期 | content/economy/dubai/apartment；content/economy/china/monitoring |
-| trend-weekly | 行业趋势周报型 | Industry Trend Weekly | prompt-baseline-setup-template.md | prompt-weekly-monitor-template.md | 周报主节拍（数据截止日命名）+ 事件触发板块升级 | content/economy/trends |
+| market-monitoring | 市场指标监测型 | Market Indicator Monitoring | prompt-baseline-setup-template.md | monthly / quarterly / annual（三份独立） | 月 / 季 / 年三周期 | content/economy/dubai/apartment；content/economy/china/monitoring；content/economy/trends；content/economy/dubai/economy-observation |
 | employment-research | 职业就业调研型 | Employment Research | prompt-baseline-setup-template.md | prompt-update-template.md（一份覆盖三档节拍） | 基线 + 月度主更新 + 事件触发 | content/tech/ai-security/dubai；content/tech/ai-application/dubai；content/education/study-abroad |
 | competitive-intelligence | 竞争情报监测型 | Competitive Intelligence Monitoring | prompt-baseline-setup-template.md | prompt-monthly-update-template.md（覆盖两档） | 月度主更新（动态矩阵刷新）+ 事件触发升级 | content/tech/ai-security/competitive-intelligence/dubai；content/tech/ai-application/competitive-intelligence/dubai |
 | sentiment-monitoring | 舆情传播监测型 | Sentiment & Communication Monitoring | prompt-baseline-setup-template.md | prompt-monthly-update-template.md（覆盖两档） | 月度舆情月报 + 事件触发预警升级 | 暂无 |
@@ -99,7 +92,7 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 | whitepaper | 白皮书·专题深度型 | Whitepaper & Thematic Deep Dive | prompt-baseline-setup-template.md | prompt-topic-study-template.md（选题制） | 新选题白皮书 + 年度系列篇 + 框架修订篇 | content/economy/china/research |
 | decision-dashboard | 决策仪表盘型 | Decision Dashboard | prompt-baseline-setup-template.md | 同基线（季度刷新 + 事件触发插刷） | 跨研究线决策层：收敛 / 暴露 / 触发；季度主更新 | content/economy/insight |
 
-> **命名兼容性说明**：节拍为月度 / 季度 / 年度 / 周度的类型，产出命名与 `engine/tools` 标准正则（monthly / quarterly / annual / baseline / weekly）兼容；项目制与事件触发类型（consumer-research、feasibility-study、flash-commentary、policy-analysis、investment-research、whitepaper 的一次性件）使用 `{{YYYY-MM-DD}}-主题.md` 通用命名，`validate.py` 仅提示 WARN 不阻断，属预期行为。
+> **命名兼容性说明**：节拍为月度 / 季度 / 年度的类型，产出命名与 `engine/tools` 标准正则（monthly / quarterly / annual / baseline）兼容；项目制与事件触发类型（consumer-research、feasibility-study、flash-commentary、policy-analysis、investment-research、whitepaper 的一次性件）使用 `{{YYYY-MM-DD}}-主题.md` 通用命名，`validate.py` 仅提示 WARN 不阻断，属预期行为。
 
 ## 三、动态接入步骤
 
@@ -121,7 +114,7 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 ### 3.3 类型退役 / 合并
 
 1. 业务线迁移完成后，从第二节清单移除并在「变更记录」留痕；类型目录归档前须确认无业务线引用（全仓 grep 类型 ID）。
-2. 不物理删除历史类型目录，除非版本记录中明确批准。
+2. 不物理删除历史类型目录，除非版本记录中明确批准（如 v1.20 批准删除 trend-weekly）。
 
 ## 四、变更记录
 
@@ -147,3 +140,4 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 | v1.17 | 2026-11-21 | ai-application 对齐 ai-security | ai-application 删除 `trends`，新建 `competitive-intelligence/dubai`、`dubai`、`industry-research/dubai` 三条月度业务线；employment-research / competitive-intelligence / industry-research 三个类型的「已接入业务线」列同步登记 |
 | v1.18 | 2026-11-21 | 长期居留签证业务线接入 | policy-analysis 类型下新增业务线 `content/international/immigration/dubai`（黄金签证 / 绿卡签证；基线 + 月度 + 事件触发）；机构分级主数据补录 u.ae / ICP / GDRFA / Arab News |
 | v1.19 | 2026-11-26 | 投资分析业务线接入 | investment-research 类型下新增业务线 `content/economy/dubai/apartment-investment`（市场级标的；基线 + 季度 / 年度复核 + 事件触发），「已接入业务线」由「暂无」更新为该线 |
+| v1.20 | 2026-12-01 | trend-weekly 类型退役（用户明确批准物理删除） | 全仓周期收敛为月 / 季 / 年：`content/economy/trends` 迁移至 market-monitoring（月度）；删除 `engine/templates/trend-weekly/`、`engine/prompts/trend-weekly/`；`compliance-rules.json`、`_common.py`（WEEKLY_RE / TYPE_CADENCE / CYCLE_WINDOWS / CYCLE_ORDER）、`build_hub.py`、`build_index.py`、`update_planner.py`、`archive_reports.py`、`metric_coverage.py`、`info_gap_metrics.py`、`check_links.py` 同步移除 weekly 支持；新增 `content/economy/dubai/economy-observation`（market-monitoring，基线 + 月度）接入 market-monitoring |

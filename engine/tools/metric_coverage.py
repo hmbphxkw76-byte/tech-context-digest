@@ -118,7 +118,7 @@ def c02_required_fields(reports: dict[str, str]) -> tuple[float, str]:
     for rel, text in reports.items():
         m = TITLE_RE.search(text)
         title_ok = bool(m and _plain(m.group(1)).strip())
-        period = any(k in rel for k in ("_monthly", "_quarterly", "_annual", "_weekly"))
+        period = any(k in rel for k in ("_monthly", "_quarterly", "_annual"))
         nav_ok = ('class="nav-url"' in text) if period else True
         ok += 1 if (title_ok and nav_ok) else 0
     return _ratio(ok, len(reports)), f"{ok}/{len(reports)} 份必填字段齐全"
@@ -1103,7 +1103,7 @@ def i08_blind_spot() -> tuple[float, str]:
 
 def i09_reading_time(reports: dict[str, str]) -> tuple[float, str]:
     period = {rel: t for rel, t in reports.items()
-              if any(k in rel for k in ("_monthly", "_quarterly", "_annual", "_weekly"))}
+              if any(k in rel for k in ("_monthly", "_quarterly", "_annual"))}
     ok = sum(1 for t in period.values() if "读数时点" in t)
     return _ratio(ok, len(period)), f"{ok}/{len(period)} 份周期报告含读数时点"
 

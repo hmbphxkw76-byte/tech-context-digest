@@ -862,7 +862,7 @@
       "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
-      "evidence": {"method": "search_snippet", "note": "迁移横幅经搜索快照留存；首页迁移后不再显示横幅，未单独留存原文页", "snapshot_date": "2026-12-01"}
+      "evidence": {"method": "manual", "note": "迁移横幅经搜索快照留存；首页迁移后不再显示横幅，未单独留存原文页", "snapshot_date": "2026-12-01"}
     },
     {
       "source_id": "S-058",

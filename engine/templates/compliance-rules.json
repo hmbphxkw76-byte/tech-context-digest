@@ -7,7 +7,17 @@
     "anchor_check": true,
     "nav_required_cycles": ["monthly", "quarterly", "annual", "weekly"]
   },
-  "business_overrides": {},
+  "business_overrides": {
+    "content/economy/trends": {
+      "monthly": {
+        "sections": 10,
+        "nav": true,
+        "section_titles": ["决策摘要", "关键数字卡", "月度指标逐项对比", "信号灯判定", "与首期基线的偏离", "专题与风险传导", "数据缺口与未核验项", "下期观察清单", "行动协议", "台账更新编号与来源"],
+        "note": "业务固化锚：在 market-monitoring 月度 8 节骨架上按决策交付规范扩展「专题与风险传导 / 行动协议」两节（2026-12-01 用户批准）。",
+        "inherited": false
+      }
+    }
+  },
   "types": {
     "market-monitoring": {
       "name": "市场指标监测型",
@@ -141,15 +151,6 @@
       "cycles": {
         "baseline": { "sections": 8, "nav": false, "template": "prompt-baseline-setup-template.md" },
         "topic_study": { "sections": 8, "nav": false, "template": "prompt-topic-study-template.md" }
-      }
-    },
-    "trend-weekly": {
-      "name": "行业趋势周报型",
-      "template_dir": "engine/templates/trend-weekly/",
-      "section_titles": ["本周要点 Top5", "主题板块一", "主题板块二", "主题板块三", "数据看板", "风险与不确定性", "可执行启示", "参考来源"],
-      "cycles": {
-        "baseline": { "sections": 9, "nav": false, "template": "prompt-baseline-setup-template.md" },
-        "weekly": { "sections": 8, "nav": true, "template": "prompt-weekly-monitor-template.md" }
       }
     },
     "decision-dashboard": {

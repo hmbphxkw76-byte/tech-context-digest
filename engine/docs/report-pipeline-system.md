@@ -3,7 +3,7 @@
 > **状态**：现行规范
 > **用途**：把 tech-context-digest 从「信息录入 → 校验 → 更新 → 生成 → 发布」的全链路节点、质量保障流水线、联动闭环固化为**唯一体系说明**，供人工与 Agent 共同遵循。
 > **事实源**：本文件是体系层说明；各环节规则正文以专用规范为准——[通用基座](../templates/prompt-generic-base.md)、[监测报告通用规范](../templates/monitoring-common-spec.md)、[信息分层规范](../templates/information-layering-spec.md)、[决策交付规范](../templates/decision-delivery-spec.md)、[页面构建规范](./page-build-spec.md)、[页面构建治理](./page-build-governance.md)、[流程复用清单](./report-process-reuse.md)、[多会话 Git 协议](./multi-session-git-protocol.md)。
-> **适用**：全部业务线报告（基线 / 月 / 季 / 年 / 周报）、决策仪表盘、hub 页（`index.html` / `reader.html`）与未来新增主题。
+> **适用**：全部业务线报告（基线 / 月 / 季 / 年）、决策仪表盘、hub 页（`index.html` / `reader.html`）与未来新增主题。
 > **硬性约束**：本文件与 `AGENTS.md` 同级生效；环节规则冲突时以专用规范与代码事实源为准，并回写本文件。
 > **最后更新**：2026-11-17
 
@@ -153,7 +153,7 @@ flowchart LR
 | 项 | 内容 |
 |---|---|
 | 输入 | 报告文件、业务线目录、类型注册表 |
-| 核心步骤 | ① 类型分类（已注册类型，选型参考六族十二类）；② 维度分类（按 `layout.json` 主题维度序列：`economy` 为 `theme/region/category`，其余主题为 `theme/category/region`）；③ 命名识别（`monthly` / `quarterly` / `annual` / `baseline` / `weekly`）；④ 报告归位 `classify_reports.py` **双校验**（细分领域段精匹配 + cycle ∈ `TYPE_CADENCE` 白名单） |
+| 核心步骤 | ① 类型分类（已注册类型，选型参考六族十二类）；② 维度分类（按 `layout.json` 主题维度序列：`economy` 为 `theme/region/category`，其余主题为 `theme/category/region`）；③ 命名识别（`monthly` / `quarterly` / `annual` / `baseline`）；④ 报告归位 `classify_reports.py` **双校验**（细分领域段精匹配 + cycle ∈ `TYPE_CADENCE` 白名单） |
 | 输出标准 | 报告落位唯一、类型与节拍一致、目录深度 = 主题维度数 + 1、region 段位置正确 |
 | 工具 | `_common.py`、`classify_reports.py`、`validate_layout.py`、`test_classification_mapping.py` |
 
@@ -184,7 +184,7 @@ flowchart LR
 
 | 项 | 内容 |
 |---|---|
-| 核心步骤 | ① `build_hub.py` 生成 `index.html` / `reader.html`（`--check` 比对确定性）；② `build_index.py` 生成 `INDEX.md`（心跳）；③ `archive_reports.py` 滚动归档 `reports/` 与 `sources/`（monthly 18 / quarterly 8 / annual 5 / baseline 3 / weekly 12，与展示窗口同源，见 [report-cycle-windows.md](report-cycle-windows.md)）；④ `publish_fingerprint.py --emit` 采集 sha256；⑤ 词汇库 `sync_vocab.py` 标记区间增量同步（逐词条 sha256、原子写、失败回滚） |
+| 核心步骤 | ① `build_hub.py` 生成 `index.html` / `reader.html`（`--check` 比对确定性）；② `build_index.py` 生成 `INDEX.md`（心跳）；③ `archive_reports.py` 滚动归档 `reports/` 与 `sources/`（monthly 18 / quarterly 8 / annual 5 / baseline 3，与展示窗口同源，见 [report-cycle-windows.md](report-cycle-windows.md)）；④ `publish_fingerprint.py --emit` 采集 sha256；⑤ 词汇库 `sync_vocab.py` 标记区间增量同步（逐词条 sha256、原子写、失败回滚） |
 | 输出标准 | 生成物确定性（无时间戳）；`--check` 过期即阻断；归档幂等 |
 | 工具 | `build_hub.py`、`build_index.py`、`archive_reports.py`、`publish_fingerprint.py`、`sync_vocab.py` |
 
