@@ -14,7 +14,7 @@
 
 用法：
     python engine/tools/consumer_feedback.py register --entry-id CFB-001 \
-        --report content/economy/trends/reports/2026-11-20_weekly.html \
+        --report content/economy/china/monitoring/reports/2026-12_monthly.html \
         --kind 纠错 --status open --source "github-issue #123" \
         [--note <text>] [--period 2026-11]
     python engine/tools/consumer_feedback.py list [--kind 纠错] [--status open]

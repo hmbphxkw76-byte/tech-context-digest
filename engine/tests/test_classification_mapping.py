@@ -53,8 +53,9 @@ class TestMappingConsistency(unittest.TestCase):
             self.assertIn(tid, rules["types"], cat)
 
     def test_extension_types_documented(self):
-        """A4 行业趋势周报型为十二类之外的注册扩展类型。"""
-        self.assertIn("trend-weekly", TEMPLATE_TYPE_DIRS)
+        """决策仪表盘型为十二类之外的注册扩展类型；trend-weekly 已退役（2026-12-01）。"""
+        self.assertIn("decision-dashboard", TEMPLATE_TYPE_DIRS)
+        self.assertNotIn("trend-weekly", TEMPLATE_TYPE_DIRS)
         self.assertNotIn("A4", TAXONOMY_12)
 
     def test_docs_have_mapping_and_no_stale_text(self):

@@ -1,0 +1,210 @@
+{
+  "report": "content/economy/dubai/economy-observation/reports/en/2026-12_baseline_report.html",
+  "business_line": "content/economy/dubai/economy-observation",
+  "cycle": "baseline",
+  "period": "2026-12",
+  "previous": "content/economy/dubai/economy-observation/reports/2026-12_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 488,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K03CBUAE base rate≤3.0%3.0–3.9%3.9–4.5%>4.5% or 12-month move >200bp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 498,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "If K03 triggers RL-04 (>4.5% or 12-month move >200bp) → recompute leverage and r"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 419,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Core judgment (directional; evidence and reading in sections 4–5): Dubai / the U"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 420,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified UAE real GDP +4.0% (2024); IMF forecasts +4.8% for 2025 and +5.0% for 2"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 421,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified DXB handled 50.4 million guests in Jan–Sep 2026, -28.1% YoY (Q3 alone 1"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 424,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE Real GDP (2024)+4.0%full year · verified · K01"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 425,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE Non-oil Growth (2025Q1)+5.3%IMF-cited · verified · K01"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE CPI (2024 / 2025E)+1.7% / +1.6%federal YoY · verified · K02"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "DXB Traffic YoY (Jan–Sep 2026)-28.1%cumulative · verified · K05"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 429,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE Fiscal Surplus / GDP (2025E)+5.1%IMF convention · verified · K10"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 455,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01 UAE real GDP +4.0% (2024); non-oil +5.3% (2025Q1, IMF-cited) [S-001]; IMF fo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 456,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02 CPI inflation +1.7% (2024), +1.6% (2025E), about 2.0% medium term [S-001]."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 460,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K05 DXB handled 50.4M guests Jan–Sep 2026 (-28.1% YoY); Q3 alone 18.8M (-22.1%);"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 466,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K10 fiscal surplus/GDP: 2024 actual +6.4%, 2025E +5.1%, 2026E +4.7%; general gov"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 476,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "LeadingK05 DXB traffic YoYred watchcumulative -28.1%, deep contraction [S-003]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "CoincidentK01 / K02greenIMF: growth +4.0%/+5.3%, inflation +1.7% [S-001]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 480,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "LaggingK10 fiscalgreensurplus/GDP 5.1% [S-001]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 482,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "IMF 2026 growth paths diverge sharply: the October 2026 WEO gave -3.9%, while th"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 486,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01UAE non-oil GDP growth≥4.0%3.0–4.0%2.0–3.0%<2.0% for 2 consecutive periods"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 487,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02UAE CPI YoY1.5–2.5%1.0–1.5% or 2.5–3.0%0.5–1.0% or 3.0–4.0%<0.5% or >4.0%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 488,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K03CBUAE base rate≤3.0%3.0–3.9%3.9–4.5%>4.5% or 12-month move >200bp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 490,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K05DXB traffic YoY≥+5%-5–+5%-15–-5%<-15% for 2 quarters"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 491,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K06International overnight visitors YoY≥+5%-5–+5%-15–-5%<-15% for 2 years"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 492,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K07DLD lease registration value YoY≥+5%-5–+5%-15–-5%<-15% for 2 years"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 493,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K08New-lease rent YoY≥-5%-15–-5%-25–-15%<-25% for 2 quarters"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 494,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K09Dubai FDI inflowsYoY ≥0%-10–0%-25–-10%<-25% for 2 years"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 495,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K10UAE fiscal surplus / GDP≥4%2–4%0–2%<0% for 2 years"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 498,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "If K03 triggers RL-04 (>4.5% or 12-month move >200bp) → recompute leverage and r"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 136,
+  "changed_blocks": 136,
+  "total_blocks": 532
+}

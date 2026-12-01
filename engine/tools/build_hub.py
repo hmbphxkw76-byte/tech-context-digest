@@ -56,13 +56,12 @@ from _common import (  # noqa: E402
 )
 from report_style import FEEDBACK_ATTR, FEEDBACK_URL  # noqa: E402
 
-CYCLE_LABEL = {"monthly": "月度", "quarterly": "季度", "annual": "年度", "baseline": "基线", "weekly": "周报"}
-CYCLE_LABEL_EN = {"monthly": "Monthly", "quarterly": "Quarterly", "annual": "Annual", "baseline": "Baseline", "weekly": "Weekly"}
+CYCLE_LABEL = {"monthly": "月度", "quarterly": "季度", "annual": "年度", "baseline": "基线"}
+CYCLE_LABEL_EN = {"monthly": "Monthly", "quarterly": "Quarterly", "annual": "Annual", "baseline": "Baseline"}
 
 # 类型标签简称（用于筛选栏 chips；完整名称见 template-registry.md，hover title 展示全称）
 TYPE_SHORT = {
     "market-monitoring": "市场动态",
-    "trend-weekly": "行业趋势",
     "employment-research": "职业就业",
     "competitive-intelligence": "竞争情报",
     "sentiment-monitoring": "舆情监测",
@@ -80,7 +79,6 @@ TYPE_SHORT = {
 # 类型标签英文简称（与 TYPE_SHORT 同键；用于筛选栏 chips 英文视图）
 TYPE_SHORT_EN = {
     "market-monitoring": "Market Dynamics",
-    "trend-weekly": "Industry Trends",
     "employment-research": "Employment",
     "competitive-intelligence": "Competitive Intel.",
     "sentiment-monitoring": "Sentiment",
@@ -816,7 +814,7 @@ def group_topic_reports(topic: Topic) -> list[CycleGroup]:
     - monthly：保留近 18 个月，最近 6 个月直接展示，更早的进「更多」完整展示；
     - quarterly：保留并展示近 24 个月（8 期）；
     - annual：展示近 60 个月的 5 份；
-    - baseline / weekly：不限窗口，全部直接展示（不参与环比高亮）。
+    - baseline：不限窗口，全部直接展示（不参与环比高亮）。
     超出保留窗口的报告不展示（由 archive_reports.py 归档）。
     """
     groups: list[CycleGroup] = []

@@ -8,8 +8,6 @@
         [--project content/economy/dubai/apartment] [--period 2026-11] > tasks.json
     python engine/tools/update_planner.py --pending-only [--project ...] [--period ...] > tasks.md
 
-周周期：`--period YYYY-MM-DD` 只为具备 weekly 提示词的業務线派发（周报）。
-
 周期规则（与 _common.tasks_for_period 一致）：
     月度期 YYYY-MM  -> 月度任务；季首月追加季度任务；1 月追加上一自然年年度任务
     季度期 YYYY-Qn  -> 季度任务
@@ -23,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,7 +40,6 @@ from _common import (  # noqa: E402
 )
 
 CALENDAR_JSON = ROOT / "engine" / "report-audits" / "release-calendar.json"
-WEEK_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 
 
 def calendar_summary() -> str:
@@ -67,7 +63,7 @@ def calendar_summary() -> str:
     return "\n".join(lines)
 
 CYCLE_LABEL = {"monthly": "月度", "quarterly": "季度", "annual": "年度",
-               "baseline": "基线", "weekly": "周报"}
+               "baseline": "基线"}
 
 
 def default_period(now: datetime) -> str:
@@ -79,45 +75,7 @@ def default_period(now: datetime) -> str:
     return f"{year}-{month:02d}"
 
 
-def build_weekly_tasks(y: int, mo: int, d: int, businesses: list[Business]) -> list[dict]:
-    """周周期（YYYY-MM-DD）任务：仅为具备 weekly 提示词的業務线派发。
-
-    周报落盘名为 `<YYYY-MM-DD>_weekly.html`（见 `_common.WEEKLY_RE`）；
-    `_common.expected_output` 无 weekly 分支，故此处直接构造文件名。
-    """
-    tasks = []
-    prompt_names = prompt_file_candidates("weekly")
-    for b in businesses:
-        base_ym = baseline_year_month(b)
-        if base_ym and (y, mo) < base_ym:
-            continue
-        prompt_path = next(
-            (b.path / "prompts" / name for name in prompt_names
-             if (b.path / "prompts" / name).exists()),
-            None,
-        )
-        if prompt_path is None or not prompt_produces_report(prompt_path):
-            continue
-        output = f"{y}-{mo:02d}-{d:02d}_weekly.html"
-        tasks.append(
-            {
-                "project": b.rel,
-                "cycle": "weekly",
-                "cycle_label": CYCLE_LABEL["weekly"],
-                "period": f"{y}-{mo:02d}-{d:02d}",
-                "prompt": f"{b.rel}/prompts/{prompt_path.name}",
-                "output": f"{b.rel}/reports/{output}",
-                "status": "done" if (b.path / "reports" / output).exists() else "pending",
-            }
-        )
-    return tasks
-
-
 def build_tasks(period: str, businesses: list[Business]) -> list[dict]:
-    m = WEEK_RE.fullmatch(period)
-    if m:
-        return build_weekly_tasks(int(m.group(1)), int(m.group(2)),
-                                  int(m.group(3)), businesses)
     try:
         cycle, y, n = parse_period(period)
     except ValueError as e:
@@ -224,12 +182,11 @@ def main() -> int:
             return 2
 
     period = args.period or default_period(datetime.now(tz=timezone.utc))
-    if not WEEK_RE.fullmatch(period):
-        try:
-            parse_period(period)
-        except ValueError as e:
-            print(f"[ERROR] {e}", file=sys.stderr)
-            return 2
+    try:
+        parse_period(period)
+    except ValueError as e:
+        print(f"[ERROR] {e}", file=sys.stderr)
+        return 2
 
     tasks = build_tasks(period, businesses)
     if args.pending_only:

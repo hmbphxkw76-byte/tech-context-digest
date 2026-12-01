@@ -1937,8 +1937,8 @@
       "used_in": [
         "reports/2026-12_monthly.html"
       ],
-      "document_tier": "portal_reference",
-      "statement_type": "reference",
+      "document_tier": "media",
+      "statement_type": "fact",
       "evidence": {
         "method": "web_fetch",
         "note": "tier 3 挂牌门户，仅作参考口径：2026-09-16 加息至 3.9%、下次决议 2026-12-09、模型预测 4.15%；不进入信号合成",

@@ -49,7 +49,7 @@ WEIGHTS = {
 }
 
 # 各节拍「健康」允许的时效容差（月）
-_FRESHNESS_TOLERANCE_MONTHS = {"monthly": 1, "weekly": 1, "quarterly": 3, "annual": 12, "baseline": 1}
+_FRESHNESS_TOLERANCE_MONTHS = {"monthly": 1, "quarterly": 3, "annual": 12, "baseline": 1}
 
 _URL_RE = re.compile(r"https?://[^\s\"'<>]+")
 _FC_RE = re.compile(r"\[FC-[A-Z]+-\d+\]")

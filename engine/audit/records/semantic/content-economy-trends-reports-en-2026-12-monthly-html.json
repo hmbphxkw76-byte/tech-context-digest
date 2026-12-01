@@ -1,0 +1,357 @@
+{
+  "report": "content/economy/trends/reports/en/2026-12_monthly.html",
+  "business_line": "content/economy/trends",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/economy/trends/reports/2026-12_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 419,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Verified Global state: growth with resilience, stubborn inflation, tightening bi"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 421,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Verified Policy divergence widens: Fed held 3.75–4.00% (10:2 vote, two favoring "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 432,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "US Fed Funds Upper Bound4.00%held 3.75–4.00% · reading 2026-12 · verified · K04"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 438,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UK Bank Rate4.00%hiked 25bp 11-05 · reading 2026-12 · verified · K10"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 440,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Gold Spot (11-29)≈3,654 USD/ozdown about 6% · verify against original · K12"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 447,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K04US Fed Funds Upper Bound4.00% (held 10-28/29)4.00%→upper edge of amber (3.0–4"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 453,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "K10UK Bank Rate4.00% (after 11-05 hike)4.00%→upper edge of green (≤4.0)Verified "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 417,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "High-impact disclosure (INFORMATION-LAYERING-SPEC v1.1 §7): ① Confidence interva"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 419,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified Global state: growth with resilience, stubborn inflation, tightening bi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 420,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified US inflation metric gap: October CPI +0.4% MoM SA (prior +0.6"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 421,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified Policy divergence widens: Fed held 3.75–4.00% (10:2 vote, two favoring "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 422,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified China reads stay divergent: Q3 GDP +4.5% YoY, October CPI +0."
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 429,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "US CPI MoM (Oct 2026)+0.4%SA MoM · reading 2026-12 · partially verified · K01"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 430,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "US Core PCE YoY (Oct)+3.3%headline PCE +3.8% · reading 2026-12 · partially verif"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 431,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "US Real GDP Annualized (Q3 2nd est.)+4.3%revised up from +3.4% advance · verifie"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 432,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "US Fed Funds Upper Bound4.00%held 3.75–4.00% · reading 2026-12 · verified · K04"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 433,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Eurozone HICP YoY (Oct)+4.0%energy component +21.0% · partially verified · K05"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 434,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "China GDP YoY (Q3)+4.5%constant-price YoY · reading 2026-12 · partially verified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 435,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "China PPI YoY (Oct)+5.7%elevated · reading 2026-12 · partially verified · K07"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 436,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Japan Core CPI YoY (Oct)+2.2%headline CPI +2.3% · partially verified · K08"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 437,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "BOJ Policy Rate1.25%held 10-30 · reading 2026-12 · verified · K09"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 438,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UK Bank Rate4.00%hiked 25bp 11-05 · reading 2026-12 · verified · K10"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 439,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Brent Crude (11-27 settle)≈90.7 USD/bblfell from 110+ intra-month · verify again"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 440,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Gold Spot (11-29)≈3,654 USD/ozdown about 6% · verify against original · K12"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 441,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Metric note: US October CPI YoY was not published because the October 2025 base "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 444,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01US CPI+3.7% (Sep 2026 YoY)Oct MoM +0.4%; YoY n/a↓ MoMamber zone (3.5–4.0, on "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 445,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K02US Core CPI MoM (annualized)+0.3% (Sep 2026)+0.3% (Oct)→amber (3.5–4.5, annua"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 446,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K03US Real GDP Annualized+3.4% (Q3 advance)+4.3% (Q3 second est.)↑ revisiongreen"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 447,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K04US Fed Funds Upper Bound4.00% (held 10-28/29)4.00%→upper edge of amber (3.0–4"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 448,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K05Eurozone HICP YoY+3.8% (Sep 2026)+4.0% (Oct flash)↑red watch (3.0–4.0 endpoin"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 449,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K06China GDP YoY+4.5% (2026Q3)+4.5% (2026Q3)→amber (4.3–4.8)Partially verified ["
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 450,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K07China PPI YoY+5.7% (Oct 2026)+5.7% (Oct 2026)→amber (3–6)Partially verified ["
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 451,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K08Japan Core CPI YoY+2.1% (Sep 2026)+2.2% (Oct)↑green (1.5–2.5)Partially verifi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 452,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K09BOJ Policy Rate1.25% (after 09-18 hike)1.25% (held 10-30)→amber (1.0–1.5)Veri"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 453,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K10UK Bank Rate4.00% (after 11-05 hike)4.00%→upper edge of green (≤4.0)Verified "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 462,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "CoincidentK01 US CPI, K03 US GDP, K05 Eurozone HICP, K06 China GDP, K08 Japan co"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 464,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Inferred Three-layer synthesis: resilient growth alongside stubborn inflation, w"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 477,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K03US GDP annualized+3.4% (Q3 advance)+4.3% (second est.)version revision (up)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K01US CPI conventionOct MoM +0.4% (then expected)+0.4% (official); YoY gapre-con"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 479,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K05Eurozone HICP+4.0% (Oct flash)+4.0% (final pending)re-confirmation"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 480,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K08Japan core CPI+2.1% (Sep 2026)+2.2% (Oct)new reading"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 481,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K10UK Bank Rate4.00% (11-05)4.00% (maintained)re-confirmation"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 484,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified On 2026-11-25 the US Trade Representative published Section 301 \"excess"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 491,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "−4.7% oil"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 492,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "gold −6.2%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 493,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "gold −6.2%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 499,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "G-02 Partially verified US October CPI YoY not published (missing base); media/i"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 506,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2026-12-10 FOMC25bp hike delivered / hold with hawkish languageMacro ResearchK04"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 512,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "BOJ stanceDecember meeting signal on exiting easingMacro ResearchK09 above 1.5%"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 142,
+  "changed_blocks": 142,
+  "total_blocks": 541
+}

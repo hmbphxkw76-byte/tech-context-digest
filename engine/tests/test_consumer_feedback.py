@@ -40,7 +40,7 @@ class TestSchema(unittest.TestCase):
 
     def test_register_ok(self):
         d, errs = cf.register(cf.new_ledger(), "CFB-001",
-                              "content/economy/trends/reports/2026-11-20_weekly.html",
+                              "content/economy/china/monitoring/reports/2026-12_monthly.html",
                               "纠错", "open", "github-issue #1", "数值有误", "2026-11")
         self.assertEqual(errs, [])
         self.assertEqual(len(d["records"]), 1)

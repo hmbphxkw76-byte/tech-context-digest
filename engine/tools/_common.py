@@ -184,15 +184,12 @@ MONTHLY_RE = re.compile(r"^(\d{4}-(?:0[1-9]|1[0-2]))_monthly\.(html|md)$")
 QUARTERLY_RE = re.compile(r"^(\d{4}-Q[1-4])_quarterly\.(html|md)$")
 ANNUAL_RE = re.compile(r"^(\d{4})_annual\.(html|md)$")
 BASELINE_RE = re.compile(r"^(\d{4}-(?:0[1-9]|1[0-2]))_baseline(?:_[a-z0-9][a-z0-9-]*)?\.(html|md)$")
-# 周报：period 为数据截止日（ISO 日期），与月/季/年的日历周期不同
-WEEKLY_RE = re.compile(r"^(\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))_weekly\.(html|md)$")
 
 REPORT_RES = (
     ("monthly", MONTHLY_RE),
     ("quarterly", QUARTERLY_RE),
     ("annual", ANNUAL_RE),
     ("baseline", BASELINE_RE),
-    ("weekly", WEEKLY_RE),
 )
 
 # 各周期提示词文件名
@@ -201,7 +198,6 @@ PROMPT_FILES = {
     "monthly": "prompt-monthly-monitor.md",
     "quarterly": "prompt-quarterly-analysis.md",
     "annual": "prompt-annual-review.md",
-    "weekly": "prompt-weekly-monitor.md",
 }
 
 # 周期提示词文件名别名：部分类型模板使用与标准名不同的文件名
@@ -317,12 +313,6 @@ TEMPLATE_TYPE_DIRS = {
         "prompt-baseline-setup-template.md",
         "prompt-topic-study-template.md",
     ),
-    "trend-weekly": (
-        "prompt-baseline-setup-template.md",
-        "prompt-weekly-monitor-template.md",
-        "operations-guide.md",
-        "README.md",
-    ),
     "decision-dashboard": (
         "prompt-baseline-setup-template.md",
     ),
@@ -337,7 +327,6 @@ REPORT_TYPE_REF_RE = re.compile(r"engine/templates/([a-z0-9]+(?:-[a-z0-9]+)*)/")
 TYPE_CADENCE: dict[str, tuple[str, ...]] = {
     "market-monitoring": ("monthly", "quarterly", "annual", "baseline"),
     "employment-research": ("monthly", "quarterly", "annual", "baseline"),
-    "trend-weekly": ("weekly", "baseline"),
     "competitive-intelligence": ("monthly", "baseline"),
     "sentiment-monitoring": ("monthly", "baseline"),
     "consumer-research": ("baseline",),
@@ -598,7 +587,7 @@ def detect_report_loose(name: str):
     例：'dubai_apartment_2026-11_monthly.html' -> ('monthly', '')；
     无法识别返回 None（项目制命名）。
     """
-    m = re.search(r"_(monthly|quarterly|annual|baseline|weekly)\.(?:html|md)$", name or "")
+    m = re.search(r"_(monthly|quarterly|annual|baseline)\.(?:html|md)$", name or "")
     return (m.group(1), "") if m else None
 
 
@@ -626,20 +615,19 @@ def parse_period(s: str):
 # retention：reports/ 内保留时长（月），超出由 archive_reports.py 滚动归档。
 # direct  ：hub 直接展示时长（月）；monthly 超出 direct 的部分折叠进「更多」完整展示。
 # max_reports：hub 最多展示的该周期报告份数（annual = 近 60 个月的 5 份）。
-# 周报 / 基线不参与环比高亮：周报按周单独展示；基线为对比锚，常驻展示。
+# 基线不参与环比高亮：基线为对比锚，常驻展示。
 CYCLE_WINDOWS = {
     "monthly": {"retention": 18, "direct": 6},
     "quarterly": {"retention": 24},
     "annual": {"retention": 60, "max_reports": 5},
     "baseline": {},
-    "weekly": {},
 }
 
-# 参与「本期更新」环比高亮的周期（周报 / 基线除外）
+# 参与「本期更新」环比高亮的周期（基线除外）
 HIGHLIGHT_CYCLES = ("monthly", "quarterly", "annual")
 
-# 周期展示顺序（hub 分组顺序：月 → 季 → 年 → 基线 → 周报）
-CYCLE_ORDER = ("monthly", "quarterly", "annual", "baseline", "weekly")
+# 周期展示顺序（hub 分组顺序：月 → 季 → 年 → 基线）
+CYCLE_ORDER = ("monthly", "quarterly", "annual", "baseline")
 
 
 def period_months(period: str) -> int:
