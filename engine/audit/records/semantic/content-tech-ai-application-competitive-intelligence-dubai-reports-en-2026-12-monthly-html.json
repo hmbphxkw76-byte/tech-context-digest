@@ -1,0 +1,175 @@
+{
+  "report": "content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-12_monthly.html",
+  "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Business domain: AI applications (model layer → product layer → delivery layer; "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 424,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Sovereign vertical integration pole: the G42 ecosystem vertically integrates com"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 425,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Policy and ecosystem drivers (strengthened this issue): the UAE Cabinet approved"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 490,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "DirectMicrosoft (regional AI application delivery + G42 investment)Azure AI / Co"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 495,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "IndirectHub71 AI-native startup poolAI-native startup pool (cohort 19: 90% AI-na"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 505,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UAE AI application market sizeUSD 900 M–2.7 bn (2026, assumption product H-01, r"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 507,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Assumption product H-01 (ex-ante pre-calibration): UAE AI application market siz"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 513,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Government Agentic AI strategy quantitative targets (official, 2026-11-25): with"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 516,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Unit: %; source: Menlo Ventures \"2026 State of Enterprise AI\" (2026-11, partiall"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 578,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Products and capabilitiesCohort 19: 90% AI-native, 40 companies, cumulative fund"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 624,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "A-02UAE federal government (government platform; not a monitored player)Cabinet "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 631,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "G42 ecosystemTo be verifiedCompute / cloud / applicationsOfficial sites + partne"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 637,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Hub71Not applicableStartup poolOfficial site / FAQTo be verified—Cumulative USD "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 699,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Hub71's cumulative funding of USD 296 M is an ecosystem measure and cannot be ex"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 703,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "The UAE AI application market size of USD 900 M–2.7 bn is an assumption product "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 495,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "IndirectHub71 AI-native startup poolAI-native startup pool (cohort 19: 90% AI-na"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 502,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global enterprise LLM API spending shareAnthropic 55% / OpenAI 31% / Google 9% ("
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 504,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MENA information security end-user spending+14% growth in 2025 (forecast F)Gartn"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 509,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MENA information security end-user spending (Gartner)Gartner forecast (2025-04-0"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 513,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Government Agentic AI strategy quantitative targets (official, 2026-11-25): with"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 578,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Products and capabilitiesCohort 19: 90% AI-native, 40 companies, cumulative fund"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 624,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "A-02UAE federal government (government platform; not a monitored player)Cabinet "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 703,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The UAE AI application market size of USD 900 M–2.7 bn is an assumption product "
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 366,
+  "changed_blocks": 366,
+  "total_blocks": 806
+}

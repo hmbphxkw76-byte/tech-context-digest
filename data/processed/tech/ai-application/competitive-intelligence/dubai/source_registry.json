@@ -638,6 +638,160 @@
         "note": "基线首建登记：来源清单取自报告第九节，分级按机构主数据 / 既有登记映射；未抓取正文，故无 archive_hash",
         "snapshot_date": "2026-11-21"
       }
+    },
+    {
+      "source_id": "S-031",
+      "tier": 1,
+      "publisher": "Government of Dubai Media Office",
+      "title": "UAE Cabinet approves Agentic AI strategy and FedAI national technology ecosystem (2026-11-25)",
+      "url": "https://mediaoffice.ae/en/news/2026/novemebr/25-11/mohammed-bin-rashid-chairs-uae-cabinet-meeting",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度登记核验回填：人工核对（未抓取正文，故无 archive_hash）",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-032",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "UAE unveils government AI assistant Mira (2026-11-23)",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/23/uae-unveils-government-ai-assistant-called-mira-to-boost-public-services/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "restatement",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度登记核验回填：单源待证；人工核对（未抓取正文，故无 archive_hash）",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-033",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "UAE launches agentic AI strategy and FedAI national technology ecosystem (2026-11-25)",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/25/uae-launches-agentic-ai-strategy-and-fedai-national-technology-ecosystem/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "restatement",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度登记核验回填：与 S-031 交叉；人工核对（未抓取正文，故无 archive_hash）",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-034",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "Sheikh Hamdan oversees expansion of government AI ecosystem as 17 partners join FedAI (2026-11-27)",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/27/sheikh-hamdan-oversees-expansion-of-government-ai-ecosystem-as-17-partners-join/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "restatement",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度登记核验回填：伙伴名单英文来源未披露，须回官方公告核实（未抓取正文，故无 archive_hash）",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-035",
+      "tier": 1,
+      "publisher": "DIFC",
+      "title": "Financial Futures series final report: Beyond finance — The strategic business hubs of tomorrow (2026-11-26)",
+      "url": "https://www.difc.ae",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度登记核验回填：人工核对（未抓取正文，故无 archive_hash）",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-036",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "Nvidia halts chip shipments to Southeast Asia (2026-11-26)",
+      "url": "https://www.thenationalnews.com/business/technology/2026/11/26/nvidia-halts-chip-shipments-southeast-asia/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "restatement",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度登记核验回填：上游背景，不计玩家触发（未抓取正文，故无 archive_hash）",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-037",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "Anthropic CEO Dario Amodei calls for AI guardrails and delays Claude update (2026-11-30)",
+      "url": "https://www.thenationalnews.com/future/technology/2026/11/30/ai-regulation-anthropic-amodei-claude-update/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "restatement",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度登记核验回填：单源待证；上游背景，不计玩家触发（未抓取正文，故无 archive_hash）",
+        "snapshot_date": "2026-12-01"
+      }
     }
   ]
 }

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai (UAE) AI Application Employment · Monthly Report · 2026-12</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名:兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头:report-head(生成器基础版) ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头:hero(jp-life-work 风格:navy 标题带 + 浅色 meta 面板) ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素(无 .wrap) */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源:表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡(trends .kpi / apartment .kcard) ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表(trends .chart 卡片 / apartment .chart-box + .chart-eh 容器) ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层(年度) ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口(T-06):静态链接 + data 属性占位,无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件(apartment 基线 / 季度) ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签(四级,信息分层规范) ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条(本期新增/修正/无变化/假设核验进度) ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡(触发条件+阈值+责任角色+时限+验证指标) ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡(结论/证据强度/触发条件/反向证据/信息充分度) ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="audit-mark" data-audit-id="AUD-2026-12-01-001" data-mark-level="pre" style="background:#5b6b7c;color:#fff;font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em"><span class="audit-badge">Pre-review passed (machine)</span><span class="audit-meta">Semantic review pending · 2026-12-01 · Review chain 2/4 · AUD-2026-12-01-001</span></div>
+
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="hero">
+  <div class="hero-band">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="eyebrow">Employment Research · Monthly Update Report</p>
+        <div class="tags"><span class="tag">2026-12</span><span class="tag">Employment Research</span><span class="tag">Nine-section fixed anchor</span><span class="tag">Pre-calibrated (ex-ante)</span><span class="tag">Public information boundary</span></div>
+      </div>
+      <h1>Dubai (UAE) AI Application Employment · 2026-12 Monthly Report</h1>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-panel">
+      <div class="meta-grid"><p class="sub">Covers 8 modules · Nine-section fixed anchor · Comparison anchor: 2026-11 baseline (v1.0, fixed)</p>
+<p class="meta">
+<b>Data as of</b>: 2026-12 (monthly period)｜<b>Report version</b>: v2.1 (previous issue v1.0, baseline anchor fixed)｜<b>Release date / reading cut-off</b>: 2026-12-01<br>
+<b>Source language</b>: English only (official and authoritative English pages preferred; Chinese sources serve only as leads and must be marked "needs original-source verification")｜<b>Exchange rate</b>: 1 USD = 3.6725 AED (pegged)
+</p>
+<p>
+</p></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="disc impact-disc">
+    <strong>Impact disclosure (mandatory for high-impact business lines):</strong>
+    <ul>
+      <li><b>Confidence interval:</b> key figures are expressed as ranges + assumption IDs (see KPIs in the body and "assumption product" annotations); deterministic point values are prohibited.</li>
+      <li><b>Timeliness statement:</b> the reading cut-off is in the report header meta; official release lags / data frequency are in the source registry.</li>
+      <li><b>Disclaimer:</b> this report is an information compilation; it does not constitute investment or legal advice, nor is it a basis for employment, visa, or property-purchase decisions.</li>
+      <li><b>Non-professional advice:</b> please consult licensed professionals for major decisions.</li>
+    </ul>
+  </div>
+</div>
+
+
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-tabs">
+      <a href="#s1">1. Core Conclusions (Summary)</a>
+      <a href="#s2">2. Industry and Policy Development Trends</a>
+      <a href="#s3">3. Talent Supply/Demand and Compensation (Core Module)</a>
+      <a href="#s4">4. Employer Type Segmentation</a>
+      <a href="#s5">5. Job Skill Requirements</a>
+      <a href="#s6">6. Industry-Recognized Professional Qualifications and Certificates</a>
+      <a href="#s7">7. Employment Landing Path Recommendations (Conclusions Chapter)</a>
+      <a href="#s8">8. Data Reliability and Limitations</a>
+      <a href="#s9">9. Reference Source List</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap" id="main-content">
+
+<div class="delta-strip">
+  <div class="d add"><div class="n">1 item</div><div class="l">New this issue (Digital Dubai "State of AI Report 2026", 2026-11-24)</div></div>
+  <div class="d fix"><div class="n">0 items</div><div class="l">Corrections (see Section 8 for the corrected-facts list)</div></div>
+  <div class="d same"><div class="n">14 items</div><div class="l">No change (monitoring indicators unchanged vs. baseline; item-by-item check in Sections 3 and 8)</div></div>
+  <div class="d hyp"><div class="n">0/5</div><div class="l">Assumption verification progress (5 assumptions registered, unverified this issue)</div></div>
+</div>
+<p class="small muted">Comparison anchor: the 2026-11 baseline (v1.0); this issue adds 1 official milestone, with 0 corrections and no updates to any of the 14 monitoring indicators (see the "Change Summary of This Issue" in Section 8); new sources: Digital Dubai "State of AI Report 2026" release and report PDF, 2026-11-24 [S-033][S-034].</p>
+
+<h2 class="sec" id="s1">1. Core Conclusions (Summary)</h2>
+<div class="card leadbox">
+  <h3>Core Judgments</h3>
+  <ol class="tight">
+    <li><b>Strong policy drive</b>: The Dubai Universal Blueprint for AI targets contributing <b>AED 100 bn</b> annually to Dubai's economy and a <b>50%</b> productivity improvement; initiatives include DCAI, Dubai AI Campus, Dubai AI Seal, and Chief AI Officers.<span class="lvl lvl-verified">Verified</span></li>
+    <li><b>Government deployment enters production (new this issue)</b>: Digital Dubai's "State of AI Report 2026" (2nd edition, published 2026-11-24) shows that <b>20 government entities</b> in Dubai already have <b>90+ AI applications</b> in service, with the focus shifting from pilots to scaling.<span class="lvl lvl-partial">Partially verified</span></li>
+    <li><b>Rapid market expansion (single-source measure)</b>: The UAE AI market grew from <b>USD 705.7 M</b> in 2025 to <b>USD 4,387.3 M</b> in 2034 at a CAGR of <b>21.84%</b>; software accounts for 48.7%, and Dubai accounts for <b>45.6%</b> of the national total.<span class="lvl lvl-verified">Verified</span></li>
+    <li><b>Structural demand surge</b>: LinkedIn UAE 2026 — AI Engineering job demand up <b>+232.4%</b> year over year, accounting for <b>4.1%</b> of job postings; AI engineering talent concentration <b>+27.0%</b>; AI-literate talent <b>+113.7%</b>.<span class="lvl lvl-verified">Verified</span></li>
+    <li><b>Supply still tight, hiring not yet recovered</b>: The UAE hiring rate was down <b>-40%</b> year over year in 2026-04, narrowing to <b>-18%</b> in 2026-08; AI engineering talent accounts for only <b>0.75%</b> of the workforce.<span class="lvl lvl-partial">Partially verified</span></li>
+    <li><b>Role and skill migration</b>: Michael Page UAE 2027's five hottest roles are Agentic AI Engineer, Applied AI Engineer, Data Scientist, AI / ML Platform Engineer, and AI Product Manager; the most scarce skills are Agentic AI &amp; Multi-Agent Systems and Applied Data Science &amp; ML.<span class="lvl lvl-verified">Verified</span></li>
+    <li><b>Compensation measures unverified</b>: The AI/Data tables of the four guides are all gated; all compensation ranges in this report are marked "to be verified," with only adjacent sampling magnitudes provided for reference.<span class="lvl lvl-partial">Partially verified</span></li>
+  </ol>
+  <p><b>One-sentence industry positioning</b>: Dubai AI application employment is shaped by strong policy drive, sovereign AI infrastructure, and platform-economy scenarios; demand for AI engineering and Agentic AI outpaces generic software demand, while local talent supply and compensation transparency are the tightest constraints.</p>
+  <p class="small muted">Sources and timing: data as of 2026-12; classification in Section 8, URLs in Section 9.</p>
+</div>
+
+<div class="preline">Thresholds and signal rules are "pre-calibrated (ex-ante)"; first interim backtest 2027-06.</div>
+
+<h2 class="sec" id="s2">2. Industry and Policy Development Trends</h2>
+<h3>Policy and strategy timeline</h3>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">2017</div><div class="tl-body"><div class="t">UAE AI Strategy 2031 + the world's first AI Minister of State</div><div class="d">An AI strategy and competent authority were established at the federal level, providing the top-level framework for Dubai's AI applications.<span class="src-inline">[Source: https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence/artificial-intelligence-in-government-policies, 2026]</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2023</div><div class="tl-body"><div class="t">Digital Dubai statutory establishment (Law No. 22 of 2023)</div><div class="d">Digital Dubai integrated Dubai's data and statistics agency and digital government bodies, coordinating digital transformation and AI applications.<span class="src-inline">[Source: https://www.digitaldubai.ae/about-us, 2026]</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2024</div><div class="tl-body green"><div class="t">Dubai Universal Blueprint for AI</div><div class="d">Targets contributing AED 100 bn annually and a 50% productivity improvement; four pillars; initiatives include DCAI, Dubai AI Campus, Dubai AI Week, the Global Prompt Engineering Championship, Dubai AI Seal, and Chief AI Officers.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2025</div><div class="tl-body"><div class="t">Dubai AI Week 2025 + Global Prompt Engineering Championship</div><div class="d">Official AI-application and prompt-engineering events became periodic, providing matching entry points for talent and employers.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026</div><div class="tl-body amber"><div class="t">DIFC Innovation Hub: 2,000+ AI / innovation / technology companies</div><div class="d">DIFC officially states that the district hosts 2,000+ AI, innovation, and technology companies, making it one of the region's largest innovation communities.<span class="src-inline">[Source: https://www.difc.ae/ecosystem/innovation-hub, 2026]</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-08</div><div class="tl-body"><div class="t">LinkedIn "UAE Workforce Readiness Report 2026"</div><div class="d">AI engineering role demand +232.4%, accounting for 4.1% of job postings; the hiring rate remained below 2025 (-18%).<span class="src-inline">[Source: https://linkedin-workforcereadiness.com/, 2026]</span></div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-11-24</div><div class="tl-body green"><div class="t">Digital Dubai releases "Dubai State of AI Report 2026" (2nd edition)</div><div class="d">Themed "Scaling with Trust", launched during the AI Retreat within Dubai Future Week (Nov 18–21); discloses that 20 government entities already have 90+ AI applications in service and introduces "Dubai's Emerging Doctrine for an AI-Enabled City".<span class="src-inline">[Source: https://www.digitaldubai.ae/newsroom/news/dubai-state-of-ai-report-2026-tracks-dubai-s-shift-from-pilots-to-production-and-its-transformation-into-an-ai-enabled-city, 2026]</span></div></div></div>
+</div>
+
+<div class="note">New this issue (2026-11-21 → 2026-12-01): Digital Dubai and the Dubai Future Foundation released the 2nd edition of the "Dubai State of AI Report 2026". Key points: ① a citywide annual assessment tracking AI adoption and the value of scaling; ② 20 government entities already have 90+ AI applications in service, with the focus shifting from pilots to production; ③ it introduces "Dubai's Emerging Doctrine for an AI-Enabled City", placing public value ahead of technological novelty; ④ the methodology and findings of the 2nd edition will form the basis for measuring impact in the 2027 edition. The report is a single official source, so its figures are marked "partially verified (single source)".<span class="src-inline">[Source: https://www.digitaldubai.ae/newsroom/news/dubai-state-of-ai-report-2026-tracks-dubai-s-shift-from-pilots-to-production-and-its-transformation-into-an-ai-enabled-city, 2026]</span></div>
+
+<h3>Market size (single-source measure; multiple measures pending)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:26%">Indicator / measure</th><th style="width:36%">Reading</th><th style="width:20%">Institution</th><th style="width:18%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>UAE AI market size (national)</td><td>2025 USD 705.7 M → 2026 USD 859.8 M → 2034 USD 4,387.3 M, CAGR 21.84%<span class="src-inline">[Source: https://www.imarcgroup.com/uae-artificial-intelligence-market, 2026]</span></td><td>IMARC</td><td>Verified</td></tr>
+<tr><td>Dubai share of the UAE AI market</td><td>45.6% (2025)<span class="src-inline">[Source: https://www.imarcgroup.com/uae-artificial-intelligence-market, 2026]</span></td><td>IMARC</td><td>Verified</td></tr>
+<tr><td>UAE AI software share</td><td>48.7% (2025); Narrow/Weak AI 78.6%<span class="src-inline">[Source: https://www.imarcgroup.com/uae-artificial-intelligence-market, 2026]</span></td><td>IMARC</td><td>Verified</td></tr>
+</tbody>
+</table></div>
+<div class="note">Measure warning: this report obtained the UAE AI market size from only a <b>single source (IMARC)</b>, with no second independent source for cross-checking; under the source-language and classification rules, although the figure is internally consistent across two indicators, it remains single-source and must be labeled "single-source" when cited. <b>It must not be conflated with the Gartner / Mordor / GMI measures of the AI security market</b> (different statistical domains).</div>
+
+<h3>Demand drivers</h3>
+<ul class="tight">
+  <li><b>Policy and governance</b>: The Dubai Universal Blueprint for AI lists "AI governance and legislative hub" as one of its four pillars, and the Dubai AI Seal provides tiered certification for trusted AI companies, directly amplifying demand for AI governance / compliance roles.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+  <li><b>Sovereign AI infrastructure</b>: Stargate UAE (Abu Dhabi 5GW campus / 1GW compute capacity, with the first 200MW planned online in 2026) and the G42 ecosystem (23,000+ employees) form the core of regional AI infrastructure, driving demand for model engineering, data engineering, and MLOps.<span class="fact-ref">[FC-SEC-010]</span></li>
+  <li><b>Platform-economy scenarios</b>: Local platforms such as Careem / Talabat / noon use AI at scale in delivery, payments, recommendation, and other scenarios; <b>specific AI job-release figures have not been obtained from English official sources and remain to be verified</b>.</li>
+  <li><b>Free-zone capacity</b>: DIFC Innovation Hub (2,000+ AI / innovation / technology companies) and Dubai AI Campus (the largest AI company cluster in MENA) provide space and employer density for application deployment.<span class="src-inline">[Source: https://www.difc.ae/ecosystem/innovation-hub, 2026；https://dub.ai/, 2026]</span></li>
+</ul>
+
+<div class="chart-box">
+  <h4>Figure 1 UAE AI Market Size (USD hundred millions, IMARC measure)</h4>
+  <p class="chart-note">Unit: USD hundred millions; source: IMARC (2026, single source). 2025 / 2026 / 2030 / 2034 are readings disclosed in the report; 2030 is 1,894.5 M and 2034 is 4,387.3 M. The chart shows only single-source magnitudes and must not be added to other measures.</p>
+  <div class="chart-eh" id="chart-market"></div>
+</div>
+
+<h3>Research core: cycle positioning and transmission quantification</h3>
+<p><b>Cycle positioning</b>: Dubai / Gulf AI applications are in the "early application-deployment stage driven by policy" — a triple driver of policy mandates (Dubai Universal Blueprint for AI) + sovereign AI infrastructure + platform-economy scenarios (inferred; see Section 1 for the basis).</p>
+<p><b>Transmission quantification (ex-ante pre-calibration)</b>: <span class="lvl lvl-assumption">Assumption</span> the transmission lag from policy release → AI application procurement is taken as 2–4 quarters, and from sovereign infrastructure → application-talent demand as 4–8 quarters (analytical estimate, inferred; see Section 1 for the basis; not official statistics); this report gives no empirical elasticity coefficients, and elasticity awaits calibration at the first interim backtest in 2027-06.</p>
+
+<h2 class="sec" id="s3">3. Talent Supply/Demand and Compensation (Core Module)</h2>
+<h3>Talent gaps and demand signals</h3>
+<ul class="tight">
+  <li><b>Demand side</b>: LinkedIn UAE 2026 — AI Engineering job demand up <b>+232.4%</b> year over year, accounting for <b>4.1%</b> of UAE job postings; 4 of the 10 fastest-growing occupations are AI-exclusive (AI Engineer, Head of AI, AI Consultant, Manager of AI).<span class="src-inline">[Source: https://linkedin-workforcereadiness.com/, 2026]</span></li>
+  <li><b>Supply side</b>: AI engineering talent accounts for only <b>0.75%</b> of the UAE workforce (+27.0% year over year); AI-literate talent +<b>113.7%</b> year over year; international applicants account for <b>37.6%</b> (2026-08, above 35.6% in 2026-02).<span class="src-inline">[Source: https://linkedin-workforcereadiness.com/, 2026]</span></li>
+  <li><b>Cycle mismatch</b>: The UAE hiring rate was -40% year over year in 2026-04 (the trough), narrowing to -18% in 2026-08; i.e., high AI demand growth coexists with overall hiring yet to recover, indicating that AI application talent is <b>structurally scarce</b> rather than part of a broad boom.<span class="lvl lvl-partial">Partially verified</span> <span class="src-inline">[Source: https://linkedin-workforcereadiness.com/, 2026]</span></li>
+  <li><b>Global skills-gap reference</b>: ISC2 2025 shows AI as the most urgently needed skill (41%), followed by cloud security (36%).<span class="fact-ref">[FC-SEC-004]</span></li>
+</ul>
+
+<h3>Compensation measures and anchors (this baseline does not fill unverified live values)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:22%">Source</th><th style="width:40%">Measure</th><th style="width:18%">Latest edition</th><th style="width:20%">Accessibility</th></tr></thead>
+<tbody>
+<tr><td>Michael Page UAE</td><td>Monthly salary includes basic + housing allowance + transport + other allowances, excluding bonuses and commissions<span class="src-inline">[Source: https://www.michaelpage.ae/salary-guide, 2026]</span></td><td>2027</td><td>AI/Data table gated</td></tr>
+<tr><td>Charterhouse UAE</td><td>Gross monthly fixed compensation, excluding education / annual leave travel / insurance and other benefits<span class="src-inline">[Source: https://www.charterhouseme.ae/salary-levels-2026, 2026]</span></td><td>2026</td><td>IT &amp; Technology table PDF (download required)</td></tr>
+<tr><td>Hays GCC</td><td>Annual benchmark covering nearly 400 roles</td><td>2026</td><td>Gated (form download)</td></tr>
+<tr><td>Cooper Fitch UAE</td><td>Gulf Employment Index + salary guide</td><td>2026</td><td>Gated (form download)</td></tr>
+</tbody>
+</table></div>
+<div class="note correct">Compensation discipline: the measures of these guides differ and <b>must not be directly compared or merged</b>; since this baseline has not obtained publicly citable AED ranges for AI application roles, the salary table in Section 3 is marked "to be verified," and values will be written back to the register after monthly runs capture the tables.</div>
+
+<h3>Adjacent-role sampling (AI security roles, not AI application roles; magnitude reference only)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:28%">Level (experience)</th><th style="width:24%">Monthly salary (AED)</th><th style="width:24%">Housing allowance (AED/month)</th><th style="width:24%">Source</th></tr></thead>
+<tbody>
+<tr><td>Mid-level (3–5 years)</td><td>35,000–55,000</td><td>8,000–10,000</td><td>hiredeveloper.ae (sample)</td></tr>
+<tr><td>Senior (5–8 years)</td><td>55,000–75,000</td><td>10,000–13,000</td><td>hiredeveloper.ae (sample)</td></tr>
+<tr><td>Lead (8+ years)</td><td>80,000–140,000</td><td>13,000–18,000</td><td>hiredeveloper.ae (sample)</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">This table is a recruitment-agency sample of <b>AI security roles</b> (2026-06), not AI application roles, and is not an official salary guide; it is used only to indicate the magnitude of "AI specialist roles + housing allowance" and <b>must not be treated as an AI application role salary benchmark</b>.<span class="src-inline">[Source: https://hiredeveloper.ae/employer-blog/how-to-hire-ai-security-engineers-dubai-after-meta-breach-7-steps, 2026]</span></p>
+
+<h3>Net salary and total-compensation model</h3>
+<ul class="tight">
+  <li><b>Net salary</b>: UAE personal income tax is 0% and expat social security is 0%; the only mandatory salary deduction is the ILOE unemployment insurance (AED 5 per month for basic salary ≤16,000 AED and AED 10 for >16,000 AED, plus 5% VAT).<span class="fact-ref">[FC-SEC-008]</span></li>
+  <li><b>Total package</b>: total package = basic salary + housing allowance + transport + education + annual air tickets + bonus; the housing allowance range references the adjacent sample of 8,000–18,000 AED/month (<span class="lvl lvl-assumption">Assumption</span>, pending verification of the salary-guide tables).</li>
+  <li><b>Golden Visa</b>: 10-year long-term residency, no sponsor required, family sponsorship available; the u.ae page lists categories such as "priority scientific and engineering fields", <span class="lvl lvl-partial">Partially verified</span> (the basic-salary threshold follows ICP's final measure; <span class="lvl lvl-assumption">Assumption</span>).<span class="src-inline">[Source: https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa, 2026]</span></li>
+</ul>
+
+<div class="chart-box">
+  <h4>Figure 2 LinkedIn UAE Hiring Rate Year-over-Year (Jan–Aug 2026, %)</h4>
+  <p class="chart-note">Unit: year-over-year %; source: LinkedIn "UAE Workforce Readiness Report 2026". The 2026-04 trough was -40%, narrowing to -18% in 2026-08. Thresholds and signal rules are "pre-calibrated (ex-ante)".</p>
+  <div class="chart-eh" id="chart-hiring"></div>
+</div>
+
+<h3>Monitoring indicator tracking table (14 items)</h3>
+<p class="small muted">Live values are maintained in <code>data/processed/tech/ai-application/dubai/ai_application_employment_indicator_registry.md</code>; the baseline first-build values match this table.</p>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:6%">#</th><th style="width:34%">Monitoring indicator</th><th style="width:24%">Measure / unit</th><th style="width:36%">Preferred data source (English)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>UAE AI market size &amp; CAGR</td><td>USD hundred millions / %</td><td>imarcgroup.com</td></tr>
+<tr><td>2</td><td>Dubai share of the UAE AI market</td><td>%</td><td>imarcgroup.com</td></tr>
+<tr><td>3</td><td>LinkedIn UAE hiring rate (year over year)</td><td>%</td><td>linkedin-workforcereadiness.com</td></tr>
+<tr><td>4</td><td>AI engineering role demand growth &amp; posting share</td><td>% / %</td><td>linkedin-workforcereadiness.com</td></tr>
+<tr><td>5</td><td>AI engineering talent concentration &amp; AI-literate talent growth</td><td>% / %</td><td>linkedin-workforcereadiness.com</td></tr>
+<tr><td>6</td><td>Fastest-growing occupations in the UAE (AI-related)</td><td>Rank / count</td><td>linkedin-workforcereadiness.com</td></tr>
+<tr><td>7</td><td>International applicant share</td><td>%</td><td>linkedin-workforcereadiness.com</td></tr>
+<tr><td>8</td><td>Michael Page hottest AI/Data roles</td><td>Rank</td><td>michaelpage.ae</td></tr>
+<tr><td>9</td><td>Michael Page most scarce AI/Data skills</td><td>Rank</td><td>michaelpage.ae</td></tr>
+<tr><td>10</td><td>Latest edition of salary guides (AI/Data table)</td><td>Edition year</td><td>michaelpage.ae / charterhouseme.ae / hays.ae / cooperfitch.ae</td></tr>
+<tr><td>11</td><td>AI application role salary sampling</td><td>AED/month</td><td>To be verified (public guides gated; adjacent sample hiredeveloper.ae)</td></tr>
+<tr><td>12</td><td>ILOE rates &amp; Golden Visa thresholds</td><td>AED/month / AED</td><td>iloe.ae / u.ae / icp.gov.ae</td></tr>
+<tr><td>13</td><td>Dubai AI campuses / free zones company count</td><td>Companies</td><td>dub.ai / difc.ae</td></tr>
+<tr><td>14</td><td>Representative AI application employer dynamics</td><td>—</td><td>Company websites / WAM</td></tr>
+</tbody>
+</table></div>
+
+<div class="note">As of 2026-12-01: none of the 14 monitoring indicators above has been updated against the 2026-11 baseline (IMARC has no new UAE AI market report, LinkedIn has no new UAE workforce report, none of the four salary guides has a new edition, and the u.ae Golden Visa page adds no threshold measure); each retains its baseline value and is not restated as "new this issue". Item-by-item status appears in the "Change Summary of This Issue" in Section 8.</div>
+
+<h2 class="sec" id="s4">4. Employer Type Segmentation</h2>
+<h3>Employer classification overview</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:15%">Employer type</th><th style="width:24%">Representative organizations</th><th style="width:12%">Emirate</th><th style="width:22%">AI application relevance</th><th style="width:15%">Hiring signal</th><th style="width:12%">Source</th></tr></thead>
+<tbody>
+<tr><td>Government and digital agencies</td><td>Dubai Center for AI (DCAI), Digital Dubai, Dubai AI Seal</td><td>Dubai</td><td>High (policy + governance + Chief AI Officer)</td><td>Governance / data / solutions</td><td>dub.ai; digitaldubai.ae</td></tr>
+<tr><td>Sovereign technology</td><td>G42 / Core42, e&amp; / Help AG</td><td>Abu Dhabi + Dubai</td><td>Very high (sovereign cloud + AI factory + data)</td><td>Continuously recruiting foreign experts</td><td>g42.ai; core42.ai; eand.com</td></tr>
+<tr><td>Free-zone AI clusters</td><td>DIFC Innovation Hub, Dubai AI Campus, Dubai Internet City</td><td>Dubai</td><td>High (2,000+ AI / innovation / technology companies)</td><td>AI startups and hosted teams</td><td>difc.ae; dub.ai; dic.ae</td></tr>
+<tr><td>Global vendor regional HQs</td><td>Microsoft, Google, Oracle, NVIDIA, Meta (DIC / JLT / DIFC)</td><td>Mainly Dubai</td><td>Medium-high (regional engineering / solutions roles)</td><td>Regional sales / engineering roles</td><td>Vendor regional websites</td></tr>
+<tr><td>Consulting and system integration</td><td>Big Four, Accenture, local AI integrators</td><td>Mainly Dubai</td><td>High (AI deployment and governance consulting)</td><td>Certified consultants in continuous demand</td><td>Consulting firm websites</td></tr>
+<tr><td>Local platform economy</td><td>Careem, Talabat, noon</td><td>Dubai</td><td>Medium-high (recommendation / dispatch / risk-control AI)</td><td>To be verified</td><td>Company websites</td></tr>
+</tbody>
+</table></div>
+<div class="note gap">Verification discipline: for the global-vendor regional HQs and local platform-economy categories, the "number of AI application roles released" <b>was not obtained from English official sources</b> in this baseline and is marked "to be verified"; values must not be filled from Chinese sources or secondary summaries.</div>
+
+<h3>Key employer verification (2025–2026)</h3>
+<ul class="tight">
+  <li><b>G42</b> (Abu Dhabi): AI holding group encompassing Core42, CPX, Khazna, and M42; 23,000+ employees across 30 countries.<span class="fact-ref">[FC-SEC-010]</span><span class="fact-ref">[FC-SEC-011]</span></li>
+  <li><b>Core42</b> (G42 subsidiary): vehicle for the sovereign public cloud and AI factory, mapping 200+ UAE controls.<span class="fact-ref">[FC-SEC-010]</span></li>
+  <li><b>e&amp; enterprise / Help AG</b> (Dubai HQ + Abu Dhabi): MSSP and managed security, also carrying data / AI solutions.</li>
+  <li><b>DIFC Innovation Hub</b>: officially stated as 2,000+ AI, innovation, and technology companies, one of the region's largest innovation communities.<span class="src-inline">[Source: https://www.difc.ae/ecosystem/innovation-hub, 2026]</span></li>
+  <li><b>Dubai AI Campus</b>: a cluster program under the Dubai Universal Blueprint for AI, officially positioned as the largest AI company cluster in MENA.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+  <li><b>Dubai Center for Artificial Intelligence (DCAI)</b>: an official initiative aiming to make Dubai and its government global leaders in AI implementation.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+  <li><b>Digital Dubai AI Lab</b>: in partnership with IBM, providing AI implementation tools and go-to-market support to government and the private sector.<span class="src-inline">[Source: https://www.digitaldubai.ae/initiatives/ai-lab, 2026]</span></li>
+</ul>
+
+<h3>2025–2026 ecosystem updates</h3>
+<ul class="tight">
+  <li><b>Dubai AI Week 2025</b>: an official periodic event, accompanied by the Global Prompt Engineering Championship (a forum of 2,500 global AI leaders).<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+  <li><b>Dubai AI Seal</b>: tiered classification and certification for trusted AI companies, providing a lever for AI governance roles and compliant procurement.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+  <li><b>Chief AI Officers</b>: chief AI officers established within government entities, marking AI applications entering normalized organizational roles.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+</ul>
+
+<h2 class="sec" id="s5">5. Job Skill Requirements</h2>
+<p class="small muted">Based on public job/skill signals from Michael Page UAE 2027 (AI, Data &amp; Analytics) and LinkedIn's "UAE Workforce Readiness Report 2026" (2026-11); the sampling of open roles is a directional signal, and sample sizes and per-item URLs will be completed in monthly runs.</p>
+<h3>Requirements by role</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Role</th><th style="width:14%">Typical experience</th><th style="width:36%">Core skills</th><th style="width:18%">Common certificates / plus</th><th style="width:16%">Signal source</th></tr></thead>
+<tbody>
+<tr><td>AI / ML Engineer (Agentic / Applied)</td><td>3–7+ years</td><td>LLM applications, RAG, agent orchestration, prompt engineering, Python, cloud (Azure / AWS), evaluation</td><td>Cloud-vendor AI certifications; NIST AI RMF knowledge</td><td>michaelpage.ae</td></tr>
+<tr><td>Data Engineer</td><td>2–6 years</td><td>Spark / Databricks, dbt, Airflow, SQL, data modeling, lakehouse</td><td>Databricks / Google Cloud / AWS data certifications</td><td>michaelpage.ae</td></tr>
+<tr><td>Data Scientist / Applied Data Scientist</td><td>3–8 years</td><td>Statistics / experiment design, Python, SQL, ML, visualization, business interpretation</td><td>Cloud / data-science certifications; domain knowledge</td><td>michaelpage.ae</td></tr>
+<tr><td>AI Product Manager</td><td>4–8 years</td><td>AI product roadmaps, prompting / evaluation, data flywheel, cross-team delivery</td><td>PMP / PMI-PBA; cloud AI certifications</td><td>michaelpage.ae</td></tr>
+<tr><td>MLOps / AI Platform Engineer</td><td>3–8 years</td><td>K8s, MLflow, CI/CD, model monitoring, feature platform, cost governance</td><td>Cloud certifications (AZ-500 / GCP / AWS); Kubernetes certification</td><td>michaelpage.ae</td></tr>
+<tr><td>AI Solutions Architect</td><td>7–10+ years</td><td>Cloud architecture, data architecture, AI governance, solution design, customer co-creation</td><td>Cloud architecture certifications; TOGAF</td><td>michaelpage.ae</td></tr>
+<tr><td>Prompt / AI Operations</td><td>1–4 years</td><td>Prompt engineering, evaluation, content / knowledge-base operations, lightweight automation</td><td>Prompt engineering competitions / training</td><td>dub.ai; michaelpage.ae</td></tr>
+<tr><td>AI Governance / Compliance</td><td>5–10 years</td><td>NIST AI RMF, EU AI Act, UAE PDPL, model risk, audit</td><td>ISO 42001, CISA / CRISC</td><td>dub.ai</td></tr>
+</tbody>
+</table></div>
+
+<h3>Specialist skill depth (explicitly named by employers)</h3>
+<ul class="tight">
+  <li><b>Frameworks and risk</b>: Agentic AI &amp; Multi-Agent Systems, Applied Data Science &amp; Machine Learning, AI-Assisted Software Development, Production AI Engineering, AI Platform Engineering (Michael Page UAE 2027's top five scarcest skills).<span class="src-inline">[Source: https://www.michaelpage.ae/salary-guide/uae/ai-data-and-analytics, 2026]</span></li>
+  <li><b>Governance frameworks</b>: NIST AI RMF (GOVERN / MAP / MEASURE / MANAGE), EU AI Act, UAE PDPL, Dubai AI Seal tiered certification.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+  <li><b>Key observation</b>: public signals show "software + data + AI convergence" becoming mainstream, with pure single-skill roles declining; AI specialist certificates are not yet hard requirements (consistent with the AI security line).<span class="fact-ref">[FC-SEC-012]</span></li>
+</ul>
+
+<h3>Tool stack and languages</h3>
+<ul class="tight">
+  <li><b>Cloud and data</b>: Microsoft Azure dominates in the region, followed by AWS / Google Cloud; Databricks, Snowflake, dbt, Airflow, and Spark are the mainstream data stack.</li>
+  <li><b>AI engineering</b>: Python, LangChain / LlamaIndex, vector databases, MLflow, Docker / Kubernetes, CI/CD.</li>
+  <li><b>Languages</b>: English is the working language; Arabic is a plus for government-linked roles / client consulting, with hard requirements in only a few roles.</li>
+</ul>
+
+<h2 class="sec" id="s6">6. Industry-Recognized Professional Qualifications and Certificates</h2>
+<h3>Core certificate overview</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:20%">Certificate</th><th style="width:16%">Issuer</th><th style="width:10%">Level</th><th style="width:34%">Value for AI application roles</th><th style="width:20%">Source</th></tr></thead>
+<tbody>
+<tr><td>Cloud AI / data certifications (Professional Data Engineer, Azure AI Engineer, AWS ML Specialty)</td><td>Google / Microsoft / AWS</td><td>Medium / high</td><td>Common plus for data engineering and AI engineering roles</td><td>cloud.google.com; microsoft.com; aws.amazon.com</td></tr>
+<tr><td>Databricks Certified (Data Engineer / ML Practitioner)</td><td>Databricks</td><td>Medium</td><td>Practical credential for data / ML engineering</td><td>databricks.com</td></tr>
+<tr><td>AI / data science certifications (Data Scientist / ML)</td><td>DASCA et al.</td><td>Medium</td><td>Foundational credential for data science roles</td><td>dasca.org</td></tr>
+<tr><td>CISSP / CCSP / CISM / CISA / CRISC</td><td>ISC2 / ISACA</td><td>Medium / high</td><td>AI governance / risk / security crossover roles</td><td>isc2.org; isaca.org</td></tr>
+<tr><td>ISO 42001 (AI management systems) Lead Implementer / Lead Auditor</td><td>BSI / BV / PECB et al.</td><td>Medium / high</td><td>AI governance and compliance procurement threshold (local recognition to be verified)</td><td>iso.org</td></tr>
+<tr><td>PMI-PBA / PMP</td><td>PMI</td><td>Medium</td><td>Delivery methodology for AI product managers</td><td>pmi.org</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Fees and prerequisites: this baseline has not obtained a publicly citable English official fee page, so all are marked <b>"to be verified"</b>; certificate roadmaps and local test centers (Pearson VUE / PSI) will be written back after verification in monthly runs.</p>
+
+<h3>Certificate roadmap (by timeline)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:18%">Stage</th><th style="width:34%">Certificate (specific)</th><th style="width:14%">Preparation time</th><th style="width:34%">Rationale</th></tr></thead>
+<tbody>
+<tr><td>0–6 months (foundations + cloud data)</td><td>Cloud data engineering certification (Google / Azure / AWS); Databricks fundamentals</td><td>4–10 weeks</td><td>Hard threshold for entering data engineering / AI engineering</td></tr>
+<tr><td>6–18 months (AI engineering + product)</td><td>Cloud AI engineer certification; PMI-PBA or cloud architecture certification</td><td>6–12 weeks</td><td>AI application delivery and product roadmaps</td></tr>
+<tr><td>18–36 months (governance / specialization)</td><td>ISO 42001 LI / LA; CISA / CRISC; NIST AI RMF training</td><td>Varies by certificate</td><td>AI governance, audit, and risk tracks</td></tr>
+<tr><td>Management track</td><td>Head of AI / Chief AI Officer organizational roles</td><td>—</td><td>Aligned with Dubai's government Chief AI Officer mechanism</td></tr>
+</tbody>
+</table></div>
+
+<h3>Local exam and training availability</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:34%">Exam / course</th><th style="width:44%">Availability in the UAE</th><th style="width:22%">Source</th></tr></thead>
+<tbody>
+<tr><td>Cloud vendors (Microsoft / Google / AWS)</td><td>Pearson VUE / PSI test centers and remote proctoring (specific locations to be verified)</td><td>pearsonvue.com</td></tr>
+<tr><td>Databricks / DASCA</td><td>Remote proctoring (local centers to be verified)</td><td>databricks.com; dasca.org</td></tr>
+<tr><td>ISO 42001 (PECB et al.)</td><td>Accredited training organizations + remote exams (to be verified)</td><td>iso.org</td></tr>
+</tbody>
+</table></div>
+<div class="note">Regulator-embedded certificate requirements: the Dubai AI Seal and Chief AI Officers mechanisms are local governance levers; TDRA / aeCERT do not impose mandatory certificates on private-sector individuals (following the AI security line's measure, pending independent verification by this line).</div>
+
+<h2 class="sec" id="s7">7. Employment Landing Path Recommendations (Conclusions Chapter)</h2>
+<h3>Visa pathways</h3>
+<ul class="tight">
+  <li><b>Golden Visa (10 years, self-sponsored)</b>: u.ae lists categories such as "specialists in priority scientific and engineering fields" and "exceptional talent or rare specialisations (including executives, PhD holders)"; AI / big data / software engineering fall within priority fields (<span class="lvl lvl-partial">Partially verified</span>; the basic-salary threshold follows ICP's final measure).<span class="fact-ref">[FC-SEC-007]</span> <span class="src-inline">[Source: https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa, 2026]</span></li>
+  <li><b>Standard employment visa</b>: employer-sponsored; MoHRE work permit → GDRFA entry permit → Emirates ID + labor card; the employer legally bears recruitment / visa costs.<span class="lvl lvl-partial">Partially verified</span></li>
+  <li><b>Free-zone channel</b>: DIFC Government Services Office handles employment / residence permits one-stop; ADGM exempts the federal labor law (local employment regulations apply).<span class="src-inline">[Source: https://www.difc.ae/business/services, 2026]</span></li>
+  <li><b>ILOE</b>: the only mandatory salary deduction, AED 5 / 10 per month (+5% VAT).<span class="fact-ref">[FC-SEC-008]</span></li>
+</ul>
+
+<h3>Job-search channels and networking</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:18%">Organization</th><th style="width:62%">UAE AI / data business</th><th style="width:20%">Confidence</th></tr></thead>
+<tbody>
+<tr><td>Michael Page</td><td>Dedicated AI, Data &amp; Analytics section listing Agentic AI / Applied AI / AI PM and similar roles</td><td>High</td></tr>
+<tr><td>Hays</td><td>Technology section covering data / AI roles; GCC salary guide covering nearly 400 roles</td><td>High</td></tr>
+<tr><td>Cooper Fitch</td><td>Technology / IT recruitment + Gulf Employment Index</td><td>High</td></tr>
+<tr><td>Charterhouse</td><td>IT &amp; Technology table + recruitment</td><td>High</td></tr>
+<tr><td>Robert Half</td><td>UAE technology business (data / development)</td><td>Medium</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Channel ranking recommendations: ① direct outreach via LinkedIn + employer websites (international applicant share 37.6%); ② Michael Page / Hays / Cooper Fitch / Charterhouse specialist roles; ③ Bayt / GulfTalent / Naukrigulf as secondary information flows. <b>Never pay intermediaries</b> — UAE labor law prohibits charging job seekers.</p>
+
+<h3>Entry paths by background (recommendations / inferences)</h3>
+<ol class="tight">
+  <li><b>Career switchers</b>: first establish foundational recognition with a cloud data engineering certification (Google / Azure / AWS), then enter via data engineering or AI engineering (RAG / Agent); differentiate with prompt-engineering and evaluation projects. (Source: Michael Page role skill signals; measure in Section 5)</li>
+  <li><b>Recent graduates</b>: prioritize free-zone AI clusters (DIFC Innovation Hub / Dubai AI Campus) and entry-level platform-economy roles, accumulating hands-on Databricks / data-stack experience; concurrently complete a cloud data certification. (Source: employer classification; measure in Section 4)</li>
+  <li><b>Incumbent upskilling</b>: establish a hard threshold with cloud architecture / data architecture + AI governance (NIST AI RMF / ISO 42001), moving toward AI solutions architecture or the Head of AI track. (Source: Michael Page role signals + dub.ai governance initiatives)</li>
+  <li><b>Overseas relocation</b>: set your LinkedIn profile Location to Dubai and enable recruiter visibility; lock networking cadence to GITEX / Expand North Star / Dubai AI Week. (Source: LinkedIn report + dub.ai)</li>
+</ol>
+
+<h3>Action protocol</h3>
+<div class="action-card immediate">
+  <div class="a-head"><span class="prio immediate">Immediate action</span><span class="a-title">A1 Lock in the "three AI application certificates"</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> determine the time window for seeking employment in Dubai (starting within 6 months recommended).<br><b>Threshold:</b> 3 certifications (any cloud data engineering certification + cloud AI engineer certification + any Databricks / data science certification).<br><b>Responsible role:</b> the job seeker (certificates) + employer (work permit).<br><b>Deadline:</b> complete the cloud data certificate in 0–6 months and the AI engineering certificate in 6–18 months.<br><b>Verification indicators:</b> verifiable certificate numbers, Pearson VUE / PSI test-center records, LinkedIn skills section synced.</div>
+</div>
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Continuous observation</span><span class="a-title">A2 Track compensation tables and visa rule changes</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> any leading salary guide releases a new annual edition, or ICP / MOHRE issues a Golden Visa circular.<br><b>Threshold:</b> basic monthly-salary threshold change ≥5% or occupational-category adjustment.<br><b>Responsible role:</b> researcher (maintainer of this report).<br><b>Deadline:</b> review once per month.<br><b>Verification indicators:</b> official-page version dates, guide edition update records.</div>
+</div>
+<div class="action-card archive">
+  <div class="a-head"><span class="prio archive">Record and archive only</span><span class="a-title">A3 Record AI application role salary samples</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> the public salary guide AI/Data tables become accessible, or the recruitment platforms show ≥3 independent AI application role salary samples.<br><b>Threshold:</b> ≥3 independent role samples.<br><b>Responsible role:</b> researcher.<br><b>Deadline:</b> recorded on a rolling basis with the monthly report.<br><b>Verification indicators:</b> role-sample URLs and snapshot dates, measure annotation (whether housing allowance included).</div>
+</div>
+
+<h3>Scenario slices</h3>
+<div class="slice">
+  <p class="slice-head">Scenario slice · Employment decision</p>
+  <p>Enter with the dual skill set of "data engineering + AI engineering (RAG / Agent)", first obtaining a cloud data engineering certification + cloud AI engineer certification to establish a hard threshold, then differentiating with Databricks / prompt-engineering projects; anchor the target basic monthly salary to the Golden Visa threshold (<span class="lvl lvl-assumption">Assumption</span>, pending the ICP measure). This report provides only framework-level path recommendations and does not promise employment outcomes or guarantee salary levels. (Source: business-config scenario slice; certificate measure in Section 6)</p>
+</div>
+<div class="slice">
+  <p class="slice-head">Scenario slice · Investment decision</p>
+  <p>Watch the application-talent demand multiplier from the Dubai Universal Blueprint for AI (AED 100 bn annually, +50% productivity) and sovereign AI infrastructure (Stargate UAE, G42 / Core42); valuation and target screening require non-public financial information. This report provides only "condition → interpretation → framework-level implications → risk warning" and gives no buy/sell prices, leverage, or position recommendations. (Source: business-config scenario slice; policy measure in Section 2)</p>
+</div>
+<div class="slice">
+  <p class="slice-head">Scenario slice · Policymaking</p>
+  <p>The policy multiplier is significant: the Dubai AI Seal and Chief AI Officers mechanisms institutionalize AI governance / audit / certification demand; it is recommended to use the dub.ai and DIFC official lists as the compliance baseline and track the Dubai AI Week / GITEX release cadence and qualification updates.</p>
+</div>
+<div class="preline">Thresholds and signal rules are "pre-calibrated (ex-ante)"; the first interim backtest is in 2027-06, and until calibration is complete, signal lights must not be treated as settled conclusions.</div>
+
+<h3>Decision cards</h3>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-1 Structural scarcity of AI application talent</span><span class="suff ok">Directly decidable</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> Dubai's AI application talent supply is a structural binding constraint: demand for AI engineering and Agentic AI roles is growing sharply while local talent accounts for only 0.75% (partially verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-strong">Strong</span> (LinkedIn single source but internally consistent indicators, with policy and employer signals aligned).</div>
+    <div><span class="k">Confidence:</span> 0.65 (medium-high) — LinkedIn indicators are self-consistent + policy aligned; but a second independent talent data source is missing.</div>
+    <div><span class="k">Trigger condition:</span> a new edition of the LinkedIn report / a new edition of a salary guide / new Dubai AI Blueprint initiatives released.</div>
+    <div><span class="k">Counter-evidence:</span> the UAE overall hiring rate remains below 2025 (-18% year over year in 2026-08); AI engineering roles account for only 4.1% of job postings.</div>
+    <div><span class="k">Information sufficiency:</span> direction is directly decidable; role counts and salary point values need to be supplemented per measure.</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-2 Skills and certificate premium</span><span class="suff need">More information needed</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> Agentic AI / RAG / MLOps / data engineering are the hottest skills; AI specialist certificates are not yet hard requirements (partially verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-mid">Medium</span> (Michael Page role skill signals + sampling, but lacking per-item review of open roles).</div>
+    <div><span class="k">Confidence:</span> 0.55 (medium) — multiple sources aligned in direction, but sample sizes and per-item URLs unreviewed.</div>
+    <div><span class="k">Trigger condition:</span> any leading employer writes an AI specialist certificate into hard requirements, or the Dubai AI Seal publishes a certified-company list.</div>
+    <div><span class="k">Counter-evidence:</span> public signals show "software + data + AI convergence" as the mainstream, with insufficient evidence of a single-certificate premium.</div>
+    <div><span class="k">Information sufficiency:</span> decidable only after supplementing open-role sampling and official certification lists.</div>
+  </div>
+</div>
+
+<h2 class="sec" id="s8">8. Data Reliability and Limitations</h2>
+<h3>Source classification (pointer)</h3>
+<p>Sources are classified as "official primary → industry bodies / platform data (English research reports / data pages) → listed portals (seller expectations only) → media restatements (must be marked needs-original-source-verification)"; this business line admits English sources only, with Chinese sources serving as leads. The full list and classification are in Section 9.</p>
+<h3>Verification-status statistics</h3>
+<ul class="tight">
+  <li><b>Verified</b>: Dubai Universal Blueprint for AI goals and initiatives, UAE AI market size (IMARC single source), LinkedIn UAE hiring rate / AI engineering role demand / talent concentration, Michael Page AI/Data role and skill signals, DIFC Innovation Hub 2,000+ companies.</li>
+  <li><b>Partially verified</b>: Golden Visa thresholds (u.ae page does not list a basic-salary threshold), salary-guide editions (tables gated), ILOE rates (inherited via fact card [FC-SEC-008]), and the government-deployment scale in Digital Dubai's "State of AI Report 2026" (single official source, no second-source cross-check yet).</li>
+  <li><b>Inferred</b>: trend directions, policy transmission lags, and the magnitude of AI skills premiums.</li>
+  <li><b>Assumption</b>: 5 registered (including compensation housing-allowance ranges, Golden Visa basic-salary threshold, policy transmission lag, AI application roles' premium over generic software roles, and free-zone companies' AI-role conversion rate), unverified during the baseline period. (Source: this report's Section 8 assumption registration)</li>
+</ul>
+<h3>Conflicting data and measure adjudication</h3>
+<ul class="tight">
+  <li><b>Compensation measure differences</b>: Michael Page (includes housing allowance / transport / allowances, excludes bonuses) and Charterhouse (gross monthly fixed, excludes benefits) use different measures and <b>must not be directly compared</b>; both citations are retained.</li>
+  <li><b>Market-size measures</b>: IMARC is the UAE national AI market (including software 48.7%); the statistical domain differs from the Gartner / Mordor / GMI measures of the AI security market and must not be conflated.</li>
+  <li><b>Demand growth vs. totals</b>: LinkedIn's "+232.4%" is a year-over-year growth rate while the 4.1% share of job postings is a share; the two cannot substitute for each other.</li>
+</ul>
+<h3>Corrected-facts list (anti-regression anchor)</h3>
+<ul class="tight">
+  <li>Do not misread LinkedIn's "AI Engineering job demand +232.4%" as "total AI application roles."<span class="src-inline">[Source: https://linkedin-workforcereadiness.com/, 2026]</span></li>
+  <li>Do not conflate "UAE AI market size" with "Dubai AI market size" (national USD 705.7 M vs. Dubai share of 45.6%).<span class="src-inline">[Source: https://www.imarcgroup.com/uae-artificial-intelligence-market, 2026]</span></li>
+  <li>Do not directly compare Michael Page and Charterhouse compensation ranges (different measures).<span class="src-inline">[Source: https://www.michaelpage.ae/salary-guide, 2026；https://www.charterhouseme.ae/salary-levels-2026, 2026]</span></li>
+  <li>Do not claim "AI application role salaries verified" — public tables are gated, and this baseline marks them all "to be verified."<span class="src-inline">[Source: https://www.michaelpage.ae/salary-guide/uae/ai-data-and-analytics, 2026]</span></li>
+  <li>Do not conflate Dubai AI Campus with Dubai Silicon Oasis.<span class="src-inline">[Source: https://dub.ai/, 2026]</span></li>
+</ul>
+<p class="small muted">No new corrections this issue: all 5 items above are inherited from the baseline with no regression; the new facts added this issue do not constitute further corrections to the list.</p>
+<h3>Unverified / pending-review items</h3>
+<ul class="tight">
+  <li>AED/month compensation ranges for AI application roles (Michael Page / Hays / Cooper Fitch / Charterhouse tables gated).</li>
+  <li>MOHRE occupational classifications and the Golden Visa basic-salary threshold (the u.ae page does not list 30,000 AED; final ICP confirmation required).</li>
+  <li>The number of AI application roles released by Careem / Talabat / noon and global vendors' regional HQs (no English official source obtained).</li>
+  <li>Fees and UAE test centers for cloud vendors / Databricks / DASCA / ISO 42001 certificates (official fee pages to be verified).</li>
+  <li>A second source for the UAE AI market size (currently IMARC single source only).</li>
+  <li>UAE federal agentic-AI initiatives (the FedAI platform, the Mira government assistant, and the National Agentic AI Project): publicly visible information comes only from Chinese-language media restating Gulf News; <b>no English authoritative source was found, so these have been excluded</b>; they will be added once an English official page or WAM English release appears, marked separately.</li>
+</ul>
+<h3>Version governance</h3>
+<ul class="tight">
+  <li>Comparison anchor: the 2026-11 baseline (v1.0, fixed); this issue is a monthly update (v2.1). Verification/convergence-type runs do not bump the version number and uniformly annotate the "reading cut-off"; only core-fact corrections bump the version number.</li>
+  <li>Changes this issue: 1 addition (Digital Dubai "State of AI Report 2026", 2026-11-24); 0 corrections; 14 monitoring indicators unchanged; assumption verification progress 0/5.</li>
+</ul>
+
+<h3>Change Summary of This Issue (item-by-item check of the 14 indicators)</h3>
+<p class="small muted">Run window 2026-11-21 (baseline completed) → 2026-12-01 (reading cut-off); live values are registered in <code>data/processed/tech/ai-application/dubai/ai_application_employment_indicator_registry.md</code>.</p>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:6%">#</th><th style="width:40%">Monitoring indicator</th><th style="width:14%">Status this issue</th><th style="width:40%">Notes (as of 2026-12-01)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>UAE AI market size &amp; CAGR</td><td>No update</td><td>No new IMARC report; baseline value retained [IMARC, 2026]</td></tr>
+<tr><td>2</td><td>Dubai share of the UAE AI market</td><td>No update</td><td>Retained at 45.6% (2025) [IMARC, 2026]</td></tr>
+<tr><td>3</td><td>LinkedIn UAE hiring rate (YoY)</td><td>No update</td><td>No new UAE workforce report; retained at -18% (2026-08) / -40% (2026-04) [LinkedIn, 2026]</td></tr>
+<tr><td>4</td><td>AI engineering role demand growth &amp; posting share</td><td>No update</td><td>Retained at +232.4% / 4.1% [LinkedIn, 2026]</td></tr>
+<tr><td>5</td><td>AI engineering talent concentration &amp; AI-literate talent growth</td><td>No update</td><td>Retained at +27.0% (0.75%) / +113.7% [LinkedIn, 2026]</td></tr>
+<tr><td>6</td><td>Fastest-growing occupations in the UAE (AI-related)</td><td>No update</td><td>Retained at 4 AI-specific seats out of 10 [LinkedIn, 2026]</td></tr>
+<tr><td>7</td><td>International application share</td><td>No update</td><td>Retained at 37.6% (2026-08) [LinkedIn, 2026]</td></tr>
+<tr><td>8</td><td>Michael Page hottest AI/Data roles</td><td>No update</td><td>Retained from the 2027 edition role list [Michael Page, 2026]</td></tr>
+<tr><td>9</td><td>Michael Page most scarce AI/Data skills</td><td>No update</td><td>Retained from the 2027 edition skill list [Michael Page, 2026]</td></tr>
+<tr><td>10</td><td>Latest edition of salary guides (AI/Data tables)</td><td>No update</td><td>Retained: Michael Page 2027 / Charterhouse 2026 / Hays GCC 2026 / Cooper Fitch 2026 (tables gated)</td></tr>
+<tr><td>11</td><td>AI application role salary sampling</td><td>No update</td><td>Still to be verified (public guides gated); adjacent sampling retained from baseline</td></tr>
+<tr><td>12</td><td>ILOE rates &amp; Golden Visa threshold</td><td>No update</td><td>Retained at ILOE 5 / 10 (+5% VAT); Golden Visa threshold still to be verified (u.ae page lists no threshold)</td></tr>
+<tr><td>13</td><td>Dubai AI parks / free-zone company counts</td><td>No update</td><td>Retained at DIFC Innovation Hub 2,000+; related new evidence: Digital Dubai reports 90+ AI applications across 20 government entities (different measure; not counted into this indicator) [Digital Dubai, 2026]</td></tr>
+<tr><td>14</td><td>Representative AI application employer dynamics</td><td>No update</td><td>G42 23,000+ [FC-SEC-010]; Careem / Talabat / noon still to be verified</td></tr>
+</tbody>
+</table></div>
+<div class="note">Also counted as a report-level addition (outside the 14 indicators): the publication of the 2nd edition of Digital Dubai's "State of AI Report 2026" (2026-11-24, single official source). On this basis: 1 addition / 0 corrections / 14 indicators unchanged / assumption verification progress 0/5.</div>
+
+<h2 class="sec" id="s9">9. Reference Source List</h2>
+<p class="small muted">Grouped by source classification, with full URLs, traceable point by point; media restatements are marked "needs original-source verification."</p>
+<div class="refs">
+<h4>Official primary</h4>
+<ol>
+<li>Dubai Universal Blueprint for Artificial Intelligence — <a href="https://dub.ai/" target="_blank" rel="noopener">dub.ai</a></li>
+<li>Digital Dubai · AI Lab — <a href="https://www.digitaldubai.ae/initiatives/ai-lab" target="_blank" rel="noopener">digitaldubai.ae/initiatives/ai-lab</a></li>
+<li>Digital Dubai · About (Law No. 22 of 2023) — <a href="https://www.digitaldubai.ae/about-us" target="_blank" rel="noopener">digitaldubai.ae/about-us</a></li>
+<li>DIFC Innovation Hub (2,000+ AI / innovation / technology companies) — <a href="https://www.difc.ae/ecosystem/innovation-hub" target="_blank" rel="noopener">difc.ae/ecosystem/innovation-hub</a></li>
+<li>DIFC · Government Services / Visa — <a href="https://www.difc.ae/business/services" target="_blank" rel="noopener">difc.ae/business/services</a></li>
+<li>UAE Government · Golden visa — <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa" target="_blank" rel="noopener">u.ae</a></li>
+<li>UAE Government · Artificial intelligence in government policies — <a href="https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence/artificial-intelligence-in-government-policies" target="_blank" rel="noopener">u.ae</a></li>
+<li>ILOE unemployment insurance — <a href="https://iloe.ae/pdf/Involuntary-Loss-of-Employment-Brochure-ILOE-V2.pdf" target="_blank" rel="noopener">iloe.ae</a></li>
+<li>Dubai Internet City — <a href="https://dic.ae/" target="_blank" rel="noopener">dic.ae</a></li>
+<li>Digital Dubai · "Dubai State of AI Report 2026" release (2026-11-24, new this issue) — <a href="https://www.digitaldubai.ae/newsroom/news/dubai-state-of-ai-report-2026-tracks-dubai-s-shift-from-pilots-to-production-and-its-transformation-into-an-ai-enabled-city" target="_blank" rel="noopener">digitaldubai.ae/newsroom</a> (report PDF: <a href="https://www.digitaldubai.ae/docs/default-source/publications/digital-dubai-2026-dubai-state-of-ai-v4-2.pdf" target="_blank" rel="noopener">State of AI Report 2026</a>)</li>
+</ol>
+<h4>Industry bodies / third-party research</h4>
+<ol>
+<li>LinkedIn · UAE Workforce Readiness Report 2026 — <a href="https://linkedin-workforcereadiness.com/" target="_blank" rel="noopener">linkedin-workforcereadiness.com</a> (seller expectations / sentiment / reference only) (PDF: <a href="https://linkedin-workforcereadiness.com/reports/LinkedIn_UAE_WorkforceReadiness_Report_2026.pdf" target="_blank" rel="noopener">LinkedIn_UAE_WorkforceReadiness_Report_2026.pdf</a>) (seller expectations / sentiment / reference only)</li>
+<li>IMARC · UAE Artificial Intelligence Market — <a href="https://www.imarcgroup.com/uae-artificial-intelligence-market" target="_blank" rel="noopener">imarcgroup.com</a></li>
+<li>Michael Page · UAE Salary Guide 2027 — <a href="https://www.michaelpage.ae/salary-guide" target="_blank" rel="noopener">michaelpage.ae/salary-guide</a> (seller expectations / sentiment / reference only)</li>
+<li>Michael Page · AI, Data and Analytics 2027 — <a href="https://www.michaelpage.ae/salary-guide/uae/ai-data-and-analytics" target="_blank" rel="noopener">michaelpage.ae/salary-guide/uae/ai-data-and-analytics</a> (seller expectations / sentiment / reference only)</li>
+<li>Michael Page · Technology 2027 — <a href="https://www.michaelpage.ae/salary-guide/uae/technology" target="_blank" rel="noopener">michaelpage.ae/salary-guide/uae/technology</a> (seller expectations / sentiment / reference only)</li>
+<li>Charterhouse · UAE Salary Guide 2026 — <a href="https://www.charterhouseme.ae/salary-levels-2026" target="_blank" rel="noopener">charterhouseme.ae/salary-levels-2026</a> (seller expectations / sentiment / reference only)</li>
+<li>Hays · GCC Salary Guide 2026 — <a href="https://www.hays.ae/salary-guide" target="_blank" rel="noopener">hays.ae/salary-guide</a> (seller expectations / sentiment / reference only)</li>
+<li>Cooper Fitch · 2026 Salary Guide UAE — <a href="https://cooperfitch.ae/salary-guides/2026-salary-guide-uae/" target="_blank" rel="noopener">cooperfitch.ae</a> (seller expectations / sentiment / reference only)</li>
+<li>Robert Half UAE — <a href="https://www.roberthalf.ae/salary-guide" target="_blank" rel="noopener">roberthalf.ae/salary-guide</a> (seller expectations / sentiment / reference only)</li>
+<li>G42 — <a href="https://g42.ai" target="_blank" rel="noopener">g42.ai</a></li>
+<li>Core42 — <a href="https://core42.ai" target="_blank" rel="noopener">core42.ai</a></li>
+<li>e&amp; — <a href="https://eand.com" target="_blank" rel="noopener">eand.com</a></li>
+</ol>
+<h4>Recruitment sampling (not an official salary guide)</h4>
+<ol>
+<li>HireDeveloper · Dubai AI security role salaries (adjacent sample, 2026-06) — <a href="https://hiredeveloper.ae/employer-blog/how-to-hire-ai-security-engineers-dubai-after-meta-breach-7-steps" target="_blank" rel="noopener">hiredeveloper.ae</a></li>
+</ol>
+<h4>Certification bodies (fees and test centers to be verified)</h4>
+<ol>
+<li>ISC2 — <a href="https://isc2.org" target="_blank" rel="noopener">isc2.org</a></li>
+<li>ISACA — <a href="https://isaca.org" target="_blank" rel="noopener">isaca.org</a></li>
+<li>Google Cloud Certification — <a href="https://cloud.google.com/certification" target="_blank" rel="noopener">cloud.google.com/certification</a></li>
+<li>Microsoft Certification — <a href="https://microsoft.com/learn" target="_blank" rel="noopener">microsoft.com/learn</a></li>
+<li>AWS Certification — <a href="https://aws.amazon.com/certification" target="_blank" rel="noopener">aws.amazon.com/certification</a></li>
+<li>Databricks Academy — <a href="https://databricks.com/learn/training" target="_blank" rel="noopener">databricks.com/learn/training</a></li>
+<li>DASCA — <a href="https://dasca.org" target="_blank" rel="noopener">dasca.org</a></li>
+<li>ISO — <a href="https://iso.org" target="_blank" rel="noopener">iso.org</a></li>
+<li>PMI — <a href="https://pmi.org" target="_blank" rel="noopener">pmi.org</a></li>
+</ol>
+</div>
+
+<div class="nav-url"><span class="nav-url-label">Index</span> <a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/tech/ai-application/dubai" target="_blank" rel="noopener">content/tech/ai-application/dubai</a> · <a href="../2026-12_monthly.html">Chinese edition</a></div>
+<div class="disc">
+  <strong>Measure and boundary statement:</strong> This report is a monthly-update employment-research report (v2.1) collecting only public, lawful English-language information; facts and inferences are separated, with threat/opportunity notes marked "judgment / inference"; compensation and market-size measures are juxtaposed across multiple measures and not merged; no buy/sell prices, leverage, or position recommendations are given, and no employment outcomes are promised or salary levels guaranteed. Data as of 2026-12, report version v2.1 (previous issue v1.0, baseline anchor fixed), release date / reading cut-off 2026-12-01. Changes this issue: 1 addition / 0 corrections / 14 indicators unchanged / assumption verification progress 0/5. Thresholds and signal rules are "pre-calibrated (ex-ante)", with the first interim backtest in 2027-06.
+</div>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / corrections</a></p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+(function(){
+  function initCharts(){
+    if (typeof echarts === 'undefined') { return; }
+    var c1 = document.getElementById('chart-market');
+    if (c1) {
+      echarts.init(c1).setOption({
+        title: { text: 'UAE AI Market Size (USD hundred millions, IMARC measure)', subtext: 'Source: IMARC (2026, single source); must not be added to other measures', left: 'center', textStyle: { fontSize: 13, color: '#16324f' } },
+        tooltip: { trigger: 'axis', valueFormatter: function(v){ return v + ' USD 100M'; } },
+        grid: { left: 56, right: 24, top: 56, bottom: 30 },
+        xAxis: { type: 'category', data: ['2025', '2026', '2030', '2034'] },
+        yAxis: { type: 'value', axisLabel: { formatter: '{value}' } },
+        series: [{ type: 'bar', data: [7.057, 8.598, 18.945, 43.873], itemStyle: { color: '#16324f' }, label: { show: true, position: 'top', formatter: '{c}' } }]
+      });
+    }
+    var c2 = document.getElementById('chart-hiring');
+    if (c2) {
+      echarts.init(c2).setOption({
+        title: { text: 'LinkedIn UAE Hiring Rate YoY (Jan–Aug 2026, %)', subtext: 'Source: LinkedIn UAE Workforce Readiness Report 2026', left: 'center', textStyle: { fontSize: 13, color: '#16324f' } },
+        tooltip: { trigger: 'axis', valueFormatter: function(v){ return v + ' %'; } },
+        grid: { left: 56, right: 24, top: 64, bottom: 30 },
+        xAxis: { type: 'category', data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'] },
+        yAxis: { type: 'value', axisLabel: { formatter: '{value}' } },
+        series: [{ type: 'line', data: [3.0, 0.1, -7.0, -40.0, -24.0, -21.0, -22.0, -18.0], itemStyle: { color: '#2f5597' }, areaStyle: { color: '#eaf1fa' }, label: { show: true, position: 'bottom', formatter: '{c}' } }]
+      });
+    }
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initCharts); } else { initCharts(); }
+})();
+</script>
+</body>
+</html>
