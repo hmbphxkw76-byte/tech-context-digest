@@ -1,6 +1,6 @@
 # Tech Life Research 报告索引
 
-> 最近生成：2026-12-01 14:10 UTC（由 engine/tools/build_index.py 自动维护）
+> 最近生成：2026-12-01 14:31 UTC（由 engine/tools/build_index.py 自动维护）
 
 ## content/tech/ai-security/industry-research/dubai
 
@@ -35,8 +35,8 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/industry-research/dubai/reports/2026-12_monthly.html) | 迪拜（阿联酋）AI 应用行业 · 月度更新报告 · 2026-12 | 2026-12-01 14:10 |
-| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/industry-research/dubai/reports/en/2026-12_monthly.html) | Dubai (UAE) AI Application Industry · Monthly Update Report · 2026-12 | 2026-12-01 14:10 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/industry-research/dubai/reports/2026-12_monthly.html) | 迪拜（阿联酋）AI 应用行业 · 月度更新报告 · 2026-12 | 2026-12-01 14:30 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/industry-research/dubai/reports/en/2026-12_monthly.html) | Dubai (UAE) AI Application Industry · Monthly Update Report · 2026-12 | 2026-12-01 14:30 |
 | 基线 | 2026-11 | [2026-11_baseline_report.html](content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html) | 迪拜（阿联酋）AI 应用行业 · 首期基线报告 · 2026-11 | 2026-11-30 06:29 |
 | 基线 | 2026-11 | [2026-11_baseline_report.html](content/tech/ai-application/industry-research/dubai/reports/en/2026-11_baseline_report.html) | Dubai (UAE) AI Application Industry · First Baseline Report · 2026-11 | 2026-12-01 00:59 |
 
@@ -44,8 +44,8 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/dubai/reports/2026-12_monthly.html) | 迪拜（阿联酋）AI 应用就业 · 月度报告 · 2026-12 | 2026-12-01 14:10 |
-| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/dubai/reports/en/2026-12_monthly.html) | Dubai (UAE) AI Application Employment · Monthly Report · 2026-12 | 2026-12-01 14:10 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/dubai/reports/2026-12_monthly.html) | 迪拜（阿联酋）AI 应用就业 · 月度报告 · 2026-12 | 2026-12-01 14:30 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/dubai/reports/en/2026-12_monthly.html) | Dubai (UAE) AI Application Employment · Monthly Report · 2026-12 | 2026-12-01 14:30 |
 | 基线 | 2026-11 | [2026-11_baseline_report.html](content/tech/ai-application/dubai/reports/2026-11_baseline_report.html) | 迪拜（阿联酋）AI 应用就业 · 首期基线报告 · 2026-11 | 2026-11-30 06:29 |
 | 基线 | 2026-11 | [2026-11_baseline_report.html](content/tech/ai-application/dubai/reports/en/2026-11_baseline_report.html) | Dubai (UAE) AI Application Employment · First Baseline Report · 2026-11 | 2026-12-01 00:59 |
 
@@ -53,8 +53,8 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html) | 迪拜（阿联酋）AI 应用竞争格局 · 月度更新报告（2026-12） | 2026-12-01 14:10 |
-| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-12_monthly.html) | Dubai (UAE) AI Application Competitive Landscape · Monthly Update Report (2026-12) | 2026-12-01 14:10 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html) | 迪拜（阿联酋）AI 应用竞争格局 · 月度更新报告（2026-12） | 2026-12-01 14:30 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-12_monthly.html) | Dubai (UAE) AI Application Competitive Landscape · Monthly Update Report (2026-12) | 2026-12-01 14:30 |
 | 基线 | 2026-11 | [2026-11_baseline_report.html](content/tech/ai-application/competitive-intelligence/dubai/reports/2026-11_baseline_report.html) | 迪拜（阿联酋）AI 应用竞争格局 · 首期基线报告 · 2026-11 | 2026-11-30 06:29 |
 | 基线 | 2026-11 | [2026-11_baseline_report.html](content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html) | Dubai (UAE) AI Application Competitive Landscape · First Baseline Report · 2026-11 | 2026-12-01 00:59 |
 
@@ -131,8 +131,8 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/2026-12_baseline_report.html) | 迪拜经济观察 · 基线报告（2026 年 12 月） | 2026-12-01 14:10 |
-| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/en/2026-12_baseline_report.html) | Dubai Economic Observation — Baseline Report (December 2026) | 2026-12-01 14:10 |
+| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/2026-12_baseline_report.html) | 迪拜经济观察 · 基线报告（2026 年 12 月） | 2026-12-01 14:31 |
+| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/en/2026-12_baseline_report.html) | Dubai Economic Observation — Baseline Report (December 2026) | 2026-12-01 14:31 |
 
 ## content/economy/dubai/apartment-investment
 

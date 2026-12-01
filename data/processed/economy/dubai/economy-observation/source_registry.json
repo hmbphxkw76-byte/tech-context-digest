@@ -19,7 +19,9 @@
       "verify_status": "verified",
       "updated": "2026-12-01",
       "in_synthesis": true,
-      "used_in": ["2026-12_baseline_report.html"]
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
     },
     {
       "source_id": "S-002",
@@ -31,7 +33,9 @@
       "verify_status": "verified",
       "updated": "2026-12-01",
       "in_synthesis": true,
-      "used_in": ["2026-12_baseline_report.html"]
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
     },
     {
       "source_id": "S-003",
@@ -43,7 +47,9 @@
       "verify_status": "verified",
       "updated": "2026-12-01",
       "in_synthesis": true,
-      "used_in": ["2026-12_baseline_report.html"]
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
     },
     {
       "source_id": "S-004",
@@ -128,6 +134,76 @@
       "updated": "2026-12-01",
       "in_synthesis": false,
       "used_in": []
+    },
+    {
+      "source_id": "S-011",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "title": "CBUAE maintains the base rate at 3.9%",
+      "url": "https://centralbank.ae/media/yi2pmbii/cbuae-maintains-the-base-rate-at-39-en.pdf",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
+    },
+    {
+      "source_id": "S-012",
+      "tier": 1,
+      "publisher": "Government of Dubai Media Office (citing DET)",
+      "title": "Dubai tourism records highest visitor numbers since February as ATM 2026 opens",
+      "url": "https://mediaoffice.ae/en/news/2026/september/13-09/dubai-tourism-records-highest-visitor-numbers-since-february-as-atm-2026-opens",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
+    },
+    {
+      "source_id": "S-013",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "title": "Dubai's rental market charts stable trajectory",
+      "url": "https://dubailand.gov.ae/en/news-media/dubai-s-rental-market-charts-stable-trajectory-reflecting-integrated-regulatory-environment-and-sustained-public-confidence",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
+    },
+    {
+      "source_id": "S-014",
+      "tier": 2,
+      "publisher": "fäm Properties (DLD data)",
+      "title": "Q3 2026 Dubai real estate report",
+      "url": "https://famproperties.com/real-estate-reports/2026/q3",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
+    },
+    {
+      "source_id": "S-015",
+      "tier": 1,
+      "publisher": "UNCTAD",
+      "title": "World Investment Report 2026 — UAE FDI inflows",
+      "url": "https://unctad.org/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": false,
+      "used_in": [
+        "2026-12_baseline_report.html"
+      ]
     }
   ]
 }
