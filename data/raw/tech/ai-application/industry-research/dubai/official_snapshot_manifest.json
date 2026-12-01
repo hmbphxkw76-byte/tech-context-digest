@@ -1,0 +1,126 @@
+{
+ "schema_version": "1.0",
+ "business_line": "content/tech/ai-application/industry-research/dubai",
+ "capture_period": "2026-12",
+ "kind": "official_source_excerpt",
+ "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未抓取，不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。",
+ "counts": {
+  "tier1_total": 14,
+  "snapshot": 1,
+  "pending_fetch": 13
+ },
+ "sources": [
+  {
+   "source_id": "S-001",
+   "tier": 1,
+   "publisher": "UAE Government AI",
+   "url": "https://ai.gov.ae/strategy",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-002",
+   "tier": 1,
+   "publisher": "Dubai AI (Digital Dubai)",
+   "url": "https://dub.ai",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-003",
+   "tier": 1,
+   "publisher": "Digital Dubai",
+   "url": "https://www.digitaldubai.ae",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-004",
+   "tier": 1,
+   "publisher": "G42",
+   "url": "https://g42.ai",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-005",
+   "tier": 1,
+   "publisher": "Core42",
+   "url": "https://www.core42.ai",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-006",
+   "tier": 1,
+   "publisher": "Hub71",
+   "url": "https://hub71.com",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-007",
+   "tier": 1,
+   "publisher": "Moro Hub",
+   "url": "https://morohub.ae",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-008",
+   "tier": 1,
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/introducing-stargate-uae",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-009",
+   "tier": 1,
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2024/04/15/microsoft-and-g42-partner",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-010",
+   "tier": 1,
+   "publisher": "Microsoft",
+   "url": "https://news.microsoft.com/en-xm/2024/03/07/first-abu-dhabi-bank-unlocks-new-business-excellence-opportunities-with-core42-supported-by-microsoft",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-011",
+   "tier": 1,
+   "publisher": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-012",
+   "tier": 1,
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-013",
+   "tier": 1,
+   "publisher": "Dubai Media Office",
+   "url": "https://mediaoffice.ae/en/news/2023/january/04-01/mohammed-bin-rashid-launches-dubai-economic-agenda-d33",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-022",
+   "tier": 1,
+   "publisher": "Digital Dubai",
+   "url": "https://www.digitaldubai.ae/newsroom/news/dubai-state-of-ai-report-2026-tracks-dubai-s-shift-from-pilots-to-production-and-its-transformation-into-an-ai-enabled-city",
+   "snapshot": "digitaldubai_state_of_ai_report_2026_excerpt.md",
+   "status": "snapshot"
+  }
+ ]
+}

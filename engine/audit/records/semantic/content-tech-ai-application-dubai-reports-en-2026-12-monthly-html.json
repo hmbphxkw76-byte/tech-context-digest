@@ -1,0 +1,301 @@
+{
+  "report": "content/tech/ai-application/dubai/reports/en/2026-12_monthly.html",
+  "business_line": "content/tech/ai-application/dubai",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/tech/ai-application/dubai/reports/2026-12_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Source language: English only (official and authoritative English pages preferre"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 422,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Strong policy drive: The Dubai Universal Blueprint for AI targets contributing A"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 424,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Rapid market expansion (single-source measure): The UAE AI market grew from USD "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 426,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Supply still tight, hiring not yet recovered: The UAE hiring rate was down -40% "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 436,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "2024Dubai Universal Blueprint for AITargets contributing AED 100 bn annually and"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 444,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UAE AI market size (national)2025 USD 705.7 M → 2026 USD 859.8 M → 2034 USD 4,38"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 461,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Supply side: AI engineering talent accounts for only 0.75% of the UAE workforce "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 462,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Cycle mismatch: The UAE hiring rate was -40% year over year in 2026-04 (the trou"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 470,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Compensation discipline: the measures of these guides differ and must not be dir"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 478,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Net salary: UAE personal income tax is 0% and expat social security is 0%; the o"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 486,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "1UAE AI market size & CAGRUSD hundred millions / %imarcgroup.com"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 492,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "7International applicant share%linkedin-workforcereadiness.com"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 496,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "11AI application role salary samplingAED/monthTo be verified (public guides gate"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 570,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "ILOE: the only mandatory salary deduction, AED 5 / 10 per month (+5% VAT).[FC-SE"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 578,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Channel ranking recommendations: ① direct outreach via LinkedIn + employer websi"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 595,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Watch the application-talent demand multiplier from the Dubai Universal Blueprin"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 601,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Conclusion: Dubai's AI application talent supply is a structural binding constra"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 627,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Do not misread LinkedIn's \"AI Engineering job demand +232.4%\" as \"total AI appli"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 628,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Do not conflate \"UAE AI market size\" with \"Dubai AI market size\" (national USD 7"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 634,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "AED/month compensation ranges for AI application roles (Michael Page / Hays / Co"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 652,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "7International application shareNo updateRetained at 37.6% (2026-08) [LinkedIn, "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 422,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Strong policy drive: The Dubai Universal Blueprint for AI targets contributing A"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 425,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Structural demand surge: LinkedIn UAE 2026 — AI Engineering job demand up +232.4"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Supply still tight, hiring not yet recovered: The UAE hiring rate was down -40% "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 463,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global skills-gap reference: ISC2 2025 shows AI as the most urgently needed skil"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 478,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Net salary: UAE personal income tax is 0% and expat social security is 0%; the o"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 479,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Total package: total package = basic salary + housing allowance + transport + ed"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 570,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "ILOE: the only mandatory salary deduction, AED 5 / 10 per month (+5% VAT).[FC-SE"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 578,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Channel ranking recommendations: ① direct outreach via LinkedIn + employer websi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 588,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger condition: any leading salary guide releases a new annual edition, or IC"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 601,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Conclusion: Dubai's AI application talent supply is a structural binding constra"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 605,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Counter-evidence: the UAE overall hiring rate remains below 2025 (-18% year over"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 624,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Market-size measures: IMARC is the UAE national AI market (including software 48"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 625,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Demand growth vs. totals: LinkedIn's \"+232.4%\" is a year-over-year growth rate w"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 635,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MOHRE occupational classifications and the Golden Visa basic-salary threshold (t"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 647,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2Dubai share of the UAE AI marketNo updateRetained at 45.6% (2025) [IMARC, 2026]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 648,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "3LinkedIn UAE hiring rate (YoY)No updateNo new UAE workforce report; retained at"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 649,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "4AI engineering role demand growth & posting shareNo updateRetained at +232.4% /"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 650,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "5AI engineering talent concentration & AI-literate talent growthNo updateRetaine"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 652,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "7International application shareNo updateRetained at 37.6% (2026-08) [LinkedIn, "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 657,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "12ILOE rates & Golden Visa thresholdNo updateRetained at ILOE 5 / 10 (+5% VAT); "
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 309,
+  "changed_blocks": 309,
+  "total_blocks": 730
+}

@@ -101,6 +101,28 @@
       "updated": "2026-11-13",
       "indicators": ["CI-活动"],
       "used_by": ["competitive-intelligence", "security"]
+    },
+    {
+      "card_id": "FC-CI-010",
+      "fact": "阿联酋内阁批准首个政务智能体 AI 战略并设 FedAI 国家技术生态与 Mira 政务助手（2026-11-25）：两年内 50% 政府运营 / 服务 / 流程转为智能体支持模式，培训 8 万名联邦员工，至少 90% 智能体 AI 模型与系统在政府安全基础设施内运行，政务操作与战略制定时间减少≥50%，产出质量与准确度提升 90%。",
+      "source": "Dubai Government Media Office https://mediaoffice.ae/en/news/2026/novemebr/25-11/mohammed-bin-rashid-chairs-uae-cabinet-meeting, 2026-11-25",
+      "tier": 1,
+      "verify_status": "已核验",
+      "level": "已核验事实",
+      "updated": "2026-12-01",
+      "indicators": ["CI-政策"],
+      "used_by": ["competitive-intelligence"]
+    },
+    {
+      "card_id": "FC-CI-011",
+      "fact": "DIFC 发布《金融未来》系列第 4 份（终版）报告《Beyond finance: The strategic business hubs of tomorrow》（2026-11-26），提出五大竞争力支柱，披露将 AI 融入监管 / 运营 / 基础设施以建设 AI 原生金融中心。",
+      "source": "DIFC https://www.difc.ae, 2026-11-26",
+      "tier": 1,
+      "verify_status": "已核验",
+      "level": "已核验事实",
+      "updated": "2026-12-01",
+      "indicators": ["CI-动作"],
+      "used_by": ["competitive-intelligence"]
     }
   ]
 }

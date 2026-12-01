@@ -449,6 +449,48 @@
         "note": "基线首建登记：来源清单取自报告第九节，分级按机构主数据 / 既有登记映射；未抓取正文，故无 archive_hash",
         "snapshot_date": "2026-11-21"
       }
+    },
+    {
+      "source_id": "S-022",
+      "tier": 1,
+      "publisher": "Digital Dubai",
+      "title": "Dubai State of AI Report 2026 — tracks Dubai's shift from pilots to production",
+      "url": "https://www.digitaldubai.ae/newsroom/news/dubai-state-of-ai-report-2026-tracks-dubai-s-shift-from-pilots-to-production-and-its-transformation-into-an-ai-enabled-city",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度新增：Digital Dubai 官方新闻页（2026-11-24），第二版年度报告，主题 Scaling with Trust；披露 20 个政府实体、90+ 个在用 AI 应用。文章页直抓曾返回 404 壳，经官方新闻列表页确认标题 / URL / 日期。",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-023",
+      "tier": 2,
+      "publisher": "GITEX GLOBAL",
+      "title": "GITEX GLOBAL 2026 — About (7–11 December 2026, Expo City Dubai)",
+      "url": "https://www.gitex.com/about",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "industry_report",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度新增：GITEX 官方 About 页确认 2026 年档期 2026-12-07–11、场馆 Expo City Dubai。",
+        "snapshot_date": "2026-12-01"
+      }
     }
   ]
 }

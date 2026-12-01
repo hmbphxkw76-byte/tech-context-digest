@@ -680,6 +680,50 @@
         "note": "基线首建登记：来源清单取自报告第九节，分级按机构主数据 / 既有登记映射；未抓取正文，故无 archive_hash",
         "snapshot_date": "2026-11-21"
       }
+    },
+    {
+      "source_id": "S-033",
+      "tier": 1,
+      "publisher": "Digital Dubai",
+      "title": "https://www.digitaldubai.ae/newsroom/news/dubai-state-of-ai-report-2026-tracks-dubai-s-shift-from-pilots-to-production-and-its-transformation-into-an-ai-enabled-city",
+      "url": "https://www.digitaldubai.ae/newsroom/news/dubai-state-of-ai-report-2026-tracks-dubai-s-shift-from-pilots-to-production-and-its-transformation-into-an-ai-enabled-city",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度新增：Digital Dubai 与 Dubai Future Foundation 发布《Dubai State of AI Report 2026》第二版（2026-11-24，于 Dubai Future Week 期间的 AI Retreat 发布）；要点经英文原页阅读核取，未落本地摘录文件，故无 archive_hash；报告 PDF 全文未逐页核验",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-034",
+      "tier": 1,
+      "publisher": "Digital Dubai",
+      "title": "https://www.digitaldubai.ae/docs/default-source/publications/digital-dubai-2026-dubai-state-of-ai-v4-2.pdf",
+      "url": "https://www.digitaldubai.ae/docs/default-source/publications/digital-dubai-2026-dubai-state-of-ai-v4-2.pdf",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html",
+        "reports/en/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度新增：Digital Dubai《Dubai State of AI Report 2026》第二版报告 PDF（v4-2），随 2026-11-24 发布稿公开；链接自报告第九节核对，PDF 全文未逐页核验，未落本地摘录文件，故无 archive_hash",
+        "snapshot_date": "2026-12-01"
+      }
     }
   ]
 }

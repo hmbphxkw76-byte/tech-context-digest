@@ -1,0 +1,14 @@
+[
+  {
+    "description": "github.com",
+    "id": "R-1",
+    "mitigation": "443 间歇性重置导致推送失败",
+    "owner": ""
+  },
+  {
+    "description": "D 盘空间耗尽导致 git/ruff 写入失败",
+    "id": "R-2",
+    "mitigation": "清理缓存并将 RUFF_CACHE_DIR 重定向到 C",
+    "owner": ""
+  }
+]

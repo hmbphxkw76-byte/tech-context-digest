@@ -1,0 +1,158 @@
+{
+ "schema_version": "1.0",
+ "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+ "capture_period": "2026-12",
+ "kind": "official_source_excerpt",
+ "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未抓取，不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。",
+ "counts": {
+  "tier1_total": 18,
+  "snapshot": 0,
+  "pending_fetch": 18
+ },
+ "sources": [
+  {
+   "source_id": "S-002",
+   "tier": 1,
+   "publisher": "G42",
+   "url": "https://g42.ai",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-003",
+   "tier": 1,
+   "publisher": "Core42",
+   "url": "https://www.core42.ai",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-004",
+   "tier": 1,
+   "publisher": "CPX",
+   "url": "https://cpx.net",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-005",
+   "tier": 1,
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2024/04/15/microsoft-and-g42-partner",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-006",
+   "tier": 1,
+   "publisher": "Microsoft",
+   "url": "https://news.microsoft.com/en-xm/2024/03/07/first-abu-dhabi-bank-unlocks-new-business-excellence-opportunities-with-core42-supported-by-microsoft",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-007",
+   "tier": 1,
+   "publisher": "Digital Dubai",
+   "url": "https://www.digitaldubai.ae/initiatives/ai-lab",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-008",
+   "tier": 1,
+   "publisher": "Digital Dubai",
+   "url": "https://www.digitaldubai.ae/initiatives/startup-support",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-009",
+   "tier": 1,
+   "publisher": "Hub71",
+   "url": "https://hub71.com",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-010",
+   "tier": 1,
+   "publisher": "DIFC",
+   "url": "https://www.difc.ae",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-011",
+   "tier": 1,
+   "publisher": "DMCC",
+   "url": "https://www.dmcc.ae",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-012",
+   "tier": 1,
+   "publisher": "ADGM",
+   "url": "https://www.adgm.com",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-013",
+   "tier": 1,
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-014",
+   "tier": 1,
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/roadshow-launch",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-016",
+   "tier": 1,
+   "publisher": "UAE Government AI",
+   "url": "https://ai.gov.ae",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-017",
+   "tier": 1,
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-018",
+   "tier": 1,
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-031",
+   "tier": 1,
+   "publisher": "Government of Dubai Media Office",
+   "url": "https://mediaoffice.ae/en/news/2026/novemebr/25-11/mohammed-bin-rashid-chairs-uae-cabinet-meeting",
+   "snapshot": null,
+   "status": "pending_fetch"
+  },
+  {
+   "source_id": "S-035",
+   "tier": 1,
+   "publisher": "DIFC",
+   "url": "https://www.difc.ae",
+   "snapshot": null,
+   "status": "pending_fetch"
+  }
+ ]
+}
