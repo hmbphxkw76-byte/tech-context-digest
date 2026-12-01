@@ -154,6 +154,13 @@
       "slug": "doc-ledger-retention",
       "task": "doc-ledger-retention"
     },
+    "task/dubai-gap-backfill-e6e1b322": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e6e1b3221f8f44ebb0187e6649fa91ee",
+      "session_short": "e6e1b322",
+      "slug": "dubai-gap-backfill",
+      "task": "dubai-gap-backfill"
+    },
     "task/final-self-audit-cd95c5fa": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "cd95c5fad1b94ba18de3bbc3b62eea99",
