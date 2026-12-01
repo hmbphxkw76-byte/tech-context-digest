@@ -1,6 +1,6 @@
 # Tech Life Research 报告索引
 
-> 最近生成：2026-12-01 12:46 UTC（由 engine/tools/build_index.py 自动维护）
+> 最近生成：2026-12-01 14:01 UTC（由 engine/tools/build_index.py 自动维护）
 
 ## content/tech/ai-security/industry-research/dubai
 
@@ -95,10 +95,10 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 月度 | 2026-12 | [2026-12_monthly.html](content/education/study-abroad/reports/2026-12_monthly.html) | 14 国留学信息与决策 · 月度报告（2026 年 12 月期） | 2026-12-01 12:45 |
-| 月度 | 2026-12 | [2026-12_monthly.html](content/education/study-abroad/reports/en/2026-12_monthly.html) | Study Abroad Information and Decision-Making in 14 Countries · Monthly Report (December 2026 Issue) | 2026-12-01 12:45 |
-| 基线 | 2026-11 | [2026-11_baseline_report.html](content/education/study-abroad/reports/2026-11_baseline_report.html) | 14 国留学信息与决策 · 首期基线报告 | 2026-12-01 12:45 |
-| 基线 | 2026-11 | [2026-11_baseline_report.html](content/education/study-abroad/reports/en/2026-11_baseline_report.html) | Study Abroad Information and Decision-Making in 14 Countries · Inaugural Baseline Report | 2026-12-01 12:45 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/education/study-abroad/reports/2026-12_monthly.html) | 14 国留学信息与决策 · 月度报告（2026 年 12 月期） | 2026-12-01 14:01 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/education/study-abroad/reports/en/2026-12_monthly.html) | Study Abroad Information and Decision-Making in 14 Countries · Monthly Report (December 2026 Issue) | 2026-12-01 14:01 |
+| 基线 | 2026-11 | [2026-11_baseline_report.html](content/education/study-abroad/reports/2026-11_baseline_report.html) | 14 国留学信息与决策 · 首期基线报告 | 2026-12-01 14:01 |
+| 基线 | 2026-11 | [2026-11_baseline_report.html](content/education/study-abroad/reports/en/2026-11_baseline_report.html) | Study Abroad Information and Decision-Making in 14 Countries · Inaugural Baseline Report | 2026-12-01 14:01 |
 
 ## content/education/education-system
 
@@ -111,8 +111,8 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/trends/reports/2026-12_monthly.html) | 全球宏观经济趋势报告（2026 年 12 月） | 2026-12-01 12:45 |
-| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/trends/reports/en/2026-12_monthly.html) | Global Macro Trends — December 2026 | 2026-12-01 12:45 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/trends/reports/2026-12_monthly.html) | 全球宏观经济趋势报告（2026 年 12 月） | 2026-12-01 14:01 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/trends/reports/en/2026-12_monthly.html) | Global Macro Trends — December 2026 | 2026-12-01 14:01 |
 
 ## content/economy/insight
 
@@ -125,17 +125,17 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/2026-12_baseline_report.html) | 迪拜经济观察 · 基线报告（2026 年 12 月） | 2026-12-01 12:45 |
-| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/en/2026-12_baseline_report.html) | Dubai Economic Observation — Baseline Report (December 2026) | 2026-12-01 12:45 |
+| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/2026-12_baseline_report.html) | 迪拜经济观察 · 基线报告（2026 年 12 月） | 2026-12-01 14:01 |
+| 基线 | 2026-12 | [2026-12_baseline_report.html](content/economy/dubai/economy-observation/reports/en/2026-12_baseline_report.html) | Dubai Economic Observation — Baseline Report (December 2026) | 2026-12-01 14:01 |
 
 ## content/economy/dubai/apartment-investment
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 基线 | 2026-11 | [2026-11_baseline_prime-quant-alignment.html](content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html) | 迪拜（阿联酋）公寓住宅市场 · PRIME 城市评估 × MST 个人对齐专项报告 | 2026-12-01 12:45 |
-| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html) | 迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告 | 2026-12-01 12:45 |
-| 基线 | 2026-11 | [2026-11_baseline_prime-quant-alignment.html](content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html) | Dubai (UAE) Apartment Residential Market · PRIME City Assessment × MST Personal Alignment Special Report | 2026-12-01 12:45 |
-| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_report.html) | Dubai (UAE) Apartment Residential Market · First Investment Coverage Report | 2026-12-01 12:45 |
+| 基线 | 2026-11 | [2026-11_baseline_prime-quant-alignment.html](content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html) | 迪拜（阿联酋）公寓住宅市场 · PRIME 城市评估 × MST 个人对齐专项报告 | 2026-12-01 14:01 |
+| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html) | 迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告 | 2026-12-01 14:01 |
+| 基线 | 2026-11 | [2026-11_baseline_prime-quant-alignment.html](content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html) | Dubai (UAE) Apartment Residential Market · PRIME City Assessment × MST Personal Alignment Special Report | 2026-12-01 14:01 |
+| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_report.html) | Dubai (UAE) Apartment Residential Market · First Investment Coverage Report | 2026-12-01 14:01 |
 
 ## content/economy/dubai/apartment
 
@@ -156,14 +156,14 @@
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/china/research/reports/2026-11_baseline_report.html) | 中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线） | 2026-12-01 12:45 |
-| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/china/research/reports/en/2026-11_baseline_report.html) | China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-11 Baseline) | 2026-12-01 12:45 |
+| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/china/research/reports/2026-11_baseline_report.html) | 中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线） | 2026-12-01 14:01 |
+| 基线 | 2026-11 | [2026-11_baseline_report.html](content/economy/china/research/reports/en/2026-11_baseline_report.html) | China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-11 Baseline) | 2026-12-01 14:01 |
 
 ## content/economy/china/monitoring
 
 | 类型 | 周期 | 报告 | 标题 | 更新时间 (UTC) |
 |---|---|---|---|---|
-| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/china/monitoring/reports/2026-12_monthly.html) | 中国经济监测报告（2026 年 12 月） | 2026-12-01 12:45 |
-| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/china/monitoring/reports/en/2026-12_monthly.html) | China Economic Monitor — December 2026 (Monthly) | 2026-12-01 12:45 |
-| 月度 | 2026-11 | [2026-11_monthly.html](content/economy/china/monitoring/reports/2026-11_monthly.html) | 中国经济监测报告（2026 年 11 月） | 2026-12-01 12:45 |
-| 月度 | 2026-11 | [2026-11_monthly.html](content/economy/china/monitoring/reports/en/2026-11_monthly.html) | China Economic Monitor — November 2026 (Monthly) | 2026-12-01 12:45 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/china/monitoring/reports/2026-12_monthly.html) | 中国经济监测报告（2026 年 12 月） | 2026-12-01 14:01 |
+| 月度 | 2026-12 | [2026-12_monthly.html](content/economy/china/monitoring/reports/en/2026-12_monthly.html) | China Economic Monitor — December 2026 (Monthly) | 2026-12-01 14:01 |
+| 月度 | 2026-11 | [2026-11_monthly.html](content/economy/china/monitoring/reports/2026-11_monthly.html) | 中国经济监测报告（2026 年 11 月） | 2026-12-01 14:01 |
+| 月度 | 2026-11 | [2026-11_monthly.html](content/economy/china/monitoring/reports/en/2026-11_monthly.html) | China Economic Monitor — November 2026 (Monthly) | 2026-12-01 14:01 |

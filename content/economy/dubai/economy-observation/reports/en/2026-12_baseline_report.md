@@ -20,7 +20,7 @@
 <div class="nav-url"><span class="nav-url-label">Index</span> <a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/economy/dubai/economy-observation">content/economy/dubai/economy-observation</a> · <a href="../2026-12_baseline_report.html">中文版面</a></div>
 
 <div class="disc">
-  <strong>High-impact disclosure</strong> (INFORMATION-LAYERING-SPEC v1.1 §7): ① <strong>Confidence intervals</strong> — IMF/World Bank forecasts shown with ranges or original values alongside; ② <strong>Reading time</strong> — all readings as of 2026-12-01, later revisions not retroactive; ③ <strong>Disclaimer</strong> — this report is not investment advice and gives no price levels or position guidance; ④ <strong>Not professional advice</strong> — consult licensed professionals for tax, legal and cross-border compliance matters.<br><strong>New this period</strong>: 10 indicators registered; <strong>revisions</strong>: 0; <strong>unchanged</strong>: 0; <strong>assumption verification progress</strong>: 1/5; plus 5 gaps (G-01~G-05, not obtained). <strong>Cyclical positioning</strong>: December 2026 sits at a stage of "steady macro, deeply strained aviation-tourism hub"; <strong>scenario slices</strong>: primary = policy making, secondary = investment decisions.
+  <strong>High-impact disclosure</strong> (INFORMATION-LAYERING-SPEC v1.1 §7): ① <strong>Confidence intervals</strong> — IMF/World Bank forecasts shown with ranges or original values alongside; ② <strong>Reading time</strong> — all readings as of 2026-12-01, later revisions not retroactive; ③ <strong>Disclaimer</strong> — this report is not investment advice and gives no price levels or position guidance; ④ <strong>Not professional advice</strong> — consult licensed professionals for tax, legal and cross-border compliance matters.<br><strong>New this period</strong>: 10 indicators registered; <strong>revisions</strong>: 0; <strong>unchanged</strong>: 0; <strong>assumption verification progress</strong>: 1/5; plus 4 residual gaps (K06 YoY base, K07 official Q2/Q3, K08 district index, K09 Dubai-city level; see section 8). <strong>Cyclical positioning</strong>: December 2026 sits at a stage of "steady macro, deeply strained aviation-tourism hub"; <strong>scenario slices</strong>: primary = policy making, secondary = investment decisions.
 <br><strong>Caliber &amp; basis</strong>: each indicator's caliber, method and basis follow the business config and the ledger; conflicting conventions are presented side by side, never silently chosen.<br><strong>Correction log</strong>: no corrections this period.
 </div>
 
@@ -34,7 +34,7 @@
   <li><span class="lvl lvl-partial">Partially verified</span> UAE PMI fell to 50.8 in June 2026 (weakest in over five years) then rebounded to 52.7 in July; manufacturing still expands but momentum is soft <span class="fact-ref">[S-004]</span> (K04).</li>
 </ol>
 
-<p><strong>Leading-signal review</strong>: green 3 (K01, K02, K10 on current conventions); amber 2 (K04, K05 depending on convention); red-watch 1 (K05 annual-cumulative convention); grey (not obtained) 5 (K03, K06, K07, K08, K09). Direction: leading layer weak, coincident layer steady, lagging layer evidence-thin.</p>
+<p><strong>Leading-signal review</strong>: green 4 (K01, K02, K09, K10); amber 3 (K03, K04, K07 depending on convention); grey 2 (K06, K08, YoY base missing); red-watch 1 (K05 annual-cumulative convention). Direction: leading layer shows repair but lacks YoY evidence; coincident steady with divergent property conventions; lagging fiscally solid.</p>
 
 <div class="kcards">
   <div class="kcard good"><div class="lab">UAE Real GDP (2024)</div><div class="val">+4.0%</div><div class="s">full year · verified · K01</div></div>
@@ -42,6 +42,11 @@
   <div class="kcard good"><div class="lab">UAE CPI (2024 / 2025E)</div><div class="val">+1.7% / +1.6%</div><div class="s">federal YoY · verified · K02</div></div>
   <div class="kcard warn"><div class="lab">UAE PMI (2026-07)</div><div class="val">52.7</div><div class="s">expansionary · verify against original · K04</div></div>
   <div class="kcard bad"><div class="lab">DXB Traffic YoY (Jan–Sep 2026)</div><div class="val">-28.1%</div><div class="s">cumulative · verified · K05</div></div>
+  <div class="kcard warn"><div class="lab">CBUAE Base Rate</div><div class="val">3.90%</div><div class="s">held 2026-10-28 · verified · K03</div></div>
+  <div class="kcard warn"><div class="lab">Dubai Intl Overnight Visitors (Jan–Aug 2026)</div><div class="val">6.97M</div><div class="s">cumulative · partially verified · K06</div></div>
+  <div class="kcard bad"><div class="lab">DLD Registered Leases (2026Q1)</div><div class="val">118.4k new</div><div class="s">renewals 135.6k · AED 32.2bn · partially verified · K07</div></div>
+  <div class="kcard warn"><div class="lab">New Apartment Rent Median (2026Q3)</div><div class="val">AED 68,000<small>/yr</small></div><div class="s">92 AED/sqft · verify against original · K08</div></div>
+  <div class="kcard good"><div class="lab">UAE FDI Inflows (federal, 2025)</div><div class="val">$48.2bn</div><div class="s">+5.7% · verify against original · K09</div></div>
   <div class="kcard good"><div class="lab">UAE Fiscal Surplus / GDP (2025E)</div><div class="val">+5.1%</div><div class="s">IMF convention · verified · K10</div></div>
 </div>
 
@@ -108,24 +113,25 @@
 <ul>
   <li>K01 UAE real GDP +4.0% (2024); non-oil +5.3% (2025Q1, IMF-cited) <span class="fact-ref">[S-001]</span>; IMF forecasts +4.8% (2025) and +5.0% (2026) <span class="fact-ref">[S-001]</span>.</li>
   <li>K02 CPI inflation +1.7% (2024), +1.6% (2025E), about 2.0% medium term <span class="fact-ref">[S-001]</span>.</li>
-  <li>K03 CBUAE base rate: <strong>not obtained</strong> from a reliable English primary page (gap G-01).</li>
+  <li>K03 CBUAE base rate 3.90% (held at the 2026-10-28 meeting, official release); the last change (+25bp effective 2026-09-17) is relayed only by media, marked "verify against original" <span class="fact-ref">[S-011]</span>.</li>
   <li>K04 S&amp;P Global UAE PMI 52.7 (2026-07); June had dipped to 50.8 <span class="fact-ref">[S-004]</span>.</li>
 </ul>
 
 <h3>G2 Aviation & tourism</h3>
 <ul>
   <li>K05 DXB handled 50.4M guests Jan–Sep 2026 (-28.1% YoY); Q3 alone 18.8M (-22.1%); 2025 full year 95.2M <span class="fact-ref">[S-003]</span>.</li>
-  <li>K06 international overnight visitors: no reliable official English latest value (gap G-02).</li>
+  <li>K06 Dubai international overnight visitors 6.97M (Jan–Aug 2026 cumulative; Government of Dubai Media Office citing DET); YoY base (same period 2025) missing — see residual gaps <span class="fact-ref">[S-012]</span>.</li>
 </ul>
 
 <h3>G3 Property & transactions</h3>
 <ul>
-  <li>K07 / K08: DLD deal and rent readings not obtained from reliable official/agency English sources (gaps G-03 / G-04).</li>
+  <li>K07 DLD 2026Q1: 118,385 new leases, 135,607 renewals, AED 32.2bn contract value, cancellations -25% YoY <span class="fact-ref">[S-013]</span>; agency proxy Q3 deals 29,912 / AED 73.07bn (-49.6% count, -57.2% value YoY) <span class="fact-ref">[S-014]</span> — official and agency conventions side by side, never silently chosen.</li>
+  <li>K08 new apartment rent median AED 68,000/yr (2026Q3, 37,715 leases, 92 AED/sqft); renewal median AED 59,000 <span class="fact-ref">[S-014]</span>; convention changed from "new-lease rent index" to "median annual rent".</li>
 </ul>
 
 <h3>G4 FDI & fiscal</h3>
 <ul>
-  <li>K09 FDI inflows: fDi Markets paywall, not obtained (gap G-05).</li>
+  <li>K09 downgraded to UAE federal convention: FDI inflows US$48,243m (2025, +5.7%, UNCTAD WIR 2026) <span class="fact-ref">[S-015]</span>; <strong>federal ≠ Dubai</strong>; Dubai-city level awaits DET FDI Monitor English original (residual gap).</li>
   <li>K10 fiscal surplus/GDP: 2024 actual +6.4%, 2025E +5.1%, 2026E +4.7%; general government debt about 35% of GDP (2024) <span class="fact-ref">[S-001]</span>; population 11.465M <span class="fact-ref">[S-002]</span>.</li>
 </ul>
 
@@ -154,9 +160,11 @@
   </thead>
   <tbody>
     <tr><td>Leading</td><td>K05 DXB traffic YoY</td><td><span class="lvl lvl-partial">red watch</span></td><td>cumulative -28.1%, deep contraction [S-003]</td></tr>
-    <tr><td>Leading</td><td>K06 / K09</td><td><span class="lvl lvl-assumption">grey</span></td><td>gaps G-02 / G-05</td></tr>
+    <tr><td>Leading</td><td>K06 intl overnight visitors</td><td><span class="lvl lvl-assumption">grey</span></td><td>level only, YoY base missing [S-012]</td></tr>
+    <tr><td>Leading</td><td>K09 UAE FDI (federal)</td><td><span class="lvl lvl-verified">green</span></td><td>+5.7%, federal ≠ Dubai [S-015]</td></tr>
     <tr><td>Coincident</td><td>K01 / K02</td><td><span class="lvl lvl-verified">green</span></td><td>IMF: growth +4.0%/+5.3%, inflation +1.7% [S-001]</td></tr>
     <tr><td>Coincident</td><td>K04 PMI</td><td><span class="lvl lvl-partial">amber</span></td><td>52.7 expansionary but June near threshold [S-004]</td></tr>
+    <tr><td>Coincident</td><td>K03 base rate / K07 DLD / K08 rent</td><td><span class="lvl lvl-partial">mixed amber</span></td><td>rate at 3.90% upper edge; official vs agency diverge; rent lacks YoY</td></tr>
     <tr><td>Lagging</td><td>K10 fiscal</td><td><span class="lvl lvl-verified">green</span></td><td>surplus/GDP 5.1% [S-001]</td></tr>
   </tbody>
 </table>
@@ -220,18 +228,17 @@ The four-tier source hierarchy, adoption rules and this line's instance list liv
 
 
 
-<p><strong>Sources entering signal synthesis (URL registry)</strong>: IMF Article IV: <a href="https://www.imf.org/en/publications/cr/issues/2025/12/08/united-arab-emirates-2025-article-iv-consultation-press-release-staff-report-and-statement-572397">imf.org</a> ; IMF country page: <a href="https://www.imf.org/en/Countries/ARE">imf.org</a> ; Dubai Airports release: <a href="https://media.dubaiairports.ae/">dubaiairports.ae</a> .</p>
+<p><strong>Sources entering signal synthesis (URL registry)</strong>: IMF Article IV: <a href="https://www.imf.org/en/publications/cr/issues/2025/12/08/united-arab-emirates-2025-article-iv-consultation-press-release-staff-report-and-statement-572397">imf.org</a> ; IMF country page: <a href="https://www.imf.org/en/Countries/ARE">imf.org</a> ; Dubai Airports release: <a href="https://media.dubaiairports.ae/">dubaiairports.ae</a> CBUAE: <a href="https://centralbank.ae/media/yi2pmbii/cbuae-maintains-the-base-rate-at-39-en.pdf">centralbank.ae</a> ; Dubai Media Office: <a href="https://mediaoffice.ae/en/news/2026/september/13-09/dubai-tourism-records-highest-visitor-numbers-since-february-as-atm-2026-opens">mediaoffice.ae</a> ; DLD: <a href="https://dubailand.gov.ae/en/news-media/dubai-s-rental-market-charts-stable-trajectory-reflecting-integrated-regulatory-environment-and-sustained-public-confidence">dubailand.gov.ae</a> ; fäm Properties: <a href="https://famproperties.com/real-estate-reports/2026/q3">famproperties.com</a> ; UNCTAD: <a href="https://unctad.org/">unctad.org</a> .</p>
 
 <p><strong>Convention priority rules</strong>: primary &gt; agency &gt; portal &gt; media relay; within a tier the latest release prevails; statistical revisions follow the latest release and are logged in the ledger without overwriting history.</p>
 
 <div class="note gap">
-  <strong>First-issue unverified items</strong>:
+  <strong>Residual gaps (after backfill)</strong>:
   <ul>
-    <li>G-01 CBUAE base rate (official English page not retrieved; aggregator citations are not sole sources).</li>
-    <li>G-02 latest international overnight visitors (DED English release not located).</li>
-    <li>G-03 latest DLD lease/deal official English figures.</li>
-    <li>G-04 new-lease rent index (agency English quarterlies not located).</li>
-    <li>G-05 fDi Markets Dubai FDI (paywall).</li>
+    <li>G-02R international overnight visitor YoY base (Jan–Aug 2025) missing; K06 cannot be called yet.</li>
+    <li>G-03R DLD 2026 Q2/Q3 all-property lease registration value and YoY (latest official is Q1).</li>
+    <li>G-04R district-level new-lease rent index English originals (JLL/CBRE/Knight Frank/fäm district YoY series).</li>
+    <li>G-05R Dubai-city FDI (DET FDI Monitor English original; fDi Markets paywall).</li>
     <li>G-06 IMF 2026-11-17 Article IV mission statement original (only Chinese relays seen; not adopted per source policy).</li>
   </ul>
 </div>
