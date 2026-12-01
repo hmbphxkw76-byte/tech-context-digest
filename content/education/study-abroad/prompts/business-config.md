@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 无（14 国横向：美国 / 新加坡 / 马来西亚 / 香港 / 新西兰 / 澳大利亚 / 加拿大 / 芬兰 / 爱尔兰 / 荷兰 / 丹麦 / 挪威 / 瑞典 / 法国）
 {{TOPIC}}                = 留学信息与决策（海外升学）
+{{TOPIC_EN}}             = Study Abroad Information & Decisions
 {{REPORT_TYPE}}          = employment-research
 {{BASELINE_DATE}}        = 2026-11-21（基线报告完稿日期）
 {{REGISTRY_PATH}}        = data/processed/education/study-abroad/study_abroad_ledger.md

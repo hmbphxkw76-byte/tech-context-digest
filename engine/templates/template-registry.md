@@ -82,22 +82,22 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 
 ## 二、已注册类型清单
 
-| 类型 ID | 类型名称 | 基线模板 | 周期模板 | 节拍设计 | 已接入业务线 |
-|---|---|---|---|---|---|
-| market-monitoring | 市场指标监测型 | prompt-baseline-setup-template.md | monthly / quarterly / annual（三份独立） | 月 / 季 / 年三周期 | content/economy/dubai/apartment；content/economy/china/monitoring |
-| trend-weekly | 行业趋势周报型 | prompt-baseline-setup-template.md | prompt-weekly-monitor-template.md | 周报主节拍（数据截止日命名）+ 事件触发板块升级 | content/economy/trends |
-| employment-research | 职业就业调研型 | prompt-baseline-setup-template.md | prompt-update-template.md（一份覆盖三档节拍） | 基线 + 月度主更新 + 事件触发 | content/tech/ai-security/dubai；content/tech/ai-application/dubai；content/education/study-abroad |
-| competitive-intelligence | 竞争情报监测型 | prompt-baseline-setup-template.md | prompt-monthly-update-template.md（覆盖两档） | 月度主更新（动态矩阵刷新）+ 事件触发升级 | content/tech/ai-security/competitive-intelligence/dubai；content/tech/ai-application/competitive-intelligence/dubai |
-| sentiment-monitoring | 舆情传播监测型 | prompt-baseline-setup-template.md | prompt-monthly-update-template.md（覆盖两档） | 月度舆情月报 + 事件触发预警升级 | 暂无 |
-| consumer-research | 消费者·用户调研型 | prompt-baseline-setup-template.md | prompt-study-template.md（项目制） | 项目制专题调研 + 年度满意度复测 | 暂无 |
-| industry-research | 行业深度研究型 | prompt-baseline-setup-template.md | prompt-annual-refresh-template.md | 一次性深度全景 + 年度刷新（重大事件可插刷） | content/tech/ai-security/industry-research/dubai；content/tech/ai-application/industry-research/dubai |
-| market-sizing | 市场规模测算与预测型 | prompt-baseline-setup-template.md | prompt-annual-refresh-template.md | 一次性测算建模 + 年度假设刷新与回测（失效信号可插刷） | 暂无 |
-| investment-research | 投资分析与尽调型 | prompt-baseline-setup-template.md | prompt-target-update-template.md | 首次覆盖 + 定期复核 + 事件触发结论修订 | content/economy/dubai/apartment-investment |
-| policy-analysis | 政策法规解读型 | prompt-baseline-setup-template.md | prompt-monthly-monitor-template.md（月度）；prompt-policy-review-template.md（事件 / 年度） | 月度主更新 + 事件触发单份解读 + 年度台账复盘 | content/education/education-system；content/international/international-relations；content/international/immigration；content/international/immigration/dubai；content/political/political-system；content/society/social-structure |
-| feasibility-study | 可行性与市场进入型 | prompt-baseline-setup-template.md | prompt-study-template.md（项目制） | 项目制一次性论证 + 项目复盘 | 暂无 |
-| flash-commentary | 快评·事件点评型 | prompt-baseline-setup-template.md（机制文档） | prompt-flash-note-template.md | 事件触发 72h 快评（基线期为机制建立，不出正文） | 暂无 |
-| whitepaper | 白皮书·专题深度型 | prompt-baseline-setup-template.md | prompt-topic-study-template.md（选题制） | 新选题白皮书 + 年度系列篇 + 框架修订篇 | content/economy/china/research |
-| decision-dashboard | 决策仪表盘型 | prompt-baseline-setup-template.md | 同基线（季度刷新 + 事件触发插刷） | 跨研究线决策层：收敛 / 暴露 / 触发；季度主更新 | content/economy/insight |
+| 类型 ID | 类型名称 | 英文名称 | 基线模板 | 周期模板 | 节拍设计 | 已接入业务线 |
+|---|---|---|---|---|---|---|
+| market-monitoring | 市场指标监测型 | Market Indicator Monitoring | prompt-baseline-setup-template.md | monthly / quarterly / annual（三份独立） | 月 / 季 / 年三周期 | content/economy/dubai/apartment；content/economy/china/monitoring |
+| trend-weekly | 行业趋势周报型 | Industry Trend Weekly | prompt-baseline-setup-template.md | prompt-weekly-monitor-template.md | 周报主节拍（数据截止日命名）+ 事件触发板块升级 | content/economy/trends |
+| employment-research | 职业就业调研型 | Employment Research | prompt-baseline-setup-template.md | prompt-update-template.md（一份覆盖三档节拍） | 基线 + 月度主更新 + 事件触发 | content/tech/ai-security/dubai；content/tech/ai-application/dubai；content/education/study-abroad |
+| competitive-intelligence | 竞争情报监测型 | Competitive Intelligence Monitoring | prompt-baseline-setup-template.md | prompt-monthly-update-template.md（覆盖两档） | 月度主更新（动态矩阵刷新）+ 事件触发升级 | content/tech/ai-security/competitive-intelligence/dubai；content/tech/ai-application/competitive-intelligence/dubai |
+| sentiment-monitoring | 舆情传播监测型 | Sentiment & Communication Monitoring | prompt-baseline-setup-template.md | prompt-monthly-update-template.md（覆盖两档） | 月度舆情月报 + 事件触发预警升级 | 暂无 |
+| consumer-research | 消费者·用户调研型 | Consumer & User Research | prompt-baseline-setup-template.md | prompt-study-template.md（项目制） | 项目制专题调研 + 年度满意度复测 | 暂无 |
+| industry-research | 行业深度研究型 | Industry Deep-Dive Research | prompt-baseline-setup-template.md | prompt-annual-refresh-template.md | 一次性深度全景 + 年度刷新（重大事件可插刷） | content/tech/ai-security/industry-research/dubai；content/tech/ai-application/industry-research/dubai |
+| market-sizing | 市场规模测算与预测型 | Market Sizing & Forecasting | prompt-baseline-setup-template.md | prompt-annual-refresh-template.md | 一次性测算建模 + 年度假设刷新与回测（失效信号可插刷） | 暂无 |
+| investment-research | 投资分析与尽调型 | Investment Analysis & Due Diligence | prompt-baseline-setup-template.md | prompt-target-update-template.md | 首次覆盖 + 定期复核 + 事件触发结论修订 | content/economy/dubai/apartment-investment |
+| policy-analysis | 政策法规解读型 | Policy & Regulation Analysis | prompt-baseline-setup-template.md | prompt-monthly-monitor-template.md（月度）；prompt-policy-review-template.md（事件 / 年度） | 月度主更新 + 事件触发单份解读 + 年度台账复盘 | content/education/education-system；content/international/international-relations；content/international/immigration；content/international/immigration/dubai；content/political/political-system；content/society/social-structure |
+| feasibility-study | 可行性与市场进入型 | Feasibility & Market Entry | prompt-baseline-setup-template.md | prompt-study-template.md（项目制） | 项目制一次性论证 + 项目复盘 | 暂无 |
+| flash-commentary | 快评·事件点评型 | Flash Commentary | prompt-baseline-setup-template.md（机制文档） | prompt-flash-note-template.md | 事件触发 72h 快评（基线期为机制建立，不出正文） | 暂无 |
+| whitepaper | 白皮书·专题深度型 | Whitepaper & Thematic Deep Dive | prompt-baseline-setup-template.md | prompt-topic-study-template.md（选题制） | 新选题白皮书 + 年度系列篇 + 框架修订篇 | content/economy/china/research |
+| decision-dashboard | 决策仪表盘型 | Decision Dashboard | prompt-baseline-setup-template.md | 同基线（季度刷新 + 事件触发插刷） | 跨研究线决策层：收敛 / 暴露 / 触发；季度主更新 | content/economy/insight |
 
 > **命名兼容性说明**：节拍为月度 / 季度 / 年度 / 周度的类型，产出命名与 `engine/tools` 标准正则（monthly / quarterly / annual / baseline / weekly）兼容；项目制与事件触发类型（consumer-research、feasibility-study、flash-commentary、policy-analysis、investment-research、whitepaper 的一次性件）使用 `{{YYYY-MM-DD}}-主题.md` 通用命名，`validate.py` 仅提示 WARN 不阻断，属预期行为。
 

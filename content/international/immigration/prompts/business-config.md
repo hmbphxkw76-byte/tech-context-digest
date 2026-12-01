@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 无（九国横向：新西兰 / 荷兰 / 澳大利亚 / 爱尔兰 / 加拿大 / 美国 / 新加坡 / 德国 / 法国）
 {{TOPIC}}                = 高技能移民政策
+{{TOPIC_EN}}             = High-Skilled Immigration Policy
 {{REPORT_TYPE}}          = policy-analysis
 {{BASELINE_DATE}}        = 2026-11-21（基线报告完稿日期）
 {{REGISTRY_PATH}}        = data/processed/international/immigration/immigration_ledger.md

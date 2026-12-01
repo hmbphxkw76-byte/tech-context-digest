@@ -1,0 +1,8 @@
+[
+  {
+    "description": "英文文案与中文语义漂移",
+    "id": "R-1",
+    "mitigation": "PR 审阅并由 build_hub 单一事实源生成",
+    "owner": ""
+  }
+]

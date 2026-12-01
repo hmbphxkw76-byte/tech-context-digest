@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 迪拜（阿联酋）
 {{TOPIC}}                = AI 应用就业
+{{TOPIC_EN}}             = AI Application Employment
 {{REPORT_TYPE}}          = employment-research
 {{BASELINE_DATE}}        = 2026-11-21（基线报告完稿日期）
 {{REGISTRY_PATH}}        = data/processed/tech/ai-application/dubai/ai_application_employment_indicator_registry.md

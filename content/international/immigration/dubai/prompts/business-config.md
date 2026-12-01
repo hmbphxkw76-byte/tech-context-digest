@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 迪拜（阿联酋）
 {{TOPIC}}                = 迪拜长期居留签证（黄金签证 / 绿卡签证）
+{{TOPIC_EN}}             = Dubai Long-Term Residence Visas (Golden Visa / Green Visa)
 {{REPORT_TYPE}}          = policy-analysis
 {{BASELINE_DATE}}        = 2026-11-21（基线报告完稿日期）
 {{REGISTRY_PATH}}        = data/processed/international/immigration/dubai/dubai_visa_ledger.md

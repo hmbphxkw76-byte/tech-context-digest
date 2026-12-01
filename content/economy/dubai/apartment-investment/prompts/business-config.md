@@ -11,6 +11,7 @@
 ```
 {{REGION}}               = 迪拜（阿联酋）
 {{TOPIC}}                = 公寓住宅市场投资分析
+{{TOPIC_EN}}             = Dubai Apartment Investment Analysis
 {{REPORT_TYPE}}          = investment-research
 {{BASELINE_DATE}}        = 2026-11-26（基线报告完稿日期）
 {{REGISTRY_PATH}}        = data/processed/economy/dubai/apartment-investment/dubai_apartment_investment_registry.md
