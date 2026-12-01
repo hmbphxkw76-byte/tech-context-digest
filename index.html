@@ -168,16 +168,34 @@ a:hover{text-decoration:underline}
 @keyframes hm-pass{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.hm-track{animation:none!important}}
 @media (max-width:560px){.hm-view{overflow-x:auto}}
+
+/* ── 语言切换（中文 / English）与按语言归位 ── */
+.lang-switch{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.lang-switch .chips-label{color:var(--ink3);font-size:12.5px}
+.lang-chip{min-width:64px}
+body[data-lang="zh"] .rcard[data-lang="en"],
+body[data-lang="en"] .rcard[data-lang="zh"],
+body[data-lang="zh"] .topic[data-has-zh="0"],
+body[data-lang="en"] .topic[data-has-en="0"],
+body[data-lang="zh"] .theme[data-has-zh="0"],
+body[data-lang="en"] .theme[data-has-en="0"]{display:none}
+.ph{display:none}
+body[data-lang="zh"] .ph-zh{display:block}
+body[data-lang="en"] .ph-en{display:block}
+.theme-ph{padding:16px 18px;background:var(--card);border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink2);font-size:13.5px}
+.missing-list{margin-top:10px;font-size:13px;color:var(--ink2)}
+.missing-list b{color:var(--ink3);font-weight:600}
 </style>
 </head>
-<body>
+<body data-lang="zh">
 <a class="skip-link" href="#main-content">跳到主要内容</a>
 <section class="hero">
 <div class="stats">
-<div class="stat"><b>6</b>主题</div>
-<div class="stat"><b>19</b>业务线</div>
-<div class="stat"><b>28</b>报告</div>
-<div class="stat"><b>9</b>类型</div>
+<div class="stat"><b data-stat="themes" data-zh="6" data-en="6">6</b><span data-i18n="themes">主题</span></div>
+<div class="stat"><b data-stat="links" data-zh="19" data-en="19">19</b><span data-i18n="links">业务线</span></div>
+<div class="stat"><b data-stat="reports" data-zh="26" data-en="26">52</b><span data-i18n="reports">报告</span></div>
+<div class="stat"><b data-stat="types" data-zh="9" data-en="9">9</b><span data-i18n="types">类型</span></div>
 </div>
 <div class="hot-marquee" id="hotMarquee" aria-label="热点事件追踪">
 <div class="hm-view">
@@ -188,10 +206,11 @@ a:hover{text-decoration:underline}
 </div>
 </section>
 <div class="filterbar">
-<input id="hub-search" type="search" placeholder="搜索主题 / 报告标题…" aria-label="搜索主题或报告">
+<div class="lang-switch" id="hub-lang-switch" role="group" aria-label="语言 / Language"><span class="chips-label" data-i18n="lang">语言</span><button class="chip lang-chip on" data-lang="zh" aria-pressed="true">中文</button><button class="chip lang-chip" data-lang="en" aria-pressed="false">English</button></div>
+<input id="hub-search" type="search" placeholder="搜索主题 / 报告标题…" data-i18n-placeholder="search" aria-label="搜索主题或报告">
 <div class="chips" id="chips-topic" role="group" aria-label="主题筛选">
-<span class="chips-label">主题</span>
-<button class="chip on" data-theme="all" aria-pressed="true">全部主题</button>
+<span class="chips-label" data-i18n="filterTheme">主题</span>
+<button class="chip on" data-theme="all" aria-pressed="true" data-i18n="allThemes">全部主题</button>
 <button class="chip" data-theme="economy" aria-pressed="false">经济</button>
 <button class="chip" data-theme="tech" aria-pressed="false">科技</button>
 <button class="chip" data-theme="education" aria-pressed="false">教育</button>
@@ -200,7 +219,7 @@ a:hover{text-decoration:underline}
 <button class="chip" data-theme="society" aria-pressed="false">社会</button>
 </div>
 <div class="chips chips-type" id="chips-type" role="group" aria-label="类型筛选">
-<button class="chip on" data-type="all" aria-pressed="true">全部类型</button>
+<button class="chip on" data-type="all" aria-pressed="true" data-i18n="allTypes">全部类型</button>
 <button class="chip" data-type="market-monitoring" aria-pressed="false" title="市场指标监测型">市场动态</button>
 <button class="chip" data-type="trend-weekly" aria-pressed="false" title="行业趋势周报型">行业趋势</button>
 <button class="chip" data-type="employment-research" aria-pressed="false" title="职业就业调研型">职业就业</button>
@@ -211,230 +230,254 @@ a:hover{text-decoration:underline}
 <button class="chip" data-type="whitepaper" aria-pressed="false" title="白皮书·专题深度型">白皮书</button>
 <button class="chip" data-type="decision-dashboard" aria-pressed="false" title="决策仪表盘型">决策仪表盘</button>
 </div>
-<span class="base-note" title="仓库内最新一期月报；「本期更新 · 环比基期」仅在存在上一期报告时标注">最新月报 2026-11</span>
+<span class="base-note" title="仓库内最新一期月报；「本期更新 · 环比基期」仅在存在上一期报告时标注" data-zh="最新月报 2026-11" data-en="Latest monthly 2026-11">最新月报 2026-11</span>
 <span class="count" id="hub-count"></span>
 </div>
 <main class="main" id="main-content">
-<section class="theme" data-theme="economy">
-<div class="theme-head"><h2>经济</h2><span class="rcount js-theme-count">6 个业务线</span></div>
-<section class="topic" id="topic-content-economy-china-monitoring" data-topic="content/economy/china/monitoring" data-theme="economy" data-category="monitoring" data-type="market-monitoring">
-<div class="topic-head"><h3>宏观经济监测（增长 / 价格 / 金融 / 财政地产 / 人口就业）</h3><span class="badge">市场指标监测型</span><span class="count js-topic-count">2 份报告</span></div>
+<section class="theme" data-theme="economy" data-has-zh="1" data-has-en="1">
+<div class="theme-head"><h2>经济</h2><span class="rcount js-theme-count" data-zh="6" data-en="6">6 个业务线</span></div>
+<section class="topic" id="topic-content-economy-china-monitoring" data-topic="content/economy/china/monitoring" data-theme="economy" data-category="monitoring" data-type="market-monitoring" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>宏观经济监测（增长 / 价格 / 金融 / 财政地产 / 人口就业）</h3><span class="badge">市场指标监测型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">月度</span><span class="cycle-flag">本期更新</span></div>
 <div class="reports">
-<article class="rcard" data-region="中国" data-type="market-monitoring" data-search="中国 宏观经济监测（增长 / 价格 / 金融 / 财政地产 / 人口就业） 市场指标监测型 content/economy/china/monitoring 月度 2026-11 中国经济监测报告（2026 年 11 月） content/economy/china/monitoring/reports/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/monitoring/reports/2026-11_monthly.html" target="_blank" rel="noopener" title="中国经济监测报告（2026 年 11 月）">中国经济监测报告（2026 年 11 月）</a></h4><div class="path">content/economy/china/monitoring/reports/2026-11_monthly.html</div></article>
-<article class="rcard" data-region="中国" data-type="market-monitoring" data-search="中国 宏观经济监测（增长 / 价格 / 金融 / 财政地产 / 人口就业） 市场指标监测型 content/economy/china/monitoring 月度 2026-11 china economic monitor — november 2026 (monthly) content/economy/china/monitoring/reports/en/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/monitoring/reports/en/2026-11_monthly.html" target="_blank" rel="noopener" title="China Economic Monitor — November 2026 (Monthly)">China Economic Monitor — November 2026 (Monthly)</a></h4><div class="path">content/economy/china/monitoring/reports/en/2026-11_monthly.html</div></article>
+<article class="rcard" data-region="中国" data-type="market-monitoring" data-lang="zh" data-search="中国 宏观经济监测（增长 / 价格 / 金融 / 财政地产 / 人口就业） 市场指标监测型 content/economy/china/monitoring 月度 2026-11 中国经济监测报告（2026 年 11 月） content/economy/china/monitoring/reports/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/monitoring/reports/2026-11_monthly.html" target="_blank" rel="noopener" title="中国经济监测报告（2026 年 11 月）">中国经济监测报告（2026 年 11 月）</a></h4><div class="path">content/economy/china/monitoring/reports/2026-11_monthly.html</div></article>
+<article class="rcard" data-region="中国" data-type="market-monitoring" data-lang="en" data-search="中国 宏观经济监测（增长 / 价格 / 金融 / 财政地产 / 人口就业） 市场指标监测型 content/economy/china/monitoring 月度 2026-11 china economic monitor — november 2026 (monthly) content/economy/china/monitoring/reports/en/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/monitoring/reports/en/2026-11_monthly.html" target="_blank" rel="noopener" title="China Economic Monitor — November 2026 (Monthly)">China Economic Monitor — November 2026 (Monthly)</a></h4><div class="path">content/economy/china/monitoring/reports/en/2026-11_monthly.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-economy-china-research" data-topic="content/economy/china/research" data-theme="economy" data-category="research" data-type="whitepaper">
-<div class="topic-head"><h3>中国经济中长期结构性问题与风险</h3><span class="badge">白皮书·专题深度型</span><span class="count js-topic-count">2 份报告</span></div>
+<section class="topic" id="topic-content-economy-china-research" data-topic="content/economy/china/research" data-theme="economy" data-category="research" data-type="whitepaper" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>中国经济中长期结构性问题与风险</h3><span class="badge">白皮书·专题深度型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="中国" data-type="whitepaper" data-search="中国 中国经济中长期结构性问题与风险 白皮书·专题深度型 content/economy/china/research 基线 2026-11 中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线） content/economy/china/research/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="白皮书·专题深度型">白皮书</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/research/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线）">中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线）</a></h4><div class="path">content/economy/china/research/reports/2026-11_baseline_report.html</div></article>
-<article class="rcard" data-region="中国" data-type="whitepaper" data-search="中国 中国经济中长期结构性问题与风险 白皮书·专题深度型 content/economy/china/research 基线 2026-11 china economic deep research: structural constraints on the growth-model transition (2026-11 baseline) content/economy/china/research/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="白皮书·专题深度型">白皮书</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/research/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-11 Baseline)">China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-11 Baseline)</a></h4><div class="path">content/economy/china/research/reports/en/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="中国" data-type="whitepaper" data-lang="zh" data-search="中国 中国经济中长期结构性问题与风险 白皮书·专题深度型 content/economy/china/research 基线 2026-11 中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线） content/economy/china/research/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="白皮书·专题深度型">白皮书</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/research/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线）">中国经济深度研究报告：增长动能转换的结构性约束与中长期情景（2026-11 基线）</a></h4><div class="path">content/economy/china/research/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="中国" data-type="whitepaper" data-lang="en" data-search="中国 中国经济中长期结构性问题与风险 白皮书·专题深度型 content/economy/china/research 基线 2026-11 china economic deep research: structural constraints on the growth-model transition (2026-11 baseline) content/economy/china/research/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="白皮书·专题深度型">白皮书</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/china/research/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-11 Baseline)">China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-11 Baseline)</a></h4><div class="path">content/economy/china/research/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-economy-dubai-apartment" data-topic="content/economy/dubai/apartment" data-theme="economy" data-category="apartment" data-type="market-monitoring">
-<div class="topic-head"><h3>公寓住宅市场</h3><span class="badge">市场指标监测型</span><span class="count js-topic-count">4 份报告</span></div>
+<section class="topic" id="topic-content-economy-dubai-apartment" data-topic="content/economy/dubai/apartment" data-theme="economy" data-category="apartment" data-type="market-monitoring" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>公寓住宅市场</h3><span class="badge">市场指标监测型</span><span class="count js-topic-count" data-zh="4" data-en="4">8 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">月度</span><span class="cycle-flag">本期更新</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 月度 2026-11 迪拜公寓住宅市场月度简报 2026-11 content/economy/dubai/apartment/reports/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment/reports/2026-11_monthly.html" target="_blank" rel="noopener" title="迪拜公寓住宅市场月度简报 2026-11">迪拜公寓住宅市场月度简报 2026-11</a></h4><div class="path">content/economy/dubai/apartment/reports/2026-11_monthly.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="zh" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 月度 2026-11 迪拜公寓住宅市场月度简报 2026-11 content/economy/dubai/apartment/reports/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment/reports/2026-11_monthly.html" target="_blank" rel="noopener" title="迪拜公寓住宅市场月度简报 2026-11">迪拜公寓住宅市场月度简报 2026-11</a></h4><div class="path">content/economy/dubai/apartment/reports/2026-11_monthly.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="en" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 月度 2026-11 dubai apartment residential market monthly brief 2026-11 content/economy/dubai/apartment/reports/en/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment/reports/en/2026-11_monthly.html" target="_blank" rel="noopener" title="Dubai Apartment Residential Market Monthly Brief 2026-11">Dubai Apartment Residential Market Monthly Brief 2026-11</a></h4><div class="path">content/economy/dubai/apartment/reports/en/2026-11_monthly.html</div></article>
 </div>
 </div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">季度</span><span class="cycle-flag">本期更新</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 季度 2026-q3 迪拜公寓住宅市场季度报告 2026-q3 content/economy/dubai/apartment/reports/2026-q3_quarterly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">季度</span><span class="period">2026-Q3</span></div><h4><a href="content/economy/dubai/apartment/reports/2026-Q3_quarterly.html" target="_blank" rel="noopener" title="迪拜公寓住宅市场季度报告 2026-Q3">迪拜公寓住宅市场季度报告 2026-Q3</a></h4><div class="path">content/economy/dubai/apartment/reports/2026-Q3_quarterly.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="zh" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 季度 2026-q3 迪拜公寓住宅市场季度报告 2026-q3 content/economy/dubai/apartment/reports/2026-q3_quarterly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">季度</span><span class="period">2026-Q3</span></div><h4><a href="content/economy/dubai/apartment/reports/2026-Q3_quarterly.html" target="_blank" rel="noopener" title="迪拜公寓住宅市场季度报告 2026-Q3">迪拜公寓住宅市场季度报告 2026-Q3</a></h4><div class="path">content/economy/dubai/apartment/reports/2026-Q3_quarterly.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="en" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 季度 2026-q3 dubai apartment residential market quarterly report 2026-q3 content/economy/dubai/apartment/reports/en/2026-q3_quarterly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">季度</span><span class="period">2026-Q3</span></div><h4><a href="content/economy/dubai/apartment/reports/en/2026-Q3_quarterly.html" target="_blank" rel="noopener" title="Dubai Apartment Residential Market Quarterly Report 2026-Q3">Dubai Apartment Residential Market Quarterly Report 2026-Q3</a></h4><div class="path">content/economy/dubai/apartment/reports/en/2026-Q3_quarterly.html</div></article>
 </div>
 </div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">年度</span><span class="cycle-flag">本期更新</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 年度 2026 2026 年迪拜公寓住宅市场年度策略复盘报告（机制首年） · tech-context-digest content/economy/dubai/apartment/reports/2026_annual.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">年度</span><span class="period">2026</span></div><h4><a href="content/economy/dubai/apartment/reports/2026_annual.html" target="_blank" rel="noopener" title="2026 年迪拜公寓住宅市场年度策略复盘报告（机制首年） · tech-context-digest">2026 年迪拜公寓住宅市场年度策略复盘报告（机制首年） · tech-context-digest</a></h4><div class="path">content/economy/dubai/apartment/reports/2026_annual.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="zh" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 年度 2026 2026 年迪拜公寓住宅市场年度策略复盘报告（机制首年） · tech-context-digest content/economy/dubai/apartment/reports/2026_annual.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">年度</span><span class="period">2026</span></div><h4><a href="content/economy/dubai/apartment/reports/2026_annual.html" target="_blank" rel="noopener" title="2026 年迪拜公寓住宅市场年度策略复盘报告（机制首年） · tech-context-digest">2026 年迪拜公寓住宅市场年度策略复盘报告（机制首年） · tech-context-digest</a></h4><div class="path">content/economy/dubai/apartment/reports/2026_annual.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="en" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 年度 2026 2026 dubai apartment residential market annual strategy review report (inaugural year of the mechanism) · tech-context-digest content/economy/dubai/apartment/reports/en/2026_annual.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">年度</span><span class="period">2026</span></div><h4><a href="content/economy/dubai/apartment/reports/en/2026_annual.html" target="_blank" rel="noopener" title="2026 Dubai Apartment Residential Market Annual Strategy Review Report (Inaugural Year of the Mechanism) · tech-context-digest">2026 Dubai Apartment Residential Market Annual Strategy Review Report (Inaugural Year of the Mechanism) · tech-context-digest</a></h4><div class="path">content/economy/dubai/apartment/reports/en/2026_annual.html</div></article>
 </div>
 </div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 基线 2026-11 迪拜公寓住宅市场 · 首期基线报告（2026-11） content/economy/dubai/apartment/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜公寓住宅市场 · 首期基线报告（2026-11）">迪拜公寓住宅市场 · 首期基线报告（2026-11）</a></h4><div class="path">content/economy/dubai/apartment/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="zh" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 基线 2026-11 迪拜公寓住宅市场 · 首期基线报告（2026-11） content/economy/dubai/apartment/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜公寓住宅市场 · 首期基线报告（2026-11）">迪拜公寓住宅市场 · 首期基线报告（2026-11）</a></h4><div class="path">content/economy/dubai/apartment/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="market-monitoring" data-lang="en" data-search="迪拜（阿联酋） 公寓住宅市场 市场指标监测型 content/economy/dubai/apartment 基线 2026-11 dubai apartment residential market · first baseline report (2026-11) content/economy/dubai/apartment/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="市场指标监测型">市场动态</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai Apartment Residential Market · First Baseline Report (2026-11)">Dubai Apartment Residential Market · First Baseline Report (2026-11)</a></h4><div class="path">content/economy/dubai/apartment/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-economy-dubai-apartment-investment" data-topic="content/economy/dubai/apartment-investment" data-theme="economy" data-category="apartment-investment" data-type="investment-research">
-<div class="topic-head"><h3>公寓住宅市场投资分析</h3><span class="badge">投资分析与尽调型</span><span class="count js-topic-count">2 份报告</span></div>
+<section class="topic" id="topic-content-economy-dubai-apartment-investment" data-topic="content/economy/dubai/apartment-investment" data-theme="economy" data-category="apartment-investment" data-type="investment-research" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>公寓住宅市场投资分析</h3><span class="badge">投资分析与尽调型</span><span class="count js-topic-count" data-zh="2" data-en="2">4 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="investment-research" data-search="迪拜（阿联酋） 公寓住宅市场投资分析 投资分析与尽调型 content/economy/dubai/apartment-investment 基线 2026-11 迪拜（阿联酋）公寓住宅市场 · prime 城市评估 × mst 个人对齐专项报告 content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html"><div class="row1"><span class="tag tag-type" title="投资分析与尽调型">投资分析</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html" target="_blank" rel="noopener" title="迪拜（阿联酋）公寓住宅市场 · PRIME 城市评估 × MST 个人对齐专项报告">迪拜（阿联酋）公寓住宅市场 · PRIME 城市评估 × MST 个人对齐专项报告</a></h4><div class="path">content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html</div></article>
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="investment-research" data-search="迪拜（阿联酋） 公寓住宅市场投资分析 投资分析与尽调型 content/economy/dubai/apartment-investment 基线 2026-11 迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告 content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="投资分析与尽调型">投资分析</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告">迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告</a></h4><div class="path">content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="investment-research" data-lang="zh" data-search="迪拜（阿联酋） 公寓住宅市场投资分析 投资分析与尽调型 content/economy/dubai/apartment-investment 基线 2026-11 迪拜（阿联酋）公寓住宅市场 · prime 城市评估 × mst 个人对齐专项报告 content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html"><div class="row1"><span class="tag tag-type" title="投资分析与尽调型">投资分析</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html" target="_blank" rel="noopener" title="迪拜（阿联酋）公寓住宅市场 · PRIME 城市评估 × MST 个人对齐专项报告">迪拜（阿联酋）公寓住宅市场 · PRIME 城市评估 × MST 个人对齐专项报告</a></h4><div class="path">content/economy/dubai/apartment-investment/reports/2026-11_baseline_prime-quant-alignment.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="investment-research" data-lang="zh" data-search="迪拜（阿联酋） 公寓住宅市场投资分析 投资分析与尽调型 content/economy/dubai/apartment-investment 基线 2026-11 迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告 content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="投资分析与尽调型">投资分析</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告">迪拜（阿联酋）公寓住宅市场 · 首期投资覆盖报告</a></h4><div class="path">content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="investment-research" data-lang="en" data-search="迪拜（阿联酋） 公寓住宅市场投资分析 投资分析与尽调型 content/economy/dubai/apartment-investment 基线 2026-11 dubai (uae) apartment residential market · prime city assessment × mst personal alignment special report content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html"><div class="row1"><span class="tag tag-type" title="投资分析与尽调型">投资分析</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html" target="_blank" rel="noopener" title="Dubai (UAE) Apartment Residential Market · PRIME City Assessment × MST Personal Alignment Special Report">Dubai (UAE) Apartment Residential Market · PRIME City Assessment × MST Personal Alignment Special Report</a></h4><div class="path">content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="investment-research" data-lang="en" data-search="迪拜（阿联酋） 公寓住宅市场投资分析 投资分析与尽调型 content/economy/dubai/apartment-investment 基线 2026-11 dubai (uae) apartment residential market · first investment coverage report content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="投资分析与尽调型">投资分析</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai (UAE) Apartment Residential Market · First Investment Coverage Report">Dubai (UAE) Apartment Residential Market · First Investment Coverage Report</a></h4><div class="path">content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-economy-insight" data-topic="content/economy/insight" data-theme="economy" data-category="insight" data-type="decision-dashboard">
-<div class="topic-head"><h3>决策仪表盘</h3><span class="badge">决策仪表盘型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-economy-insight" data-topic="content/economy/insight" data-theme="economy" data-category="insight" data-type="decision-dashboard" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>决策仪表盘</h3><span class="badge">决策仪表盘型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="跨研究线（全球 / 迪拜）" data-type="decision-dashboard" data-search="跨研究线（全球 / 迪拜） 决策仪表盘 决策仪表盘型 content/economy/insight 基线 2026-11 跨研究线决策仪表盘 · 基线报告（2026-11）｜决策仪表盘 content/economy/insight/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="决策仪表盘型">决策仪表盘</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/insight/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="跨研究线决策仪表盘 · 基线报告（2026-11）｜决策仪表盘">跨研究线决策仪表盘 · 基线报告（2026-11）｜决策仪表盘</a></h4><div class="path">content/economy/insight/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="跨研究线（全球 / 迪拜）" data-type="decision-dashboard" data-lang="zh" data-search="跨研究线（全球 / 迪拜） 决策仪表盘 决策仪表盘型 content/economy/insight 基线 2026-11 跨研究线决策仪表盘 · 基线报告（2026-11）｜决策仪表盘 content/economy/insight/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="决策仪表盘型">决策仪表盘</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/insight/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="跨研究线决策仪表盘 · 基线报告（2026-11）｜决策仪表盘">跨研究线决策仪表盘 · 基线报告（2026-11）｜决策仪表盘</a></h4><div class="path">content/economy/insight/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="跨研究线（全球 / 迪拜）" data-type="decision-dashboard" data-lang="en" data-search="跨研究线（全球 / 迪拜） 决策仪表盘 决策仪表盘型 content/economy/insight 基线 2026-11 cross-research-line decision hub · baseline report (2026-11) | decision hub content/economy/insight/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="决策仪表盘型">决策仪表盘</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/economy/insight/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Cross-Research-Line Decision Hub · Baseline Report (2026-11) | Decision Hub">Cross-Research-Line Decision Hub · Baseline Report (2026-11) | Decision Hub</a></h4><div class="path">content/economy/insight/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-economy-trends" data-topic="content/economy/trends" data-theme="economy" data-category="trends" data-type="trend-weekly">
-<div class="topic-head"><h3>全球宏观经济趋势（主要经济体视角）</h3><span class="badge">行业趋势周报型</span><span class="count js-topic-count">3 份报告</span></div>
+<section class="topic" id="topic-content-economy-trends" data-topic="content/economy/trends" data-theme="economy" data-category="trends" data-type="trend-weekly" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>全球宏观经济趋势（主要经济体视角）</h3><span class="badge">行业趋势周报型</span><span class="count js-topic-count" data-zh="3" data-en="3">6 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">周报</span></div>
 <div class="reports">
-<article class="rcard" data-region="全球" data-type="trend-weekly" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-27 全球宏观经济趋势周报（2026-11-27）｜经济趋势周报 content/economy/trends/reports/2026-11-27_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-27</span></div><h4><a href="content/economy/trends/reports/2026-11-27_weekly.html" target="_blank" rel="noopener" title="全球宏观经济趋势周报（2026-11-27）｜经济趋势周报">全球宏观经济趋势周报（2026-11-27）｜经济趋势周报</a></h4><div class="path">content/economy/trends/reports/2026-11-27_weekly.html</div></article>
-<article class="rcard" data-region="全球" data-type="trend-weekly" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-20 全球宏观经济趋势周报（2026-11-20）｜经济趋势周报 content/economy/trends/reports/2026-11-20_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-20</span></div><h4><a href="content/economy/trends/reports/2026-11-20_weekly.html" target="_blank" rel="noopener" title="全球宏观经济趋势周报（2026-11-20）｜经济趋势周报">全球宏观经济趋势周报（2026-11-20）｜经济趋势周报</a></h4><div class="path">content/economy/trends/reports/2026-11-20_weekly.html</div></article>
-<article class="rcard" data-region="全球" data-type="trend-weekly" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-13 全球宏观经济趋势周报（2026-11-13）｜经济趋势周报 content/economy/trends/reports/2026-11-13_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-13</span></div><h4><a href="content/economy/trends/reports/2026-11-13_weekly.html" target="_blank" rel="noopener" title="全球宏观经济趋势周报（2026-11-13）｜经济趋势周报">全球宏观经济趋势周报（2026-11-13）｜经济趋势周报</a></h4><div class="path">content/economy/trends/reports/2026-11-13_weekly.html</div></article>
+<article class="rcard" data-region="全球" data-type="trend-weekly" data-lang="zh" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-27 全球宏观经济趋势周报（2026-11-27）｜经济趋势周报 content/economy/trends/reports/2026-11-27_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-27</span></div><h4><a href="content/economy/trends/reports/2026-11-27_weekly.html" target="_blank" rel="noopener" title="全球宏观经济趋势周报（2026-11-27）｜经济趋势周报">全球宏观经济趋势周报（2026-11-27）｜经济趋势周报</a></h4><div class="path">content/economy/trends/reports/2026-11-27_weekly.html</div></article>
+<article class="rcard" data-region="全球" data-type="trend-weekly" data-lang="en" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-27 global macro economic trends weekly report (2026-11-27) | economy trends weekly content/economy/trends/reports/en/2026-11-27_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-27</span></div><h4><a href="content/economy/trends/reports/en/2026-11-27_weekly.html" target="_blank" rel="noopener" title="Global Macro Economic Trends Weekly Report (2026-11-27) | Economy Trends Weekly">Global Macro Economic Trends Weekly Report (2026-11-27) | Economy Trends Weekly</a></h4><div class="path">content/economy/trends/reports/en/2026-11-27_weekly.html</div></article>
+<article class="rcard" data-region="全球" data-type="trend-weekly" data-lang="zh" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-20 全球宏观经济趋势周报（2026-11-20）｜经济趋势周报 content/economy/trends/reports/2026-11-20_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-20</span></div><h4><a href="content/economy/trends/reports/2026-11-20_weekly.html" target="_blank" rel="noopener" title="全球宏观经济趋势周报（2026-11-20）｜经济趋势周报">全球宏观经济趋势周报（2026-11-20）｜经济趋势周报</a></h4><div class="path">content/economy/trends/reports/2026-11-20_weekly.html</div></article>
+<article class="rcard" data-region="全球" data-type="trend-weekly" data-lang="en" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-20 global macro economic trends weekly report (2026-11-20) | economy trends weekly content/economy/trends/reports/en/2026-11-20_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-20</span></div><h4><a href="content/economy/trends/reports/en/2026-11-20_weekly.html" target="_blank" rel="noopener" title="Global Macro Economic Trends Weekly Report (2026-11-20) | Economy Trends Weekly">Global Macro Economic Trends Weekly Report (2026-11-20) | Economy Trends Weekly</a></h4><div class="path">content/economy/trends/reports/en/2026-11-20_weekly.html</div></article>
+<article class="rcard" data-region="全球" data-type="trend-weekly" data-lang="zh" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-13 全球宏观经济趋势周报（2026-11-13）｜经济趋势周报 content/economy/trends/reports/2026-11-13_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-13</span></div><h4><a href="content/economy/trends/reports/2026-11-13_weekly.html" target="_blank" rel="noopener" title="全球宏观经济趋势周报（2026-11-13）｜经济趋势周报">全球宏观经济趋势周报（2026-11-13）｜经济趋势周报</a></h4><div class="path">content/economy/trends/reports/2026-11-13_weekly.html</div></article>
+<article class="rcard" data-region="全球" data-type="trend-weekly" data-lang="en" data-search="全球 全球宏观经济趋势（主要经济体视角） 行业趋势周报型 content/economy/trends 周报 2026-11-13 global macro economic trends weekly report (2026-11-13) | economy trends weekly content/economy/trends/reports/en/2026-11-13_weekly.html"><div class="row1"><span class="tag tag-type" title="行业趋势周报型">行业趋势</span><span class="tag">周报</span><span class="period">2026-11-13</span></div><h4><a href="content/economy/trends/reports/en/2026-11-13_weekly.html" target="_blank" rel="noopener" title="Global Macro Economic Trends Weekly Report (2026-11-13) | Economy Trends Weekly">Global Macro Economic Trends Weekly Report (2026-11-13) | Economy Trends Weekly</a></h4><div class="path">content/economy/trends/reports/en/2026-11-13_weekly.html</div></article>
 </div>
 </div>
 </section>
 </section>
-<section class="theme" data-theme="tech">
-<div class="theme-head"><h2>科技</h2><span class="rcount js-theme-count">6 个业务线</span></div>
+<section class="theme" data-theme="tech" data-has-zh="1" data-has-en="1">
+<div class="theme-head"><h2>科技</h2><span class="rcount js-theme-count" data-zh="6" data-en="6">6 个业务线</span></div>
 <section class="group" data-category="ai-security">
 <div class="group-head"><h3>AI安全</h3></div>
-<section class="topic" id="topic-content-tech-ai-security-competitive-intelligence-dubai" data-topic="content/tech/ai-security/competitive-intelligence/dubai" data-theme="tech" data-category="ai-security" data-type="competitive-intelligence">
-<div class="topic-head"><h3>AI 网安竞争格局</h3><span class="badge">竞争情报监测型</span><span class="count js-topic-count">2 份报告</span></div>
+<section class="topic" id="topic-content-tech-ai-security-competitive-intelligence-dubai" data-topic="content/tech/ai-security/competitive-intelligence/dubai" data-theme="tech" data-category="ai-security" data-type="competitive-intelligence" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>AI 网安竞争格局</h3><span class="badge">竞争情报监测型</span><span class="count js-topic-count" data-zh="2" data-en="2">4 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">月度</span><span class="cycle-flag">本期更新</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-search="迪拜（阿联酋） ai 网安竞争格局 竞争情报监测型 content/tech/ai-security/competitive-intelligence/dubai 月度 2026-11 迪拜（阿联酋）ai 网安竞争格局 · 月度更新报告 · 2026-11 content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_monthly.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安竞争格局 · 月度更新报告 · 2026-11">迪拜（阿联酋）AI 网安竞争格局 · 月度更新报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_monthly.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-lang="zh" data-search="迪拜（阿联酋） ai 网安竞争格局 竞争情报监测型 content/tech/ai-security/competitive-intelligence/dubai 月度 2026-11 迪拜（阿联酋）ai 网安竞争格局 · 月度更新报告 · 2026-11 content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_monthly.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安竞争格局 · 月度更新报告 · 2026-11">迪拜（阿联酋）AI 网安竞争格局 · 月度更新报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_monthly.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-lang="en" data-search="迪拜（阿联酋） ai 网安竞争格局 竞争情报监测型 content/tech/ai-security/competitive-intelligence/dubai 月度 2026-11 dubai (uae) ai cybersecurity competitive landscape · monthly update report · 2026-11 content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_monthly.html"><div class="row1"><span class="tag" title="该周期首期报告，无环比基期">首期</span><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">月度</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_monthly.html" target="_blank" rel="noopener" title="Dubai (UAE) AI Cybersecurity Competitive Landscape · Monthly Update Report · 2026-11">Dubai (UAE) AI Cybersecurity Competitive Landscape · Monthly Update Report · 2026-11</a></h4><div class="path">content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_monthly.html</div></article>
 </div>
 </div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-search="迪拜（阿联酋） ai 网安竞争格局 竞争情报监测型 content/tech/ai-security/competitive-intelligence/dubai 基线 2026-11 迪拜（阿联酋）ai 网安竞争格局 · 首期基线报告 · 2026-11 content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安竞争格局 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 网安竞争格局 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-lang="zh" data-search="迪拜（阿联酋） ai 网安竞争格局 竞争情报监测型 content/tech/ai-security/competitive-intelligence/dubai 基线 2026-11 迪拜（阿联酋）ai 网安竞争格局 · 首期基线报告 · 2026-11 content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安竞争格局 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 网安竞争格局 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-lang="en" data-search="迪拜（阿联酋） ai 网安竞争格局 竞争情报监测型 content/tech/ai-security/competitive-intelligence/dubai 基线 2026-11 dubai (uae) ai cybersecurity competitive landscape · first baseline report · 2026-11 content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai (UAE) AI Cybersecurity Competitive Landscape · First Baseline Report · 2026-11">Dubai (UAE) AI Cybersecurity Competitive Landscape · First Baseline Report · 2026-11</a></h4><div class="path">content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-tech-ai-security-dubai" data-topic="content/tech/ai-security/dubai" data-theme="tech" data-category="ai-security" data-type="employment-research">
-<div class="topic-head"><h3>AI 网络安全</h3><span class="badge">职业就业调研型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-tech-ai-security-dubai" data-topic="content/tech/ai-security/dubai" data-theme="tech" data-category="ai-security" data-type="employment-research" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>AI 网络安全</h3><span class="badge">职业就业调研型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="employment-research" data-search="迪拜（阿联酋） ai 网络安全 职业就业调研型 content/tech/ai-security/dubai 基线 2026-11 迪拜（阿联酋）ai 网安就业 · 首期基线报告 · 2026-11 content/tech/ai-security/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安就业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 网安就业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="employment-research" data-lang="zh" data-search="迪拜（阿联酋） ai 网络安全 职业就业调研型 content/tech/ai-security/dubai 基线 2026-11 迪拜（阿联酋）ai 网安就业 · 首期基线报告 · 2026-11 content/tech/ai-security/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安就业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 网安就业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="employment-research" data-lang="en" data-search="迪拜（阿联酋） ai 网络安全 职业就业调研型 content/tech/ai-security/dubai 基线 2026-11 dubai (uae) ai cybersecurity employment · first baseline report · 2026-11 content/tech/ai-security/dubai/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/dubai/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai (UAE) AI Cybersecurity Employment · First Baseline Report · 2026-11">Dubai (UAE) AI Cybersecurity Employment · First Baseline Report · 2026-11</a></h4><div class="path">content/tech/ai-security/dubai/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-tech-ai-security-industry-research-dubai" data-topic="content/tech/ai-security/industry-research/dubai" data-theme="tech" data-category="ai-security" data-type="industry-research">
-<div class="topic-head"><h3>AI 网安行业</h3><span class="badge">行业深度研究型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-tech-ai-security-industry-research-dubai" data-topic="content/tech/ai-security/industry-research/dubai" data-theme="tech" data-category="ai-security" data-type="industry-research" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>AI 网安行业</h3><span class="badge">行业深度研究型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="industry-research" data-search="迪拜（阿联酋） ai 网安行业 行业深度研究型 content/tech/ai-security/industry-research/dubai 基线 2026-11 迪拜（阿联酋）ai 网安行业 · 首期基线报告 · 2026-11 content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="行业深度研究型">行业研究</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安行业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 网安行业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="industry-research" data-lang="zh" data-search="迪拜（阿联酋） ai 网安行业 行业深度研究型 content/tech/ai-security/industry-research/dubai 基线 2026-11 迪拜（阿联酋）ai 网安行业 · 首期基线报告 · 2026-11 content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="行业深度研究型">行业研究</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 网安行业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 网安行业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="industry-research" data-lang="en" data-search="迪拜（阿联酋） ai 网安行业 行业深度研究型 content/tech/ai-security/industry-research/dubai 基线 2026-11 dubai (uae) ai cybersecurity industry · first baseline report · 2026-11 content/tech/ai-security/industry-research/dubai/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="行业深度研究型">行业研究</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-security/industry-research/dubai/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai (UAE) AI Cybersecurity Industry · First Baseline Report · 2026-11">Dubai (UAE) AI Cybersecurity Industry · First Baseline Report · 2026-11</a></h4><div class="path">content/tech/ai-security/industry-research/dubai/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
 </section>
 <section class="group" data-category="ai-application">
 <div class="group-head"><h3>AI应用</h3></div>
-<section class="topic" id="topic-content-tech-ai-application-competitive-intelligence-dubai" data-topic="content/tech/ai-application/competitive-intelligence/dubai" data-theme="tech" data-category="ai-application" data-type="competitive-intelligence">
-<div class="topic-head"><h3>AI 应用竞争格局</h3><span class="badge">竞争情报监测型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-tech-ai-application-competitive-intelligence-dubai" data-topic="content/tech/ai-application/competitive-intelligence/dubai" data-theme="tech" data-category="ai-application" data-type="competitive-intelligence" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>AI 应用竞争格局</h3><span class="badge">竞争情报监测型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-search="迪拜（阿联酋） ai 应用竞争格局 竞争情报监测型 content/tech/ai-application/competitive-intelligence/dubai 基线 2026-11 迪拜（阿联酋）ai 应用竞争格局 · 首期基线报告 · 2026-11 content/tech/ai-application/competitive-intelligence/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/competitive-intelligence/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 应用竞争格局 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 应用竞争格局 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-application/competitive-intelligence/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-lang="zh" data-search="迪拜（阿联酋） ai 应用竞争格局 竞争情报监测型 content/tech/ai-application/competitive-intelligence/dubai 基线 2026-11 迪拜（阿联酋）ai 应用竞争格局 · 首期基线报告 · 2026-11 content/tech/ai-application/competitive-intelligence/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/competitive-intelligence/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 应用竞争格局 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 应用竞争格局 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-application/competitive-intelligence/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="competitive-intelligence" data-lang="en" data-search="迪拜（阿联酋） ai 应用竞争格局 竞争情报监测型 content/tech/ai-application/competitive-intelligence/dubai 基线 2026-11 dubai (uae) ai application competitive landscape · first baseline report · 2026-11 content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="竞争情报监测型">竞争情报</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai (UAE) AI Application Competitive Landscape · First Baseline Report · 2026-11">Dubai (UAE) AI Application Competitive Landscape · First Baseline Report · 2026-11</a></h4><div class="path">content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-tech-ai-application-dubai" data-topic="content/tech/ai-application/dubai" data-theme="tech" data-category="ai-application" data-type="employment-research">
-<div class="topic-head"><h3>AI 应用就业</h3><span class="badge">职业就业调研型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-tech-ai-application-dubai" data-topic="content/tech/ai-application/dubai" data-theme="tech" data-category="ai-application" data-type="employment-research" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>AI 应用就业</h3><span class="badge">职业就业调研型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="employment-research" data-search="迪拜（阿联酋） ai 应用就业 职业就业调研型 content/tech/ai-application/dubai 基线 2026-11 迪拜（阿联酋）ai 应用就业 · 首期基线报告 · 2026-11 content/tech/ai-application/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 应用就业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 应用就业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-application/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="employment-research" data-lang="zh" data-search="迪拜（阿联酋） ai 应用就业 职业就业调研型 content/tech/ai-application/dubai 基线 2026-11 迪拜（阿联酋）ai 应用就业 · 首期基线报告 · 2026-11 content/tech/ai-application/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 应用就业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 应用就业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-application/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="employment-research" data-lang="en" data-search="迪拜（阿联酋） ai 应用就业 职业就业调研型 content/tech/ai-application/dubai 基线 2026-11 dubai (uae) ai application employment · first baseline report · 2026-11 content/tech/ai-application/dubai/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/dubai/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai (UAE) AI Application Employment · First Baseline Report · 2026-11">Dubai (UAE) AI Application Employment · First Baseline Report · 2026-11</a></h4><div class="path">content/tech/ai-application/dubai/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-tech-ai-application-industry-research-dubai" data-topic="content/tech/ai-application/industry-research/dubai" data-theme="tech" data-category="ai-application" data-type="industry-research">
-<div class="topic-head"><h3>AI 应用行业</h3><span class="badge">行业深度研究型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-tech-ai-application-industry-research-dubai" data-topic="content/tech/ai-application/industry-research/dubai" data-theme="tech" data-category="ai-application" data-type="industry-research" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>AI 应用行业</h3><span class="badge">行业深度研究型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="industry-research" data-search="迪拜（阿联酋） ai 应用行业 行业深度研究型 content/tech/ai-application/industry-research/dubai 基线 2026-11 迪拜（阿联酋）ai 应用行业 · 首期基线报告 · 2026-11 content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="行业深度研究型">行业研究</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 应用行业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 应用行业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="industry-research" data-lang="zh" data-search="迪拜（阿联酋） ai 应用行业 行业深度研究型 content/tech/ai-application/industry-research/dubai 基线 2026-11 迪拜（阿联酋）ai 应用行业 · 首期基线报告 · 2026-11 content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="行业深度研究型">行业研究</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜（阿联酋）AI 应用行业 · 首期基线报告 · 2026-11">迪拜（阿联酋）AI 应用行业 · 首期基线报告 · 2026-11</a></h4><div class="path">content/tech/ai-application/industry-research/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="industry-research" data-lang="en" data-search="迪拜（阿联酋） ai 应用行业 行业深度研究型 content/tech/ai-application/industry-research/dubai 基线 2026-11 dubai (uae) ai application industry · first baseline report · 2026-11 content/tech/ai-application/industry-research/dubai/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="行业深度研究型">行业研究</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/tech/ai-application/industry-research/dubai/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai (UAE) AI Application Industry · First Baseline Report · 2026-11">Dubai (UAE) AI Application Industry · First Baseline Report · 2026-11</a></h4><div class="path">content/tech/ai-application/industry-research/dubai/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
 </section>
 </section>
-<section class="theme" data-theme="education">
-<div class="theme-head"><h2>教育</h2><span class="rcount js-theme-count">2 个业务线</span></div>
-<section class="topic" id="topic-content-education-education-system" data-topic="content/education/education-system" data-theme="education" data-category="education-system" data-type="policy-analysis">
-<div class="topic-head"><h3>教育体系与政策</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="theme" data-theme="education" data-has-zh="1" data-has-en="1">
+<div class="theme-head"><h2>教育</h2><span class="rcount js-theme-count" data-zh="2" data-en="2">2 个业务线</span></div>
+<section class="topic" id="topic-content-education-education-system" data-topic="content/education/education-system" data-theme="education" data-category="education-system" data-type="policy-analysis" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>教育体系与政策</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="全球（多国对照，非单一地区业务线）" data-type="policy-analysis" data-search="全球（多国对照，非单一地区业务线） 教育体系与政策 政策法规解读型 content/education/education-system 基线 2026-11 全球 教育体系与政策 · 首期基线报告 · 2026-11 content/education/education-system/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/education/education-system/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 教育体系与政策 · 首期基线报告 · 2026-11">全球 教育体系与政策 · 首期基线报告 · 2026-11</a></h4><div class="path">content/education/education-system/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国对照，非单一地区业务线）" data-type="policy-analysis" data-lang="zh" data-search="全球（多国对照，非单一地区业务线） 教育体系与政策 政策法规解读型 content/education/education-system 基线 2026-11 全球 教育体系与政策 · 首期基线报告 · 2026-11 content/education/education-system/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/education/education-system/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 教育体系与政策 · 首期基线报告 · 2026-11">全球 教育体系与政策 · 首期基线报告 · 2026-11</a></h4><div class="path">content/education/education-system/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国对照，非单一地区业务线）" data-type="policy-analysis" data-lang="en" data-search="全球（多国对照，非单一地区业务线） 教育体系与政策 政策法规解读型 content/education/education-system 基线 2026-11 global · education systems and policy · first baseline report · 2026-11 content/education/education-system/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/education/education-system/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Global · Education Systems and Policy · First Baseline Report · 2026-11">Global · Education Systems and Policy · First Baseline Report · 2026-11</a></h4><div class="path">content/education/education-system/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-education-study-abroad" data-topic="content/education/study-abroad" data-theme="education" data-category="study-abroad" data-type="employment-research">
-<div class="topic-head"><h3>留学信息与决策（海外升学）</h3><span class="badge">职业就业调研型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-education-study-abroad" data-topic="content/education/study-abroad" data-theme="education" data-category="study-abroad" data-type="employment-research" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>留学信息与决策（海外升学）</h3><span class="badge">职业就业调研型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="无（14 国横向：美国 / 新加坡 / 马来西亚 / 香港 / 新西兰 / 澳大利亚 / 加拿大 / 芬兰 / 爱尔兰 / 荷兰 / 丹麦 / 挪威 / 瑞典 / 法国）" data-type="employment-research" data-search="无（14 国横向：美国 / 新加坡 / 马来西亚 / 香港 / 新西兰 / 澳大利亚 / 加拿大 / 芬兰 / 爱尔兰 / 荷兰 / 丹麦 / 挪威 / 瑞典 / 法国） 留学信息与决策（海外升学） 职业就业调研型 content/education/study-abroad 基线 2026-11 14 国留学信息与决策 · 首期基线报告 content/education/study-abroad/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/education/study-abroad/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="14 国留学信息与决策 · 首期基线报告">14 国留学信息与决策 · 首期基线报告</a></h4><div class="path">content/education/study-abroad/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="无（14 国横向：美国 / 新加坡 / 马来西亚 / 香港 / 新西兰 / 澳大利亚 / 加拿大 / 芬兰 / 爱尔兰 / 荷兰 / 丹麦 / 挪威 / 瑞典 / 法国）" data-type="employment-research" data-lang="zh" data-search="无（14 国横向：美国 / 新加坡 / 马来西亚 / 香港 / 新西兰 / 澳大利亚 / 加拿大 / 芬兰 / 爱尔兰 / 荷兰 / 丹麦 / 挪威 / 瑞典 / 法国） 留学信息与决策（海外升学） 职业就业调研型 content/education/study-abroad 基线 2026-11 14 国留学信息与决策 · 首期基线报告 content/education/study-abroad/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/education/study-abroad/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="14 国留学信息与决策 · 首期基线报告">14 国留学信息与决策 · 首期基线报告</a></h4><div class="path">content/education/study-abroad/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="无（14 国横向：美国 / 新加坡 / 马来西亚 / 香港 / 新西兰 / 澳大利亚 / 加拿大 / 芬兰 / 爱尔兰 / 荷兰 / 丹麦 / 挪威 / 瑞典 / 法国）" data-type="employment-research" data-lang="en" data-search="无（14 国横向：美国 / 新加坡 / 马来西亚 / 香港 / 新西兰 / 澳大利亚 / 加拿大 / 芬兰 / 爱尔兰 / 荷兰 / 丹麦 / 挪威 / 瑞典 / 法国） 留学信息与决策（海外升学） 职业就业调研型 content/education/study-abroad 基线 2026-11 study abroad information and decision-making in 14 countries · inaugural baseline report content/education/study-abroad/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="职业就业调研型">职业就业</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/education/study-abroad/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Study Abroad Information and Decision-Making in 14 Countries · Inaugural Baseline Report">Study Abroad Information and Decision-Making in 14 Countries · Inaugural Baseline Report</a></h4><div class="path">content/education/study-abroad/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
 </section>
-<section class="theme" data-theme="international">
-<div class="theme-head"><h2>国际</h2><span class="rcount js-theme-count">3 个业务线</span></div>
-<section class="topic" id="topic-content-international-immigration" data-topic="content/international/immigration" data-theme="international" data-category="immigration" data-type="policy-analysis">
-<div class="topic-head"><h3>高技能移民政策</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="theme" data-theme="international" data-has-zh="1" data-has-en="1">
+<div class="theme-head"><h2>国际</h2><span class="rcount js-theme-count" data-zh="3" data-en="3">3 个业务线</span></div>
+<section class="topic" id="topic-content-international-immigration" data-topic="content/international/immigration" data-theme="international" data-category="immigration" data-type="policy-analysis" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>高技能移民政策</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="无（九国横向：新西兰 / 荷兰 / 澳大利亚 / 爱尔兰 / 加拿大 / 美国 / 新加坡 / 德国 / 法国）" data-type="policy-analysis" data-search="无（九国横向：新西兰 / 荷兰 / 澳大利亚 / 爱尔兰 / 加拿大 / 美国 / 新加坡 / 德国 / 法国） 高技能移民政策 政策法规解读型 content/international/immigration 基线 2026-11 九国 · 高技能移民政策 · 首期基线报告（2026-11） content/international/immigration/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/immigration/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="九国 · 高技能移民政策 · 首期基线报告（2026-11）">九国 · 高技能移民政策 · 首期基线报告（2026-11）</a></h4><div class="path">content/international/immigration/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="无（九国横向：新西兰 / 荷兰 / 澳大利亚 / 爱尔兰 / 加拿大 / 美国 / 新加坡 / 德国 / 法国）" data-type="policy-analysis" data-lang="zh" data-search="无（九国横向：新西兰 / 荷兰 / 澳大利亚 / 爱尔兰 / 加拿大 / 美国 / 新加坡 / 德国 / 法国） 高技能移民政策 政策法规解读型 content/international/immigration 基线 2026-11 九国 · 高技能移民政策 · 首期基线报告（2026-11） content/international/immigration/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/immigration/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="九国 · 高技能移民政策 · 首期基线报告（2026-11）">九国 · 高技能移民政策 · 首期基线报告（2026-11）</a></h4><div class="path">content/international/immigration/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="无（九国横向：新西兰 / 荷兰 / 澳大利亚 / 爱尔兰 / 加拿大 / 美国 / 新加坡 / 德国 / 法国）" data-type="policy-analysis" data-lang="en" data-search="无（九国横向：新西兰 / 荷兰 / 澳大利亚 / 爱尔兰 / 加拿大 / 美国 / 新加坡 / 德国 / 法国） 高技能移民政策 政策法规解读型 content/international/immigration 基线 2026-11 nine countries · high-skilled immigration policy · inaugural baseline report (2026-11) content/international/immigration/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/immigration/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Nine Countries · High-Skilled Immigration Policy · Inaugural Baseline Report (2026-11)">Nine Countries · High-Skilled Immigration Policy · Inaugural Baseline Report (2026-11)</a></h4><div class="path">content/international/immigration/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-international-immigration-dubai" data-topic="content/international/immigration/dubai" data-theme="international" data-category="immigration" data-type="policy-analysis">
-<div class="topic-head"><h3>迪拜长期居留签证（黄金签证 / 绿卡签证）</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-international-immigration-dubai" data-topic="content/international/immigration/dubai" data-theme="international" data-category="immigration" data-type="policy-analysis" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>迪拜长期居留签证（黄金签证 / 绿卡签证）</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="迪拜（阿联酋）" data-type="policy-analysis" data-search="迪拜（阿联酋） 迪拜长期居留签证（黄金签证 / 绿卡签证） 政策法规解读型 content/international/immigration/dubai 基线 2026-11 迪拜长期居留签证（黄金签证 / 绿卡签证）· 首期基线报告（2026-11） content/international/immigration/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/immigration/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜长期居留签证（黄金签证 / 绿卡签证）· 首期基线报告（2026-11）">迪拜长期居留签证（黄金签证 / 绿卡签证）· 首期基线报告（2026-11）</a></h4><div class="path">content/international/immigration/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="policy-analysis" data-lang="zh" data-search="迪拜（阿联酋） 迪拜长期居留签证（黄金签证 / 绿卡签证） 政策法规解读型 content/international/immigration/dubai 基线 2026-11 迪拜长期居留签证（黄金签证 / 绿卡签证）· 首期基线报告（2026-11） content/international/immigration/dubai/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/immigration/dubai/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="迪拜长期居留签证（黄金签证 / 绿卡签证）· 首期基线报告（2026-11）">迪拜长期居留签证（黄金签证 / 绿卡签证）· 首期基线报告（2026-11）</a></h4><div class="path">content/international/immigration/dubai/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="迪拜（阿联酋）" data-type="policy-analysis" data-lang="en" data-search="迪拜（阿联酋） 迪拜长期居留签证（黄金签证 / 绿卡签证） 政策法规解读型 content/international/immigration/dubai 基线 2026-11 dubai long-term residence visas (golden visa / green visa) · inaugural baseline report (2026-11) content/international/immigration/dubai/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/immigration/dubai/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Dubai Long-Term Residence Visas (Golden Visa / Green Visa) · Inaugural Baseline Report (2026-11)">Dubai Long-Term Residence Visas (Golden Visa / Green Visa) · Inaugural Baseline Report (2026-11)</a></h4><div class="path">content/international/immigration/dubai/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
-<section class="topic" id="topic-content-international-international-relations" data-topic="content/international/international-relations" data-theme="international" data-category="international-relations" data-type="policy-analysis">
-<div class="topic-head"><h3>国际关系与外交</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="topic" id="topic-content-international-international-relations" data-topic="content/international/international-relations" data-theme="international" data-category="international-relations" data-type="policy-analysis" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>国际关系与外交</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="全球（多国 / 多机制对照，非单一地区业务线）" data-type="policy-analysis" data-search="全球（多国 / 多机制对照，非单一地区业务线） 国际关系与外交 政策法规解读型 content/international/international-relations 基线 2026-11 全球 · 国际关系与外交 · 首期基线报告（2026-11） content/international/international-relations/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/international-relations/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 · 国际关系与外交 · 首期基线报告（2026-11）">全球 · 国际关系与外交 · 首期基线报告（2026-11）</a></h4><div class="path">content/international/international-relations/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国 / 多机制对照，非单一地区业务线）" data-type="policy-analysis" data-lang="zh" data-search="全球（多国 / 多机制对照，非单一地区业务线） 国际关系与外交 政策法规解读型 content/international/international-relations 基线 2026-11 全球 · 国际关系与外交 · 首期基线报告（2026-11） content/international/international-relations/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/international-relations/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 · 国际关系与外交 · 首期基线报告（2026-11）">全球 · 国际关系与外交 · 首期基线报告（2026-11）</a></h4><div class="path">content/international/international-relations/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国 / 多机制对照，非单一地区业务线）" data-type="policy-analysis" data-lang="en" data-search="全球（多国 / 多机制对照，非单一地区业务线） 国际关系与外交 政策法规解读型 content/international/international-relations 基线 2026-11 global · international relations and diplomacy · first baseline report (2026-11) content/international/international-relations/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/international/international-relations/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Global · International Relations and Diplomacy · First Baseline Report (2026-11)">Global · International Relations and Diplomacy · First Baseline Report (2026-11)</a></h4><div class="path">content/international/international-relations/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
 </section>
-<section class="theme" data-theme="political">
-<div class="theme-head"><h2>政治</h2><span class="rcount js-theme-count">1 个业务线</span></div>
-<section class="topic" id="topic-content-political-political-system" data-topic="content/political/political-system" data-theme="political" data-category="political-system" data-type="policy-analysis">
-<div class="topic-head"><h3>政治制度与治理</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="theme" data-theme="political" data-has-zh="1" data-has-en="1">
+<div class="theme-head"><h2>政治</h2><span class="rcount js-theme-count" data-zh="1" data-en="1">1 个业务线</span></div>
+<section class="topic" id="topic-content-political-political-system" data-topic="content/political/political-system" data-theme="political" data-category="political-system" data-type="policy-analysis" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>政治制度与治理</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="全球（多国 / 多体制对照，非单一地区业务线）" data-type="policy-analysis" data-search="全球（多国 / 多体制对照，非单一地区业务线） 政治制度与治理 政策法规解读型 content/political/political-system 基线 2026-11 全球 · 政治制度与治理 · 首期基线报告（2026-11） content/political/political-system/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/political/political-system/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 · 政治制度与治理 · 首期基线报告（2026-11）">全球 · 政治制度与治理 · 首期基线报告（2026-11）</a></h4><div class="path">content/political/political-system/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国 / 多体制对照，非单一地区业务线）" data-type="policy-analysis" data-lang="zh" data-search="全球（多国 / 多体制对照，非单一地区业务线） 政治制度与治理 政策法规解读型 content/political/political-system 基线 2026-11 全球 · 政治制度与治理 · 首期基线报告（2026-11） content/political/political-system/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/political/political-system/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 · 政治制度与治理 · 首期基线报告（2026-11）">全球 · 政治制度与治理 · 首期基线报告（2026-11）</a></h4><div class="path">content/political/political-system/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国 / 多体制对照，非单一地区业务线）" data-type="policy-analysis" data-lang="en" data-search="全球（多国 / 多体制对照，非单一地区业务线） 政治制度与治理 政策法规解读型 content/political/political-system 基线 2026-11 global · political systems and governance · inaugural baseline report (2026-11) content/political/political-system/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/political/political-system/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Global · Political Systems and Governance · Inaugural Baseline Report (2026-11)">Global · Political Systems and Governance · Inaugural Baseline Report (2026-11)</a></h4><div class="path">content/political/political-system/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
 </section>
-<section class="theme" data-theme="society">
-<div class="theme-head"><h2>社会</h2><span class="rcount js-theme-count">1 个业务线</span></div>
-<section class="topic" id="topic-content-society-social-structure" data-topic="content/society/social-structure" data-theme="society" data-category="social-structure" data-type="policy-analysis">
-<div class="topic-head"><h3>社会结构与分层</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count">1 份报告</span></div>
+<section class="theme" data-theme="society" data-has-zh="1" data-has-en="1">
+<div class="theme-head"><h2>社会</h2><span class="rcount js-theme-count" data-zh="1" data-en="1">1 个业务线</span></div>
+<section class="topic" id="topic-content-society-social-structure" data-topic="content/society/social-structure" data-theme="society" data-category="social-structure" data-type="policy-analysis" data-has-zh="1" data-has-en="1">
+<div class="topic-head"><h3>社会结构与分层</h3><span class="badge">政策法规解读型</span><span class="count js-topic-count" data-zh="1" data-en="1">2 份报告</span></div>
 <div class="cycle">
 <div class="cycle-head"><span class="cycle-name">基线</span></div>
 <div class="reports">
-<article class="rcard" data-region="全球（多国对照，非单一地区业务线）" data-type="policy-analysis" data-search="全球（多国对照，非单一地区业务线） 社会结构与分层 政策法规解读型 content/society/social-structure 基线 2026-11 全球 · 社会结构与分层 · 首期基线报告（2026-11） content/society/social-structure/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/society/social-structure/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 · 社会结构与分层 · 首期基线报告（2026-11）">全球 · 社会结构与分层 · 首期基线报告（2026-11）</a></h4><div class="path">content/society/social-structure/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国对照，非单一地区业务线）" data-type="policy-analysis" data-lang="zh" data-search="全球（多国对照，非单一地区业务线） 社会结构与分层 政策法规解读型 content/society/social-structure 基线 2026-11 全球 · 社会结构与分层 · 首期基线报告（2026-11） content/society/social-structure/reports/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/society/social-structure/reports/2026-11_baseline_report.html" target="_blank" rel="noopener" title="全球 · 社会结构与分层 · 首期基线报告（2026-11）">全球 · 社会结构与分层 · 首期基线报告（2026-11）</a></h4><div class="path">content/society/social-structure/reports/2026-11_baseline_report.html</div></article>
+<article class="rcard" data-region="全球（多国对照，非单一地区业务线）" data-type="policy-analysis" data-lang="en" data-search="全球（多国对照，非单一地区业务线） 社会结构与分层 政策法规解读型 content/society/social-structure 基线 2026-11 global · social structure &amp;amp; stratification · first baseline report (2026-11) content/society/social-structure/reports/en/2026-11_baseline_report.html"><div class="row1"><span class="tag tag-type" title="政策法规解读型">政策法规</span><span class="tag">基线</span><span class="period">2026-11</span></div><h4><a href="content/society/social-structure/reports/en/2026-11_baseline_report.html" target="_blank" rel="noopener" title="Global · Social Structure &amp;amp; Stratification · First Baseline Report (2026-11)">Global · Social Structure &amp;amp; Stratification · First Baseline Report (2026-11)</a></h4><div class="path">content/society/social-structure/reports/en/2026-11_baseline_report.html</div></article>
 </div>
 </div>
 </section>
@@ -445,7 +488,71 @@ a:hover{text-decoration:underline}
 <p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">反馈 / 纠错</a></p>
 </footer>
 <button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script>window.HUB_STATS={"en": {"links": 19, "reports": 26, "themes": 6, "types": 9}, "zh": {"links": 19, "reports": 26, "themes": 6, "types": 9}};</script>
 <script>(function () {
+  var I18N = {
+    zh: {themes:'主题', links:'业务线', reports:'报告', types:'类型',
+         filterTheme:'主题', allThemes:'全部主题', allTypes:'全部类型',
+         lang:'语言', latestMonth:'最新月报', search:'搜索主题 / 报告标题…',
+         noResult:'未找到匹配的报告，请调整关键词或筛选条件。'},
+    en: {themes:'Themes', links:'Topics', reports:'Reports', types:'Types',
+         filterTheme:'Theme', allThemes:'All themes', allTypes:'All types',
+         lang:'Language', latestMonth:'Latest monthly', search:'Search themes / report titles…',
+         noResult:'No matching reports. Adjust keywords or filters.'}
+  };
+  function i18nApply(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (I18N[lang][k] != null) { el.textContent = I18N[lang][k]; }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-placeholder');
+      if (I18N[lang][k] != null) { el.setAttribute('placeholder', I18N[lang][k]); }
+    });
+    document.querySelectorAll('[data-zh]').forEach(function (el) {
+      if (el.hasAttribute('data-stat')) { return; }
+      var v = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+      if (v != null) { el.textContent = v; }
+    });
+  }
+  function statsApply(lang) {
+    if (!window.HUB_STATS) { return; }
+    document.querySelectorAll('[data-stat]').forEach(function (el) {
+      var s = window.HUB_STATS[lang];
+      var k = el.getAttribute('data-stat');
+      if (s && s[k] != null) { el.textContent = s[k]; }
+    });
+  }
+  function countText(lang, topics, reports) {
+    return lang === 'en'
+      ? (topics + ' topics · ' + reports + ' reports')
+      : ('共 ' + topics + ' 个业务线 · ' + reports + ' 份报告');
+  }
+  function suffixText(lang, key) {
+    if (lang === 'en') { return key === 'reports' ? ' reports' : ' topics'; }
+    return key === 'reports' ? ' 份报告' : ' 个业务线';
+  }
+  function setLang(lang, silent) {
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    document.querySelectorAll('.lang-chip').forEach(function (c) {
+      var on = c.getAttribute('data-lang') === lang;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    i18nApply(lang);
+    statsApply(lang);
+    if (!silent && history.replaceState) { history.replaceState(null, '', '#lang=' + lang); }
+  }
+  var langWrap = document.getElementById('hub-lang-switch');
+  if (langWrap) {
+    langWrap.addEventListener('click', function (e) {
+      var b = e.target.closest('.lang-chip');
+      if (b) { setLang(b.getAttribute('data-lang')); }
+    });
+  }
+  var langHash = (location.hash || '').match(/^#lang=(zh|en)$/);
+  setLang(langHash ? langHash[1] : 'zh', true);
   var qInput = document.getElementById('hub-search');
   var countEl = document.getElementById('hub-count');
   var noResult = document.createElement('div');
@@ -454,7 +561,7 @@ a:hover{text-decoration:underline}
   noResult.style.display = 'none';
   document.querySelector('.main').appendChild(noResult);
 
-  var state = { q: '', theme: 'all', type: 'all' };
+  var state = { q: '', theme: 'all', type: 'all', lang: document.body.getAttribute('data-lang') || 'zh' };
 
   function applyFilter() {
     var visibleReports = 0;
@@ -465,7 +572,8 @@ a:hover{text-decoration:underline}
       var shownInTopic = 0;
       topicEl.querySelectorAll('.rcard').forEach(function (card) {
         var okQ = !state.q || card.dataset.search.indexOf(state.q) >= 0;
-        var show = okTheme && okType && okQ;
+        var okLang = card.dataset.lang === state.lang;
+        var show = okTheme && okType && okQ && okLang;
         card.style.display = show ? '' : 'none';
         if (show) { shownInTopic++; visibleReports++; }
       });
@@ -473,7 +581,7 @@ a:hover{text-decoration:underline}
       topicEl.style.display = topicVisible ? '' : 'none';
       if (topicVisible) visibleTopics++;
       var tc = topicEl.querySelector('.js-topic-count');
-      if (tc) tc.textContent = shownInTopic + ' 份报告';
+      if (tc) tc.textContent = shownInTopic + suffixText(state.lang, 'reports');
     });
     document.querySelectorAll('.group').forEach(function (g) {
       var shown = Array.prototype.filter.call(
@@ -485,7 +593,7 @@ a:hover{text-decoration:underline}
         th.querySelectorAll('.topic'), function (t) { return t.style.display !== 'none'; }).length;
       th.style.display = shown ? '' : 'none';
       var rc = th.querySelector('.js-theme-count');
-      if (rc) rc.textContent = shown + ' 个业务线';
+      if (rc) rc.textContent = shown + suffixText(state.lang, 'topics');
     });
     // 仅在筛选 / 搜索时自动展开「更多」（初始加载保持折叠）
     if (state.q || state.theme !== 'all' || state.type !== 'all') {
@@ -495,8 +603,9 @@ a:hover{text-decoration:underline}
         if (hasMatch) { d.open = true; }
       });
     }
+    noResult.textContent = I18N[state.lang].noResult;
     noResult.style.display = visibleReports ? 'none' : '';
-    countEl.textContent = '共 ' + visibleTopics + ' 个业务线 · ' + visibleReports + ' 份报告';
+    countEl.textContent = countText(state.lang, visibleTopics, visibleReports);
   }
 
   var t;

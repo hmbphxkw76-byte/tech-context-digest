@@ -218,6 +218,9 @@ class TestR4KeyNumber(unittest.TestCase):
         for ref in iter_reports():
             if ref.category != "report":
                 continue
+            # 英文镜像不重复执行 R1–R6（与 source_check.run 同口径，见其语料注释）。
+            if "/reports/en/" in ref.rel.replace("\\", "/"):
+                continue
             p = source_check.ROOT / ref.rel
             if not p.exists():
                 continue

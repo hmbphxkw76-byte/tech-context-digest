@@ -1,0 +1,210 @@
+{
+  "report": "content/tech/ai-security/industry-research/dubai/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/tech/ai-security/industry-research/dubai",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Source language: English only (official and authoritative English pages preferre"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 424,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Market size across metrics cannot be merged: Gartner MENA USD 3.3B (+14%); Mordo"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 426,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Local delivery and capital density: e& enterprise / Help AG dual-city MSSP (IDC "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 427,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "State-linked threats: about 200,000 attacks per day; 71.4% state-backed APTs; Mi"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 479,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "MENA information security end-user spending2025 USD 3.3B, +14% YoY[FC-IND-006]Ga"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 480,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UAE cybersecurity market (Mordor)2025 USD 820M → 2031 USD 1.51B, CAGR 10.66%[FC-"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 481,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UAE cybersecurity market (GMI)2025 approx. USD 3.4B, CAGR 12.29% (hardware and s"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 482,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Global AI in cybersecurity2025 → 2033 USD 31.5B → USD 182.9B, CAGR 24.7%[FC-IND-"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 501,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (cohort 19: 90% AI-native, 40 comp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 527,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Scale metricCohort 19 (2026-10): 90% AI-native, 40 startups, USD 296M cumulative"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 533,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "State-linked threats: 71.4% of tracked threat actors are state-backed APTs; Midd"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 538,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Free zones and startup pools: Hub71 cohort 19: 90% AI-native, 40 companies, USD "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 552,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Basis: the G42 group covers compute / cloud / MSSP / applications; Microsoft USD"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 594,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Never again claim ILOE unemployment insurance pays \"AED 5/10 per week\" - in fact"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 424,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Market size across metrics cannot be merged: Gartner MENA USD 3.3B (+14%); Mordo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Local delivery and capital density: e& enterprise / Help AG dual-city MSSP (IDC "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 427,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "State-linked threats: about 200,000 attacks per day; 71.4% state-backed APTs; Mi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 479,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MENA information security end-user spending2025 USD 3.3B, +14% YoY[FC-IND-006]Ga"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 480,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE cybersecurity market (Mordor)2025 USD 820M → 2031 USD 1.51B, CAGR 10.66%[FC-"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 481,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE cybersecurity market (GMI)2025 approx. USD 3.4B, CAGR 12.29% (hardware and s"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 482,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global AI in cybersecurity2025 → 2033 USD 31.5B → USD 182.9B, CAGR 24.7%[FC-IND-"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 501,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (cohort 19: 90% AI-native, 40 comp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 527,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Scale metricCohort 19 (2026-10): 90% AI-native, 40 startups, USD 296M cumulative"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 533,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "State-linked threats: 71.4% of tracked threat actors are state-backed APTs; Midd"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 534,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Talent gap: 87% of UAE enterprises struggle to recruit qualified cybersecurity s"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 538,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Free zones and startup pools: Hub71 cohort 19: 90% AI-native, 40 companies, USD "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 556,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Basis: ISC2 2025 shows AI as the most-needed skill (41%); sampled AI-security sp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 594,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Never again claim ILOE unemployment insurance pays \"AED 5/10 per week\" - in fact"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 239,
+  "changed_blocks": 239,
+  "total_blocks": 679
+}

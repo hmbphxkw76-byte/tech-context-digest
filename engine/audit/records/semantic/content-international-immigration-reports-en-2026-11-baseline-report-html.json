@@ -1,0 +1,49 @@
+{
+  "report": "content/international/immigration/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/international/immigration",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/international/immigration/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 452,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "P1Business.gov.nlbusiness.gov.nl30% ruling changesVerified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 471,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-04Salary thresholdssingle increase >30%recalculate employer costs and eligibi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 523,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2024–2026 changes: new HSM / Blue Card salaries effective 2026-01-01; on 2025-07"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 589,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger condition: any RL-01–RL-05 red line fires. Threshold: RL-04 threshold si"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 612,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Netherlands 30% ruling: drops to 27% from 2027-01-01. [S-009]"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 306,
+  "changed_blocks": 306,
+  "total_blocks": 698
+}

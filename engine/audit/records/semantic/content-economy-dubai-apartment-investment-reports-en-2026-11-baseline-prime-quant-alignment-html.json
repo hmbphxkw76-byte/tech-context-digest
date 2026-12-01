@@ -1,0 +1,483 @@
+{
+  "report": "content/economy/dubai/apartment-investment/reports/en/2026-11_baseline_prime-quant-alignment.html",
+  "business_line": "content/economy/dubai/apartment-investment",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/economy/dubai/apartment-investment/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 431,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Income positioning: gross yield 6.0–6.6% versus 3M EIBOR 4.36%, a spread of +1.6"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 433,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Risk signals: I01 about 10.6bp above the hard red line, I03 price YoY −5.5%, I06"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 457,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Funding threshold reference (assumption product, range): at the [P03] median pri"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 461,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "PriceAverage price 1,817 AED/sqft (MoM −4.8%); PIX 203.7 (−0.9% MoM / −5.5% YoY)"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 463,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "RentNewly signed median 65,000 AED/year; average 77.3 AED/sqft/year; rent-reduce"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 474,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "MCommercial Real Estate ActivityQ3 transactions 34,500 deals / 70.8 AED bn [P07]"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 479,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Cyclical positioning and transmission: in an \"early normalization\" phase (negati"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 497,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Rent (AED/sqft/year) ＼ Gross yield5.4%6.0%6.6%"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 503,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Gross yield − 3M EIBOR = +1.6 to +2.2pp; the real spread against CPI 2026F 1.8% "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 504,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "The AED is pegged to the USD (1 USD = 3.6725 AED, [S-057]): the spread is a USD "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 506,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Ratio = spread ÷ volatility proxy: spread +1.6 to +2.2pp ÷ absolute PIX YoY 5.5%"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 509,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Income approach (net yield 4.2–5.4%)1,430–1,840Assumption product; net basis ded"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 514,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Entry trigger rules (combined criteria; execution begins only when all are met):"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 523,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "1Net yield±0.5ppApprox. ∓7%–8%Highest (eliminate the discrepancy)"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 525,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "3Interest-rate transmission+50bp with full pass-throughSpread narrows by about 0"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 537,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Material open items: ① net yield single-source (Peak Trust 5.4%); ② delivery rea"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 539,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Oversupply thesis vs demand inflow: bears emphasize the 2027–2030 pipeline of >5"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 554,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "BearishRent −5 to −8%; net yield expands to 5.6–6.2%1,180–1,310 (assumption prod"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 556,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Net yield±0.5ppValuation approx. ∓7%–8% (assumption product)"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 558,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Interest rate (EIBOR)+50bp with full pass-throughSpread narrows about 0.5pp, ran"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 414,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "M Market Development PotentialCommercial Real Estate ActivityMediumQ3 transactio"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 416,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "E Environmental Attraction PotentialMacro Environment SuitabilityMediumGDP 2026F"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 431,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Income positioning: gross yield 6.0–6.6% versus 3M EIBOR 4.36%, a spread of +1.6"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 432,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Valuation range (assumption product, multiple methods presented side by side): 1"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 433,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Risk signals: I01 about 10.6bp above the hard red line, I03 price YoY −5.5%, I06"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 441,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger conditions: I03 stabilizes + I02 above 7.0% or valuation falls to the lo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 442,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Counter-evidence: 2027–2030 pipeline >525,000 units; newly signed asking rents −"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 454,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Volatility toleranceHow much floating price loss would disturb your sleep?Partic"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 457,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Funding threshold reference (assumption product, range): at the [P03] median pri"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 461,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "PriceAverage price 1,817 AED/sqft (MoM −4.8%); PIX 203.7 (−0.9% MoM / −5.5% YoY)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 463,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RentNewly signed median 65,000 AED/year; average 77.3 AED/sqft/year; rent-reduce"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 464,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "YieldGross 6.0–6.6%; net median 5.4% (only service charge deducted)2026Q3 / TTM["
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 466,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Financing cost3M EIBOR 4.3648%; CBUAE benchmark 3.900%; Fed 3.75–4.00%2026-11-10"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 467,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Demand sidePopulation 4.58m (+7.5%); FDI US$4.82bn; tourists 6.97m (Jan–Aug)2025"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 471,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Infrastructure CompletenessTourism and hospitality recovery (tourists 6.97m, occ"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 474,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MCommercial Real Estate ActivityQ3 transactions 34,500 deals / 70.8 AED bn [P07]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 475,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Household Consumption LevelMacro proxies CPI 1.8% [M14], GDP 3.1% [M15]; income "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 476,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "EMacro Environment SuitabilityGDP 2026F 3.1% [M15]; oil dependence Brent 96/84 ["
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 479,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Cyclical positioning and transmission: in an \"early normalization\" phase (negati"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 489,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Model: value = net operating income ÷ capitalization rate. The numerator uses th"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 491,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Gross yield6.0–6.6%[R10]"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 492,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Holding-cost gap1.2–1.8pp[I05] (business-config Section 5)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 493,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Net yield4.2–5.4%Assumption (ex-ante)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 494,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Valuation1,430–1,840 AED/sqftAssumption product (range)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 497,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Rent (AED/sqft/year) ＼ Gross yield5.4%6.0%6.6%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 503,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Gross yield − 3M EIBOR = +1.6 to +2.2pp; the real spread against CPI 2026F 1.8% "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 504,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The AED is pegged to the USD (1 USD = 3.6725 AED, [S-057]): the spread is a USD "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 506,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Ratio = spread ÷ volatility proxy: spread +1.6 to +2.2pp ÷ absolute PIX YoY 5.5%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 509,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Income approach (net yield 4.2–5.4%)1,430–1,840Assumption product; net basis ded"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 514,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Entry trigger rules (combined criteria; execution begins only when all are met):"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 523,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "1Net yield±0.5ppApprox. ∓7%–8%Highest (eliminate the discrepancy)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 524,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2Rent level±5%±5%High"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 525,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "3Interest-rate transmission+50bp with full pass-throughSpread narrows by about 0"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 531,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Falling rentsAsking-basis YoY turns negative ([R09] already −15.3%)Yield downwar"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 534,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Weakening landlord pricing powerRent-reduced renewal share above 25% (RL-02, poi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 539,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Oversupply thesis vs demand inflow: bears emphasize the 2027–2030 pipeline of >5"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 540,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Rent-measure divergence: the asking basis's like-for-like new signings are −15.3"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 552,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "BullishRent +3 to +5%; net yield compresses to 4.0–4.5%1,800–2,030 (assumption p"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 553,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "BaseRent 0 to +2%; net yield 4.2–5.4%1,430–1,840 (assumption product, range)Norm"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 554,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "BearishRent −5 to −8%; net yield expands to 5.6–6.2%1,180–1,310 (assumption prod"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 556,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Net yield±0.5ppValuation approx. ∓7%–8% (assumption product)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 557,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Rent±5%Valuation moves ±5% in the same direction (assumption product)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 558,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Interest rate (EIBOR)+50bp with full pass-throughSpread narrows about 0.5pp, ran"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 568,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Rent operations: use the Ejari registration basis as the anchor ([R01]) and the "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 569,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Refinancing trigger: when I01 has fallen cumulatively by more than 50bp and the "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 572,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Scaling trigger rules (a second property / cross-region move is considered only "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 593,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Disclaimer and non-professional advice: this report does not constitute an inves"
+    }
+  ],
+  "added": 61,
+  "removed": 0,
+  "modified": 155,
+  "changed_blocks": 216,
+  "total_blocks": 609
+}

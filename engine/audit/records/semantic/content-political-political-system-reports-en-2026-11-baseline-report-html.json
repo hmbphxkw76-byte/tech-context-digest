@@ -1,0 +1,35 @@
+{
+  "report": "content/political/political-system/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/political/political-system",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/political/political-system/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 549,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause extract: UN E-Government Survey 2024 (13th edition) covers 193 member sta"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 423,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Digital-governance baseline: UN E-Government Survey 2024 covers 193 member state"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 549,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Clause extract: UN E-Government Survey 2024 (13th edition) covers 193 member sta"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 270,
+  "changed_blocks": 270,
+  "total_blocks": 668
+}

@@ -1,0 +1,70 @@
+{
+  "report": "content/tech/ai-security/competitive-intelligence/dubai/reports/en/2026-11_monthly.html",
+  "business_line": "content/tech/ai-security/competitive-intelligence/dubai",
+  "cycle": "monthly",
+  "period": "2026-11",
+  "previous": "content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Source language: English only (official and authoritative English pages preferre"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 491,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (cohort 19: 90% AI-native, 40 comp"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 575,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Products and capabilitiesCohort 19: 90% AI-native, 40 companies, cumulative fund"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "High concentration at the model layer: Anthropic 55% + OpenAI 31% = 86% of globa"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 491,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "IndirectHub71 ecosystemAI-native startup pool (cohort 19: 90% AI-native, 40 comp"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 498,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global enterprise LLM API spending shareAnthropic 55% / OpenAI 31% / Google 9% ("
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MENA information security end-user spend+14% growth in 2025 (forecast value F)Ga"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 575,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Products and capabilitiesCohort 19: 90% AI-native, 40 companies, cumulative fund"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 353,
+  "changed_blocks": 353,
+  "total_blocks": 794
+}

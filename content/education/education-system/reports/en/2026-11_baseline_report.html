@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global · Education Systems and Policy · First Baseline Report · 2026-11</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="audit-mark" data-audit-id="AUD-2026-11-21-002" data-mark-level="pre" style="background:#5b6b7c;color:#fff;font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em"><span class="audit-badge">Pre-review passed (machine)</span><span class="audit-meta">Semantic review pending · 2026-11-21 · Review chain 2/4 · AUD-2026-11-21-002</span></div>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="hero">
+  <div class="hero-band">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="eyebrow">Policy &amp; Regulation Interpretation · Baseline Report</p>
+        <div class="tags"><span class="tag">2026-11</span><span class="tag">Policy &amp; Regulation Interpretation</span><span class="tag">Nine-section fixed anchors</span><span class="tag">Pre-calibrated (ex-ante)</span><span class="tag">Official original-text boundary</span></div>
+      </div>
+      <h1>Global · Education Systems and Policy · First Baseline Report</h1>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-panel">
+      <div class="meta-grid"><p class="sub">Nine-section fixed anchors · Baseline locked (the comparison anchor for subsequent event-triggered interpretations)</p>
+<p class="meta">
+<b>Data cut-off</b>: 2026-11 (baseline period) | <b>Report version</b>: v1.0 (first baseline locked) | <b>Reading date this issue</b>: 2026-11-20<br>
+<b>Source language</b>: official first-hand sources take English as authoritative; non-English official documents are annotated with the original language and the official URL attached | <b>Coverage</b>: multi-country global comparison (not a single-region business line)
+</p>
+<p>
+</p></div>
+      <div class="audit-badge" role="status" aria-label="Audited report"><span class="audit-seal">✓ Audited</span><span class="audit-meta">Final review passed · 2026-11-19 · Review chain 4/4 · AUD-2026-11-19-007</span></div>
+    </div>
+  </div>
+</header>
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-url"><span class="nav-url-label">Report URL:</span><a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/education/education-system/reports/2026-11_baseline_report.html" target="_blank" rel="noopener">github.com/hmbphxkw76-byte/tech-context-digest · content/education/education-system/reports/2026-11_baseline_report.html</a></div>
+    <div class="nav-tabs">
+      <a href="#s1">1. Executive Summary</a>
+      <a href="#s2">2. Policy Ledger and Monitoring Mechanism</a>
+      <a href="#s3">3. Regulatory Framework Overview</a>
+      <a href="#s4">4. Key Policies Interpreted Item by Item</a>
+      <a href="#s5">5. Affected-Party Matrix</a>
+      <a href="#s6">6. Compliance Response Recommendations</a>
+      <a href="#s7">7. Entry-into-Force Timeline</a>
+      <a href="#s8">8. Data Governance and Limitations</a>
+      <a href="#s9">9. Reference Source List</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap" id="main-content">
+
+<div class="delta-strip">
+  <div class="d add"><div class="n">Full set</div><div class="l">New this issue (baseline first issue = all baseline items)</div></div>
+  <div class="d fix"><div class="n">0 items</div><div class="l">Corrected (corrected-fact ledger in Section 8)</div></div>
+  <div class="d same"><div class="n">0 items</div><div class="l">Unchanged (no prior report)</div></div>
+  <div class="d hyp"><div class="n">0/6</div><div class="l">Assumption verification progress (6 assumptions registered)</div></div>
+</div>
+<p class="small muted">Baseline first issue: new = all baseline items; the "corrected-fact ledger" is empty and will be appended item by item once corrections occur.</p>
+
+<h2 class="sec" id="s1">1. Executive Summary</h2>
+<div class="card leadbox">
+  <h3>Core Judgments</h3>
+  <ol class="tight">
+    <li><b>Classification anchor</b>: UNESCO ISCED 2011 is the sole classification anchor for cross-country education comparisons (levels 0–8 across 9 grades); version changes require old and new presented side by side.<span class="lvl lvl-verified">Verified</span> (K01 / G02)</li>
+    <li><b>Mutual-recognition expansion</b>: the UNESCO Global Convention on the Recognition of Qualifications concerning Higher Education was adopted in 2019, reached 20 ratifications by 2022-12, and entered into force in 2023, running in parallel with the Lisbon regional convention.<span class="lvl lvl-verified">Verified</span> (K04 / RL-02)</li>
+    <li><b>Investment baseline</b>: OECD countries spend an average of 4.2% of GDP and 9.8% of government expenditure on education (2023, EAG 2026), above the K03 amber range.<span class="lvl lvl-verified">Verified</span> (K03 / G04)</li>
+    <li><b>Enrollment and structure</b>: OECD enrollment rate for ages 3–5 is 86% (2024); 48% of young people hold higher-education qualifications (EAG 2025, versus 27% in 2000).<span class="lvl lvl-verified">Verified</span> (K02 / G02)</li>
+    <li><b>Assessment clues</b>: PISA 2022 (81 countries, approx. 690,000 students, released 2023-12-05) and PISA 2025 (90+ countries, released 2026-09-08) serve only as clues; no standalone conclusions are drawn.<span class="lvl lvl-partial">Partially verified</span> (K08)</li>
+    <li><b>National frameworks</b>: China's Compulsory Education Law establishes nine years of compulsory education with school entry at age 6 (revised 2006; amended 2015 / 2018); no amendment during the baseline period.<span class="lvl lvl-verified">Verified</span> (K01 / RL-01)</li>
+    <li><b>Primary blind spot</b>: non-English official originals and ISCED version mapping are priority backfill items; most countries' compulsory-education age / duration calibers have not been verified against original texts.<span class="lvl lvl-partial">Partially verified</span> (G01)</li>
+  </ol>
+  <p><b>One-sentence regulatory posture</b>: global education governance shows "international mutual-recognition convention expansion + periodicized assessments + stable national frameworks"; no major legislative amendments during the baseline period triggered the K01 / RL-01 red line.</p>
+  <p><b>Entry-into-force timeline highlights</b>: 2023 Global Convention enters into force → 2025-09 EAG 2025 → 2026-09 PISA 2025 Volume I → 2027 later PISA volumes → 2029 launch of PISA 2029.</p>
+</div>
+<div class="note">Interpretation note: the textual basis is original texts from official gazettes / statute databases / official statistics portals, with URLs attached item by item (Section 9); timeliness follows the 2026-11-20 reading date; the summary includes only Verified and Partially verified items, with inference and assumptions pushed down to the evidence layer. Threshold and signal rules are "Pre-calibrated (ex-ante)"; the first interim backtest is 2027-06.</div>
+
+<h2 class="sec" id="s2">2. Policy Ledger and Monitoring Mechanism</h2>
+<h3>Ledger structure (field definitions)</h3>
+<p>Policy ledger (<code>data/processed/education/education-system/education_policy_ledger.md</code>, md-ledger) fields: statute / policy name, issuing body, publication and effective dates, status, official original-text URL, affected parties, corresponding K / RL / G IDs, verification status, reading date. The initial baseline values match this section; <b>the ledger and source registry are persisted in the data layer and are outside this task's exclusive scope</b> (see open items in Section 8).</p>
+<h3>Monitoring cadence</h3>
+<ul class="tight">
+  <li><b>Event-triggered (primary cadence)</b>: policy releases and consultations by national ministries of education / competent authorities, education legislation by legislatures, UNESCO / OECD statistics and assessment reports, mutual-recognition agreement signing / entry into force / withdrawal, accreditation-body status changes → a dedicated interpretation per topic.</li>
+  <li><b>Annual ledger review</b>: UNESCO UIS annual statistical updates, OECD Education at a Glance releases, IEA assessment results (clues only), updates to ledger caliber conflicts and the corrected-fact ledger.</li>
+</ul>
+<h3>Cycle positioning and reading date</h3>
+<p><b>Current cycle</b>: 2026-11 (baseline first issue, data cut-off 2026-11); <b>reading date</b>: 2026-11-20; <b>relation to the previous issue</b>: there is no prior report; this baseline serves as the rolling comparison anchor on which subsequent event interpretations and annual ledgers are layered, and the baseline is never re-run.<span class="lvl lvl-verified">Verified</span> (source: business-config Section 1, pointer)</p>
+<h3>Transmission quantification (elasticity and lag)</h3>
+<p><b>Magnitude / ratios</b>: EAG 2026 readings — OECD countries spend an average of 4.2% of GDP and 9.8% of government expenditure on education (2023); enrollment rate for ages 3–5 is 86% (2024); 48% of young people hold higher-education qualifications (EAG 2025, versus 27% in 2000).<span class="lvl lvl-verified">Verified</span> (K02 / K03 / G04)</p>
+<p><b>Elasticity and lag</b>: the elasticity of spending with respect to enrollment takes the directional range from cross-country panels and has not been empirically measured (marked as assumption); the lag from policy release to annual-statistics persistence is estimated at 12–18 months, so single-period fluctuations are not treated as trends.<span class="lvl lvl-assumption">Assumption</span> (source: OECD EAG 2025, pointer)</p>
+<h3>Policy modeling (policy multiplier)</h3>
+<p><b>How policy variables enter judgments</b>: mutual-recognition convention state-party expansion is counted into recognition coverage via a "policy multiplier" (directional; magnitude pending verification of the state-party list); compulsory-education amendments trigger recomputation on K01 / RL-01 and do not enter baseline point values; spending and enrollment rates enter modeling via official EAG / UIS readings, while media restatements do not.<span class="lvl lvl-verified">Verified</span> (K01 / RL-01 / G04)</p>
+<h3>Official publication channel list (G01–G05)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:14%">ID</th><th style="width:24%">Policy item</th><th style="width:14%">Level</th><th style="width:34%">Official entry (URL)</th><th style="width:14%">Update mechanism</th></tr></thead>
+<tbody>
+<tr><td>G01</td><td>Compulsory education and school system</td><td>National</td><td>China Ministry of Education moe.gov.cn; Japan MEXT mext.go.jp; Korea Ministry of Education english.moe.go.kr; UK DfE gov.uk; US ED / NCES ed.gov / nces.ed.gov; Germany KMK kmk.org</td><td>Reviewed upon statutory revision</td></tr>
+<tr><td>G02</td><td>Higher-education structure and enrollment</td><td>International</td><td>UNESCO UIS uis.unesco.org; OECD Data data.oecd.org; World Bank EdStats datatopics.worldbank.org/education</td><td>Annual statistical snapshot</td></tr>
+<tr><td>G03</td><td>Qualification mutual-recognition agreements</td><td>International</td><td>UNESCO Higher Education unesco.org/en/higher-education; UNESCO Legal Affairs unesco.org/en/legal-affairs</td><td>Reviewed upon ratification / entry into force</td></tr>
+<tr><td>G04</td><td>Education expenditure and investment</td><td>International</td><td>UNESCO UIS; World Bank EdStats; OECD Education at a Glance</td><td>Annual report</td></tr>
+<tr><td>G05</td><td>Quality assurance and accreditation bodies</td><td>National</td><td>UK OfS officeforstudents.org.uk; Germany KMK; official accreditation-body directories of each country</td><td>Reviewed upon roster change</td></tr>
+</tbody>
+</table></div>
+<div class="note">Caliber rule: items without official originals are marked "unverified"; citing figures from commercial intermediary websites is prohibited; an entry page ≠ a terms page; any change triggers immediate recomputation of affected conclusions (business-config Section 10, pointer).</div>
+
+<h2 class="sec" id="s3">3. Regulatory Framework Overview</h2>
+<h3>Current statute map (by level)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:16%">Level</th><th style="width:30%">Representative instrument / mechanism</th><th style="width:14%">Issuing body</th><th style="width:26%">Coverage</th><th style="width:14%">Official original-text URL</th></tr></thead>
+<tbody>
+<tr><td>Classification standard</td><td>ISCED 2011 (levels 0–8)</td><td>UNESCO UIS</td><td>Cross-country education statistics comparison</td><td>isced.uis.unesco.org</td></tr>
+<tr><td>International convention</td><td>Global Convention on the Recognition of Qualifications concerning Higher Education (2019)</td><td>UNESCO</td><td>Worldwide higher-education qualification mutual recognition</td><td>unesco.org/en/higher-education</td></tr>
+<tr><td>Regional convention</td><td>Lisbon Regional Convention (1997) and other regional mutual-recognition conventions</td><td>UNESCO</td><td>Europe and regional mutual recognition</td><td>unesco.org/en/legal-affairs</td></tr>
+<tr><td>Regional mechanism</td><td>Eurydice European Education Information Network</td><td>EU EACEA</td><td>Education-system information for European countries</td><td>eurydice.eacea.ec.europa.eu</td></tr>
+<tr><td>Statistics and assessments</td><td>Education at a Glance; PISA / TIMSS / PIRLS</td><td>OECD / IEA</td><td>Spending, structure, learning outcomes</td><td>data.oecd.org; pisa.oecd.org; iea.nl</td></tr>
+<tr><td>National framework</td><td>China's Compulsory Education Law; Japan's School Education Act; Korea MOE statutes (6-3-3 system); UK DfE regulations; US NCES calibers; Germany KMK agreements</td><td>National ministries of education / competent authorities</td><td>Domestic school systems, enrollment, accreditation</td><td>See G01 in Section 2</td></tr>
+</tbody>
+</table></div>
+<h3>Regulatory body responsibilities</h3>
+<ul class="tight">
+  <li><b>UNESCO UIS</b>: education statistics calibers and data (ISCED, UIS.stat).</li>
+  <li><b>UNESCO Legal Affairs / Higher Education</b>: mutual-recognition convention texts, ratification and entry-into-force status.</li>
+  <li><b>OECD</b>: Education at a Glance, PISA, policy reviews (CERI).</li>
+  <li><b>IEA</b>: TIMSS / PIRLS / ICILS assessments (clues only).</li>
+  <li><b>EU Eurydice</b>: education-system and policy information for European countries.</li>
+  <li><b>National ministries of education / competent authorities</b>: statutes, school systems, accreditation-body rosters (final adjudication layer P5).</li>
+</ul>
+<h3>Framework evolution</h3>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-date">1997</div><div class="tl-body"><div class="t">Lisbon Regional Convention adopted</div><div class="d">Institutional starting point for regional higher-education qualification mutual recognition in Europe (entry-into-force date to be verified).</div></div></div>
+  <div class="tl-item"><div class="tl-date">2011 / 2012</div><div class="tl-body"><div class="t">ISCED 2011 released</div><div class="d">Replaced the 1976 / 1997 versions to become the classification anchor for cross-country comparison.</div></div></div>
+  <div class="tl-item"><div class="tl-date">2019-11</div><div class="tl-body"><div class="t">Global mutual-recognition convention adopted</div><div class="d">The first United Nations treaty on worldwide higher-education mutual recognition.</div></div></div>
+  <div class="tl-item"><div class="tl-date">2023</div><div class="tl-body green"><div class="t">Global Convention enters into force</div><div class="d">Legally binding on States Parties, running in parallel with regional conventions.</div></div></div>
+  <div class="tl-item"><div class="tl-date">2025-09</div><div class="tl-body"><div class="t">EAG 2025 released</div><div class="d">Focused on higher education; spending and structure baseline updated.</div></div></div>
+  <div class="tl-item"><div class="tl-date">2026-09</div><div class="tl-body amber"><div class="t">PISA 2025 Volume I released</div><div class="d">90+ participating countries, science as the main domain; clues only.</div></div></div>
+</div>
+
+<h3>Compulsory-education duration caliber comparison (baseline registration · to be verified)</h3>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:13%">Country / region</th><th style="width:19%">School-year caliber</th><th style="width:20%">Age caliber</th><th style="width:12%">ISCED 2011</th><th style="width:22%">Source (official entry)</th><th style="width:14%">Verification status</th></tr></thead>
+<tbody>
+<tr><td>China</td><td>9 years (6 primary + 3 junior secondary)</td><td>School entry at age 6 (may be deferred to age 7 where conditions are lacking)</td><td>ISCED 1–2</td><td>moe.gov.cn (Compulsory Education Law Articles 2 and 5)</td><td>Verified</td></tr>
+<tr><td>Japan</td><td>To be verified</td><td>To be verified</td><td>To be verified</td><td>mext.go.jp</td><td>Unverified</td></tr>
+<tr><td>South Korea</td><td>6-3-3 system; compulsory-education stage to be verified</td><td>To be verified</td><td>To be verified</td><td>english.moe.go.kr</td><td>Unverified</td></tr>
+<tr><td>Germany</td><td>9 or 10 years by Land (to be verified)</td><td>To be verified</td><td>To be verified</td><td>kmk.org</td><td>Unverified</td></tr>
+<tr><td>United Kingdom (England)</td><td>To be verified</td><td>Ages 5–16 (to be verified)</td><td>To be verified</td><td>gov.uk</td><td>Unverified</td></tr>
+<tr><td>United States</td><td>To be verified</td><td>Varies by state, typically ages 6–16 (to be verified)</td><td>To be verified</td><td>nces.ed.gov</td><td>Unverified</td></tr>
+<tr><td>France</td><td>To be verified</td><td>Ages 3–16 (since 2019, to be verified)</td><td>To be verified</td><td>education.gouv.fr</td><td>Unverified</td></tr>
+</tbody>
+</table></div>
+<div class="note">Caliber rule: compulsory-education duration must distinguish the "school-year caliber" from the "age caliber" and cite the defining country; cross-country comparisons include no single "ranking" column (business-config Section 12). This table is a baseline registration; except for China, all entries await verification against official originals.</div>
+
+<h2 class="sec" id="s4">4. Key Policies Interpreted Item by Item</h2>
+<h3>4.1 ISCED 2011 classification standard</h3>
+<ul class="tight">
+  <li><b>Provision excerpt</b>: ISCED 2011 divides educational attainment and programs into 9 levels (0–8), released by UNESCO UIS in 2012, updating the 1976 / 1997 framework; used for cross-country education statistics and qualification comparison.<span class="src-inline">isced.uis.unesco.org</span></li>
+  <li><b>Interpretation</b>: cross-country comparisons must annotate the ISCED 2011 level; the level mapping between the old version (ISCED 1997) and the new version is not one-to-one, so old and new are presented side by side on version changes.</li>
+  <li><b>Ambiguity side-by-side</b>: ISCED 2011 differs structurally from the 1997 version in the subdivisions of levels 5 / 6 / 7 / 8; cite the version when referencing specific levels.</li>
+</ul>
+<h3>4.2 UNESCO Global Convention on the Recognition of Qualifications concerning Higher Education</h3>
+<ul class="tight">
+  <li><b>Provision excerpt</b>: adopted by the UNESCO General Conference on 2019-11-25 as the first UN treaty on worldwide higher-education mutual recognition; requires fair, transparent, non-discriminatory assessment of qualifications; reached 20 ratifications on 2022-12-05; entered into force in 2023.<span class="src-inline">unesco.org/en/articles/milestone-global-convention-higher-education-will-enter-force-early-2023</span></li>
+  <li><b>Interpretation</b>: the global convention runs in parallel with regional conventions, expanding mutual-recognition coverage; States Parties continue to grow (the UNESCO Legal Affairs page update of 2026-10 shows additional ratifications).<span class="lvl lvl-partial">Partially verified</span></li>
+  <li><b>Ambiguity side-by-side</b>: "qualification recognition ≠ degree recognition"; the agreement name and covered levels must be checked item by item against the original text (business-config Section 3).</li>
+</ul>
+<h3>4.3 UNESCO Lisbon Regional Convention (1997)</h3>
+<ul class="tight">
+  <li><b>Provision excerpt</b>: adopted 1997-04-11 as the foundational convention for regional higher-education qualification mutual recognition in Europe; entry-into-force date and number of States Parties await verification against the original text.<span class="src-inline">unesco.org/en/legal-affairs</span></li>
+  <li><b>Interpretation</b>: regional conventions remain in force after the global convention enters into force; where their calibers conflict, present them side by side rather than silently choosing one.</li>
+  <li><b>Ambiguity side-by-side</b>: regional and global conventions differ in scope of application and assessment procedures; check item by item.</li>
+</ul>
+<h3>4.4 OECD Education at a Glance</h3>
+<ul class="tight">
+  <li><b>Provision excerpt</b>: OECD annual education indicators report; EAG 2025 (focused on higher education) released 2025-09-09; EAG 2026 indicators show OECD countries spending an average of 4.2% of GDP and 9.8% of government expenditure on education (2023), and an enrollment rate of 86% for ages 3–5 (2024).<span class="src-inline">doi.org/10.1787/1c0d9c79-en; gpseducation.oecd.org</span></li>
+  <li><b>Interpretation</b>: the primary source for spending and structure baselines; used side by side with UNESCO UIS calibers, not merged.</li>
+  <li><b>Ambiguity side-by-side</b>: EAG's GER / NER definitions differ from UIS; cite source and year when referencing.</li>
+</ul>
+<h3>4.5 IEA assessment cycle (PISA / TIMSS / PIRLS)</h3>
+<ul class="tight">
+  <li><b>Provision excerpt</b>: PISA 2022 had 81 countries and economies and approx. 690,000 students, released 2023-12-05; PISA 2025 had 90+ participating countries with science as the main domain, releasing Volume I on 2026-09-08; TIMSS 2023 had 64 countries and 650,000+ students; PIRLS 2026 is the sixth round.<span class="src-inline">pisa.oecd.org; iea.nl; timssandpirls.bc.edu</span></li>
+  <li><b>Interpretation</b>: assessment results serve only as clues and support no standalone conclusions (K08); single-year fluctuations are not trends.</li>
+  <li><b>Ambiguity side-by-side</b>: PISA (age 15) and TIMSS / PIRLS (grades 4 / 8) assess different populations under different frameworks and are not directly comparable.</li>
+</ul>
+<h3>4.6 National framework example: China's Compulsory Education Law</h3>
+<ul class="tight">
+  <li><b>Provision excerpt</b>: Article 2 "the State implements a nine-year compulsory education system"; Article 5 "children who have reached the age of six shall enroll in school and receive and complete compulsory education; in areas where conditions are lacking, enrollment may be deferred to the age of seven". Adopted 1986-04-12, revised 2006-06-29, amended 2015 / 2018.<span class="src-inline">moe.gov.cn (Ministry of Education statute page)</span></li>
+  <li><b>Interpretation</b>: a first-tier monitoring object for K01 / RL-01; no formal amendment took effect during the baseline period.</li>
+  <li><b>Ambiguity side-by-side</b>: compulsory-education duration must distinguish the "school-year caliber (9 years)" from the "age caliber (ages 6–14 / 6–15)", with local student-status calibers imposing further constraints.</li>
+</ul>
+
+<h2 class="sec" id="s5">5. Affected-Party Matrix</h2>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:18%">Policy / mechanism</th><th style="width:20%">Affected party</th><th style="width:14%">Direction of impact</th><th style="width:14%">Magnitude</th><th style="width:34%">Basis provision / source</th></tr></thead>
+<tbody>
+<tr><td>ISCED 2011</td><td>Statistical agencies, researchers</td><td>Caliber constraint</td><td>Strong</td><td>Classification standard (UIS)</td></tr>
+<tr><td>Global mutual-recognition convention</td><td>Mobile students, higher-education institutions</td><td>Positive (recognition coverage expanded)</td><td>Medium</td><td>Convention provisions (UNESCO)</td></tr>
+<tr><td>Global mutual-recognition convention</td><td>Accreditation / assessment bodies</td><td>Procedural constraint (transparent, non-discriminatory)</td><td>Medium</td><td>Convention provisions (UNESCO)</td></tr>
+<tr><td>EAG 2025 / 2026</td><td>Policymakers, education authorities</td><td>Baseline anchoring</td><td>Strong</td><td>OECD indicators</td></tr>
+<tr><td>PISA 2025</td><td>Education systems, schools</td><td>Assessment caliber change (science as main domain)</td><td>Medium</td><td>PISA framework (OECD)</td></tr>
+<tr><td>China's Compulsory Education Law</td><td>School-age children's families, local education authorities</td><td>School-system and enrollment constraint</td><td>Strong</td><td>Articles 2 and 5 (Ministry of Education)</td></tr>
+</tbody>
+</table></div>
+<div class="note">Each cell of the matrix carries a provision basis; magnitudes are directional judgments, not empirically measured amplitudes; specific figures are in Sections 4 and 7.</div>
+
+<h2 class="sec" id="s6">6. Compliance Response Recommendations (recommendation chapter)</h2>
+<h3>6.1 Compliance key-point checklist (recommendations)</h3>
+<ul class="tight">
+  <li>Treat official original texts as the sole layer for adoption; media restatements are clues only and marked "original text to be verified".</li>
+  <li>Check mutual-recognition agreements item by item for name, covered levels, entry-into-force date, applicable subjects, and transition periods (qualifications ≠ degrees).</li>
+  <li>Accreditation status is not equivalent to education quality; distinguish school-year caliber from age caliber for compulsory-education duration.</li>
+  <li>Present enrollment rates as GER / NER side by side; merging or converting between them is prohibited.</li>
+  <li>Present expenditure as public / private and share of GDP side by side; do not take a single value.</li>
+</ul>
+<h3>6.2 Transition arrangements</h3>
+<ul class="tight">
+  <li>Existing regional conventions remain in force after the global convention enters into force; States Parties' transition periods and reservations await item-by-item verification.</li>
+  <li>During the ISCED version transition, present old and new mappings side by side; do not silently choose one.</li>
+</ul>
+<h3>6.3 Open items list</h3>
+<ul class="tight">
+  <li>Lisbon Convention's specific entry-into-force date and number of States Parties.</li>
+  <li>Current total number of States Parties to the global convention (at the baseline reading date).</li>
+  <li>Official original-text calibers of compulsory-education age / duration for each country (non-English originals prioritized).</li>
+  <li>PISA 2025 subsequent volumes and PISA 2029 framework details.</li>
+</ul>
+<div class="disc"><strong>Conclusion boundary:</strong> this recommendation chapter is separated from the facts; it does not constitute legal advice, nor case-specific advice on schooling, study abroad, or qualification accreditation; major compliance decisions require consultation with licensed legal professionals.</div>
+<h3>6.4 Scenario slices</h3>
+<div class="slice">
+  <p class="slice-head">Scenario slice · Policymaking</p>
+  <p>Use UNESCO / OECD official statistics and convention texts as the policy baseline; prioritize tracking mutual-recognition convention expansion, EAG spending structure, and PISA caliber changes; thresholds and signal rules are "Pre-calibrated (ex-ante)", with the first interim backtest in 2027-06. (source: business-config Section 13, pointer)</p>
+</div>
+<div class="slice">
+  <p class="slice-head">Scenario slice · Research reference</p>
+  <p>For cross-country comparisons, uniformly annotate ISCED 2011 levels and the defining country; enrollment rates, spending, and completion are three calibers presented side by side; commercial rankings are clues only and must be verified against official pages. (source: business-config Sections 3 / 11, pointer)</p>
+</div>
+<h3>6.5 Decision cards</h3>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-1 Mutual-recognition framework expansion</span><span class="suff ok">Direction actionable</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> The global convention's entry into force marks the mutual-recognition framework moving from regional to global, with coverage continuing to expand (partially verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-mid">Medium</span> (UNESCO official announcement; total number of States Parties pending verification).</div>
+    <div><span class="k">Confidence:</span> 0.55 (Medium)</div>
+    <div><span class="k">Trigger condition:</span> Additional ratifications; publication of States Parties' transition-period provisions.</div>
+    <div><span class="k">Counter-evidence:</span> Regional and global conventions run in parallel; actual implementation calibers are not unified.</div>
+    <div><span class="k">Information sufficiency:</span> Direction actionable; amplitude and timing require the States Parties list.</div>
+  </div>
+</div>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-2 Data caliber layering</span><span class="suff need">Requires supplementary information</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> GER / NER, public / private spending, and old / new ISCED versions must be presented side by side and cannot be merged (verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-strong">Strong</span> (cross-confirmed official statistical definitions).</div>
+    <div><span class="k">Confidence:</span> 0.80 (High)</div>
+    <div><span class="k">Trigger condition:</span> UIS / OECD definition updates or version changes.</div>
+    <div><span class="k">Counter-evidence:</span> Media restatements often mix calibers; return to the original text.</div>
+    <div><span class="k">Information sufficiency:</span> Caliber rules directly actionable; country mappings pending.</div>
+  </div>
+</div>
+<h3>6.6 Action protocol</h3>
+<div class="action-card immediate">
+  <div class="a-head"><span class="prio immediate">Immediate action</span><span class="a-title">A1 Verify gaps against official original texts</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> within 30 days of the baseline release.<br><b>Threshold:</b> completed within 30 days; gap items ≤2 (Lisbon Convention entry-into-force date / number of States Parties; total number of States Parties to the global convention).<br><b>Owner role:</b> researcher for this business line.<br><b>Deadline:</b> before 2027-01.<br><b>Verification metric:</b> official page URL and extraction date registered in the source registry.</div>
+</div>
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Continuous watch</span><span class="a-title">A2 Track the assessment and statistics release cadence</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> PISA 2025 subsequent volumes (2027), annual EAG releases, annual UIS updates.<br><b>Threshold:</b> K08 caliber change or sample shortfall.<br><b>Owner role:</b> researcher for this business line.<br><b>Deadline:</b> quarterly review.<br><b>Verification metric:</b> official release-page version date and volume.</div>
+</div>
+<div class="action-card archive">
+  <div class="a-head"><span class="prio archive">Archive only</span><span class="a-title">A3 Record national-framework caliber differences</span></div>
+  <div class="a-meta"><b>Trigger condition:</b> revisions to national compulsory-education laws or school-system adjustments.<br><b>Threshold:</b> K01 / RL-01 triggered (draft deliberation / formal amendment).<br><b>Owner role:</b> researcher for this business line.<br><b>Deadline:</b> recorded upon event trigger.<br><b>Verification metric:</b> statute-database URL and effective date.</div>
+</div>
+
+<h2 class="sec" id="s7">7. Entry-into-Force Timeline</h2>
+<div class="tblwrap"><table class="fixed">
+<thead><tr><th style="width:30%">Policy / event</th><th style="width:22%">Key milestone</th><th style="width:20%">Date</th><th style="width:28%">Basis</th></tr></thead>
+<tbody>
+<tr><td>China's Compulsory Education Law</td><td>Adopted / implemented</td><td>1986-04-12 / 1986-07-01</td><td>Ministry of Education statute page</td></tr>
+<tr><td>Lisbon Regional Convention</td><td>Adopted / entered into force</td><td>1997-04-11 / entry-into-force date to be verified</td><td>UNESCO Legal Affairs</td></tr>
+<tr><td>ISCED 2011</td><td>Released</td><td>2012</td><td>UNESCO UIS</td></tr>
+<tr><td>Global mutual-recognition convention</td><td>Adopted</td><td>2019-11-25</td><td>UNESCO</td></tr>
+<tr><td>Global mutual-recognition convention</td><td>Reached 20 ratifications</td><td>2022-12-05</td><td>UNESCO</td></tr>
+<tr><td>Global mutual-recognition convention</td><td>Entered into force</td><td>2023</td><td>UNESCO</td></tr>
+<tr><td>Education at a Glance 2025</td><td>Released (focused on higher education)</td><td>2025-09-09</td><td>OECD</td></tr>
+<tr><td>PISA 2025 Volume I</td><td>Released (90+ countries)</td><td>2026-09-08</td><td>OECD PISA</td></tr>
+<tr><td>PISA 2025 subsequent volumes</td><td>To be released</td><td>2027</td><td>OECD PISA</td></tr>
+<tr><td>PISA 2029</td><td>Launched (reading main domain + MAIL)</td><td>2029</td><td>OECD PISA</td></tr>
+</tbody>
+</table></div>
+<h3>Pending entry into force and pending details list</h3>
+<ul class="tight">
+  <li>States Party expansion and transition-period details of the global convention (to be verified).</li>
+  <li>PISA 2025 subsequent volumes (2027) and PISA 2029 framework details.</li>
+  <li>National compulsory-education law / school-system revisions (reviewed immediately upon K01 / RL-01 trigger).</li>
+</ul>
+
+<h2 class="sec" id="s8">8. Data Governance and Limitations</h2>
+<h3>Source tiering (pointer)</h3>
+<p>Sources follow the four-tier grading and P0–P5 acquisition priorities in business-config Section 4 (pointer, body text not copied): <b>official first-hand</b> (UNESCO UIS, OECD, national ministries of education) is the sole directly adoptable layer; <b>industry bodies</b> (IEA assessments); <b>listed portals / databases</b> (UIS.stat, OECD Data, World Bank EdStats, e-Stat, Eurostat; extraction dates required); <b>media restatements</b> (must be marked "original text to be verified" and must not be treated as equivalent to official first-hand). Commercial rankings are not part of the adoption tiers and serve as clues only.</p>
+<h3>Text timeliness statement</h3>
+<ul class="tight">
+  <li>This report follows the 2026-11-20 reading date; statistics-portal snapshots must note the extraction date.</li>
+  <li>Verification-type runs do not bump the version number; only core-fact corrections bump it (business-config Section 13).</li>
+</ul>
+<h3>Verification status statistics</h3>
+<ul class="tight">
+  <li><b>Verified</b>: ISCED 2011, global convention adoption / ratification / entry into force, articles of China's Compulsory Education Law, EAG 2025 release and core indicators, PISA 2022 / 2025 release cadence.</li>
+  <li><b>Partially verified</b>: interpretation of assessment results, national compulsory-education age / duration calibers, current total number of States Parties to the global convention.</li>
+  <li><b>Inferred</b>: the "direction / magnitude" in the affected-party matrix is a directional judgment.</li>
+  <li><b>Assumptions</b>: 6 registered, unverified during the baseline period (0/6).</li>
+</ul>
+<h3>Conflicting data and caliber adjudication</h3>
+<ul class="tight">
+  <li><b>Enrollment rates</b>: GER / NER / age-specific net enrollment rates presented side by side, not merged.</li>
+  <li><b>Spending</b>: public / private / share of GDP / per-capita presented side by side; no single value taken.</li>
+  <li><b>Completion</b>: graduation rate / completion rate / dropout rate definitions differ by country; presented side by side.</li>
+  <li><b>Qualification levels</b>: ISCED 2011 and older versions presented side by side.</li>
+  <li><b>Recognition status</b>: agreement texts and actual implementation calibers presented side by side.</li>
+</ul>
+<h3>Unverified / pending-review list</h3>
+<ul class="tight">
+  <li>Lisbon Regional Convention's specific entry-into-force date and number of States Parties.</li>
+  <li>Current total number of States Parties to the global convention (20 as of 2022-12, continuously increasing thereafter).</li>
+  <li>Official original-text calibers of compulsory-education age / duration for Japan, South Korea, Germany, the United Kingdom, the United States, and France.</li>
+  <li>Availability and clause mapping of non-English official originals (MEXT Japanese, China Ministry of Education Chinese).</li>
+  <li>PISA 2025 subsequent volumes and PISA 2029 framework details.</li>
+  <li>Mapping differences between OECD EAG and UNESCO UIS in GER / NER definitions.</li>
+</ul>
+<h3>Interpretation limitations</h3>
+<ul class="tight">
+  <li>This report is the baseline first issue; it only establishes the framework map, ledger structure, and registration rules, and contains no in-depth cross-country numerical comparison.</li>
+  <li>The exclusive scope of this task is <code>content/education/education-system/**</code>; persisting the policy ledger (data layer) and source registry (source_registry.json) are outside this task's scope and are marked as open (see below).</li>
+  <li>Thresholds and signal rules are "Pre-calibrated (ex-ante)", with the first interim backtest in 2027-06; no definitive conclusions before calibration.</li>
+</ul>
+
+<h2 class="sec" id="s9">9. Reference Source List</h2>
+<p class="small muted">Grouped by source tier, with full URLs, each point traceable; media restatements marked "original text to be verified".</p>
+<div class="refs">
+<h4>Official first-hand</h4>
+<ol>
+<li>UNESCO · Higher education — <a href="https://www.unesco.org/en/higher-education" target="_blank" rel="noopener">unesco.org/en/higher-education</a></li>
+<li>UNESCO · Global Convention milestone (20 ratifications / entry into force 2023) — <a href="https://www.unesco.org/en/articles/milestone-global-convention-higher-education-will-enter-force-early-2023" target="_blank" rel="noopener">unesco.org/en/articles/milestone-global-convention-higher-education-will-enter-force-early-2023</a></li>
+<li>UNESCO · Legal Affairs (convention ratification / entry into force) — <a href="https://www.unesco.org/en/legal-affairs" target="_blank" rel="noopener">unesco.org/en/legal-affairs</a></li>
+<li>UNESCO UIS · ISCED 2011 — <a href="https://isced.uis.unesco.org/" target="_blank" rel="noopener">isced.uis.unesco.org</a>; <a href="https://uis.unesco.org/en/topic/international-standard-classification-of-education-isced" target="_blank" rel="noopener">uis.unesco.org</a></li>
+<li>UNESCO UIS · Statistics portal — <a href="http://uis.unesco.org/" target="_blank" rel="noopener">uis.unesco.org</a></li>
+<li>OECD · PISA — <a href="https://www.pisa.oecd.org/" target="_blank" rel="noopener">pisa.oecd.org</a>; <a href="https://www.oecd.org/en/about/programmes/pisa.html" target="_blank" rel="noopener">oecd.org/en/about/programmes/pisa.html</a></li>
+<li>OECD · Education at a Glance 2025 — <a href="https://www.oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en.html" target="_blank" rel="noopener">oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en.html</a> (DOI 10.1787/1c0d9c79-en)</li>
+<li>OECD Education GPS — <a href="https://gpseducation.oecd.org/" target="_blank" rel="noopener">gpseducation.oecd.org</a></li>
+<li>OECD Data — <a href="https://data.oecd.org/" target="_blank" rel="noopener">data.oecd.org</a></li>
+<li>Japan Ministry of Education, Culture, Sports, Science and Technology (MEXT) · Education system overview — <a href="https://www.mext.go.jp/en/policy/education/overview/index.htm" target="_blank" rel="noopener">mext.go.jp</a></li>
+<li>Korea Ministry of Education (English homepage) — <a href="https://english.moe.go.kr/main.do?s=english" target="_blank" rel="noopener">english.moe.go.kr/main.do?s=english</a></li>
+<li>UK Department for Education — <a href="https://www.gov.uk/government/organisations/department-for-education" target="_blank" rel="noopener">gov.uk</a></li>
+<li>UK Office for Students — <a href="https://www.officeforstudents.org.uk/" target="_blank" rel="noopener">officeforstudents.org.uk</a></li>
+<li>US Department of Education / NCES — <a href="https://www.ed.gov/" target="_blank" rel="noopener">ed.gov</a>; <a href="https://nces.ed.gov/" target="_blank" rel="noopener">nces.ed.gov</a></li>
+<li>Germany KMK — <a href="https://www.kmk.org/" target="_blank" rel="noopener">kmk.org</a></li>
+<li>EU Eurydice — <a href="https://eurydice.eacea.ec.europa.eu/" target="_blank" rel="noopener">eurydice.eacea.ec.europa.eu</a></li>
+<li>World Bank EdStats — <a href="https://datatopics.worldbank.org/education/" target="_blank" rel="noopener">datatopics.worldbank.org/education</a></li>
+<li>Eurostat — <a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener">ec.europa.eu/eurostat</a></li>
+<li>Japan e-Stat — <a href="https://www.e-stat.go.jp/en" target="_blank" rel="noopener">e-stat.go.jp</a></li>
+</ol>
+<h4>Industry bodies</h4>
+<ol>
+<li>IEA — <a href="https://www.iea.nl/" target="_blank" rel="noopener">iea.nl</a></li>
+<li>TIMSS / PIRLS (Boston College) — <a href="https://timssandpirls.bc.edu/" target="_blank" rel="noopener">timssandpirls.bc.edu</a></li>
+<li>OECD CERI — <a href="https://www.oecd.org/en/about/programmes/ceri.html" target="_blank" rel="noopener">oecd.org/en/about/programmes/ceri.html</a></li>
+</ol>
+<h4>Media restatements (original text to be verified)</h4>
+<ol>
+<li>None (this business line adopts English-language sources only; Chinese-language sources are excluded in all cases; policy: engine/docs/source-language-policy.md).</li>
+</ol>
+</div>
+
+<div class="disc">
+  <strong>Caliber and boundary statement:</strong> this report is a policy-and-regulation-interpretation baseline (first issue) and collects only official texts and official statistics; facts and inferences are separated, with direction / magnitude marked as "directional judgment"; enrollment rates, spending, completion, ISCED versions, and recognition status are multiple calibers presented side by side and never merged; it does not constitute case-specific advice on schooling, study abroad, qualification accreditation, or individual legal matters. Data cut-off 2026-11; report version v1.0; reading date this issue 2026-11-20. Thresholds and signal rules are "Pre-calibrated (ex-ante)", with the first interim backtest in 2027-06.
+</div>
+<footer>tech-context-digest · Education Systems and Policy Baseline · Nine-section fixed anchors · 2026-11</footer>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / Corrections</a></p></footer>
+
+</body>
+</html>

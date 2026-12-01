@@ -104,7 +104,9 @@ def check_ledger(b, config_text: str) -> list[str]:
         warns.append(f"LC-01 台账缺「已修正事实清单」：{reg_rel}")
 
     rows = parse_ledger_rows(text)
-    reports = sorted(iter_business_reports(b), key=lambda r: _period_key(r.period))
+    # LC-02 以中文主报告为准（台账指标名为中文；英文镜像不参与比对）。
+    reports = [r for r in iter_business_reports(b) if "/reports/en/" not in r.rel]
+    reports = sorted(reports, key=lambda r: _period_key(r.period))
     if not reports:
         return warns
     latest = reports[-1]
@@ -119,7 +121,10 @@ def check_ledger(b, config_text: str) -> list[str]:
 def check_version(report_path: Path, text: str) -> list[str]:
     warns: list[str] = []
     name = report_path.name
-    has_reading_time = ("读数时点" in text) or ("reading cut-off" in text.lower())
+    # 中文「读数时点」；英文镜像等价表述（reading timestamp / data cutoff 等）。
+    has_reading_time = ("读数时点" in text) or bool(
+        re.search(r"reading (?:cut-?off|timestamp)|data cut-?off|cut-?off date",
+                 text, re.IGNORECASE))
     if "baseline" not in name and not has_reading_time:
         warns.append("VG-01 周期报告缺「读数时点」")
     m = SEMVER_RE.search(text)

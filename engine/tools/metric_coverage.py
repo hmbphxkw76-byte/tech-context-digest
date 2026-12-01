@@ -224,12 +224,21 @@ _VALUE_PAIR_RE = re.compile(
 _THRESH_RE = re.compile(r"[≥≤<>]=?\s*\d+(?:\.\d+)?\s*%?")
 # 阈值/触发语境标记：数值对处于该语境时为阈值而非指标值（A-03 真值核对排除，
 # 避免把行动卡阈值「R06 20%」误取为指标值）。
-_THRESHOLD_CTX_RE = re.compile(r"阈值|触发条件|≥|≤|仍\s*[><]")
+_THRESHOLD_CTX_RE = re.compile(
+    r"阈值|触发条件|≥|≤|仍\s*[><]|threshold|trigger condition|trigger:\s",
+    re.IGNORECASE)
+
+
+# 语境窗口：中文行动卡标签紧凑（「阈值：」距数值近），英文镜像标签与数值间距更长
+# （如 "Threshold: K07 ... ; R06 20%"），故取 100 字符，避免把英文行动卡阈值
+# 误取为指标值。
+_THRESHOLD_CTX_WINDOW = 100
 
 
 def _in_threshold_context(plain: str, start: int) -> bool:
-    """数值对起始处前 40 字内是否处于阈值/触发语境。"""
-    return bool(_THRESHOLD_CTX_RE.search(plain[max(0, start - 40):start]))
+    """数值对起始处前若干字内是否处于阈值/触发语境。"""
+    return bool(_THRESHOLD_CTX_RE.search(
+        plain[max(0, start - _THRESHOLD_CTX_WINDOW):start]))
 _PARA_RE = re.compile(r"<li[^>]*>.*?</li>|<p[^>]*>.*?</p>", re.DOTALL)
 # 来源/链接段落特征（机构名 + 域名/URL），用于 R-03 排除共享引用
 _SRC_LINK_RE = re.compile(r"https?://|www\.|[\w-]+\.(?:com|ae|org|net|gov|edu|io|ai|cn|news|media)\b", re.I)
@@ -682,7 +691,7 @@ def _a02_entry_compliant(text: str, source: dict) -> bool:
         return True
     tier = source.get("tier")
     if tier == 4:
-        return source_check.proximity_ok(text, u, source_check.MEDIA_MARKER)
+        return source_check.proximity_ok(text, u, source_check.MEDIA_MARKERS)
     if tier == 3:
         return source_check.proximity_ok(text, u, source_check.PORTAL_MARKERS)
     return True

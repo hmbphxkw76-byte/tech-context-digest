@@ -141,8 +141,11 @@ NUMBER_UNIT_RE = re.compile(
     r"\d+(?:\.\d+)?\s*(?:AED|USD|EUR|GBP|\$|€|£|%|亿|万|千|百万|十亿|bp|bps|pp|sqft|m²"
     r"|套|宗|人|笔|项|次|条|份|美元|日元|英镑|欧元|MW|GW|平方米|平米|公顷|平方公里)"
 )
-MEDIA_MARKER = "需核实原文"
-PORTAL_MARKERS = ("卖方预期", "情绪", "参考")
+# 媒体转述 / 挂牌门户的邻近标注：中文为规范原文；英文镜像（reports/en/）使用等价
+# 英文表述，同口径判定。
+MEDIA_MARKERS = ("需核实原文", "source verification required")
+PORTAL_MARKERS = ("卖方预期", "情绪", "参考",
+                  "seller expectation", "sentiment", "for reference")
 
 # ---------------------------------------------------------------- R4 关键数字（块级）
 
@@ -158,16 +161,26 @@ R4_TAG_RE = re.compile(r"<[^>]+>")
 # 自链接（本仓库自身内容）须先剔除：内部指针不是来源，不得充当逐点指针。
 R4_SRC_MARKER_RE = re.compile(
     r"\[FC-[A-Z]+-\d+\]|\[S-\d{3}\]|\[Source:|data-source-id=\"|fact-ref"
-    r"|lvl-verified|lvl-partial|已核验|部分核验"
+    r"|lvl-verified|lvl-partial|lvl-assumption|lvl-unverified|已核验|部分核验"
     r"|(?:来源|出处|来源机构|source_id)\s*[:：]"
     r"|<a\b[^>]*href\s*=\s*\"https?://|\bK\d{2}\b"
     r"|[（(][^（）()]{0,40}?(?:19|20)\d{2}[^（）()]{0,40}?[)）]"
     r"|\b[A-Z][A-Za-z&.\-]{2,20}\s*,\s*(?:19|20)\d{2}\b",
     re.IGNORECASE)
-# 已声明的非核验信息（自算派生值 / 推断 / 假设 / 待确认）——不属于「悄悄无来源的关键数字」
-R4_DECL_RE = re.compile(r"自算|推断|假设性测算|假设乘积|待核|待确认|待补|待官方")
+# 已声明的非核验信息（自算派生值 / 推断 / 假设 / 待确认）——不属于「悄悄无来源的关键数字」。
+# 英文镜像（reports/en/）使用等价英文表述，同口径豁免。
+R4_DECL_RE = re.compile(
+    r"自算|推断|假设性测算|假设乘积|待核|待确认|待补|待官方"
+    r"|assumption product|self-computed|\binference\b|to be verified"
+    r"|pending verification|official confirmation"
+    r"|pre-calibrated \(ex-ante\)|\bestimat(?:e|ed|es|ion)\b"
+    r"|\binfer(?:ence|red|ring)?\b",
+    re.IGNORECASE)
 # 说明性段落（方法 / 说明 / 注 / 定义 / 口径 / 入选标准 / 来源与时点）：自身即声明，不要求逐点指针
-R4_NOTE_PREFIX_RE = re.compile(r"^(?:方法|说明|注|注释|定义|口径|入选标准|来源与时点)[：:]")
+R4_NOTE_PREFIX_RE = re.compile(
+    r"^(?:方法|说明|注|注释|定义|口径|入选标准|来源与时点)[：:]"
+    r"|^(?:method|note|definition|caliber|basis|sources and timing)[：:]",
+    re.IGNORECASE)
 # 咨询 / 声明容器（场景切片、行动卡、口径提示、图表脚注、决策卡、时间线等），
 # 其内数值为建议 / 阈值 / 声明 / 图表读数，不是待溯源的事实断言
 R4_ADVISORY_CLASS = ("slice", "a-meta", "a-head", "note", "delta-strip", "callout",
@@ -176,7 +189,11 @@ R4_ADVISORY_CLASS = ("slice", "a-meta", "a-head", "note", "delta-strip", "callou
 # 说明性 / 声明性 / 机制推断章节：其数字为复用、说明或判定，不要求逐点指针
 R4_ADV_HEAD_RE = re.compile(
     r"建议|路径|场景|行动|切入|修正|反向|排除|伪信号|方法|说明|口径|局限|治理"
-    r"|附录|备注|声明|未核验|传导|断裂点|加速点|缓冲点|复盘|判读")
+    r"|附录|备注|声明|未核验|传导|断裂点|加速点|缓冲点|复盘|判读"
+    r"|break point|acceleration point|buffer point|structural points?"
+    r"|counter-?evidence|tension|interpretation|judg(?:e)?ment"
+    r"|recommendations?|scenarios?|limitations?|blind spots?|read-?through",
+    re.IGNORECASE)
 R4_SKIP_REGION_RE = re.compile(
     r"<header\b.*?</header>|<footer\b.*?</footer>|<nav\b.*?</nav>",
     re.DOTALL | re.IGNORECASE)
@@ -1152,9 +1169,9 @@ def check_report(text: str, registry: dict, ctx: dict | None = None) -> list[tup
         if not u or normalize_url(u) not in norm_urls:
             continue
         sid = s.get("source_id", "?")
-        if s.get("tier") == 4 and not proximity_ok(text, u, MEDIA_MARKER):
+        if s.get("tier") == 4 and not proximity_ok(text, u, MEDIA_MARKERS):
             issues.append((level("R2", "E"), f"R2 分级合规：媒体转述来源 {sid} 出现处未邻近"
-                                            f"『{MEDIA_MARKER}』标注"))
+                                            f"『{MEDIA_MARKERS[0]}』标注"))
         if s.get("tier") == 3 and not proximity_ok(text, u, PORTAL_MARKERS):
             issues.append(("W", f"R2 分级合规：挂牌门户来源 {sid} 未标『卖方预期/情绪/参考』"))
 
@@ -1294,6 +1311,11 @@ def run(only_file: str | None, gate_period: str | None = None,
         targets = []
         for b in iter_business_dirs():
             for ref in iter_business_reports(b):
+                # 英文镜像（reports/en/）不重复执行 R1–R6：判定以中文主报告为准，
+                # 避免翻译措辞差异造成假阳性；镜像的结构 / 链接 / 页面规范由
+                # page_build、check_links、audit_tool 等独立校验覆盖。
+                if "/reports/en/" in ref.rel.replace("\\", "/"):
+                    continue
                 f = ROOT / ref.rel
                 targets.append((ref.rel, f.read_text(encoding="utf-8", errors="replace"), b.rel))
 

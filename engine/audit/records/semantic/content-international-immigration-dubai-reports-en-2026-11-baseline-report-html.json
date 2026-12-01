@@ -1,0 +1,70 @@
+{
+  "report": "content/international/immigration/dubai/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/international/immigration/dubai",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/international/immigration/dubai/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 429,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Thresholdvalue + currency + annual / monthly basis + applicable yearAED 2,000,00"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 494,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "2022-04Cabinet approves Executive Regulationsthe UAE Cabinet approves the Execut"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 505,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: public investment investors must hold financial deposits ≥ AED 2"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 509,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: SMEs registered in the UAE (in approved fields) with annual reve"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 520,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: skilled workers must hold a valid UAE employment contract, MOHRE"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 462,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-03investment thresholdsingle increase >30%recalculate investment threshold an"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 486,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "G07outstanding student95% / GPA 3.5 / 3.810 yearsself-sponsoredVerified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 515,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Clause summary: outstanding talent covers culture·arts (international-level awar"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 220,
+  "changed_blocks": 220,
+  "total_blocks": 612
+}

@@ -26,7 +26,7 @@ from _common import iter_business_dirs  # noqa: E402
 from report_style import report_foot, style_block  # noqa: E402
 
 TEMPLATE = """<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="__LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -144,8 +144,11 @@ def _renumber_h2(html: str) -> tuple[str, str]:
     return html, "\n".join(items)
 
 
-def convert(md_path: Path) -> str:
-    """md 文本 -> 自包含 HTML 文本。依赖 markdown 包（见 requirements.txt）。"""
+def convert(md_path: Path, lang: str = "zh") -> str:
+    """md 文本 -> 自包含 HTML 文本。依赖 markdown 包（见 requirements.txt）。
+
+    lang：页面语言标签；中文镜像用 ``zh-CN``，``reports/en/`` 英文镜像用 ``en``。
+    """
     try:
         import markdown
     except ImportError:
@@ -175,8 +178,9 @@ def convert(md_path: Path) -> str:
 
     nav = ""
     if nav_tabs:
+        aria = "Report navigation" if lang == "en" else "报告导航"
         nav = (
-            '<nav class="report-nav" aria-label="报告导航">\n'
+            f'<nav class="report-nav" aria-label="{aria}">\n'
             '  <div class="wrap">\n'
             f'    <div class="nav-tabs">\n{nav_tabs}\n    </div>\n'
             "  </div>\n"
@@ -185,6 +189,7 @@ def convert(md_path: Path) -> str:
 
     return (
         TEMPLATE
+        .replace("__LANG__", "en" if lang == "en" else "zh-CN")
         .replace("__TITLE__", title)
         .replace("__STYLE__", style_block())
         .replace("__SUBTITLE__", subtitle)
@@ -194,12 +199,20 @@ def convert(md_path: Path) -> str:
     )
 
 
+def _md_lang(path: Path) -> str:
+    """报告语言：reports/en/ 下的镜像为英文，其余为中文（与 build_hub.report_lang 同规则）。"""
+    return "en" if "/reports/en/" in path.as_posix() or "\\reports\\en\\" in path.as_posix() else "zh"
+
+
 def collect_md_reports():
     out = []
     for b in iter_business_dirs():
         reports = b.path / "reports"
         if reports.is_dir():
             out.extend(sorted(reports.glob("*.md")))
+            en_dir = reports / "en"
+            if en_dir.is_dir():
+                out.extend(sorted(en_dir.glob("*.md")))
     return out
 
 
@@ -211,7 +224,7 @@ def main() -> int:
     ok = 0
     for md in targets:
         try:
-            html = convert(md)
+            html = convert(md, _md_lang(md))
             out = md.with_suffix(".html")
             old = out.read_text(encoding="utf-8") if out.exists() else None
             out.write_text(_preserve_audit_mark(old, html), encoding="utf-8")

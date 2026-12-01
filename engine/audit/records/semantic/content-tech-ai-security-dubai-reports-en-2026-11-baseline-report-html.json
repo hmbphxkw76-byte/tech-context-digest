@@ -1,0 +1,252 @@
+{
+  "report": "content/tech/ai-security/dubai/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/tech/ai-security/dubai",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/tech/ai-security/dubai/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 400,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Source language: English only (official and authoritative English pages preferre"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 424,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Multiple market definitions cannot be merged: Gartner MENA USD 3.3 billion (+14%"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 425,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Nationalization of threats: ~200,000 attacks per day on average; 71.4% attribute"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 426,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Tightest talent supply: 87% of UAE enterprises struggle to hire qualified cybers"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 442,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "MENA information security end-user spendingUSD 3.3 billion in 2025, +14% YoY (se"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 443,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UAE cybersecurity market (Mordor definition)USD 820M in 2025 → USD 1.51B in 2031"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 444,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "UAE cybersecurity market (GMI definition)~USD 3.4 billion in 2025, CAGR 12.29% ("
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 451,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Capital and ecosystem: Microsoft–G42 USD 1.5B equity investment + USD 1B develop"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 465,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "RoleMonthly AEDApprox. USDSource"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 475,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "LevelMonthly AEDApprox. USD"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 490,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Compensation conflict handling: the table above is a recruitment agency sampling"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 492,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Unit: AED/month; Source: hiredeveloper.ae (2026, recruitment agency sampling, no"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 496,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "1MENA information security spending & growthUSD 100M / YoY %gartner.com/newsroom"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 497,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "2UAE cybersecurity market size & CAGRUSD 100M / %mordorintelligence.com / gminsi"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 524,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Hub71 (Abu Dhabi): 19th batch (2026-10) 90% AI-native, 40 startups, cumulative f"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 662,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Do not again describe ILOE unemployment insurance as \"AED 5/10 per week\" — it is"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 424,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Multiple market definitions cannot be merged: Gartner MENA USD 3.3 billion (+14%"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 425,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Nationalization of threats: ~200,000 attacks per day on average; 71.4% attribute"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 426,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Tightest talent supply: 87% of UAE enterprises struggle to hire qualified cybers"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 428,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Sovereign AI infrastructure as a new attack surface: Stargate UAE 5GW campus / 1"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 442,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "MENA information security end-user spendingUSD 3.3 billion in 2025, +14% YoY (se"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 443,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE cybersecurity market (Mordor definition)USD 820M in 2025 → USD 1.51B in 2031"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 444,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "UAE cybersecurity market (GMI definition)~USD 3.4 billion in 2025, CAGR 12.29% ("
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 445,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Daily attack volume / state-backed share~200,000/day; 71.4% of tracked threat ac"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 446,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Industry distribution of attacksGovernment administration 9.4%, financial 9.3%, "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 451,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Capital and ecosystem: Microsoft–G42 USD 1.5B equity investment + USD 1B develop"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 461,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Global (ISC2 2025): The study no longer publishes a single \"total gap\" metric, i"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 524,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Hub71 (Abu Dhabi): 19th batch (2026-10) 90% AI-native, 40 startups, cumulative f"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 595,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "OffSec (OSCP / OSAI+)100% remote proctoring; OSAI+ (AI-300) released 2026-03-31o"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 601,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Standard employment visa: Employer-sponsored; company opens a MoHRE file → quota"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 602,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Golden Visa (10 years, self-sponsored): ① Skilled professionals: MOHRE occupatio"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 622,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger condition: Any leading salary guide releases a new annual edition, or IC"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 652,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Verified: Gartner MENA spending, Mordor / GMI market sizes, ILOE rates, DESC ISR"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 662,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Do not again describe ILOE unemployment insurance as \"AED 5/10 per week\" — it is"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 324,
+  "changed_blocks": 324,
+  "total_blocks": 760
+}

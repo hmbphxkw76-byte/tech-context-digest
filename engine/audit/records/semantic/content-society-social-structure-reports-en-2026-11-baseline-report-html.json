@@ -1,0 +1,147 @@
+{
+  "report": "content/society/social-structure/reports/en/2026-11_baseline_report.html",
+  "business_line": "content/society/social-structure",
+  "cycle": "baseline",
+  "period": "2026-11",
+  "previous": "content/society/social-structure/reports/2026-11_baseline_report.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 500,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "JapanApprox. 29.3%To be verified (latest year)Population aged 65 and above as a "
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 502,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "WorldApprox. 10% (65+, 10.20%)202465+ share of total populationWorld Bank WDI (s"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 521,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Interpretation: For K04 (aging rate), all three countries are at or above the up"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 420,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Aging baseline: At end-2024, China had 220 million people aged 65 and above, acc"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 421,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Household structure: South Korea's 2025 resident-registration one-person househo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 423,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Urbanization: UN World Urbanization Prospects 2025 shows the global urban popula"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 466,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K04Aging rateLevel 2<14%14–21%>21%>28%Not triggered"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 468,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "K06Social security coverageLevel 2≥90%70–90%<70%<50%Not triggered"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 475,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-03Aging65+ share >28% or total dependency ratio >60%Recompute pension and lon"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 476,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-04Social securityCoverage of major insurance schemes <50%Recompute poverty an"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 499,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "China15.6%End-2024Population aged 65 and above as a share of the total populatio"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 500,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "JapanApprox. 29.3%To be verified (latest year)Population aged 65 and above as a "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 501,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "South Korea21.21%202565+ share of resident-register populationMOIS resident-regi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 510,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "2025-11UN World Urbanization Prospects 2025 released2025 global urban population"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 521,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Interpretation: For K04 (aging rate), all three countries are at or above the up"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 524,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Data excerpt: South Korea's 2025 resident-register total households are about 24"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 537,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Data excerpt: UN World Urbanization Prospects 2025 shows the 2025 global urban p"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 541,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Data excerpt: UN WPP 2024 estimates the 2024 world population at about 8.2 billi"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 558,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Trigger condition: 65+ share crossing the 21% alert line or the 28% hard red lin"
+    }
+  ],
+  "added": 0,
+  "removed": 0,
+  "modified": 259,
+  "changed_blocks": 259,
+  "total_blocks": 657
+}
