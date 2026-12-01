@@ -3694,6 +3694,273 @@
           "audit_id": ""
         }
       }
+    },
+    "content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html": {
+      "title": "迪拜（阿联酋）AI 应用竞争格局 · 月度更新报告（2026-12）",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+        "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-ai-application",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-ai-application/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-ai-application/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-ai-application/risks.json",
+            "reports": [
+              "content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-application/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-application/industry-research/dubai/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-competitive-intelligence-dubai-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-022"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-022",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T14:54:53+00:00"
+    },
+    "content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-12_monthly.html": {
+      "title": "Dubai (UAE) AI Application Competitive Landscape · Monthly Update Report (2026-12)",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/competitive-intelligence/dubai/reports/en/2026-12_monthly.html",
+        "business_line": "content/tech/ai-application/competitive-intelligence/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-competitive-intelligence-dubai-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-application/dubai/reports/2026-12_monthly.html": {
+      "title": "迪拜（阿联酋）AI 应用就业 · 月度报告 · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/dubai/reports/2026-12_monthly.html",
+        "business_line": "content/tech/ai-application/dubai",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-ai-application",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-ai-application/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-ai-application/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-ai-application/risks.json",
+            "reports": [
+              "content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-application/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-application/industry-research/dubai/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-dubai-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-023"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-023",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T14:54:54+00:00"
+    },
+    "content/tech/ai-application/dubai/reports/en/2026-12_monthly.html": {
+      "title": "Dubai (UAE) AI Application Employment · Monthly Report · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/dubai/reports/en/2026-12_monthly.html",
+        "business_line": "content/tech/ai-application/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-dubai-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
+    },
+    "content/tech/ai-application/industry-research/dubai/reports/2026-12_monthly.html": {
+      "title": "迪拜（阿联酋）AI 应用行业 · 月度更新报告 · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/industry-research/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/industry-research/dubai/reports/2026-12_monthly.html",
+        "business_line": "content/tech/ai-application/industry-research/dubai",
+        "plans": [
+          {
+            "slug": "monthly-2026-12-ai-application",
+            "plan": "engine/audit/records/tasks/monthly-2026-12-ai-application/plan.json",
+            "tasks": "engine/audit/records/tasks/monthly-2026-12-ai-application/tasks.json",
+            "risks": "engine/audit/records/tasks/monthly-2026-12-ai-application/risks.json",
+            "reports": [
+              "content/tech/ai-application/competitive-intelligence/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-application/dubai/reports/2026-12_monthly.html",
+              "content/tech/ai-application/industry-research/dubai/reports/2026-12_monthly.html"
+            ],
+            "task_count": 6,
+            "risk_count": 2
+          }
+        ],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-industry-research-dubai-reports-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-01-024"
+        }
+      },
+      "audit_id": "AUD-2026-12-01-024",
+      "mark_level": "pre",
+      "audited_at": "2026-12-01T14:54:54+00:00"
+    },
+    "content/tech/ai-application/industry-research/dubai/reports/en/2026-12_monthly.html": {
+      "title": "Dubai (UAE) AI Application Industry · Monthly Update Report · 2026-12",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/ai-application/industry-research/dubai",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": false,
+      "first_seen_at": "2026-12-01",
+      "evidence": {
+        "report": "content/tech/ai-application/industry-research/dubai/reports/en/2026-12_monthly.html",
+        "business_line": "content/tech/ai-application/industry-research/dubai",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "engine/audit/records/reviews/content-tech-ai-application-industry-research-dubai-reports-en-2026-12-monthly-html.json",
+          "status": "in-review",
+          "stages": {
+            "draft": true,
+            "initial": true,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      }
     }
   }
 }
