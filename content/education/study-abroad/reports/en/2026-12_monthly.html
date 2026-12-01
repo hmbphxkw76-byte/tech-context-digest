@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Abroad Information and Decision-Making in 14 Countries · Monthly Report (December 2026 Issue)</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<header class="report-head">
+  <div class="wrap">
+    <h1>Study Abroad Information and Decision-Making in 14 Countries · Monthly Report (December 2026 Issue)</h1>
+
+  </div>
+</header>
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-tabs">
+<a href="#s1">1. Key Takeaways (Summary)</a>
+<a href="#s2">2. Global Study Abroad Market and Policy Trends</a>
+<a href="#s3">3. Destination Supply/Demand, Costs, and Scholarships (Core Module)</a>
+<a href="#s4">4. Institution and Programme Type Breakdown</a>
+<a href="#s5">5. Application Requirements and Candidate Profile</a>
+<a href="#s6">6. Credential Recognition and Professional Qualifications</a>
+<a href="#s7">7. Recommended Post-Arrival Pathways (Conclusions)</a>
+<a href="#s8">8. Data Reliability and Limitations</a>
+<a href="#s9">9. Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<p><strong>Report version</strong>: v2.1  |  <strong>Previous version</strong>: v1.0 (baseline anchor fixed at 2026-11-21)  |  <strong>Publication date / reading cut-off</strong>: 2026-12-01  |  <strong>Coverage</strong>: 14 countries × degree levels (29 combinations)  |  <strong>Source rule</strong>: English-language official sources only (national ministries of education / immigration authorities / official study portals / university websites / multilateral organisations)</p>
+<blockquote>
+<p>This issue is the <strong>first monthly issue</strong> of the study-abroad business line (reading cut-off 2026-12-01). The v1.0 baseline anchor (2026-11-21) remains unchanged as the comparison basis for all period-over-period readings; its structure is a fixed nine-section anchor, whose order and numbering must not be altered. Information-level labels: <strong>Verified</strong> / Partially verified / Single-source pending / Inference / Assumption.</p>
+</blockquote>
+<h2 class="sec" id="s1">1. Key Takeaways (Summary)</h2>
+<p><strong>Change summary this issue</strong>: <strong>3</strong> new readings; <strong>1</strong> corrected baseline conclusion; <strong>9</strong> unchanged modules; assumption verification progress <strong>3/14</strong> (pre-calibrated ex-ante; first mid-term backtest window 2027-06).</p>
+<div class="delta-strip">
+  <div class="d add"><div class="n">3</div><div class="l">New readings</div></div>
+  <div class="d fix"><div class="n">1</div><div class="l">Corrected conclusions</div></div>
+  <div class="d same"><div class="n">9</div><div class="l">Unchanged modules</div></div>
+  <div class="d hyp"><div class="n">3/14</div><div class="l">Assumption verification progress</div></div>
+</div>
+
+<p><strong>New</strong>: ① IIE <em>Open Doors 2026</em> released (2025/26 academic-year readings; Partially verified [S-068]); ② the DHS fixed-time-period final rule vacated by court order (Verified [S-069]); ③ Australian onshore application charge A$1,500 (effective 2026-11-28; Verified [S-070]).
+<strong>Corrected</strong>: ❌ Do not project F/J/I pathways on the premise that "the DHS fixed-time-period final rule is in force" — the correct position is that the rule was vacated in its entirety on 2026-11-16 and the D/S framework continues [S-069].
+<strong>Unchanged</strong>: nine modules — the fee matrix, scholarships, institution breakdown, application requirements, credential-recognition basis and language thresholds — carry no new readings this issue (baseline carried forward; live values in the ledger).
+<strong>Assumption verification progress</strong>: K01 (US scale), K04 (France rounds) and K06 (study-visa fees) advanced with official evidence; remaining indicators remain ex-ante assumptions.</p>
+<div class="decision-summary tldr">
+  <ul>
+    <li><span class="lvl lvl-partial">Partially verified</span> US international enrolment totalled 1,146,163 in 2025/26 (about −2.7% y/y), with 228,123 new students (about −17.7%), 423,078 graduate students (−13%) and OPT participation of 335,785 (+14%); IIE <i>Open Doors 2026</i> is released, with dynamic official data pages pending item-by-item checks <span class="fact-ref">[S-068]</span> (K01).</li>
+    <li><span class="lvl lvl-verified">Verified</span> US policy reversal: on 2026-11-16 the US District Court for the District of Massachusetts vacated the DHS fixed-time-period final rule (91 Fed. Reg. 44976); the D/S framework for F/J/I continues <span class="fact-ref">[S-069]</span> (K07).</li>
+    <li><span class="lvl lvl-verified">Verified</span> Australia imposes an onshore application charge of <b>A$1,500</b> on nine visa classes including the Student (Temporary) (Class TU) visa from 2026-11-28, applicable to applications made on or after commencement <span class="fact-ref">[S-070]</span> (K06/K02).</li>
+    <li><span class="lvl lvl-verified">Verified</span> Netherlands IND official fee page (updated 2026-09-21): student residence €254; work-type €423; reported 2027 increases not confirmed officially <span class="fact-ref">[S-071]</span> (K06).</li>
+    <li><span class="lvl lvl-partial">Partially verified</span> France 2027 calendar re-confirmed on the official Campus France page: Parcoursup opens 2026-12; DAP 2026-10-01 to 12-15; Mon Master 2027-02 <span class="fact-ref">[S-040]</span> (K04).</li>
+    <li><span class="lvl lvl-assumption">Not adopted</span> Canada Express Entry research-category changes (NOC 41200 / 41201) appear only in Chinese-language relay coverage; without IRCC official English confirmation they are listed for review rather than cited <span class="fact-ref">[S-018]</span> (K07).</li>
+    <li><span class="lvl lvl-verified">Verified</span> Remaining baseline conclusions unchanged: Nordic fee structures, the French dual track, and the Hong Kong/Canada expansion-tightening directions continue (K02–K05, K07–K13).</li>
+  </ul>
+</div>
+
+<div class="slice">
+  <p class="slice-head">Scenario slice · Study-placement decisions / Career decisions</p>
+  <p>The primary scenario is study-placement decisions (school selection / track selection / cost estimation); the related scenario is career decisions (post-graduation work / residence transition); the secondary scenario is research reference (cross-country framework comparison). (Source: business-config Section 9, pointer)</p>
+</div>
+
+<ul>
+<li>The four Nordic countries generally charge tuition for English-taught master's programmes for non-EU students, while doctoral candidates mostly hold salaried positions; the cost structure differs from the UK/US model (Partially verified).</li>
+<li>France's public system applies differentiated fees for EU / non-EU students; the CTI-accredited engineering schools form a separate track (Verified).</li>
+<li>Post-graduation pathways in the Netherlands, Sweden, and Denmark are the key variable in the "study → work" transition (Verified).</li>
+<li>US "status uncertainty" shows an easing signal: the fixed-time-period rule was vacated, but appeal/re-legislation risk remains (Verified + Inference).</li>
+<li>Australia adds onshore application cost; pathway cost calculations must distinguish offshore from onshore lodgement (Verified).</li>
+<li>Blind spot: aggregate tuition ranges for the US / Canada / Australia / New Zealand / Malaysia, visa processing times in multiple countries, English-language official pages for non-English-speaking countries and ISCED version mapping remain to be completed.</li>
+</ul>
+<h2 class="sec" id="s2">2. Global Study Abroad Market and Policy Trends</h2>
+<p><strong>Coverage matrix (14 countries × degree levels)</strong>:</p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:20%">Destination</th>
+<th style="width:20%">Bachelor's</th>
+<th style="width:20%">Master's</th>
+<th style="width:20%">Doctoral</th>
+<th style="width:20%">Engineering schools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Malaysia</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>France</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2.1 International student mobility</strong></p>
+<ul>
+<li>United States: IIE's <em>Open Doors</em> is the industry benchmark measure (enrolled stock + OPT), supported by the US Department of State ECA; the government student-record measure is SEVP / SEVIS. The two must not be conflated. <em>Open Doors 2026</em> was released with 2025/26 readings; dynamic official data pages pending item-by-item checks (Partially verified). <a href="https://opendoorsdata.org/" target="_blank" rel="noopener">Source</a></li>
+<li>The latest US SEVP <em>SEVIS by the Numbers</em> uses calendar-year 2024 data; on 2026-07-17 DHS issued a final rule establishing fixed periods of stay and extension procedures for F academic students, J exchange visitors, and others. The rule was vacated in its entirety by court order on 2026-11-16; the D/S framework continues (Verified). <a href="https://www.ice.gov/sevis/students" target="_blank" rel="noopener">Source</a></li>
+</ul>
+<blockquote>
+<p>Measurement note: <em>Open Doors</em> uses an academic-year enrolment basis; SEVIS is a calendar-year snapshot of records. They differ in timing and population coverage and cannot be directly compared or substituted.
+- Canada: as of 2023-12-31, international students in Canada exceeded 930,000; study permit issuance rose +123% from 2019 to 2023; 2023 source countries: India 40%, China 10%, Philippines 5%. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/transition-binders/deputy-minister-2024/international-students.html" target="_blank" rel="noopener">Source</a>
+- Hong Kong: UGC-funded research postgraduate places increased from 7,200 to 9,600 in the 2030/31 academic year (approx. +30%); the Hong Kong PhD Fellowship Scheme increased from 400 to 550 fellowships in the 2029/30 academic year. <a href="https://www.ugc.edu.hk/eng/ugc/about/press_speech_other/press/2026/pr20260916.html" target="_blank" rel="noopener">Source</a></p>
+</blockquote>
+<p><strong>2.2 Recent destination-country policy developments</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:33%">Destination</th>
+<th style="width:33%">Policy development</th>
+<th style="width:34%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>On 2026-11-16 a court vacated the DHS fixed-time-period final rule (91 FR 44976); the SEVP student page confirms the D/S framework continues</td>
+<td>https://www.ice.gov/sevis/students</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>F2026L01607: from 2026-11-28 an onshore application charge of $1,500 applies to nine visa classes (including Student (Temporary) Class TU); Schedule 1 $570 → $580</td>
+<td>https://www.legislation.gov.au/F2026L01607/latest/text</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>IND official fee page (updated 2026-09-21): study €254 / work-type €423 / family €254</td>
+<td>https://ind.nl/en/fees</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>2024 regulations: off-campus work capped at 24 hours per week; transferring institutions requires prior approval of a new study permit; DLI compliance reporting and LOA verification</td>
+<td>https://www.canada.ca/en/immigration-refugees-citizenship/news/2024/11/new-international-student-program-regulations-take-effect.html</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>Expansion of research postgraduate places and HKPFS; the Northern Metropolis University Town designated as an international higher-education hub</td>
+<td>https://www.ugc.edu.hk/eng/ugc/about/press_speech_other/press/2026/pr20260916.html</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>From 2026-10-01, the post-graduation job-seeker residence permit is adjusted (in some cases from a maximum of 3 years to 6 months or 1 year); accompanying spouses/partners generally no longer receive residence permits</td>
+<td>https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende</td>
+</tr>
+<tr>
+<td>France</td>
+<td>Differentiated fees for non-EU students (master's €3,950/year); Eiffel Scholarship amounts increased from 2026-01</td>
+<td>https://www.campusfrance.org/en/tuition-fees-France</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2.3 Trend assessment (Inference)</strong></p>
+<ul>
+<li>Destination-country policies overall show a divergence between "expanding high-end research places + tightening non-degree/language pathways": Hong Kong expands research places while Canada caps applications—opposite directions, but both point to structural optimisation.</li>
+<li>Nordic fees for non-EU students are now the norm, but the position-based (salaried) nature of doctoral study means "PhD cost" and "master's cost" cannot be compared on the same basis.</li>
+<li>The US direction eases at the margin: vacatur of the fixed-time-period rule lowers status uncertainty, but the government may appeal or legislate afresh, and the marked contraction of 2025/26 new students (about −17.7%) signals demand-side pressure (Inference).</li>
+<li>Australia's higher onshore lodgement cost may shift the choice between onshore renewal/transfer and offshore lodgement (Inference).</li>
+</ul>
+<p><strong>2.4 Research core parameters</strong></p>
+<ul>
+<li><strong>Cycle positioning</strong>: this is the first monthly issue for 2026-12 (reading cut-off 2026-12-01); the previous issue is the v1.0 baseline (2026-11), which continues to serve as the comparison anchor.</li>
+<li><strong>Transmission quantification</strong>: the <strong>elasticity</strong> and <strong>time lag</strong> of destination-country policy changes on international student flows lag due to visa processing cycles, typically by 1–2 application cycles (Inference, pending back-test calibration).</li>
+<li><strong>Policy modelling</strong>: visa/tuition policy changes are incorporated into cost and pathway calculations; the policy multiplier is treated within an assumed range of 1.0–1.5 (pre-calibrated ex-ante).</li>
+</ul>
+<h2 class="sec" id="s3">3. Destination Supply/Demand, Costs, and Scholarships (Core Module)</h2>
+<p><strong>Key readings (selection; live values maintained in the ledger)</strong>:</p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:33%">Indicator</th>
+<th style="width:33%">Reading</th>
+<th style="width:34%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total international students in the United States (2025/26 academic year, IIE Open Doors 2026 basis)</td>
+<td>1,146,163 (about −2.7%; new students 228,123, about −17.7%; Partially verified)</td>
+<td>opendoorsdata.org [S-068]</td>
+</tr>
+<tr>
+<td>Australian student visa (Class TU) onshore application charge</td>
+<td>A$1,500 (from 2026-11-28, onshore lodgement)</td>
+<td>legislation.gov.au [S-070]</td>
+</tr>
+<tr>
+<td>Netherlands student residence application fee (IND official fee page)</td>
+<td>€254 (decision period 60 days; 2026-09-21 version)</td>
+<td>ind.nl [S-071]</td>
+</tr>
+<tr>
+<td>International students in Canada (2023-12-31)</td>
+<td>930,000+</td>
+<td>canada.ca (IRCC)</td>
+</tr>
+<tr>
+<td>Hong Kong UGC research postgraduate place target</td>
+<td>7,200 → 9,600 (2030/31 academic year)</td>
+<td>ugc.edu.hk</td>
+</tr>
+<tr>
+<td>Non-EU master's tuition at French public universities</td>
+<td>€3,950/year</td>
+<td>campusfrance.org</td>
+</tr>
+<tr>
+<td>Non-EU master's tuition range, Netherlands</td>
+<td>€12,000–30,000/year</td>
+<td>studyinholland.nl</td>
+</tr>
+<tr>
+<td>Non-EU master's tuition range, Sweden</td>
+<td>SEK 80,000–320,000/academic year</td>
+<td>studyinsweden.se</td>
+</tr>
+<tr>
+<td>Non-EU master's tuition range, Ireland</td>
+<td>€11,000–40,000/year</td>
+<td>educationinireland.com</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Indicator pointers: K01–K14 (live values maintained in the ledger <code>data/processed/education/study-abroad/study_abroad_ledger.md</code>).</p>
+</blockquote>
+<p><strong>3.1 Cost matrix (tuition for non-EU international students, official basis)</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:25%">Destination</th>
+<th style="width:25%">Level</th>
+<th style="width:25%">Tuition range (local currency/unit: year)</th>
+<th style="width:25%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>Master's/Doctoral</td>
+<td>To be verified (large public/private variation; no official aggregate range)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>Master's/Doctoral</td>
+<td>To be verified (Tuition Grant may reduce fees; service obligation applies)</td>
+<td>moe.gov.sg</td>
+</tr>
+<tr>
+<td>Malaysia</td>
+<td>Bachelor's/Master's</td>
+<td>To be verified (official portal provides no aggregate range)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>Master's/Doctoral</td>
+<td>To be verified</td>
+<td>—</td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>Master's/Doctoral</td>
+<td>To be verified (official page dynamically rendered)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>Master's/Doctoral</td>
+<td>To be verified (official portal offers course-level lookup only)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>Master's/Doctoral</td>
+<td>To be verified</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>Master's</td>
+<td>€9,000–20,000; doctoral studies tuition-free</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>Master's</td>
+<td>€11,000–40,000</td>
+<td>educationinireland.com</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>Master's</td>
+<td>€12,000–30,000 (average)</td>
+<td>studyinholland.nl</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>Master's</td>
+<td>DKK 45,000–120,000 (approx. €6,000–16,000)</td>
+<td>studyindenmark.dk</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>Master's</td>
+<td>Varies by institution (no unified official range)</td>
+<td>studyinnorway.no</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>Master's</td>
+<td>SEK 80,000–320,000</td>
+<td>studyinsweden.se</td>
+</tr>
+<tr>
+<td>France</td>
+<td>Master's (public)</td>
+<td>Non-EU €3,950; engineering €630 (some €2,620)</td>
+<td>campusfrance.org</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Basis note: the above is on a <strong>non-EU international student</strong> basis; students from the EU/EEA/Switzerland benefit from lower or tuition-free tiers in France, the Netherlands, Denmark, Norway, Sweden, etc., and the bases must not be mixed.</p>
+</blockquote>
+<p><strong>3.2 Living costs (official basis)</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:33%">Destination</th>
+<th style="width:33%">Monthly benchmark (unit: local currency)</th>
+<th style="width:34%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finland</td>
+<td>Migri minimum €800/month (€9,600/year); official recommendation €900–1,200</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>SIRI self-support standard DKK 7,426/month (2026)</td>
+<td>nyidanmark.dk</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>NOK 15,488/month (NOK 170,368/year, 2026–27)</td>
+<td>studyinnorway.no</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>SEK 10,656/month (Migrationsverket 2026 self-support requirement)</td>
+<td>studyinsweden.se</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>€1,000–1,500/month (rent €450–1,000)</td>
+<td>studyinholland.nl</td>
+</tr>
+<tr>
+<td>France</td>
+<td>Food approx. €300/month; Paris annual transport pass €374.4</td>
+<td>campusfrance.org</td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>To be verified</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3.3 Major scholarships</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:25%">Destination</th>
+<th style="width:25%">Programme</th>
+<th style="width:25%">Amount</th>
+<th style="width:25%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>France</td>
+<td>Eiffel Scholarship</td>
+<td>Master's €1,200/month, Doctoral €2,000/month (from 2026-01), exemption from public-institution tuition</td>
+<td>campusfrance.org</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>NL Scholarship (Holland Scholarship)</td>
+<td>€5,000 (non-EEA, first year)</td>
+<td>studyinnl.org</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>Danish Government Scholarship</td>
+<td>Full/partial tuition waiver + living allowance (high-achieving non-EU students)</td>
+<td>studyindenmark.dk</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>SI Scholarship for Global Professionals</td>
+<td>Full tuition + SEK 12,000/month + SEK 15,000 travel grant (China is not on the 34-country list)</td>
+<td>si.se</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>Erasmus Mundus, etc.</td>
+<td>No individual scholarship open to all international students</td>
+<td>studyinnorway.no</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>Institutional tuition waivers</td>
+<td>No government scholarship programme</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>HKPFS</td>
+<td>Places expanded to 550 (2029/30)</td>
+<td>ugc.edu.hk</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3.4 Destination-specific highlights</strong></p>
+<ul>
+<li><strong>United States</strong>: the cost structure varies along two dimensions—"public/private × region"—with no official aggregate range; verification must be school by school. Doctoral students generally receive funding (assistantship/fellowship), varying by institution. [To be verified]</li>
+<li><strong>Singapore</strong>: the Tuition Grant is open to international students, who must hold a Student's Pass (ICA) and provide two guarantors; recipients usually carry a service obligation. <a href="https://www.moe.gov.sg/financial-matters/tuition-grant-scheme/application-process" target="_blank" rel="noopener">Source</a></li>
+<li><strong>Malaysia</strong>: the EMGS official FAQ states that "tuition depends on the course and institution; please use the fee calculator to estimate," with no aggregate range. <a href="https://educationmalaysia.gov.my/" target="_blank" rel="noopener">Source</a></li>
+<li><strong>Hong Kong</strong>: expansion of research postgraduate places and the HKPFS is the recent main thread; taught master's (MPP) is mainly self-funded. <a href="https://www.ugc.edu.hk/eng/ugc/about/press_speech_other/press/2026/pr20260916.html" target="_blank" rel="noopener">Source</a></li>
+<li><strong>France</strong>: public university EU master's €255/year, engineering €630/year, doctoral €397/year; non-EU master's €3,950/year (bachelor's €2,902/year); doctoral studies are not subject to differentiated fees. <a href="https://www.campusfrance.org/en/tuition-fees-France" target="_blank" rel="noopener">Source</a></li>
+</ul>
+<h2 class="sec" id="s4">4. Institution and Programme Type Breakdown</h2>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:33%">Destination</th>
+<th style="width:33%">Institution types and numbers</th>
+<th style="width:34%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>Comprehensive universities / institutes of technology / liberal arts colleges / community colleges (community colleges award associate degrees and fall outside this report's levels)</td>
+<td>To be verified</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>Public universities / polytechnics / private institutions (MOE ESD tiered statistics)</td>
+<td>moe.gov.sg</td>
+</tr>
+<tr>
+<td>Malaysia</td>
+<td>Public universities / private universities / university colleges / foreign branch campuses (EMGS manages international students)</td>
+<td>educationmalaysia.gov.my</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>UGC-funded institutions (8) + self-financing institutions</td>
+<td>ugc.edu.hk</td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>8 national universities + polytechnics / ITPs (NZQA quality framework)</td>
+<td>studyinnewzealand.govt.nz</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>Comprehensive universities / institutes of technology; AQF framework + ESOS Act 2000</td>
+<td>studyaustralia.gov.au</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>Universities / colleges (DLI system; colleges 42% and universities 38% of the international student enrolment distribution)</td>
+<td>canada.ca</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>13 universities + 22 universities of applied sciences (UAS); 600+ English-taught bachelor's/master's programmes</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>Universities / institutes of technology; NFQ framework (maintained by QQI)</td>
+<td>educationinireland.com</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>17 research universities + 36 universities of applied sciences (Studielink official register)</td>
+<td>studielink.nl</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>5 categories: universities, university colleges, business academies, academies of art, maritime education and training institutions</td>
+<td>studyindenmark.dk</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>11 universities, 9 specialised university institutions, 14 university colleges, 12 accredited-programme university colleges</td>
+<td>nokut.no</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>39 universities (including specialised institutions for technology, medicine, art, sport, etc.)</td>
+<td>studyinsweden.se</td>
+</tr>
+<tr>
+<td>France</td>
+<td>3,500+ higher-education institutions: 78 universities, 267 doctoral schools, 227 schools authorised to award the engineering qualification, 220 business/management schools, 45 public art schools, 22 architecture schools</td>
+<td>campusfrance.org</td>
+</tr>
+</tbody>
+</table>
+<p><strong>French engineering schools (separate track)</strong>: the Diplôme d'Ingénieur is accredited and supervised by the CTI (Commission des Titres d'Ingénieur, an independent quality body established by law in 1934); only CTI-accredited institutions may award the engineering qualification. <a href="https://www.cti-commission.fr/en/" target="_blank" rel="noopener">Source</a></p>
+<h2 class="sec" id="s5">5. Application Requirements and Candidate Profile</h2>
+<p><strong>5.1 Duration and degree structure (ISCED 2011 mapping)</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:20%">Destination</th>
+<th style="width:20%">Bachelor's</th>
+<th style="width:20%">Master's</th>
+<th style="width:20%">Doctoral</th>
+<th style="width:20%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>4 years</td>
+<td>1–2 years</td>
+<td>5–6 years (including coursework)</td>
+<td>To be verified</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>3–4 years</td>
+<td>1–2 years</td>
+<td>4–6 years</td>
+<td>To be verified</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>4 years</td>
+<td>1–2 years</td>
+<td>3–4 years</td>
+<td>To be verified</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>3–4 years</td>
+<td>1–2 years</td>
+<td>3–5 years</td>
+<td>To be verified</td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>3 years</td>
+<td>1–2 years</td>
+<td>3–4 years</td>
+<td>To be verified</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>3 years</td>
+<td>1–2 years</td>
+<td>3–4 years</td>
+<td>To be verified</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>3 years (university) / 3.5–4.5 years (UAS)</td>
+<td>2 years (120 ECTS); UAS 1–1.5 years</td>
+<td>approx. 4 years</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>3–4 years</td>
+<td>1–2 years</td>
+<td>3–4 years</td>
+<td>educationinireland.com</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>3–4 years</td>
+<td>Research 1–3 years (60–180 ECTS); HBO 1–4 years</td>
+<td>≥4 years (employment contract)</td>
+<td>studyinholland.nl</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>3 years (180 ECTS)</td>
+<td>2 years (120 ECTS; since 2021 a 1-year 60-ECTS option added)</td>
+<td>3 years (180 ECTS)</td>
+<td>studyindenmark.dk</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>3 years (180 ECTS)</td>
+<td>2 years</td>
+<td>Position-based</td>
+<td>studyinnorway.no</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>3 years (180 ECTS)</td>
+<td>1 year (60 ECTS) or 2 years (120 ECTS)</td>
+<td>Third cycle</td>
+<td>studyinsweden.se</td>
+</tr>
+<tr>
+<td>France</td>
+<td>Licence 180 ECTS</td>
+<td>Master +120 ECTS (cumulative 300)</td>
+<td>Doctorat 16 semesters / 480 ECTS from bachelor's level; 3–6 years</td>
+<td>campusfrance.org</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.2 Application rounds and deadlines</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:33%">Destination</th>
+<th style="width:33%">Key rounds</th>
+<th style="width:34%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>France</td>
+<td>Etudes en France (mandatory procedure for 75 countries including China); Mon Master opens 2027-02, submissions Feb–Mar, main admissions in Jun; DAP 10-01 to 12-15; Parcoursup Dec to Jul of the following year</td>
+<td>campusfrance.org</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>Studielink; numerus fixus deadline Jan 15, 23:59; non-fixus deadline May 1</td>
+<td>studielink.nl</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>Bachelor's via Optagelse.dk: international applicant quota 2 deadline Mar 15, 12:00; master's direct application to institutions</td>
+<td>studyindenmark.dk</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>Autumn main round closes mid-Jan; spring mid-Aug; up to 4 choices per round</td>
+<td>studyinsweden.se</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>Most English-taught bachelor's/master's programmes use the January joint application (autumn intake); the first joint application for spring 2027 runs 2027-01-07 to 01-21</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>No unified English-language official deadline found (official guidance points to individual institutions/UCAS)</td>
+<td>studyinnorway.no</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.3 Language requirements</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:33%">Destination</th>
+<th style="width:33%">Requirement</th>
+<th style="width:34%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Denmark</td>
+<td>English B = IELTS 6.5 / TOEFL iBT 79–93; English A = IELTS 7.0 / 94–101</td>
+<td>studyindenmark.dk</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>English 6 = IELTS 6.5 (each component ≥5.5) / TOEFL 90 (writing 20); English 7 = IELTS 7.0</td>
+<td>universityadmissions.se</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>Mainly English-taught; IND requires IELTS 6.0 or equivalent for the "designated overseas institution" route</td>
+<td>ind.nl</td>
+</tr>
+<tr>
+<td>France</td>
+<td>French not mandatory for English-taught programmes; French-taught programmes require DELF/DALF/TCF/TEF, B1/B2 recommended</td>
+<td>campusfrance.org</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>Accepts IELTS/TOEFL/PTE/Cambridge; scores vary by institution and programme</td>
+<td>studyinfinland.fi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.4 Entry thresholds</strong></p>
+<ul>
+<li>Netherlands master's requires a recognised bachelor's degree + course matching + English test score; doctoral entry requires a recognised master's degree and is highly selective. <a href="https://www.studyinholland.nl/dutch-education/phd" target="_blank" rel="noopener">Source</a></li>
+<li>Norway master's requires a degree equivalent to a Norwegian bachelor's (180 ECTS) plus at least 1.5 years of relevant study; the basic threshold is GSU. <a href="https://studyinnorway.no/node/35" target="_blank" rel="noopener">Source</a></li>
+<li>Finland master's requires a bachelor's degree; UAS master's additionally requires 2 years of relevant work experience. <a href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Source</a></li>
+<li>France doctoral studies require a master's diploma, supervisor acceptance, and funding (funding mandatory for science and engineering). <a href="https://www.campusfrance.org/en/what-involved-Doctorate-France" target="_blank" rel="noopener">Source</a></li>
+</ul>
+<h2 class="sec" id="s6">6. Credential Recognition and Professional Qualifications</h2>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:33%">Destination</th>
+<th style="width:33%">Recognition / quality-assurance body</th>
+<th style="width:34%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>No nationwide recognition body; regional accreditation (To be verified)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>To be verified</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>UGC institution qualifications framework (HKQF)</td>
+<td>ugc.edu.hk</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>MOE registration and CASE Trust</td>
+<td>moe.gov.sg</td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>NZQA (New Zealand Qualifications Authority)</td>
+<td>nzqa.govt.nz</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>TEQSA (official page not verified this time)</td>
+<td>teqsa.gov.au</td>
+</tr>
+<tr>
+<td>Malaysia</td>
+<td>MQA (Malaysian Qualifications Agency)</td>
+<td>mqa.gov.my</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>FINEEC (Finnish Education Evaluation Centre; quality monitoring)</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>QQI (Quality and Qualifications Ireland, maintains the NFQ)</td>
+<td>qqi.ie</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>Nuffic (international credential evaluation IDW, €148.83/application)</td>
+<td>idw.nl</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>Danish Agency for Higher Education and Science (ufsn.dk)</td>
+<td>studyindenmark.dk</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>HK-dir (Directorate for Higher Education and Skills; took over NOKUT's foreign-education recognition from 2023-01-01)</td>
+<td>hkdir.no</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>UHR (Swedish Council for Higher Education; English page not verified this time)</td>
+<td>uhr.se</td>
+</tr>
+<tr>
+<td>France</td>
+<td>ENIC-NARIC France (France Éducation international; statement of equivalence €120/application)</td>
+<td>campusfrance.org</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Distinction of recognition bases: <strong>credential recognition</strong> (equivalency) differs from <strong>professional accreditation</strong> (licensure); post-study home-country recognition (e.g., by the Chinese Service Center for Scholarly Exchange, CSCSE) falls outside this report's English-only source scope and must be verified separately.</p>
+</blockquote>
+<h2 class="sec" id="s7">7. Recommended Post-Arrival Pathways (Conclusions)</h2>
+<blockquote>
+<p>This chapter contains recommendations and inferences; facts and inferences are kept separate. It does not promise admission outcomes, does not guarantee visa outcomes, and does not constitute case-specific advice on study placement, studying abroad, or credential recognition.</p>
+</blockquote>
+<p><strong>7.1 Student visas and post-graduation pathways</strong></p>
+<table class="fixed">
+<thead>
+<tr>
+<th style="width:25%">Destination</th>
+<th style="width:25%">Student visa type</th>
+<th style="width:25%">Post-graduation work / residence</th>
+<th style="width:25%">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>F-1 academic student (SEVIS)</td>
+<td>OPT (STEM extendable to 36 months) → H-1B (To be verified)</td>
+<td>ice.gov</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>Study permit</td>
+<td>PGWP up to 3 years → provincial nomination / federal Express Entry</td>
+<td>canada.ca</td>
+</tr>
+<tr>
+<td>Hong Kong</td>
+<td>Student visa / entry permit</td>
+<td>IANG (To be verified)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>Student's Pass (ICA)</td>
+<td>To be verified</td>
+<td>ica.gov.sg</td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>Full Fee Paying Student Visa (from NZD $850, up to 4 years; 25 hours per week during term)</td>
+<td>Post-study work visa (To be verified)</td>
+<td>immigration.govt.nz</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>Student Visa (To be verified)</td>
+<td>To be verified</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>Migri student residence permit; doctoral candidates use the research residence permit (up to 2 years)</td>
+<td>2-year job-seeker/entrepreneur permit; permanent residence possible after 4 years of continuous residence</td>
+<td>studyinfinland.fi</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>To be verified</td>
+<td>Third Level Graduate Scheme (To be verified)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>Student residence permit (€254, decision period 60 days, up to 5 years; ≤16 hours per week during term)</td>
+<td>Orientation year (zoekjaar; applicable within 3 years after graduation, free employment)</td>
+<td>ind.nl</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>SIRI student residence permit (DKK 3,060, processing 2 months, funds DKK 7,426/month)</td>
+<td>Job-seeker residence permit (up to 3 years if applied before 2026-10-01; thereafter 6 months or 1 year; doctoral candidates still 3 years)</td>
+<td>nyidanmark.dk</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>UDI study residence permit</td>
+<td>Job-seeker residence permit up to 1 year (not counted toward permanent residence)</td>
+<td>udi.no</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>Migrationsverket higher-education residence permit (first instalment of tuition must be paid first)</td>
+<td>12-month post-graduation extension for job seeking/entrepreneurship</td>
+<td>studyinsweden.se</td>
+</tr>
+<tr>
+<td>France</td>
+<td>VLS-TS "étudiant" (4 months–1 year; annual work limit 964 hours; funds €877.50/month)</td>
+<td>Temporary residence for job seeking/new business creation, 12 months, non-renewable; applicable within 4 years of obtaining the diploma</td>
+<td>campusfrance.org</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7.2 Decision cards</strong></p>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-1 Nordic cost structure</span><span class="suff ok">Direction decidable</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> the four Nordic countries generally charge tuition for English-taught master's programmes for non-EU students, while doctoral candidates mostly hold salaried positions; the cost structure differs from the UK/US model (Partially verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-mid">Medium</span> (official study portals).</div>
+    <div><span class="k">Confidence:</span> 0.6 (Medium)</div>
+    <div><span class="k">Trigger:</span> a Nordic destination is selected.</div>
+    <div><span class="k">Counter-evidence / risk:</span> some institutions in Norway/Denmark still charge no tuition or offer full waivers.</div>
+    <div><span class="k">Information sufficiency:</span> direction decidable; institution-level costs to be added.</div>
+  </div>
+</div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-2 France's dual tracks</span><span class="suff ok">Decidable</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> France's public system applies differentiated fees for EU/non-EU students, and the CTI-accredited engineering schools form a separate track; value for money must be assessed track by track (Verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-strong">Strong</span> (Campus France / CTI).</div>
+    <div><span class="k">Confidence:</span> 0.8 (High)</div>
+    <div><span class="k">Trigger:</span> considering a French engineering school.</div>
+    <div><span class="k">Counter-evidence / risk:</span> non-EU differentiated fees raise the cost of public master's programmes.</div>
+    <div><span class="k">Information sufficiency:</span> decidable; institution-level costs to be added.</div>
+  </div>
+</div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-3 Post-graduation pathways</span><span class="suff ok">Decidable</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> post-graduation pathways in the Netherlands, Sweden, and Denmark are the key variable in the "study → work" transition (Verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-strong">Strong</span> (IND / Study in Sweden / SIRI).</div>
+    <div><span class="k">Confidence:</span> 0.75 (Medium-high)</div>
+    <div><span class="k">Trigger:</span> concern about staying after graduation.</div>
+    <div><span class="k">Counter-evidence / risk:</span> time limits shortened in some countries (Denmark from 2026-10).</div>
+    <div><span class="k">Information sufficiency:</span> decidable; multi-country time limits await country-by-country verification.</div>
+  </div>
+</div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-4 Cost-data gaps</span><span class="suff need">Information needed</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> aggregate tuition and living-cost ranges for the US/Canada/Australia/New Zealand/Malaysia are largely missing from English-language official pages and must be verified school by school (Partially verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-mid">Medium</span> (official portals provide no aggregates).</div>
+    <div><span class="k">Confidence:</span> 0.5 (Medium)</div>
+    <div><span class="k">Trigger:</span> undertaking cost calculations.</div>
+    <div><span class="k">Counter-evidence / risk:</span> course-level costs are available on individual institutional websites.</div>
+    <div><span class="k">Information sufficiency:</span> information needed; school-by-school verification is feasible.</div>
+  </div>
+</div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-5 US status framework recedes</span><span class="suff ok">Direction decidable</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion:</span> the DHS fixed-time-period final rule was vacated in its entirety on 2026-11-16, and the D/S framework for F/J/I continues; status uncertainty on US pathways declines (Verified).</div>
+    <div><span class="k">Evidence strength:</span> <span class="ev-strong">Strong</span> (ICE / SEVP official page).</div>
+    <div><span class="k">Confidence:</span> 0.8 (High)</div>
+    <div><span class="k">Trigger:</span> assessing compliance arrangements for US study / internship pathways.</div>
+    <div><span class="k">Counter-evidence / risk:</span> the government may appeal or legislate afresh; the 2025/26 new-student contraction suggests weakening demand.</div>
+    <div><span class="k">Information sufficiency:</span> direction decidable; appeal/re-legislation tracked monthly.</div>
+  </div>
+</div>
+
+<p><strong>7.3 Action protocol</strong></p>
+<div class="action-card immediate">
+  <div class="a-head"><span class="prio immediate">Immediate action</span><span class="a-title">A1 Verify institution-level costs and language thresholds</span></div>
+  <div class="a-meta"><b>Trigger:</b> entering the school-selection stage.<br><b>Threshold:</b> course-level costs and language thresholds recorded for ≥3 institutions per country.<br><b>Responsible role:</b> researcher of this business line.<br><b>Deadline:</b> before 2027-01.<br><b>Verification metric:</b> ledger indicators 2 / 5 written back to the source register.</div>
+</div>
+
+<div class="action-card watch">
+  <div class="a-head"><span class="prio watch">Ongoing monitoring</span><span class="a-title">A2 Track post-graduation pathway time limits</span></div>
+  <div class="a-meta"><b>Trigger:</b> destination immigration-authority policy update.<br><b>Threshold:</b> ≥1 change in pathway time limits for the Netherlands/Sweden/Denmark.<br><b>Responsible role:</b> researcher of this business line.<br><b>Deadline:</b> monthly review.<br><b>Verification metric:</b> ledger indicator 7 updated with an official URL.</div>
+</div>
+
+<div class="action-card archive">
+  <div class="a-head"><span class="prio archive">Record/archive only</span><span class="a-title">A3 Record cross-country framework and basis differences</span></div>
+  <div class="a-meta"><b>Trigger:</b> changes to national degree systems/recognition bases.<br><b>Threshold:</b> ≥1 change in ISCED mapping or the list of recognition bodies.<br><b>Responsible role:</b> researcher of this business line.<br><b>Deadline:</b> record upon event trigger.<br><b>Verification metric:</b> ledger indicators 8 / 11 updated.</div>
+</div>
+
+<h2 class="sec" id="s8">8. Data Reliability and Limitations</h2>
+<p><strong>8.1 Verification status</strong></p>
+<ul>
+<li><strong>Verified</strong>: France (Campus France / CTI), the Netherlands (Study in Holland / IND), the four Nordic countries (official study portals / immigration authorities), Ireland (Education Ireland / QQI), New Zealand visa parameters, Canada IRCC figures, Hong Kong UGC policy, US SEVP policy.</li>
+<li><strong>Partially verified</strong>: US Open Doors 2026 item-level figures (release confirmed on the official site; data pages dynamically rendered and not checked line by line); Australia TEQSA, New Zealand tuition, Malaysia MQA pages (official pages blocked or dynamically rendered).</li>
+<li><strong>No English-language official source found</strong>: aggregate tuition ranges for the US/Canada/Australia/New Zealand/Malaysia; visa processing times in multiple countries; unified GPA thresholds across countries.</li>
+</ul>
+<p><strong>8.2 Limitations</strong></p>
+<ul>
+<li>This report is a <strong>framework baseline</strong>: it establishes the coverage matrix, indicator definitions, and source stratification; in-depth country readings (especially costs and visa processing times) are left to phased updates.</li>
+<li>The source-language rule excludes some destination countries' Chinese-language official materials (e.g., the MOE recognition list), which require separate authorisation before verification.</li>
+<li>Figures vary by "domestic/international", "taught/research", and "EU/non-EU" bases; bases must be aligned before cross-table comparison.</li>
+<li>Thresholds are pre-calibrated (ex-ante); the first mid-term backtest window is 2027-06.</li>
+</ul>
+<p><strong>8.3 Pending review list</strong></p>
+<ol>
+<li>Re-check US Open Doors 2026 item-level figures against the official data pages (Fast Facts / Enrollment Trends, dynamically rendered).</li>
+<li>Canada Express Entry research-category changes (NOC 41200 / 41201): relay coverage only, in Chinese; adopt only after obtaining the official IRCC English page.</li>
+<li>Netherlands IND 2027 fee adjustments (reported work-type €438 / family €263): not yet listed on the official English page; single-source pending.</li>
+<li>Aggregate tuition ranges for Australia, New Zealand, Malaysia, Canada, and the US (requires accessible official mirrors or course-level, school-by-school verification).</li>
+<li>Visa processing times in multiple countries (official pages interactive/dynamically rendered).</li>
+<li>ISCED version mapping for English-language official pages of non-English-speaking countries.</li>
+</ol>
+<p><strong>8.4 Fixed-facts list</strong></p>
+<ul>
+<li>❌ Correction: F/J/I pathways must no longer be derived on the premise that "the DHS fixed-duration final rule is in effect" — the rule was vacated in its entirety by the U.S. District Court for the District of Massachusetts on 2026-11-16, and the D/S framework continues [S-069].</li>
+<li>All other conclusions of the v1.0 baseline anchor remain unchanged; further corrections are recorded here item by item.</li>
+</ul>
+<h2 class="sec" id="s9">9. Sources</h2>
+<p><strong>Multilateral / statistics</strong>
+- IIE Open Doors: https://opendoorsdata.org/
+- IIE <em>Open Doors 2026</em> annual release page: https://opendoorsdata.org/annual-release/
+- UNESCO ISCED 2011: https://isced.uis.unesco.org/
+- US SEVP / SEVIS: https://www.ice.gov/sevis
+- US SEVP student page (fixed-time-period rule vacated): https://www.ice.gov/sevis/students
+- Canada IRCC: https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/transition-binders/deputy-minister-2024/international-students.html
+- Canada 2024 regulations: https://www.canada.ca/en/immigration-refugees-citizenship/news/2024/11/new-international-student-program-regulations-take-effect.html
+- Hong Kong UGC: https://www.ugc.edu.hk/eng/ugc/about/press_speech_other/press/2026/pr20260916.html
+- Hong Kong Censtatd: https://www.censtatd.gov.hk/en/EIndexbySubject.html?scode=370&amp;pcode=FA100238</p>
+<p><strong>France</strong>
+- Campus France credential equivalences: https://www.campusfrance.org/en/French-degrees-LMD-equivalences
+- Campus France doctorate: https://www.campusfrance.org/en/what-involved-Doctorate-France
+- Campus France tuition fees: https://www.campusfrance.org/en/tuition-fees-France
+- Campus France budget: https://www.campusfrance.org/en/preparing-budget-student-France
+- Campus France application: https://www.campusfrance.org/en/application-higher-education-france
+- Campus France higher education: https://www.campusfrance.org/en/French-higher-education
+- Campus France student visa: https://www.campusfrance.org/en/student-long-stay-visa
+- Campus France graduate residence: https://www.campusfrance.org/en/job-seeker-business-creator-residence-permit
+- Campus France Eiffel: https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-implementation
+- CTI: https://www.cti-commission.fr/en/</p>
+<p><strong>Netherlands</strong>
+- Study in Holland master's: https://www.studyinholland.nl/dutch-education/masters
+- Study in Holland PhD: https://www.studyinholland.nl/dutch-education/phd
+- Study in Holland tuition fees: https://www.studyinholland.nl/finances/tuition-fees
+- Study in Holland living costs: https://www.studyinholland.nl/finances/daily-student-expenses-and-cost-of-living-in-the-netherlands
+- Studielink: https://info.studielink.nl/en/how-to-use-studielink/make-sure-you-are-on-time
+- IND student residence: https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education
+- IND fee schedule: https://ind.nl/en/fees
+- IND Orientation year: https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year
+- Nuffic IDW: https://idw.nl/en/to-work/
+- NL Scholarship: https://www.studyinnl.org/finances/nl-scholarship</p>
+<p><strong>Finland</strong>
+- Study in Finland institutions: https://www.studyinfinland.fi/universities
+- Fees: https://www.studyinfinland.fi/admissions/fees-and-costs
+- Admissions: https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions
+- Residence permit: https://www.studyinfinland.fi/admissions/student-residence-permit
+- After graduation: https://www.studyinfinland.fi/life-in-finland/opportunities-after-graduation
+- Scholarships: https://www.studyinfinland.fi/funding-your-studies/bachelors-and-masters-scholarships</p>
+<p><strong>Denmark</strong>
+- Study in Denmark degree system: https://www.studyindenmark.dk/study-options/what-can-i-study
+- Tuition fees: https://www.studyindenmark.dk/study-options/tuition-fees-and-scholarships
+- Budget: https://www.studyindenmark.dk/live-in-denmark/bank-budget
+- How to apply: https://www.studyindenmark.dk/study-options/how-to-apply
+- Language: https://www.studyindenmark.dk/study-options/how-to-apply/language-requirements
+- Scholarships: https://www.studyindenmark.dk/study-options/scholarships
+- SIRI / immigration: https://nyidanmark.dk/en-GB/You-want-to-apply/Study/Higher-education
+- 2026 regulations: https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende</p>
+<p><strong>Norway</strong>
+- Study in Norway requirements and costs: https://studyinnorway.no/cost_and_requirements
+- Master's admissions: https://studyinnorway.no/node/35
+- Scholarships: https://studyinnorway.no/scholarships-degree-students
+- NOKUT institutions: https://www.nokut.no/en/higher-education/higher-education-institutions/
+- HK-dir: https://hkdir.no/en/foreign-education
+- UDI studies: https://www.udi.no/en/want-to-apply/studies/
+- UDI job seeking: https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/</p>
+<p><strong>Sweden</strong>
+- Study in Sweden degrees: https://studyinsweden.se/plan-your-studies/degree-programmes/
+- Fees: https://studyinsweden.se/plan-your-studies/fees-costs/
+- How to apply: https://studyinsweden.se/plan-your-studies/how-to-apply/
+- Permits: https://studyinsweden.se/moving-to-sweden/permits-visas/
+- Universities: https://studyinsweden.se/universities/
+- Universityadmissions English requirements: https://www.universityadmissions.se/en/entry-requirements/english-language-requirements/
+- Migrationsverket: https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html
+- SI Scholarship: https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/</p>
+<p><strong>Ireland</strong>
+- Education Ireland undergraduate fees: https://www.educationinireland.com/en/plan-your-study-abroad/undergraduate-tuition-fees
+- Postgraduate fees: https://www.educationinireland.com/en/plan-your-study-abroad/postgraduate-tuition-fees
+- QQI: https://www.qqi.ie/
+- SUSI: https://susi.ie/</p>
+<p><strong>Australia / New Zealand / Malaysia</strong>
+- Study Australia: https://www.studyaustralia.gov.au/en
+- Australia F2026L01607 (onshore application charge): https://www.legislation.gov.au/F2026L01607/latest/text
+- New Zealand visa: https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/full-fee-paying-student-visa
+- NZQA: https://www.nzqa.govt.nz/
+- EMGS: https://educationmalaysia.gov.my/
+- MQA: https://www.mqa.gov.my/
+- MOHE: https://www.mohe.gov.my/</p>
+<p><strong>Singapore / Hong Kong (supplementary)</strong>
+- Singapore MOE statistics: https://www.moe.gov.sg/about-us/publications/education-statistics-digest
+- Singapore Tuition Grant: https://www.moe.gov.sg/financial-matters/tuition-grant-scheme/application-process</p>
+<hr />
+<div class="nav-url"><span class="nav-url-label">Index</span> <a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/education/study-abroad" target="_blank" rel="noopener">content/education/study-abroad</a> · <a href="../2026-12_monthly.html">Chinese edition</a></div>
+
+<p><em>This report is the first monthly issue for December 2026 (report version v2.1; previous version v1.0 with the baseline anchor fixed at 2026-11-21); reading cut-off 2026-12-01, later revisions are not retroactive. Sources are limited to English-language official institutions; registration is held in data/processed/education/study-abroad/source_registry.json.</em></p>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">Feedback / Corrections</a></p></footer>
+
+</body>
+</html>

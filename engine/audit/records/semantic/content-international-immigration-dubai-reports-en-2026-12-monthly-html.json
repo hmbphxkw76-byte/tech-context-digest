@@ -1,0 +1,105 @@
+{
+  "report": "content/international/immigration/dubai/reports/en/2026-12_monthly.html",
+  "business_line": "content/international/immigration/dubai",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/international/immigration/dubai/reports/2026-12_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 415,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Blue Residence items (new this issue): 10-year renewable, sponsor-free; threshol"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 432,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Thresholdvalue + currency + annual / monthly basis + applicable yearAED 2,000,00"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 506,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "2022-04Cabinet approves Executive Regulationsthe UAE Cabinet approves the Execut"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 521,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: public investment investors must hold financial deposits ≥ AED 2"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 525,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: SMEs registered in the UAE (in approved fields) with annual reve"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 536,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: skilled workers must hold a valid UAE employment contract, MOHRE"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 542,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: aimed at environment and sustainable development, with a 10-year"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 544,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Interpretation: Blue Residence is a third long-term track alongside Golden and G"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 546,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "Clause summary: the ICP service card \"Issuance of a Permit to Stay Outside the C"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 622,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "U-06leads appearing only in Chinese sources (nomination letters / AED 150 fees /"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 468,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "RL-03investment thresholdsingle increase >30%recalculate investment threshold an"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 493,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "G07outstanding student95% / GPA 3.5 / 3.810 yearsself-sponsoredVerified"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 531,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Clause summary: outstanding talent covers culture·arts (international-level awar"
+    }
+  ],
+  "added": 2,
+  "removed": 0,
+  "modified": 259,
+  "changed_blocks": 261,
+  "total_blocks": 653
+}

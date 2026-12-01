@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "business_line": "content/education/study-abroad",
+  "capture_period": "2026-12",
+  "kind": "official_source_excerpt",
+  "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示已落摘录；status=pending_fetch 表示来源已登记但尚未抓取，不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。",
+  "counts": {
+    "tier1_total": 4,
+    "snapshot": 4,
+    "pending_fetch": 0
+  },
+  "sources": [
+    {
+      "source_id": "S-068",
+      "tier": 1,
+      "publisher": "IIE Open Doors",
+      "url": "https://opendoorsdata.org/",
+      "snapshot": "iie_open_doors_2026_release_excerpt.md",
+      "status": "snapshot"
+    },
+    {
+      "source_id": "S-069",
+      "tier": 1,
+      "publisher": "US ICE — SEVP / SEVIS",
+      "url": "https://www.ice.gov/sevis/students",
+      "snapshot": "us_ice_sevp_vacatur_2026-11-16_excerpt.md",
+      "status": "snapshot"
+    },
+    {
+      "source_id": "S-070",
+      "tier": 1,
+      "publisher": "Federal Register of Legislation (Australia)",
+      "url": "https://www.legislation.gov.au/F2026L01607/latest/text",
+      "snapshot": "au_f2026l01607_onshore_application_charge_excerpt.md",
+      "status": "snapshot"
+    },
+    {
+      "source_id": "S-071",
+      "tier": 1,
+      "publisher": "IND (Netherlands)",
+      "url": "https://ind.nl/en/fees",
+      "snapshot": "ind_fees_2026-09-21_excerpt.md",
+      "status": "snapshot"
+    }
+  ]
+}

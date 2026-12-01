@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "business_line": "content/economy/dubai/apartment",
+  "capture_period": "2026-12",
+  "kind": "official_source_excerpt",
+  "note": "本目录为官方一手（tier 1）来源的**已核验摘录**快照，非页面全文；全文须回原 URL 取。status=snapshot 表示本目录已落摘录；status=pending_fetch 表示来源已登记但本目录未落摘录（其核验状态以 source_registry.json 的 evidence 为准），不得据此认为已采信。无时间戳，按来源编号与采集期确定性可重放。",
+  "counts": {
+    "tier1_total": 52,
+    "snapshot": 1,
+    "pending_fetch": 51
+  },
+  "sources": [
+    {
+      "source_id": "S-001",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/en",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-002",
+      "tier": 1,
+      "publisher": "U.S. Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-003",
+      "tier": 1,
+      "publisher": "UNCTAD",
+      "url": "https://unctad.org/system/files/non-official-document/wir_fs_qa_en.pdf",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-004",
+      "tier": 1,
+      "publisher": "Government of Dubai Media Office",
+      "url": "https://mediaoffice.ae/en/news/2026/march/25-03/dubai-records-strong-performance-in-the-construction-sector",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-005",
+      "tier": 1,
+      "publisher": "Digital Dubai / DDSE",
+      "url": "https://www.digitaldubai.ae/initiatives/paperless/dubai-digital-dubai's-population-tops-4.580-million-by-the-end-of-2025-recording-7.5-growth",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-006",
+      "tier": 1,
+      "publisher": "Government of Dubai Media Office",
+      "url": "https://mediaoffice.ae/en/news/2026/september/13-09/dubai-tourism-records-highest-visitor-numbers-since-february-as-atm-2026-opens",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-007",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://www.centralbank.ae/en/forex-eibor/eibor-rates/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-008",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/en/research-and-statistics/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-009",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/en/news-and-publications/publications/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-010",
+      "tier": 1,
+      "publisher": "U.S. Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-011",
+      "tier": 1,
+      "publisher": "Dubai Pulse / DLD Open Data",
+      "url": "https://www.dubaipulse.gov.ae/data/dld-registration/dld_rent_contracts-open",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-012",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/open-data/indexes-home/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-013",
+      "tier": 1,
+      "publisher": "International Monetary Fund (IMF)",
+      "url": "https://imf.org/external/country/are/index.htm",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-014",
+      "tier": 1,
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-015",
+      "tier": 1,
+      "publisher": "Dubai Statistics Centre (DSC)",
+      "url": "https://www.dsc.gov.ae/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-028",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/media/zqfkpibt/eibor_2026.xlsx",
+      "snapshot": "eibor_2026_official_2026-12-01.xlsx",
+      "status": "snapshot"
+    },
+    {
+      "source_id": "S-029",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/en/research-and-statistics/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-030",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/media/cysbl3ar/statistical-bulletin-september-2026.pdf",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-031",
+      "tier": 1,
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/outlooks/steo/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-039",
+      "tier": 1,
+      "publisher": "Government of Dubai Media Office",
+      "url": "https://mediaoffice.ae/en",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-040",
+      "tier": 1,
+      "publisher": "UNCTAD",
+      "url": "https://unctad.org/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-041",
+      "tier": 1,
+      "publisher": "Digital Dubai / DDSE",
+      "url": "https://www.digitaldubai.ae/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-042",
+      "tier": 1,
+      "publisher": "Tech Life Research（本仓库）",
+      "url": "https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/economy/dubai/apartment/reports/2026-Q3_quarterly.html",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-053",
+      "tier": 1,
+      "publisher": "Dubai Pulse / DLD Open Data",
+      "url": "https://www.dubaipulse.gov.ae/data/dld-transactions/dld_transactions-open",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-054",
+      "tier": 1,
+      "publisher": "Dubai Pulse / DLD Open Data",
+      "url": "https://www.dubaipulse.gov.ae/data/dld-registration/dld_units-open",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-055",
+      "tier": 1,
+      "publisher": "Digital Dubai / DDSE",
+      "url": "https://www.digitaldubai.ae/initiatives/paperless/dubai-digital-dubai&#x27;s-population-tops-4.580-million-by-the-end-of-2025-recording-7.5-growth",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-056",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/eservices/rental-index/rental-index/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-057",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/en/forex-eibor/exchange-rates/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-058",
+      "tier": 1,
+      "publisher": "Digital Dubai / DDSE",
+      "url": "https://www.digitaldubai.ae/newsroom/digital-dubai-launches-the-labour-force-survey-2026-to-strengthen-data-driven-labour-market-planning-and-decision-making",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-060",
+      "tier": 1,
+      "publisher": "Digital Dubai / DDSE",
+      "url": "https://www.digitaldubai.ae/en/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-061",
+      "tier": 1,
+      "publisher": "Dubai.ae Open Data",
+      "url": "https://www.dubai.ae/open-data",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-062",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/news-media/dubai-s-rental-market-charts-stable-trajectory-reflecting-integrated-regulatory-environment-and-sustained-public-confidence",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-063",
+      "tier": 1,
+      "publisher": "UAE Government",
+      "url": "https://u.ae/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-064",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/open-data/real-estate-data/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-065",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/eservices/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-066",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "http://dubailand.gov.ae/en/frequently-asked-questions",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-071",
+      "tier": 1,
+      "publisher": "Tech Life Research（本仓库）",
+      "url": "https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/economy/dubai/apartment/reports/2026_annual.html",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-072",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-073",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://centralbank.ae/en/research-and-statistics/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-074",
+      "tier": 1,
+      "publisher": "Dubai Municipality",
+      "url": "https://dm.gov.ae/open-data/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-075",
+      "tier": 1,
+      "publisher": "Emirates News Agency (WAM)",
+      "url": "https://www.wam.ae/en",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-076",
+      "tier": 1,
+      "publisher": "Federal Competitiveness and Statistics Centre",
+      "url": "https://fcsc.gov.ae/en",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-077",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE",
+      "url": "https://centralbank.ae/en/forex-eibor/eibor-rates",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-078",
+      "tier": 1,
+      "publisher": "Digital Dubai",
+      "url": "https://www.digitaldubai.ae/initiatives/paperless/digital-dubai-launches-the-labour-force-survey-2026-to-strengthen-data-driven-labour-market-planning-and-decision-making",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-079",
+      "tier": 1,
+      "publisher": "Digital Dubai",
+      "url": "https://www.digitaldubai.ae/initiatives/paperless/dubai-digital-dubai%27s-population-tops-4.580-million-by-the-end-of-2025-recording-7.5-growth",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-080",
+      "tier": 1,
+      "publisher": "Dubai Pulse / DLD",
+      "url": "https://www.dubaipulse.gov.ae/data/dld-registration/dld_transactions-open",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-082",
+      "tier": 1,
+      "publisher": "UAE Government",
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/golden-visa",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-083",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/eservices/property-sale-registration/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-084",
+      "tier": 1,
+      "publisher": "Dubai Land Department (DLD)",
+      "url": "https://dubailand.gov.ae/en/faq/",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-085",
+      "tier": 1,
+      "publisher": "Central Bank of the UAE (CBUAE)",
+      "url": "https://rulebook.centralbank.ae/en/rulebook/regulations-regarding-mortgage-loans",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-086",
+      "tier": 1,
+      "publisher": "U.S. Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "snapshot": null,
+      "status": "pending_fetch"
+    },
+    {
+      "source_id": "S-087",
+      "tier": 1,
+      "publisher": "U.S. Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+      "snapshot": null,
+      "status": "pending_fetch"
+    }
+  ]
+}

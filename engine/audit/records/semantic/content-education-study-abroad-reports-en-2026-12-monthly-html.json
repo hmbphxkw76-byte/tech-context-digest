@@ -1,0 +1,70 @@
+{
+  "report": "content/education/study-abroad/reports/en/2026-12_monthly.html",
+  "business_line": "content/education/study-abroad",
+  "cycle": "monthly",
+  "period": "2026-12",
+  "previous": "content/education/study-abroad/reports/2026-12_monthly.html",
+  "findings": [
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 511,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "- Canada: as of 2023-12-31, international students in Canada exceeded 930,000; s"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 512,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "- Hong Kong: UGC-funded research postgraduate places increased from 7,200 to 9,6"
+    },
+    {
+      "check": "caliber",
+      "severity": "P1",
+      "block_index": 541,
+      "message": "多口径数值并列但未标注口径",
+      "evidence": "The US direction eases at the margin: vacatur of the fixed-time-period rule lowe"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 415,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Partially verified US international enrolment totalled 1,146,163 in 2025/26 (abo"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 521,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "F2026L01607: from 2026-11-28 an onshore application charge of $1,500 applies to "
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 541,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "The US direction eases at the margin: vacatur of the fixed-time-period rule lowe"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 553,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "1,146,163 (about −2.7%; new students 228,123, about −17.7%; Partially verified)"
+    },
+    {
+      "check": "source_trace",
+      "severity": "P0",
+      "block_index": 729,
+      "message": "变更块含带单位关键数字但无来源标注",
+      "evidence": "Universities / colleges (DLI system; colleges 42% and universities 38% of the in"
+    }
+  ],
+  "added": 5,
+  "removed": 0,
+  "modified": 565,
+  "changed_blocks": 570,
+  "total_blocks": 1125
+}
