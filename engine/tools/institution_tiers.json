@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-22",
+  "updated": "2026-12-01",
   "comment": "机构级分级主数据（单一事实源）：机构 → 来源分级 tier（1 官方一手 / 2 行业机构 / 3 挂牌门户 / 4 媒体转述）+ 来源语言 lang。source_check R7 校验分级一致性；R9 中文来源校验以 lang / zh_macro_whitelist / zh_hosts 为准。新增机构须先登记本表。",
   "tiers": {
     "1": "官方一手",
@@ -265,7 +265,7 @@
     {
       "name": "Telecommunications and Digital Government Regulatory Authority",
       "tier": 1,
-      "aliases": [],
+      "aliases": ["TDRA"],
       "lang": "en"
     },
     {
@@ -659,7 +659,7 @@
     {
       "name": "OWASP GenAI Security",
       "tier": 2,
-      "aliases": [],
+      "aliases": ["OWASP GenAI Security Project"],
       "lang": "en"
     },
     {

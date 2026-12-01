@@ -2465,6 +2465,111 @@
         "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
         "snapshot_date": "2026-11-18"
       }
+    },
+    {
+      "source_id": "S-118",
+      "tier": 2,
+      "publisher": "OWASP GenAI Security",
+      "title": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "industry_report",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-119",
+      "tier": 2,
+      "publisher": "OWASP GenAI Security Project",
+      "title": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "industry_report",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-120",
+      "tier": 3,
+      "publisher": "Hays",
+      "title": "https://www.hays.ae/",
+      "url": "https://www.hays.ae/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-121",
+      "tier": 3,
+      "publisher": "Michael Page",
+      "title": "https://www.michaelpage.ae/",
+      "url": "https://www.michaelpage.ae/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-122",
+      "tier": 2,
+      "publisher": "(ISC)²",
+      "title": "https://www.isc2.org/professional-development/certificates/build-ai-strategy",
+      "url": "https://www.isc2.org/professional-development/certificates/build-ai-strategy",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "industry_report",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
     }
   ]
 }

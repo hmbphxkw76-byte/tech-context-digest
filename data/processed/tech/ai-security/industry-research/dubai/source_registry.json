@@ -869,6 +869,321 @@
         "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
         "snapshot_date": "2026-11-18"
       }
+    },
+    {
+      "source_id": "S-042",
+      "tier": 1,
+      "publisher": "Dubai Electronic Security Center (DESC)",
+      "title": "https://www.desc.gov.ae/",
+      "url": "https://www.desc.gov.ae/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-043",
+      "tier": 1,
+      "publisher": "Telecommunications and Digital Government Regulatory Authority",
+      "title": "https://tdra.gov.ae/",
+      "url": "https://tdra.gov.ae/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-044",
+      "tier": 1,
+      "publisher": "Core42",
+      "title": "https://www.core42.ai/resources/news/al-wathba-insurance-goes-live-with-agentic-ai-powered-by-core42-compass",
+      "url": "https://www.core42.ai/resources/news/al-wathba-insurance-goes-live-with-agentic-ai-powered-by-core42-compass",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-045",
+      "tier": 1,
+      "publisher": "MITRE ATLAS",
+      "title": "https://atlas.mitre.org/",
+      "url": "https://atlas.mitre.org/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-046",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/news/uae/2026/11/25/uae-approves-fedai-platform-to-build-fastest-and-most-efficient-government/",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/25/uae-approves-fedai-platform-to-build-fastest-and-most-efficient-government/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-047",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/news/uae/2026/11/27/sheikh-hamdan-oversees-expansion-of-government-ai-ecosystem-as-17-partners-join/",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/27/sheikh-hamdan-oversees-expansion-of-government-ai-ecosystem-as-17-partners-join/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-048",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/news/uae/2026/11/23/uae-unveils-government-ai-assistant-called-mira-to-boost-public-services/",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/23/uae-unveils-government-ai-assistant-called-mira-to-boost-public-services/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-049",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/future/technology/2026/11/16/uae-san-francisco-declaration-pax-silica/",
+      "url": "https://www.thenationalnews.com/future/technology/2026/11/16/uae-san-francisco-declaration-pax-silica/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-050",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/news/uae/2026/11/02/abu-dhabi-agrees-openai-deals-to-boost-government-services-and-education/",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/02/abu-dhabi-agrees-openai-deals-to-boost-government-services-and-education/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-051",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/business/energy/2026/11/02/adnoc-signs-agreement-with-openai-and-g42-to-deploy-frontier-ai/",
+      "url": "https://www.thenationalnews.com/business/energy/2026/11/02/adnoc-signs-agreement-with-openai-and-g42-to-deploy-frontier-ai/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-052",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/future/technology/2026/11/28/uaes-defenseai-pledges-unified-operational-picture-on-the-battlefield/",
+      "url": "https://www.thenationalnews.com/future/technology/2026/11/28/uaes-defenseai-pledges-unified-operational-picture-on-the-battlefield/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-053",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://www.thenationalnews.com/news/uae/2026/11/18/uae-cybersecurity-chief-on-methods-iran-used-to-target-nation-during-conflict/",
+      "url": "https://www.thenationalnews.com/news/uae/2026/11/18/uae-cybersecurity-chief-on-methods-iran-used-to-target-nation-during-conflict/",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-054",
+      "tier": 1,
+      "publisher": "Dubai Electronic Security Center (DESC)",
+      "title": "https://www.desc.gov.ae/",
+      "url": "https://www.desc.gov.ae/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-055",
+      "tier": 1,
+      "publisher": "Telecommunications and Digital Government Regulatory Authority",
+      "title": "https://tdra.gov.ae/",
+      "url": "https://tdra.gov.ae/",
+      "lang": "en",
+      "verify_status": "verified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "official_release",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源，人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
+    },
+    {
+      "source_id": "S-056",
+      "tier": 4,
+      "publisher": "The National",
+      "title": "https://thenationalnews.com",
+      "url": "https://thenationalnews.com",
+      "lang": "en",
+      "verify_status": "media_unverified",
+      "updated": "2026-12-01",
+      "in_synthesis": true,
+      "used_in": [
+        "reports/2026-12_monthly.html"
+      ],
+      "document_tier": "media",
+      "statement_type": "fact",
+      "evidence": {
+        "method": "manual",
+        "note": "2026-12 月度更新新增来源（媒体站点根），人工核对登记",
+        "snapshot_date": "2026-12-01"
+      }
     }
   ]
 }

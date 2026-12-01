@@ -1,0 +1,20 @@
+[
+  {
+    "description": "2026-12 期宏观数据多截至 11 月",
+    "id": "R-1",
+    "mitigation": "在报告头标注本期读数时点，不编造 12 月数据",
+    "owner": ""
+  },
+  {
+    "description": "github/英文源访问间歇失败或某项无新发布",
+    "id": "R-2",
+    "mitigation": "按核验轻运行处理并注明截至日期无更新，不虚构变化",
+    "owner": ""
+  },
+  {
+    "description": "英文镜像与源文件结构/样式漂移",
+    "id": "R-3",
+    "mitigation": "以 page_build_check + consistency + regen_drift 校验并逐字节保留 style",
+    "owner": ""
+  }
+]
