@@ -1,10 +1,10 @@
-# 页面构建通用规范（PAGE-BUILD-SPEC v1.0）
+# 页面构建通用规范（PAGE-BUILD-SPEC v1.1）
 
 > **状态**：现行规范
 > **适用范围**：本仓库全部 HTML 页面——枢纽页（`index.html` / `reader.html`）、各业务线报告页（`reports/*.html`），以及后续一切新增主题 / 业务线 / 页面。
 > **事实源**：设计令牌与组件样式以 `engine/tools/report_style.py::CANONICAL_CSS`（报告）与 `engine/tools/build_hub.py::_STYLE`（hub）为准；本文档是人类可读规范，与代码冲突时以代码为准并同步修订本文。
 > **配套**：落地与门禁见 [page-build-governance.md](./page-build-governance.md)；自动校验见 `engine/tools/page_build_check.py`。
-> **最后更新**：2026-11-16
+> **最后更新**：2026-12-03（v1.1：新增 panorama 页面类型，复用 canonical 设计系统）
 
 ---
 
@@ -27,6 +27,9 @@
 | **H1 枢纽页** | `index.html`（报告枢纽）、`reader.html`（在线阅读器） | `engine/tools/build_hub.py` 生成 | 960px / 560px |
 | **H2 报告页** | 各业务线 `reports/*.html` | 手写 或 `engine/tools/md2html.py` 生成 | 720px |
 | **H3 新主题页** | 未来新增主题 / 业务线的报告页 | 同 H2 | 720px |
+| **H4 全景页（panorama）** | panorama 类型业务线 `reports/*_panorama.html` | `engine/tools/build_panorama.py` 数据驱动生成 | 1100px / 720px |
+
+**设计基调**：全部页面共用 canonical 浅色 navy 设计系统（H1–H4 同令牌集）；panorama 仅新增版式层（`PANORAMA_LAYOUT`），不另立配色分支。
 
 ### 2.2 H1 枢纽页骨架
 
@@ -67,6 +70,30 @@
 - `.wrap` 是唯一宽度容器（`max-width:1160px` 居中）；正文不得脱离 `.wrap` 直接全宽。
 - 报告为 **app-shell 或长文档**二选一：长文档允许整页滚动；固定高度 shell 须保证侧栏 / 内容区内部滚动、页面不溢出。
 
+### 2.4 H4 全景页骨架（panorama，v1.1 新增）
+
+```
+<body class="pano">
+<a class="skip-link" href="#pano-main">跳到主要内容</a>
+<header class="pano-head">          <!-- 期号 + h1 + 英文副标题 + 标签排 + KPI 卡排 -->
+  <div class="wrap">…</div>
+</header>
+<main id="pano-main" class="pano-wrap">
+  <div class="pano-grid">左列（总览 / 时间轴）＋右列（地图 / 环形 / 条形）</div>
+  <div class="pano-row">三列模块卡</div>
+  <section class="pano-card">来源与核验状态表</section>
+</main>
+<footer class="pano-foot"><!-- 复用 canonical 反馈入口（T-06） --></footer>
+</body>
+```
+
+**结构约束**：
+
+- 模块卡顺序按类型模板执行；每个数值格带 `source_id` 与信息等级徽标（canonical `.lvl-*`）；未核验显式标注。
+- 自包含：CSS / 数据内联，零外部脚本；样式 = canonical 设计系统 + `PANORAMA_LAYOUT` 版式层，不适用 P09 报告骨架（改查 P16）。
+- 地理分布为可选模块（数据集含国家级条目时启用，底图 Natural Earth 110m）。
+- **通用门禁豁免**：不适用研究内核四项（research_kernel）与信息密度通用项（info_density ID-*），由类型模板模块骨架 + 模块信息等级徽标 + 来源核验卡 + P16/P17 替代（门禁内按 `REPORT_TYPE=panorama` 跳过并输出 SKIP 行）。
+
 ---
 
 ## 三、设计系统（canonical 令牌）
@@ -91,6 +118,10 @@
 **禁止使用**（漂移色，CI 直接判错）：`#1f3d63`、`#123a5c`、`#1a1a2e`、`#16213e`，以及任何未在上表中的主色。
 
 **渐变**：页头统一 `linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%)`（与 hub Hero 一致）。
+
+### 3.1 panorama 版式层（v1.1 新增）
+
+**事实源**：`engine/tools/report_style.py::PANORAMA_LAYOUT`——仅含版式类（页头 / 网格 / 卡头 / 条形 / 排行 / 地图容器），**不定义任何新令牌**，取值全部引用上表 canonical 变量或既有图形辅助色板（navy 族）。
 
 ---
 
@@ -119,8 +150,14 @@
 | 本期更新 | `.tag-updated` | hub | 环比高亮徽标（hover 显示环比基期） |
 | 基期 | `.base-note` | hub | 全局环比基期标注 |
 | 回顶 | `.totop` | hub / 报告 | 滚动超过阈值出现 |
-| 反馈入口 | `.feedback-link` + `data-feedback` | hub / 报告 | 静态链接（仓库 issue 追踪器）+ data 占位；无外部服务 / 无 JS 依赖（T-06） |
+| 反馈入口 | `.feedback-link` + `data-feedback` | hub / 报告 / panorama | 静态链接（仓库 issue 追踪器）+ data 占位；无外部服务 / 无 JS 依赖（T-06） |
 | 跳转 | `.skip-link` | **全部** | 键盘可跳到主内容 |
+| 页头（全景） | `header.pano-head` + `.pano-no` + `.pano-tag` + `.pano-kpi` | panorama | 期号 + 标题 + 标签 + KPI 卡排（沿用 canonical 页头渐变） |
+| 网格（全景） | `.pano-grid` / `.pano-col` / `.pano-row` / `.pano-card` | panorama | 主网格 / 列 / 三列行 / 模块卡（复用 `.card`） |
+| 图表（全景） | `.bar-track`+`.bar-fill` / donut SVG / `.pano-share` / `.pano-map` | panorama | 条形 / 环形 / 份额卡 / 分级设色地图（纯 SVG，无 echarts） |
+| 排行（全景） | `.rank-row` + `.rank-no` + `.pano-flag` | panorama | 榜单行 / 名次 / 国家代码章 |
+| 时间轴（全景） | `.timeline` / `.tl-item` / `.tl-body` | panorama | 复用 canonical 时间轴组件 |
+| 信息等级（全景） | `.lvl-verified` / `.lvl-partial` / `.lvl-assumption` / `.lvl-inferred` | panorama | 四级徽标（复用 canonical） |
 
 ---
 
@@ -157,6 +194,7 @@ sources/*.md          # 报告 md 源稿存档（不参与 md2html 自动转换�
 |---|---|---|
 | hub 页体积 | ≤ 100 KB | 当前 index 26.4KB / reader 34.2KB |
 | 报告页体积 | ≤ 1.5 MB | 当前最大 212KB |
+| 全景页体积 | ≤ 800 KB | 当前 54KB（canonical CSS 内联） |
 | 外部依赖 | CDN 白名单：`cdn.jsdelivr.net`（echarts） | 其余外部脚本需先在规范登记 |
 | 数据依赖 | **零外部数据文件** | 全部 CSS/JS/数据内联或 CDN |
 | 首屏渲染 | CSS 全内联、无阻塞渲染；图表容器定高避免布局抖动 | `.chart-eh{height:352px}` |
@@ -226,16 +264,19 @@ sources/*.md          # 报告 md 源稿存档（不参与 md2html 自动转换�
 | P11 | E | echarts 容器用 `.chart-eh`（不得用 `.chart`） | 含 echarts |
 | P12 | E | 生成物无「最近生成」等时间戳 | 生成页 |
 | P13 | W | `.nav-url`（周期报告） | 报告 |
-| P14 | W | 体积预算（hub 100KB / 报告 1.5MB） | 全部 |
+| P14 | W | 体积预算（hub 100KB / 报告 1.5MB / 全景页 800KB） | 全部 |
 | P15 | W | `img[alt]` | 含图页 |
+| P16 | E | 全景页骨架：`header.pano-head` + `.pano-wrap` | panorama |
+| P17 | E | 全景页含 canonical 反馈入口 `.feedback-link` | panorama |
 
-**门禁规则**：`[E]` 阻断合并与定时维护提交；`[W]` 记录不阻断（见治理文档 §三）。当前实测：15 页 0E / 0W。
+**门禁规则**：`[E]` 阻断合并与定时维护提交；`[W]` 记录不阻断（见治理文档 §三）。当前实测：75 页 0E / 2W（hub 体积）。
 
 ---
 
 ## 十、版本迭代约束
 
 - 版本号 `PAGE-BUILD-SPEC vX.Y`；**修订必须走变更流程**（见治理文档 §五）。
+- **v1.1（2026-12-03）**：新增 H4 全景页（panorama）分类与骨架（§2.4）、版式层说明（§3.1）、组件与预算行、P16 / P17；事实源 `report_style.py::PANORAMA_LAYOUT`（复用 canonical 令牌，不另立分支）、生成器 `build_panorama.py`、门禁 `page_build_check.py`（kind=panorama）同步接入。
 - **令牌 / 组件变更**：先改 `report_style.py`（+ `build_hub.py` 同值），再改本文档，再用 `restyle_reports.py` 迁移存量，最后跑全量校验。
 - **破坏性变更**（类名 / 结构 / 令牌含义变化）：提升主版本号，提供迁移工具与一个迭代周期的并行期，并在 CI 同时放行新旧（仅并行期内）。
 - **新主题 / 新页面**：必须复用 canonical 样式与结构；接入前跑 `page_build_check.py`，全绿方可合并。

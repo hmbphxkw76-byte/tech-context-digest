@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "business_line": "content/tech/panorama/ai-security-market",
+  "registry": "panorama_dataset.json",
+  "updated": "2026-12-03",
+  "count": 4,
+  "indicators": [
+    {"indicator_id": "K-01", "value": 3150, "unit": "亿美元", "period": "2025", "source": "S-008", "updated": "2026-12-03"},
+    {"indicator_id": "K-02", "value": 18290, "unit": "亿美元", "period": "2033", "source": "S-008", "updated": "2026-12-03"},
+    {"indicator_id": "K-03", "value": 330, "unit": "亿美元", "period": "2025", "source": "S-014", "updated": "2026-12-03"},
+    {"indicator_id": "K-04", "value": 8.2, "unit": "亿美元", "period": "2025", "source": "S-007", "updated": "2026-12-03"}
+  ]
+}

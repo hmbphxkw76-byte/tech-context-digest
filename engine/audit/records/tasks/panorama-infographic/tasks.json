@@ -1,0 +1,66 @@
+[
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-1",
+    "phase": "",
+    "status": "pending",
+    "title": "规范注册：template-registry 新增 panorama 类型与模板目录"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-2",
+    "phase": "",
+    "status": "pending",
+    "title": "compliance-rules.json 登记 panorama 骨架（baseline 期）"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-3",
+    "phase": "",
+    "status": "pending",
+    "title": "PAGE-BUILD-SPEC/governance 增补 panorama 页面类型与深色令牌体系"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-4",
+    "phase": "",
+    "status": "pending",
+    "title": "page_build_check 增加 panorama 分支；report_style 增加深色令牌集"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-5",
+    "phase": "",
+    "status": "pending",
+    "title": "layout.json 登记 tech 新分类并建业务线 content/tech/foundational-software"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-6",
+    "phase": "",
+    "status": "pending",
+    "title": "数据层：英文一手来源登记 + 世界地图 SVG 资产 + 指标台账"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-7",
+    "phase": "",
+    "status": "pending",
+    "title": "生成器 build_panorama.py 与首期成稿「操作系统与基础软件」"
+  },
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-8",
+    "phase": "",
+    "status": "pending",
+    "title": "验证：optimization_gate --probe 全绿、hub 重建、测试通过"
+  }
+]

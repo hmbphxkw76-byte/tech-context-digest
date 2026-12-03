@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from _common import ROOT, detect_report, iter_business_dirs  # noqa: E402
+from _common import ROOT, detect_report, is_panorama_business, iter_business_dirs  # noqa: E402
 from gate_period import AUTO  # noqa: E402
 from gate_period import resolve as resolve_period
 
@@ -73,23 +73,33 @@ def iter_targets(only_file: str | None):
         return [(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8", errors="replace"),
                  _period_of(p.name))]
     out = []
+    skipped = []
     for b in iter_business_dirs():
         reports = b.path / "reports"
         if not reports.is_dir():
             continue
+        if is_panorama_business(b.path):
+            # panorama 页不适用通用研究内核项（PAGE-BUILD-SPEC v1.1 §2.4）：
+            # 由八模块骨架 + 类型模板质量自检 + P16/P17 替代。
+            skipped.append(b.rel)
+            continue
         for f in sorted(reports.glob("*.html")):
             out.append((f"{b.rel}/reports/{f.name}",
                         f.read_text(encoding="utf-8", errors="replace"), _period_of(f.name)))
-    return out
+    return out, skipped
 
 
 def run(only_file: str | None, gate: str) -> tuple[int, int, list[str]]:
     errors = warnings = 0
     lines = []
-    targets = iter_targets(only_file)
+    targets, skipped = iter_targets(only_file)
     if not targets:
         lines.append("研究内核门禁：未发现报告，跳过")
+        for rel in skipped:
+            lines.append(f"[SKIP] {rel}（panorama 页面，按 PAGE-BUILD-SPEC v1.1 §2.4 豁免）")
         return 0, 0, lines
+    for rel in skipped:
+        lines.append(f"[SKIP] {rel}（panorama 页面，按 PAGE-BUILD-SPEC v1.1 §2.4 豁免）")
     for rel, text, period in targets:
         missing = check_text(text)
         if not missing:

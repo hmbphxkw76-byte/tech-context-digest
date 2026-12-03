@@ -4,7 +4,7 @@
 > **配套规范**：[page-build-spec.md](./page-build-spec.md)（PAGE-BUILD-SPEC v1.0）
 > **适用范围**：全部 HTML 页面（hub / 报告 / 未来新主题）的构建、校验、发布与迭代。
 > **一句话**：规范定义「应该怎么做」，本文件确保「必须做到」——**流程治理是地图，基础设施治理是护栏**。
-> **最后更新**：2026-11-16
+> **最后更新**：2026-12-03（panorama 页面类型接入）
 
 ---
 
@@ -89,6 +89,7 @@
 | 内容 | 事实源 | 消费方 |
 |---|---|---|
 | 报告样式 | `engine/tools/report_style.py::CANONICAL_CSS` | `md2html.py`、`restyle_reports.py` |
+| 全景页版式层 | `engine/tools/report_style.py::PANORAMA_LAYOUT`（无独立令牌） | `build_panorama.py` |
 | hub 样式 | `engine/tools/build_hub.py::_STYLE` | `build_hub.py`（生成 index/reader） |
 | 目录维度 | `engine/tools/layout.json` | `validate_layout.py`、发现/归位/索引 |
 | 报告类型 | `engine/templates/template-registry.md`、`compliance-rules.json` | `compliance_check.py` |

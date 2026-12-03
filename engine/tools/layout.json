@@ -1,8 +1,13 @@
 {
-  "version": "5.0",
-  "updated": "2026-12-01",
-  "classification_version": "2026-12-01.2",
+  "version": "6.0",
+  "updated": "2026-12-03",
+  "classification_version": "2026-12-03.1",
   "changelog": [
+    {
+      "version": "2026-12-03.1",
+      "date": "2026-12-03",
+      "summary": "科技主题新增一级分类 panorama（科技全景）：承载「全景信息图型」报告（单页信息图，复用 canonical 设计系统；首期选题「全球 AI 安全市场」，基线节拍）；layout.json themes.tech.category_names(_en) 同步登记。"
+    },
     {
       "version": "2026-12-01.2",
       "date": "2026-12-01",
@@ -81,8 +86,8 @@
       "name_en": "Technology",
       "dimensions": ["category", "subcategory", "region"],
       "optional_dimensions": ["region"],
-      "category_names": { "ai-security": "AI安全", "ai-application": "AI应用" },
-      "category_names_en": { "ai-security": "AI Security", "ai-application": "AI Applications" }
+      "category_names": { "ai-security": "AI安全", "ai-application": "AI应用", "panorama": "科技全景" },
+      "category_names_en": { "ai-security": "AI Security", "ai-application": "AI Applications", "panorama": "Tech Panorama" }
     },
     "education": { "name": "教育", "name_en": "Education", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
     "international": { "name": "国际", "name_en": "International", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },

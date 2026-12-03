@@ -161,6 +161,14 @@
         "baseline": { "sections": 9, "nav": false, "template": "prompt-baseline-setup-template.md" },
         "quarterly": { "sections": 9, "nav": true, "template": "prompt-baseline-setup-template.md" }
       }
+    },
+    "panorama": {
+      "name": "全景信息图型",
+      "template_dir": "engine/templates/panorama/",
+      "section_titles": ["主题总览", "KPI 卡排", "规模与结构", "对照", "时间轴", "关键玩家与机构", "数据来源与核验状态", "参考来源清单"],
+      "cycles": {
+        "baseline": { "sections": 8, "nav": false, "template": "prompt-baseline-setup-template.md" }
+      }
     }
   }
 }

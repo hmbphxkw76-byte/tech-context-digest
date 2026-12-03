@@ -74,6 +74,7 @@ TYPE_SHORT = {
     "flash-commentary": "快评点评",
     "whitepaper": "白皮书",
     "decision-dashboard": "决策仪表盘",
+    "panorama": "科技全景",
 }
 
 # 类型标签英文简称（与 TYPE_SHORT 同键；用于筛选栏 chips 英文视图）
@@ -91,6 +92,7 @@ TYPE_SHORT_EN = {
     "flash-commentary": "Flash Commentary",
     "whitepaper": "Whitepaper",
     "decision-dashboard": "Decision Dashboard",
+    "panorama": "Tech Panorama",
 }
 
 # 类型模板引用正则（与 compliance_check.TYPE_REF_RE 保持一致）

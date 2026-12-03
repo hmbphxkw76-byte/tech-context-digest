@@ -666,6 +666,8 @@ class TestCanonicalReportStyle(unittest.TestCase):
 
     def test_all_reports_use_canonical_tokens(self):
         for t in collect_topics():
+            if _common.is_panorama_business(_common.ROOT / t.rel):
+                continue  # panorama 页使用独立深色分支（PAGE-BUILD-SPEC v1.1 §3.1）
             for r in t.reports:
                 text = (_common.ROOT / r.path).read_text(encoding="utf-8", errors="replace")
                 self.assertIn("--navy:#16324f", text, f"{r.path} 应使用 canonical 主色")
@@ -676,6 +678,8 @@ class TestCanonicalReportStyle(unittest.TestCase):
 
     def test_all_reports_have_canonical_header_and_nav(self):
         for t in collect_topics():
+            if _common.is_panorama_business(_common.ROOT / t.rel):
+                continue
             for r in t.reports:
                 text = (_common.ROOT / r.path).read_text(encoding="utf-8", errors="replace")
                 self.assertTrue(
@@ -706,11 +710,44 @@ class TestCanonicalReportStyle(unittest.TestCase):
     def test_all_reports_have_canonical_footer(self):
         """监控通用规范 §5：每份报告页脚（.report-foot）含「反馈 / 纠错」入口。"""
         for t in collect_topics():
+            if _common.is_panorama_business(_common.ROOT / t.rel):
+                continue
             for r in t.reports:
                 text = (_common.ROOT / r.path).read_text(encoding="utf-8", errors="replace")
                 self.assertIn('class="report-foot"', text, f"{r.path} 应含 canonical 页脚")
                 self.assertIn('data-feedback="consumer-feedback-v1"', text,
                               f"{r.path} 页脚应含反馈入口")
+
+
+class TestPanoramaPageStyle(unittest.TestCase):
+    """panorama 页面类型：复用 canonical 设计系统 + 骨架 + 反馈入口（PAGE-BUILD-SPEC v1.1）。"""
+
+    def _page_text(self) -> str:
+        p = _common.ROOT / "content/tech/panorama/ai-security-market/reports/2026-12_baseline_panorama.html"
+        self.assertTrue(p.exists(), "首期 panorama 页面应存在")
+        return p.read_text(encoding="utf-8", errors="replace")
+
+    def test_uses_canonical_tokens_not_dark_branch(self):
+        from report_style import PANORAMA_LAYOUT
+        text = self._page_text()
+        self.assertIn("--navy:#16324f", text)
+        self.assertIn(PANORAMA_LAYOUT, text)
+        self.assertNotIn("--pano-bg", text)
+
+    def test_has_pano_skeleton_and_feedback(self):
+        text = self._page_text()
+        self.assertIn('class="pano-head"', text)
+        self.assertIn('class="pano-wrap"', text)
+        self.assertIn("feedback-link", text)
+        self.assertIn("data-feedback=", text)
+
+    def test_generator_replay_is_deterministic(self):
+        import subprocess
+        out = subprocess.run(
+            [sys.executable, "engine/tools/build_panorama.py", "--check"],
+            cwd=_common.ROOT, capture_output=True, text=True, timeout=120,
+        )
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
 
 class TestReportFooterMigration(unittest.TestCase):
@@ -896,6 +933,7 @@ class TestLayout(unittest.TestCase):
                 "content/international/international-relations",
                 "content/political/political-system",
                 "content/society/social-structure",
+                "content/tech/panorama/ai-security-market",
             },
         )
 

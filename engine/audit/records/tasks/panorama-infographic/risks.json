@@ -1,0 +1,20 @@
+[
+  {
+    "description": "深色令牌与既有 canonical 门禁冲突",
+    "id": "R-1",
+    "mitigation": "以独立页面类型分支隔离，不改既有报告校验",
+    "owner": ""
+  },
+  {
+    "description": "首期数值一手核验不足",
+    "id": "R-2",
+    "mitigation": "全部数值带 verify_status 分级，未核验显式标注待核实",
+    "owner": ""
+  },
+  {
+    "description": "世界地图资产版权与体积",
+    "id": "R-3",
+    "mitigation": "采用公开地理数据精简 SVG，标注来源，控制预算",
+    "owner": ""
+  }
+]

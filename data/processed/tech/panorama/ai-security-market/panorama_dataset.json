@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1",
+  "business_line": "content/tech/panorama/ai-security-market",
+  "period": "2026-12",
+  "issue_no": 1,
+  "title": "全球 AI 安全市场",
+  "title_en": "Global AI Cybersecurity Market",
+  "tags": ["算力与数字智能", "安全底座"],
+  "lead": "AI 安全是算力与数字智能的底座之一：全球 AI in cybersecurity 市场 2025 年起点约 3,150 亿美元（Grand View Research 口径，2033 年终点预测 18,290 亿美元），MENA 信息安全终端支出 2025 年约 330 亿美元（Gartner 口径）。本期以项目台账已登记的英文一手读数为准，给出市场规模、区域口径、模型层竞争格局与企业部署支出的对照总览；预测值与派生值显式标注，口径冲突并列不混算。",
+  "kpis": [
+    {"id": "K-01", "label": "全球 AI in cybersecurity 市场（2025 起点）", "value": "3,150", "unit": "亿美元", "sub": "Grand View Research", "note": "预测区间起点（F）", "source_id": "S-008", "verify_status": "verified"},
+    {"id": "K-02", "label": "同市场 2033 终点", "value": "18,290", "unit": "亿美元", "sub": "CAGR 24.7%", "note": "预测值（F）", "source_id": "S-008", "verify_status": "verified"},
+    {"id": "K-03", "label": "MENA 信息安全终端支出（2025）", "value": "330", "unit": "亿美元", "sub": "Gartner · CAGR 14%", "note": "预测值（F）· 2025-04-08 发布", "source_id": "S-014", "verify_status": "verified"},
+    {"id": "K-04", "label": "阿联酋网安市场（2025）", "value": "8.2", "unit": "亿美元", "sub": "Mordor 口径 · 2031 终点 15.1 亿", "note": "行业研究口径", "source_id": "S-007", "verify_status": "verified"}
+  ],
+  "blocks": {
+    "structure": {
+      "title": "市场规模与区域读数", "en": "MARKET SIZING", "mode": "list", "source_id": "S-008",
+      "rows": [
+        {"name": "全球 AI in cybersecurity｜2025 起点（F）", "value": "3,150 亿美元", "note": "Grand View Research [S-008]", "source_id": "S-008", "verify_status": "verified"},
+        {"name": "全球 AI in cybersecurity｜2033 终点（F）", "value": "18,290 亿美元 · CAGR 24.7%", "note": "Grand View Research [S-008]", "source_id": "S-008", "verify_status": "verified"},
+        {"name": "MENA 信息安全终端支出｜2025", "value": "330 亿美元 · CAGR 14%", "note": "Gartner [S-014]", "source_id": "S-014", "verify_status": "verified"},
+        {"name": "阿联酋网安市场｜2025（Mordor 口径）", "value": "8.2 亿美元", "note": "Mordor Intelligence [S-007]", "source_id": "S-007", "verify_status": "verified"},
+        {"name": "阿联酋网安市场｜2031 终点（Mordor，F）", "value": "15.1 亿美元", "note": "Mordor Intelligence [S-007]", "source_id": "S-007", "verify_status": "verified"},
+        {"name": "阿联酋网安市场｜2025（GMI，含硬件与服务）", "value": "34 亿美元", "note": "Global Market Insights [S-015] · 与 Mordor 口径差约 4 倍", "source_id": "S-015", "verify_status": "verified"}
+      ]
+    },
+    "share": {
+      "title": "模型层竞争格局", "en": "MODEL LAYER SHARE", "center_label": "Anthropic", "center_value": "55%", "center_sub": "企业 LLM API 支出份额",
+      "segments": [
+        {"name": "Anthropic", "share": 55, "color": "#16324f"},
+        {"name": "OpenAI", "share": 31, "color": "#2f5597"},
+        {"name": "Google", "share": 9, "color": "#7ba3d4"},
+        {"name": "其他（自算余量）", "share": 5, "color": "#c7d9ec"}
+      ],
+      "source_id": "S-006", "verify_status": "media_unverified"
+    },
+    "compare": {
+      "title": "口径对照 · 阿联酋网安市场", "en": "CALIBER CONTRAST",
+      "left": {"label": "Mordor 口径", "rows": [{"name": "2025", "value": "8.2 亿美元"}, {"name": "2031 终点（F）", "value": "15.1 亿美元"}]},
+      "right": {"label": "GMI 口径（含硬件与服务）", "rows": [{"name": "2025", "value": "34 亿美元"}]},
+      "source_id": "S-007", "verify_status": "verified"
+    },
+    "timeline": {
+      "title": "关键读数与发布时点", "en": "READING TIMELINE",
+      "items": [
+        {"date": "2025-04-08", "event": "Gartner 发布 MENA 信息安全支出预测", "detail": "2025 年终端支出 330 亿美元、增长 14%", "source_id": "S-014", "verify_status": "verified"},
+        {"date": "2026", "event": "Grand View Research 发布 AI in cybersecurity 报告", "detail": "起点 3,150 亿美元 → 2033 终点 18,290 亿美元（发布月日待补）", "source_id": "S-008", "verify_status": "verified"},
+        {"date": "2026-11", "event": "Menlo Ventures《2026 企业 AI 现状》更新", "detail": "模型层份额与企业部署支出读数刷新", "source_id": "S-006", "verify_status": "verified"}
+      ]
+    },
+    "ranking": {
+      "title": "模型层代表厂商（份额口径）", "en": "VENDORS BY SHARE",
+      "note": "排序承 Menlo Ventures 第三方研究口径（部分核验）；「其他」为自算余量，非机构披露值。",
+      "rows": [
+        {"rank": 1, "name": "Anthropic", "sub": "55% · 企业 LLM API 支出份额", "source_id": "S-006"},
+        {"rank": 2, "name": "OpenAI", "sub": "31% · 同上口径", "source_id": "S-006"},
+        {"rank": 3, "name": "Google", "sub": "9% · 同上口径", "source_id": "S-006"}
+      ]
+    },
+    "readings": {
+      "title": "企业部署支出读数", "en": "DEPLOYMENT READINGS", "source_id": "S-006",
+      "rows": [
+        {"id": "EAD-01", "label": "企业 AI 部署支出｜2025 全年", "value": "3,300 亿美元", "note": "统计周期=2025 全年", "source_id": "S-006", "verify_status": "media_unverified"},
+        {"id": "EAD-02", "label": "企业 AI 部署支出｜2026-09", "value": "17,680 亿美元", "note": "月度口径，与全年口径不可直接相减", "source_id": "S-006", "verify_status": "media_unverified"},
+        {"id": "EAD-03", "label": "倍数（自算）", "value": "5.4 倍", "note": "=1768/330≈5.36；基线报告原口径记 5.4，两值并列不合并", "source_id": "S-006", "verify_status": "inferred"},
+        {"id": "LMS-05", "label": "Anthropic+OpenAI 合计（自算）", "value": "86%", "note": "=55+31；基线报告引用口径", "source_id": "S-006", "verify_status": "inferred"}
+      ]
+    }
+  }
+}
