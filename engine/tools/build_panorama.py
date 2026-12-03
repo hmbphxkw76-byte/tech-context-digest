@@ -330,6 +330,7 @@ def render_page(dataset: dict, registry: dict) -> str:
         <h1>{esc(dataset["title"])}</h1>
         <div class="pano-sub">{esc(dataset.get("title_en", ""))}</div>
         <div class="pano-tags">{tags}</div>
+        <div class="pano-meta">数据截止 {esc(dataset.get("cutoff", ""))} · 基线 {esc(dataset.get("period", ""))} · 版本 {esc(dataset.get("version", "v1.0"))}</div>
       </div>
     </div>
     {render_kpis(dataset["kpis"])}
@@ -339,7 +340,7 @@ def render_page(dataset: dict, registry: dict) -> str:
   <div class="pano-grid">
     <div class="pano-col">
       <section class="card tight pano-card">
-        {sec_title({"title": "主题总览", "en": "OVERVIEW"})}
+        {sec_title({"title": "执行摘要", "en": "EXECUTIVE SUMMARY"})}
         <p class="pano-lead">{esc(dataset.get("lead", ""))}</p>
         <div class="pano-note">口径说明：本页数值全部来自项目台账（来源登记 S-xx），信息等级按 canonical 四级标注；预测值（F）与派生值（derived）显式注明，不补值、不外推。</div>
       </section>
@@ -360,7 +361,7 @@ def render_page(dataset: dict, registry: dict) -> str:
     <section class="card tight pano-card">
       {sec_title({"title": "数据来源与核验状态", "en": "SOURCES & VERIFICATION"})}
       {render_sources(registry)}
-      <div class="pano-note">全部来源限定英文一手（官方发布 / 行业研究 / 公开统计）；页面自包含（CSS / 数据内联），无外部脚本依赖。</div>
+      <div class="pano-note">修正记录：本期无修正（基线）。全部来源限定英文一手（官方发布 / 行业研究 / 公开统计）；页面自包含（CSS / 数据内联），无外部脚本依赖。</div>
     </section>
   </div>
 </main>

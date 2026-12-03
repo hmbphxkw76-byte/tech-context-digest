@@ -1,0 +1,10 @@
+[
+  {
+    "acceptance": "",
+    "depends_on": [],
+    "id": "T-1",
+    "phase": "",
+    "status": "pending",
+    "title": "生成器与模板补齐签发行/执行摘要/修正记录并重建产物"
+  }
+]

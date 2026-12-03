@@ -2,6 +2,8 @@
   "schema_version": "1.1",
   "business_line": "content/tech/panorama/ai-security-market",
   "period": "2026-12",
+  "cutoff": "2026-12-03",
+  "version": "v1.0",
   "issue_no": 1,
   "title": "全球 AI 安全市场",
   "title_en": "Global AI Cybersecurity Market",

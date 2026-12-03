@@ -455,6 +455,7 @@ header.pano-head .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 .pano-head h1{font-size:27px;font-weight:700;color:#fff;letter-spacing:.5px;line-height:1.3}
 .pano-sub{font-size:13px;color:rgba(255,255,255,.78);margin-top:4px;letter-spacing:.4px}
 .pano-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pano-meta{font-size:11px;color:rgba(255,255,255,.65);margin-top:8px;letter-spacing:.3px}
 .pano-tag{display:inline-block;font-size:11px;padding:2px 10px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#eaf2fa}
 .pano-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
 .pano-kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius-sm);padding:12px 14px}
