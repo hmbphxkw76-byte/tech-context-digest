@@ -357,6 +357,13 @@
       "slug": "p1-remaining",
       "task": "p1-remaining"
     },
+    "task/panorama-audit-bak-3d579fa1": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "3d579fa1d7994d448df4d550c9faf0fd",
+      "session_short": "3d579fa1",
+      "slug": "panorama-audit-bak",
+      "task": "panorama-audit-bak"
+    },
     "task/panorama-audit-record-3d579fa1": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "3d579fa1d7994d448df4d550c9faf0fd",
