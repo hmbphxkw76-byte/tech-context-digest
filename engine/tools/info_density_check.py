@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from _common import ROOT, detect_report, iter_business_dirs  # noqa: E402
+from _common import ROOT, detect_report, is_panorama_business, iter_business_dirs  # noqa: E402
 from gate_period import AUTO  # noqa: E402
 from gate_period import resolve as resolve_period
 
@@ -216,21 +216,29 @@ def check_text(text: str, business_line: str = "") -> list[tuple[str, str]]:
 
 
 def iter_targets(only_file: str | None):
-    """-> [(relpath, text, period, business_line)]。"""
+    """-> ([(relpath, text, period, business_line)], [skipped panorama rels])。
+
+    panorama 页面豁免通用 ID-* 项（PAGE-BUILD-SPEC v1.1 §2.4）：由八模块骨架
+    + 模块信息等级徽标 + M7/M8 核验状态替代。
+    """
     if only_file:
         p = ROOT / only_file
         return [(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8", errors="replace"),
-                 _period_of(p.name), "")]
+                 _period_of(p.name), "")], []
     out = []
+    skipped = []
     for b in iter_business_dirs():
         reports = b.path / "reports"
         if not reports.is_dir():
+            continue
+        if is_panorama_business(b.path):
+            skipped.append(b.rel)
             continue
         for f in sorted(reports.glob("*.html")):
             out.append((f"{b.rel}/reports/{f.name}",
                         f.read_text(encoding="utf-8", errors="replace"),
                         _period_of(f.name), b.rel))
-    return out
+    return out, skipped
 
 
 def _period_of(name: str) -> str:
@@ -256,10 +264,14 @@ def run(only_file: str | None, gate: str) -> tuple[int, int, list[str]]:
     gate = resolve_period(gate)
     errors = warnings = 0
     lines = []
-    targets = iter_targets(only_file)
+    targets, skipped = iter_targets(only_file)
     if not targets:
         lines.append("信息密度门禁：未发现报告，跳过")
+        for rel in skipped:
+            lines.append(f"[SKIP] {rel}（panorama 页面，按 PAGE-BUILD-SPEC v1.1 §2.4 豁免）")
         return 0, 0, lines
+    for rel in skipped:
+        lines.append(f"[SKIP] {rel}（panorama 页面，按 PAGE-BUILD-SPEC v1.1 §2.4 豁免）")
     for rel, text, period, bline in targets:
         findings = check_text(text, bline)
         if not findings:

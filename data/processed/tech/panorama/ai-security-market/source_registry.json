@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "business_line": "content/tech/panorama/ai-security-market",
+  "path_rule": "data/processed/<theme>/<category>/<subcategory>/",
+  "tier_legend": {"1": "官方 / 权威一手", "2": "行业研究 / 统计机构", "3": "挂牌数据库 / 公开统计", "4": "媒体转述（仅线索）"},
+  "sources": [
+    {"source_id": "S-006", "tier": 2, "publisher": "Menlo Ventures", "title": "2026 The State of Enterprise AI（模型层份额 / 部署支出读数）", "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/", "lang": "en", "verify_status": "verified", "updated": "2026-12-03", "in_synthesis": true, "used_in": ["blocks.share", "blocks.ranking", "blocks.readings", "blocks.timeline"]},
+    {"source_id": "S-007", "tier": 2, "publisher": "Mordor Intelligence", "title": "UAE Cybersecurity Market（Mordor 口径）", "url": "https://mordorintelligence.com/industry-reports/uae-cybersecurity-market", "lang": "en", "verify_status": "verified", "updated": "2026-12-03", "in_synthesis": true, "used_in": ["K-04", "blocks.structure", "blocks.compare"]},
+    {"source_id": "S-008", "tier": 2, "publisher": "Grand View Research", "title": "AI in Cybersecurity Market Report（起点 / 终点预测）", "url": "https://www.grandviewresearch.com/industry-analysis/ai-in-cybersecurity-market-report", "lang": "en", "verify_status": "verified", "updated": "2026-12-03", "in_synthesis": true, "used_in": ["K-01", "K-02", "blocks.structure", "blocks.timeline"]},
+    {"source_id": "S-014", "tier": 2, "publisher": "Gartner", "title": "MENA 信息安全支出预测新闻稿（2025-04-08）", "url": "https://gartner.com/en/newsroom/press-releases/2025-04-08-gartner-forecasts-spending-on-information-security-in-mena-to-grow-14-percent-in-2025", "lang": "en", "verify_status": "verified", "updated": "2026-12-03", "in_synthesis": true, "used_in": ["K-03", "blocks.structure", "blocks.timeline"]},
+    {"source_id": "S-015", "tier": 2, "publisher": "Global Market Insights", "title": "Cybersecurity Market（GMI 口径，含硬件与服务）", "url": "https://gminsights.com/industry-analysis/cybersecurity-market", "lang": "en", "verify_status": "verified", "updated": "2026-12-03", "in_synthesis": true, "used_in": ["blocks.structure", "blocks.compare"]}
+  ]
+}

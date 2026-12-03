@@ -443,6 +443,79 @@ details.registry[open]{padding-bottom:18px}
 
 CANONICAL_CSS = TOKENS + BASE
 
+# ── panorama 页面布局层（PAGE-BUILD-SPEC v1.1 §2.4）─────────────────────
+# panorama 页只复用 canonical 设计系统（TOKENS/BASE），不另立令牌分支；
+# 本层仅新增版式类（页头 / 网格 / 卡头 / 条形 / 排行 / 地图容器），
+# 取值一律引用 canonical 变量或既有图形辅助色板。
+PANORAMA_LAYOUT = """\
+header.pano-head{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;padding:30px 0 24px}
+header.pano-head .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.pano-title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pano-no{font-size:42px;font-weight:800;color:rgba(255,255,255,.92);line-height:1;border-right:1px solid rgba(255,255,255,.35);padding-right:14px}
+.pano-head h1{font-size:27px;font-weight:700;color:#fff;letter-spacing:.5px;line-height:1.3}
+.pano-sub{font-size:13px;color:rgba(255,255,255,.78);margin-top:4px;letter-spacing:.4px}
+.pano-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pano-tag{display:inline-block;font-size:11px;padding:2px 10px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#eaf2fa}
+.pano-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.pano-kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius-sm);padding:12px 14px}
+.pano-kpi .v{font-size:25px;font-weight:800;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.pano-kpi .v small{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.78);margin-left:3px}
+.pano-kpi .l{font-size:11.6px;color:rgba(255,255,255,.9);margin-top:3px}
+.pano-kpi .s{font-size:10.4px;color:rgba(255,255,255,.62);margin-top:2px}
+.pano-kpi .lvl{font-size:10px}
+main.pano-wrap{max-width:1280px;margin:0 auto;padding:20px 24px 48px}
+.pano-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.pano-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pano-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.pano-card{padding:16px 18px}
+.pano-sec-t{font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:.4px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.pano-sec-t .en{font-size:10.5px;color:var(--ink3);font-weight:400;margin-left:8px;letter-spacing:1px}
+.pano-lead{font-size:13.4px;color:var(--ink2);line-height:1.85}
+.pano-note,.pano-src{font-size:11px;color:var(--ink3);line-height:1.7}
+.pano-src b{color:var(--ink2)}
+.pano-kv{display:flex;justify-content:space-between;gap:10px;font-size:12.6px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.pano-kv:last-child{border-bottom:0}
+.pano-kv .k{color:var(--ink2)} .pano-kv .v{font-weight:700;color:var(--navy);text-align:right}
+.bar-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 92px;gap:10px;align-items:center;font-size:12px;margin:6px 0}
+.bar-row .bl{color:var(--ink2)}
+.bar-track{height:10px;background:var(--line2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy),var(--blue))}
+.bar-row .bv{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pano-share{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.pano-duel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pano-duel-col{background:var(--line2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px}
+.pano-duel-col h4{font-size:11.6px;color:var(--ink2);margin-bottom:6px;font-weight:700}
+.duel-row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:11.4px;margin:4px 0}
+.duel-row .dv{text-align:right;font-weight:700;color:var(--ink)}
+.rank-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline;font-size:12.4px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rank-row:last-child{border-bottom:0}
+.rank-no{font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rank-row:nth-child(-n+3) .rank-no{color:var(--navy)}
+.rank-name{color:var(--ink)} .rank-sub{display:block;font-size:10.6px;color:var(--ink3)}
+.pano-flag{display:inline-block;min-width:20px;text-align:center;font-size:10px;font-weight:700;color:var(--navy2);border:1px solid var(--line);border-radius:5px;padding:0 4px;margin-right:6px;vertical-align:1px;background:var(--card)}
+.pano-map{background:var(--line2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px}
+.pano-map svg{width:100%;height:auto;display:block}
+.pano-map path{fill:#dfe7f1;stroke:#fff;stroke-width:.4}
+.pano-map path.t1{fill:#c7d9ec} .pano-map path.t2{fill:#a9c4e4} .pano-map path.t3{fill:#6f97c9}
+.pano-map path.t4{fill:#2f5597} .pano-map path.t5{fill:#16324f}
+.pano-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10.6px;color:var(--ink2);margin-top:8px;align-items:center}
+.pano-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+footer.pano-foot{border-top:1px solid var(--line);margin-top:8px;padding:14px 0 30px;font-size:11px;color:var(--ink3);text-align:center;line-height:1.8}
+@media (max-width:1100px){
+  .pano-grid{grid-template-columns:1fr}
+  .pano-row{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  main.pano-wrap{padding:14px 14px 40px}
+  header.pano-head .wrap{padding:0 14px}
+  .pano-head h1{font-size:21px}
+  .pano-no{font-size:30px}
+  .pano-duel{grid-template-columns:1fr}
+  .pano-share{grid-template-columns:1fr}
+  .pano-kpis{grid-template-columns:repeat(2,1fr)}
+}
+"""
+
 # ── 消费端反馈入口（T-06）──────────────────────────────────────────────
 # 静态链接指向仓库 issue 追踪器（见 engine/docs/agents/issue-tracker.md），
 # 不引入外部反馈服务；data-feedback 属性供后续接线消费侧指标
@@ -472,3 +545,13 @@ def report_foot() -> str:
 def style_block() -> str:
     """返回 <style> 块（供报告内联，满足自包含要求）。"""
     return f"<style>\n{CANONICAL_CSS}\n</style>"
+
+
+def panorama_style_block() -> str:
+    """返回 panorama 页面 <style> 块：canonical 设计系统 + panorama 版式层（不另立令牌）。"""
+    return f"<style>\n{CANONICAL_CSS}\n{PANORAMA_LAYOUT}\n</style>"
+
+
+def panorama_foot() -> str:
+    """返回 panorama 页面页脚（复用 canonical 反馈入口，样式由 PANORAMA_LAYOUT 覆盖）。"""
+    return f'<footer class="pano-foot"><p>{feedback_link()}</p></footer>'

@@ -155,12 +155,12 @@ class TestId02RollingGate(unittest.TestCase):
     def test_new_report_error_historical_warning(self):
         text = self._long_summary()
         with mock.patch.object(m, "iter_targets",
-                               return_value=[("x.html", text, "2026-12", "")]):
+                               return_value=([("x.html", text, "2026-12", "")], [])):
             errors, warnings, lines = m.run(None, "2026-12")
         self.assertEqual(errors, 1, lines)
         self.assertIn("ID-02", " ".join(lines))
         with mock.patch.object(m, "iter_targets",
-                               return_value=[("x.html", text, "2026-11", "")]):
+                               return_value=([("x.html", text, "2026-11", "")], [])):
             errors, warnings, lines = m.run(None, "2026-12")
         self.assertEqual(errors, 0, lines)
         self.assertEqual(warnings, 1, lines)

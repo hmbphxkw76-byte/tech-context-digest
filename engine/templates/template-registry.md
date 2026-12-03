@@ -1,6 +1,6 @@
 # 报告模板类型注册表（template-registry）
 
-> **定位**：`engine/templates/` 通用层的**类型分类注册表**。记录已注册的报告类型维度、各类型的模板清单与适用业务线，并规定新增类型 / 新增业务线的动态接入步骤。通用基座与跨类型渲染规范常驻本目录根部，类型专属模板按类型 ID 分目录存放——新增类型只加目录、不改既有结构。行业主流类型的**全谱系分类与选型参考**见 [report-classification.md](./report-classification.md)（六族十二类领域口径；本注册表登记已注册类型：十二类对应 12 个类型 ID + 扩展类型，当前总数 13，含决策仪表盘型）。
+> **定位**：`engine/templates/` 通用层的**类型分类注册表**。记录已注册的报告类型维度、各类型的模板清单与适用业务线，并规定新增类型 / 新增业务线的动态接入步骤。通用基座与跨类型渲染规范常驻本目录根部，类型专属模板按类型 ID 分目录存放——新增类型只加目录、不改既有结构。行业主流类型的**全谱系分类与选型参考**见 [report-classification.md](./report-classification.md)（六族十二类领域口径；本注册表登记已注册类型：十二类对应 12 个类型 ID + 扩展类型，当前总数 15，含决策仪表盘型与全景信息图型）。
 
 ---
 
@@ -56,6 +56,8 @@ engine/templates/
 └── whitepaper/                   # 类型十二：白皮书·专题深度型
     ├── prompt-baseline-setup-template.md
     └── prompt-topic-study-template.md
+└── panorama/                    # 类型十五：全景信息图型
+    └── prompt-baseline-setup-template.md
 
 engine/prompts/                    # 泛用版业务提示词（每类型一目录，建业务线时整目录复制填值）
 ├── competitive-intelligence/     # prompt-baseline-setup.md · prompt-monthly-monitor.md · prompt-flash-update.md
@@ -91,6 +93,7 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 | flash-commentary | 快评·事件点评型 | Flash Commentary | prompt-baseline-setup-template.md（机制文档） | prompt-flash-note-template.md | 事件触发 72h 快评（基线期为机制建立，不出正文） | 暂无 |
 | whitepaper | 白皮书·专题深度型 | Whitepaper & Thematic Deep Dive | prompt-baseline-setup-template.md | prompt-topic-study-template.md（选题制） | 新选题白皮书 + 年度系列篇 + 框架修订篇 | content/economy/china/research |
 | decision-dashboard | 决策仪表盘型 | Decision Dashboard | prompt-baseline-setup-template.md | 同基线（季度刷新 + 事件触发插刷） | 跨研究线决策层：收敛 / 暴露 / 触发；季度主更新 | content/economy/insight |
+| panorama | 全景信息图型 | Panorama Infographic | prompt-baseline-setup-template.md | 暂无（选题制刷新时增补） | 单页信息图：基线选题 + 事件触发动刷 | content/tech/panorama/ai-security-market |
 
 > **命名兼容性说明**：节拍为月度 / 季度 / 年度的类型，产出命名与 `engine/tools` 标准正则（monthly / quarterly / annual / baseline）兼容；项目制与事件触发类型（consumer-research、feasibility-study、flash-commentary、policy-analysis、investment-research、whitepaper 的一次性件）使用 `{{YYYY-MM-DD}}-主题.md` 通用命名，`validate.py` 仅提示 WARN 不阻断，属预期行为。
 
@@ -141,3 +144,4 @@ engine/prompts/                    # 泛用版业务提示词（每类型一目�
 | v1.18 | 2026-11-21 | 长期居留签证业务线接入 | policy-analysis 类型下新增业务线 `content/international/immigration/dubai`（黄金签证 / 绿卡签证；基线 + 月度 + 事件触发）；机构分级主数据补录 u.ae / ICP / GDRFA / Arab News |
 | v1.19 | 2026-11-26 | 投资分析业务线接入 | investment-research 类型下新增业务线 `content/economy/dubai/apartment-investment`（市场级标的；基线 + 季度 / 年度复核 + 事件触发），「已接入业务线」由「暂无」更新为该线 |
 | v1.20 | 2026-12-01 | trend-weekly 类型退役（用户明确批准物理删除） | 全仓周期收敛为月 / 季 / 年：`content/economy/trends` 迁移至 market-monitoring（月度）；删除 `engine/templates/trend-weekly/`、`engine/prompts/trend-weekly/`；`compliance-rules.json`、`_common.py`（WEEKLY_RE / TYPE_CADENCE / CYCLE_WINDOWS / CYCLE_ORDER）、`build_hub.py`、`build_index.py`、`update_planner.py`、`archive_reports.py`、`metric_coverage.py`、`info_gap_metrics.py`、`check_links.py` 同步移除 weekly 支持；新增 `content/economy/dubai/economy-observation`（market-monitoring，基线 + 月度）接入 market-monitoring |
+| v1.21 | 2026-12-03 | 新增类型十五：全景信息图型（panorama） | 单页信息图报告类型：新建 `engine/templates/panorama/prompt-baseline-setup-template.md`；`_common.py` TEMPLATE_TYPE_DIRS / TYPE_CADENCE 登记（baseline 节拍）；`compliance-rules.json` 登记模块骨架；PAGE-BUILD-SPEC 增补 panorama 页面类型与版式层（v1.1，复用 canonical 设计系统）；新生成器 `engine/tools/build_panorama.py`；首条业务线 `content/tech/panorama/ai-security-market`（科技主题新分类 panorama，首期选题「全球 AI 安全市场」）接入 |

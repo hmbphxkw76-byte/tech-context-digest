@@ -316,6 +316,9 @@ TEMPLATE_TYPE_DIRS = {
     "decision-dashboard": (
         "prompt-baseline-setup-template.md",
     ),
+    "panorama": (
+        "prompt-baseline-setup-template.md",
+    ),
 }
 
 # 类型声明结构化（P1-4）：business-config 优先用 `{{REPORT_TYPE}} = <类型ID>` 声明；
@@ -338,6 +341,7 @@ TYPE_CADENCE: dict[str, tuple[str, ...]] = {
     "flash-commentary": ("baseline", "flash_note"),
     "whitepaper": ("baseline", "topic_study"),
     "decision-dashboard": ("baseline", "quarterly"),
+    "panorama": ("baseline",),
 }
 
 
@@ -355,6 +359,21 @@ def parse_report_type(config_text: str) -> tuple[str | None, bool]:
     if m:
         return m.group(1), False
     return None, False
+
+
+def is_panorama_business(business_path: Path) -> bool:
+    """业务线是否声明 `{{REPORT_TYPE}} = panorama`（全景页类型，PAGE-BUILD-SPEC v1.1 §2.4）。
+
+    供 page_build_check（页面分支）、research_kernel_check / info_density_check
+    （通用内核项豁免）复用，保持单一判定来源。
+    """
+    cfg = business_path / "prompts" / "business-config.md"
+    try:
+        text = cfg.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    m = REPORT_TYPE_VAR_RE.search(text)
+    return bool(m and m.group(1) == "panorama")
 
 
 def type_cadence(type_id: str | None) -> tuple[str, ...] | None:
