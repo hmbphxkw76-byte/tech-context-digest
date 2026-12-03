@@ -3961,6 +3961,45 @@
           "audit_id": ""
         }
       }
+    },
+    "content/tech/panorama/ai-security-market/reports/2026-12_baseline_panorama.html": {
+      "title": "全球 AI 安全市场 · 科技全景 #01",
+      "kind": "business",
+      "category": "report",
+      "business_line": "content/tech/panorama/ai-security-market",
+      "status": "in-review",
+      "stages": {
+        "draft": true,
+        "initial": true,
+        "second": false,
+        "final": false
+      },
+      "mark": true,
+      "first_seen_at": "2026-12-03",
+      "evidence": {
+        "report": "content/tech/panorama/ai-security-market/reports/2026-12_baseline_panorama.html",
+        "business_line": "content/tech/panorama/ai-security-market",
+        "plans": [],
+        "gate": {
+          "entry": "engine/tools/optimization_gate.py",
+          "probe": true
+        },
+        "audit": {
+          "review": "",
+          "status": "draft",
+          "stages": {
+            "draft": false,
+            "initial": false,
+            "second": false,
+            "final": false
+          },
+          "mark_level": "none",
+          "audit_id": ""
+        }
+      },
+      "audit_id": "AUD-2026-12-03-001",
+      "mark_level": "pre",
+      "audited_at": "2026-12-03T11:38:38+08:00"
     }
   }
 }

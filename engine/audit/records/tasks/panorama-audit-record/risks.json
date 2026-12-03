@@ -1,0 +1,8 @@
+[
+  {
+    "description": "登记文件含其他业务线刷新",
+    "id": "R-1",
+    "mitigation": "均为 audit_tool 确定性输出，逐文件 diff 已核",
+    "owner": ""
+  }
+]
