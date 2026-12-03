@@ -3985,16 +3985,16 @@
           "probe": true
         },
         "audit": {
-          "review": "",
-          "status": "draft",
+          "review": "engine/audit/records/reviews/content-tech-panorama-ai-security-market-reports-2026-12-baseline-panorama-html.json",
+          "status": "in-review",
           "stages": {
-            "draft": false,
-            "initial": false,
+            "draft": true,
+            "initial": true,
             "second": false,
             "final": false
           },
-          "mark_level": "none",
-          "audit_id": ""
+          "mark_level": "pre",
+          "audit_id": "AUD-2026-12-03-001"
         }
       },
       "audit_id": "AUD-2026-12-03-001",
