@@ -1,9 +1,9 @@
 # Agent 编排设计基线（AGENT-ORCHESTRATION-DESIGN v1.0）
 
-> **状态**：现行规范（骨架已落地并通过全部离线自检；真实 LLM kickoff 待端点配置）
+> **状态**：现行规范（骨架已落地，契约 / 存储 / 工具 / 编排四项离线自检通过）
 > **日期**：2026-12-27
 > **范围**：以 CrewAI 为编排框架的多 agent 报告生产架构，替代原 N0–N8 固定流水线。
-> **上位约束**：本文件为过渡设计；阶段④将据此重写 `AGENTS.md` 与 `engine/docs/` 规范体系。
+> **上位约束**：本文件为仓库唯一设计基线；`AGENTS.md` 与 `engine/docs/` 已按其重写完成。
 > **目标读者**：本仓库的后续会话与协作者。
 
 ---
@@ -66,7 +66,7 @@ flowchart LR
 
 ## 3. Agent 角色表
 
-| # | Agent | 职责 | 输入 | 输出契约 | 工具白名单（阶段③接入） |
+| # | Agent | 职责 | 输入 | 输出契约 | 工具白名单 |
 |---|---|---|---|---|---|
 | 1 | `scope-resolver` | 解析简报，确定主题/维度路径、周期、信源白名单、语言规则 | brief | P1 | layout.json 读取、business-config 读取 |
 | 2 | `collector` | 按白名单检索并抓取，落原始证据 | P1 | P2 | 现有抓取模块（hot-news-monitor/fetch 语义）、source registry |
@@ -111,7 +111,7 @@ flowchart LR
 - Provider 抽象在 `engine/agents/llm.py`：默认 OpenAI 兼容协议，配置取自环境变量
   `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`。
 - 未配置时 agent 无法 kickoff（明确报错，不静默降级）。
-- 阶段③落地后再评估本地/国产模型端点；不在配置层硬编码任何供应商。
+- 模型端点保持 provider 可插拔（默认 OpenAI 兼容协议）；执行优先级：IDE 内置通道优先，其次外部端点（见 AGENTS.md）。
 
 ---
 
@@ -125,13 +125,13 @@ flowchart LR
 | N6 质量校验与审计 | reviewer（机器校验） |
 | N7 发布/索引/归档 | publisher |
 | G0–G8 门禁 | 契约不变量 + reviewer 校验项（不再是独立脚本入口） |
-| `optimization_gate.py` 33 项 | 拆解并入各契约 validate() 与 reviewer 校验清单（阶段④定稿） |
+| `optimization_gate.py` 33 项 | 已删除；其语义由契约 validate() 与 reviewer 校验器承接 |
 
 ---
 
 ## 8. 删除计划（已执行：2026-12-27）
 
-判定原则：**凡功能已被 agent + 契约取代、且无独立留存价值的资产，删除**。候选类别（确切清单在阶段④给出后执行）：
+判定原则：**凡功能已被 agent + 契约取代、且无独立留存价值的资产，删除**。候选类别（已于 2026-12-27 执行完毕）：
 
 1. 被契约校验取代的确定性脚本与统一门禁入口；
 2. 已无测试对象的单测与性能基线；
@@ -150,7 +150,7 @@ flowchart LR
 | LLM 输出不稳导致契约破坏 | 契约校验前置在 agent 边界；不通过即退回，不流入下游 |
 | 无 API 凭证时全链不可跑 | 分阶段交付：契约与校验器可离线自测；LLM 环节配置齐备后启用 |
 | 旧资产删除不可逆 | 全部改动在 `task/*` 分支 + PR；删除前在 PR 中列明清单，可整批回退 |
-| 规范双轨期冲突 | 阶段④重写 AGENTS.md 后，旧规范即日失效，不留并行口径 |
+| 规范双轨期冲突 | 旧规范已随阶段④删除，无并行口径 |
 
 ---
 
