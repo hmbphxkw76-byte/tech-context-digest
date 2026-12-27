@@ -1,0 +1,161 @@
+# Agent 编排设计基线（AGENT-ORCHESTRATION-DESIGN v0.1 草案）
+
+> **状态**：设计草案（阶段②产出，待阶段③实施与阶段④规范化）
+> **日期**：2026-12-27
+> **范围**：以 CrewAI 为编排框架的多 agent 报告生产架构，替代原 N0–N8 固定流水线。
+> **上位约束**：本文件为过渡设计；阶段④将据此重写 `AGENTS.md` 与 `engine/docs/` 规范体系。
+> **目标读者**：本仓库的后续会话与协作者。
+
+---
+
+## 1. 目标与非目标
+
+### 1.1 目标
+
+1. 把报告生产改为 **8 个职责单一的 agent**（CrewAI Agent），agent 间只传结构化产物。
+2. 保留本仓库的底线能力：**来源可溯源、信息等级不越界、产物确定性**，把它们实现为契约 schema 与 reviewer agent 的机器校验，而不是靠人读文档。
+3. agent 内部自主规划，**agent 边界确定性**：输入/输出 schema、工具白名单、失败退回目标全部写死。
+4. 内容资产（`content/**` 六主题报告、`data/**` 原始/加工数据）**保留**，由新架构接管生产与维护。
+
+### 1.2 非目标（本期不做）
+
+- 不移植 Cursor 专属机制（多模型路由规则、custom mode、automations）——妙手环境不提供等价物。
+- 不追求"无人值守全自动发布"：发布动作仍经 PR 与人工确认。
+- 不在本阶段删除任何旧资产（阶段④统一处理）。
+
+---
+
+## 2. 总体架构
+
+```mermaid
+flowchart LR
+    BRIEF["任务简报 brief"] --> ORCH["Orchestrator<br/>crew.py"]
+    subgraph CREW["CrewAI Crew（固定流程 · sequential + 显式回退）"]
+        A1["scope-resolver"] --> A2["collector"]
+        A2 --> A3["normalizer"]
+        A3 --> A4["verifier"]
+        A4 --> A5["analyst"]
+        A5 --> A6["writer"]
+        A6 --> A7["reviewer"]
+        A7 -->|pass| A8["publisher"]
+        A7 -->|fail| A6
+    end
+    ORCH --> CREW
+    subgraph STORE["产物层（落盘 · 幂等）"]
+        P1[("P1 ScopeContext")]
+        P2[("P2 RawItem")]
+        P3[("P3 SourceRecord")]
+        P4[("P4 VerifiedClaim")]
+        P5[("P5 AnalysisUnit")]
+        P6[("P6 ReportDraft")]
+        P7[("P7 PublishReceipt")]
+    end
+    A1 -.-> P1
+    A2 -.-> P2
+    A3 -.-> P3
+    A4 -.-> P4
+    A5 -.-> P5
+    A6 -.-> P6
+    A7 -.-> P6
+    A8 -.-> P7
+```
+
+**纪律**：每个 agent 的产物按契约落盘（`runtime/agent/<run_id>/`），下一 agent 只读上一份契约文件；reviewer 不通过则携带失败清单退回 writer，不流入下游。
+
+---
+
+## 3. Agent 角色表
+
+| # | Agent | 职责 | 输入 | 输出契约 | 工具白名单（阶段③接入） |
+|---|---|---|---|---|---|
+| 1 | `scope-resolver` | 解析简报，确定主题/维度路径、周期、信源白名单、语言规则 | brief | P1 | layout.json 读取、business-config 读取 |
+| 2 | `collector` | 按白名单检索并抓取，落原始证据 | P1 | P2 | 现有抓取模块（hot-news-monitor/fetch 语义）、source registry |
+| 3 | `normalizer` | URL/机构名/主机/日期归一化，去重登记 | P2 | P3 | source_normalize 语义、登记册读写 |
+| 4 | `verifier` | 双源核验、死链探测、分级标注、台账追加 | P3 | P4 | verification_ledger / vocab / institution_tiers 语义 |
+| 5 | `analyst` | 指标合成、信号过滤、产出事实卡片候选 | P4 | P5 | fact_cards、metric_registry、量化脚本语义 |
+| 6 | `writer` | 按类型模板 + 维度布局生成报告草稿 | P5 | P6 | 四层提示词、report_style、layout.json |
+| 7 | `reviewer` | 边界机器校验：引用闭合、信息等级不越界、结构合规、确定性 | P6 | ReviewVerdict | 内容四门禁与页面构建检查语义（编码为校验器） |
+| 8 | `publisher` | 渲染 canonical HTML、索引、归档、发布留痕 | P6 + Verdict(pass) | P7 | md2html / build_hub / publish_fingerprint 语义 |
+
+---
+
+## 4. 契约 schema（P1–P7）
+
+单一事实源：`engine/agents/contracts.py`。字段摘要（完整定义见代码）：
+
+| 契约 | 关键字段 | 不变量 |
+|---|---|---|
+| P1 ScopeContext | theme, dimension_path, period, cycle, source_whitelist, language_rules | 维度序列须与 layout.json 声明一致；region 缺省合法 |
+| P2 RawItem | id, url, title, snippet, published_at, fetched_at, source_hint, content_hash | content_hash = sha256(正文)；fetched_at 为 UTC |
+| P3 SourceRecord | norm_url, host, institution, tier, dedup_key, first_seen_at | dedup_key 唯一；tier 只能取白名单枚举 |
+| P4 VerifiedClaim | claim_id, statement, evidence_ids[], verification_level, ledger_ref | verification_level ∈ {verified, media_unverified, unverifiable}；evidence_ids 必须存在于 P3 |
+| P5 AnalysisUnit | unit_id, metric, value, basis, fc_refs[], confidence | fc_refs 必须存在于事实卡片；confidence 与 verification_level 上限一致 |
+| P6 ReportDraft | schema_version, period, sections[]，每节含 claims[] 与来源指针 | 所有 claims 必须来自 P4；信息等级不得高于其核验状态上限 |
+| P7 PublishReceipt | artifacts[], fingerprints{}, verdict, run_id | 指纹与产物一一对应；无 verdict=pass 不得发布 |
+
+**信息等级硬约束（跨契约）**：任何上层产物的信息等级不得高于其所引用条目的核验状态上限。该规则由 `contracts.validate_report()` 与 reviewer agent 双重强制。
+
+---
+
+## 5. 编排与失败语义
+
+- **流程**：`Process.sequential`，顺序固定为上表 1→8；不允许 agent 自行改序。
+- **回退**：reviewer 返回 `ReviewVerdict(pass=False, findings[])` 时，编排层携带 findings 重新调度 writer（最多 2 次）；仍失败则整个 run 标记 `blocked`，产物停在 P6，不发布。
+- **部分失败**：单个 agent 异常由 CrewAI 的 task 级错误处理捕获，写入 `runtime/agent/<run_id>/failures.jsonl`，run 立即终止于该阶段，不产生半成品下游契约。
+- **幂等**：同一 `(brief_hash, scope_hash)` 的重复运行复用已有 run_id 目录，不重复抓取。
+
+---
+
+## 6. LLM 后端与配置
+
+- Provider 抽象在 `engine/agents/llm.py`：默认 OpenAI 兼容协议，配置取自环境变量
+  `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`。
+- 未配置时 agent 无法 kickoff（明确报错，不静默降级）。
+- 阶段③落地后再评估本地/国产模型端点；不在配置层硬编码任何供应商。
+
+---
+
+## 7. 迁移映射（旧 → 新）
+
+| 旧资产 | 新归属 |
+|---|---|
+| N1/N2 采集与分级 | collector + normalizer + verifier |
+| N4 内容生成 | analyst + writer |
+| N5 渲染 | writer（产出 P6）+ publisher（渲染） |
+| N6 质量校验与审计 | reviewer（机器校验） |
+| N7 发布/索引/归档 | publisher |
+| G0–G8 门禁 | 契约不变量 + reviewer 校验项（不再是独立脚本入口） |
+| `optimization_gate.py` 33 项 | 拆解并入各契约 validate() 与 reviewer 校验清单（阶段④定稿） |
+
+---
+
+## 8. 删除计划（阶段④执行，此处仅列原则）
+
+判定原则：**凡功能已被 agent + 契约取代、且无独立留存价值的资产，删除**。候选类别（确切清单在阶段④给出后执行）：
+
+1. 被契约校验取代的确定性脚本与统一门禁入口；
+2. 已无测试对象的单测与性能基线；
+3. 与 agent 架构冲突的 CI 工作流与 action；
+4. 历史审计/评审留痕中已过期的条目（保留结论性文件，删除过程性噪音）；
+5. 规范文档按新架构重写，旧文不保留双轨。
+
+**保留**：`content/**`、`data/**`、`engine/fact_cards/**`、`engine/vocabulary/**`（作为 analyst 的参考数据）、`.githooks`/分支规范（协作纪律）。
+
+---
+
+## 9. 风险与回退
+
+| 风险 | 缓解 |
+|---|---|
+| LLM 输出不稳导致契约破坏 | 契约校验前置在 agent 边界；不通过即退回，不流入下游 |
+| 无 API 凭证时全链不可跑 | 分阶段交付：契约与校验器可离线自测；LLM 环节配置齐备后启用 |
+| 旧资产删除不可逆 | 全部改动在 `task/*` 分支 + PR；删除前在 PR 中列明清单，可整批回退 |
+| 规范双轨期冲突 | 阶段④重写 AGENTS.md 后，旧规范即日失效，不留并行口径 |
+
+---
+
+## 10. 版本记录
+
+| 版本 | 日期 | 变更 |
+|---|---|---|
+| v0.1 | 2026-12-27 | 初始草案：8 agent 划分、P1–P7 契约、编排/回退语义、迁移与删除原则 |
