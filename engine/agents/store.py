@@ -1,0 +1,114 @@
+"""产物落盘与幂等。
+
+- ``run_id`` 由 ``brief_hash`` 与 ``scope_hash`` 派生（确定性，可重放）。
+- 相同输入复用同一 ``runtime/agent/<run_id>/`` 目录，manifest 只写一次。
+- 契约为 JSON：键排序、UTF-8、LF、临时文件原子替换；同输入产出字节一致。
+- 失败留痕 append-only：``failures.jsonl``。
+
+时间说明：manifest 不含墙钟时间，保证重放确定性；业务时间锚（如 fetched_at）
+是数据来源属性，写在契约内部，不属于运行期噪音。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import tempfile
+from pathlib import Path
+from typing import Any
+
+RUNTIME_ROOT = Path(__file__).resolve().parents[2] / "runtime" / "agent"
+
+
+def derive_run_id(brief_hash: str, scope_hash: str) -> str:
+    """由简报哈希与范围哈希派生 12 位 run_id。"""
+    if not brief_hash or not scope_hash:
+        raise ValueError("brief_hash 与 scope_hash 均不能为空")
+    return hashlib.sha256(f"{brief_hash}:{scope_hash}".encode("utf-8")).hexdigest()[:12]
+
+
+def run_dir(run_id: str) -> Path:
+    return RUNTIME_ROOT / run_id
+
+
+def ensure_run(brief_hash: str, scope_hash: str) -> tuple[str, Path]:
+    """幂等建 run 目录；重复调用返回同一目录且不覆写已有 manifest。"""
+    run_id = derive_run_id(brief_hash, scope_hash)
+    directory = run_dir(run_id)
+    directory.mkdir(parents=True, exist_ok=True)
+    manifest = directory / "manifest.json"
+    if not manifest.exists():
+        write_json(manifest, {
+            "run_id": run_id,
+            "brief_hash": brief_hash,
+            "scope_hash": scope_hash,
+        })
+    return run_id, directory
+
+
+def write_json(path: Path, payload: Any) -> None:
+    """确定性 JSON 落盘：排序键、UTF-8、LF、原子替换。"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+        os.replace(tmp_name, path)
+    except BaseException:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def read_json(path: Path) -> Any:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def append_failure(run_id: str, stage: str, error: str) -> None:
+    """追加一条失败留痕；append-only，不覆盖历史。"""
+    line = json.dumps({"stage": stage, "error": error}, ensure_ascii=False, sort_keys=True) + "\n"
+    path = run_dir(run_id) / "failures.jsonl"
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(line)
+
+
+def self_test() -> int:
+    """离线自检：幂等命中、字节确定性、留痕追加、无临时残留。"""
+    import shutil
+    import tempfile as _tempfile
+
+    global RUNTIME_ROOT
+    original_root = RUNTIME_ROOT
+    RUNTIME_ROOT = Path(_tempfile.mkdtemp(prefix="agent-store-test-"))
+    try:
+        run_id, directory = ensure_run("b" * 8, "s" * 8)
+        assert run_id == derive_run_id("b" * 8, "s" * 8)
+        again_id, again_dir = ensure_run("b" * 8, "s" * 8)
+        assert (run_id, directory) == (again_id, again_dir), "幂等失败：同输入产生不同 run"
+        manifest_before = (directory / "manifest.json").read_bytes()
+        ensure_run("b" * 8, "s" * 8)
+        assert (directory / "manifest.json").read_bytes() == manifest_before, "manifest 被覆写"
+
+        write_json(directory / "P1.json", {"z": 1, "a": 2})
+        first = (directory / "P1.json").read_bytes()
+        write_json(directory / "P1.json", {"a": 2, "z": 1})
+        assert (directory / "P1.json").read_bytes() == first, "确定性写失败：字节不一致"
+        assert read_json(directory / "P1.json") == {"a": 2, "z": 1}
+
+        append_failure(run_id, "collector", "boom")
+        append_failure(run_id, "verifier", "bad")
+        lines = (directory / "failures.jsonl").read_text(encoding="utf-8").strip().splitlines()
+        assert len(lines) == 2 and '"stage": "collector"' in lines[0], "失败留痕未按预期追加"
+
+        assert not list(directory.glob(".tmp-*")), "残留临时文件"
+        print("[OK] 存储自检通过：幂等命中、确定性字节一致、失败留痕追加、无临时残留")
+        return 0
+    finally:
+        RUNTIME_ROOT = original_root
+        shutil.rmtree(RUNTIME_ROOT, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(self_test())

@@ -14,6 +14,13 @@
       "slug": "a03-truth",
       "task": "a03-truth"
     },
+    "task/agent-mode-e32481dd": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e32481dd989d4c7285a1b324a679f5f0",
+      "session_short": "e32481dd",
+      "slug": "agent-mode",
+      "task": "agent-mode"
+    },
     "task/ai-application-align-83a95d59": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "83a95d59d87b48ad96286e00930bf2e4",
