@@ -4,6 +4,8 @@
     python -m engine.agents --selftest           # 契约离线自检（无需 LLM/crewai）
     python -m engine.agents --store-test         # 存储幂等与确定性自检
     python -m engine.agents --tools-test         # 工具层离线自检
+    python -m engine.agents --verify             # 聚合验证（契约/存储/工具/编排）
+    python -m engine.agents --verify --with-rehearsal   # 追加管道演练
     python -m engine.agents --rehearsal          # 无端点演练（合成样本走完整管线）
     python -m engine.agents run --brief <path>   # 真实 kickoff（需外部 LLM 端点）
 """
@@ -33,6 +35,13 @@ def _tools_test() -> int:
     return self_test()
 
 
+def _verify(with_rehearsal: bool = False) -> int:
+    from engine.agents.verify import run_all
+
+    outcome = run_all(with_rehearsal=with_rehearsal)
+    return 0 if outcome["passed"] else 1
+
+
 def _rehearsal(brief_path: str | None = None) -> int:
     from engine.agents.rehearsal import run_rehearsal
 
@@ -50,10 +59,18 @@ def _run(brief_path: str) -> int:
     except ImportError as exc:
         print(
             f"[FAIL] 无法加载 agent 运行时：{exc}\n"
-            "请确认已安装 crewai 等依赖（阶段③），且当前环境具备 LLM 配置。"
+            "请确认已安装 crewai 等依赖，且具备模型配置：优先 IDE 内置通道，"
+            "其次 CREWAI_LLM_BASE_URL / CREWAI_LLM_API_KEY / CREWAI_LLM_MODEL。"
         )
         return 2
-    return run_brief(brief_path)
+    try:
+        return run_brief(brief_path)
+    except RuntimeError as exc:
+        print(f"[FAIL] {exc}")
+        return 1
+    except Exception as exc:  # noqa: BLE001 - CLI 边界必须把运行期异常变成明确失败
+        print(f"[FAIL] kickoff 异常：{type(exc).__name__}: {exc}")
+        return 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -61,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--selftest", action="store_true", help="契约离线自检（无需 LLM/crewai）")
     parser.add_argument("--store-test", action="store_true", help="存储幂等与确定性自检")
     parser.add_argument("--tools-test", action="store_true", help="工具层离线自检")
+    parser.add_argument("--verify", action="store_true", help="聚合验证：契约/存储/工具/编排")
+    parser.add_argument("--with-rehearsal", action="store_true", help="配合 --verify：追加端到端管道演练")
     parser.add_argument("--rehearsal", action="store_true", help="无端点演练：合成样本走完整管线（IDE 模型通道）")
     parser.add_argument("--rehearsal-brief", default=None, help="可选：JSON 文件指定演练 brief（theme/region/category/period/cycle）")
     sub = parser.add_subparsers(dest="cmd")
@@ -74,11 +93,13 @@ def main(argv: list[str] | None = None) -> int:
         return _store_test()
     if args.tools_test:
         return _tools_test()
+    if args.verify:
+        return _verify(args.with_rehearsal)
     if args.rehearsal:
         return _rehearsal(args.rehearsal_brief)
     if args.cmd == "run":
         return _run(args.brief)
-    parser.error("需要 --selftest / --store-test / --tools-test / --rehearsal 或 run --brief <path>")
+    parser.error("需要 --verify / --selftest / --store-test / --tools-test / --rehearsal 或 run --brief <path>")
 
 
 if __name__ == "__main__":

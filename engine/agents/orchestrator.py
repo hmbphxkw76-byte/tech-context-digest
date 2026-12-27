@@ -65,9 +65,9 @@ def run_pipeline(
         attempts[REVIEW_PHASE] = attempts.get(REVIEW_PHASE, 0) + 1
         review = dict(steps[REVIEW_PHASE](context))
         review.setdefault("problems", [])
-        passed = review["status"] == "ok" and bool(
-            (review.get("payload") or {}).get("passed")
-        )
+        payload_passed = (review.get("payload") or {}).get("passed")
+        # 只认严格的布尔 True：字符串 "false"/"true" 之类的真值陷阱一律视为不通过
+        passed = review["status"] == "ok" and payload_passed is True
         context.record(REVIEW_PHASE, {**review, "passed": passed})
         if passed:
             break
@@ -133,6 +133,12 @@ def self_test() -> int:
     third = run_pipeline(failing, PipelineContext())
     assert third["verdict"] == "blocked" and third["failed_at"] == "collector", third
     assert third["attempts"].get("writer", 0) == 0, third
+
+    string_false = make_steps([True])
+    string_false["reviewer"] = lambda ctx: {"status": "ok", "payload": {"passed": "false"}}
+    fourth = run_pipeline(string_false, PipelineContext())
+    assert fourth["verdict"] == "blocked", fourth
+    assert fourth["attempts"]["writer"] == 1 + MAX_REVIEW_RETRIES, fourth
 
     print("[OK] 编排状态机自检通过：回退重试上限、前置失败即停、通过路径计数正确")
     return 0

@@ -29,11 +29,11 @@
 ## 验证（交付前必过）
 
 ```bash
-python -m engine.agents --selftest       # 契约 P1–P7
-python -m engine.agents --store-test     # 存储幂等与确定性
-python -m engine.agents --tools-test     # 工具层
-python -m engine.agents.orchestrator    # 编排与回退语义
+python -m engine.agents --verify                   # 聚合入口：契约 / 存储 / 工具 / 编排
+python -m engine.agents --verify --with-rehearsal  # 追加端到端管道演练
 ```
+
+分项入口（定位问题时用）：`--selftest` / `--store-test` / `--tools-test` / `python -m engine.agents.orchestrator`。
 
 ## 能力库使用（engine/tools/）
 

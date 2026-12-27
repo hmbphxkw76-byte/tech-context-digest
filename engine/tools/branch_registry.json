@@ -602,6 +602,13 @@
       "slug": "verification-prompt",
       "task": "verification-prompt"
     },
+    "task/verify-adversarial-e32481dd": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e32481dd989d4c7285a1b324a679f5f0",
+      "session_short": "e32481dd",
+      "slug": "verify-adversarial",
+      "task": "verify-adversarial"
+    },
     "task/vocab-prompt-align-da51f1bb": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "da51f1bb41f941a2ae07e88a470beb10",

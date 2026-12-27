@@ -21,20 +21,25 @@ RUNTIME_ROOT = Path(__file__).resolve().parents[2] / "runtime" / "agent"
 
 
 def derive_run_id(brief_hash: str, scope_hash: str) -> str:
-    """由简报哈希与范围哈希派生 12 位 run_id。"""
+    """由简报哈希与范围哈希派生 12 位 run_id。
+
+    输入采用长度前缀编码，避免 ``"a:b","c"`` 与 ``"a","b:c"`` 这类歧义拼接碰撞。
+    """
     if not brief_hash or not scope_hash:
         raise ValueError("brief_hash 与 scope_hash 均不能为空")
-    return hashlib.sha256(f"{brief_hash}:{scope_hash}".encode("utf-8")).hexdigest()[:12]
+    payload = f"{len(brief_hash)}:{brief_hash}|{len(scope_hash)}:{scope_hash}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
 
-def run_dir(run_id: str) -> Path:
-    return RUNTIME_ROOT / run_id
+def run_dir(run_id: str, root: Path | None = None) -> Path:
+    return (root or RUNTIME_ROOT) / run_id
 
 
-def ensure_run(brief_hash: str, scope_hash: str) -> tuple[str, Path]:
+def ensure_run(brief_hash: str, scope_hash: str, root: Path | None = None) -> tuple[str, Path]:
     """幂等建 run 目录；重复调用返回同一目录且不覆写已有 manifest。"""
     run_id = derive_run_id(brief_hash, scope_hash)
-    directory = run_dir(run_id)
+    base = root or RUNTIME_ROOT
+    directory = base / run_id
     directory.mkdir(parents=True, exist_ok=True)
     manifest = directory / "manifest.json"
     if not manifest.exists():
@@ -66,10 +71,11 @@ def read_json(path: Path) -> Any:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def append_failure(run_id: str, stage: str, error: str) -> None:
+def append_failure(run_id: str, stage: str, error: str, root: Path | None = None) -> None:
     """追加一条失败留痕；append-only，不覆盖历史。"""
     line = json.dumps({"stage": stage, "error": error}, ensure_ascii=False, sort_keys=True) + "\n"
-    path = run_dir(run_id) / "failures.jsonl"
+    path = run_dir(run_id, root) / "failures.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(line)
 
@@ -81,10 +87,12 @@ def self_test() -> int:
 
     global RUNTIME_ROOT
     original_root = RUNTIME_ROOT
-    RUNTIME_ROOT = Path(_tempfile.mkdtemp(prefix="agent-store-test-"))
+    temp_root = Path(_tempfile.mkdtemp(prefix="agent-store-test-"))
+    RUNTIME_ROOT = temp_root
     try:
         run_id, directory = ensure_run("b" * 8, "s" * 8)
         assert run_id == derive_run_id("b" * 8, "s" * 8)
+        assert derive_run_id("a:b", "c") != derive_run_id("a", "b:c"), "run_id 派生歧义碰撞"
         again_id, again_dir = ensure_run("b" * 8, "s" * 8)
         assert (run_id, directory) == (again_id, again_dir), "幂等失败：同输入产生不同 run"
         manifest_before = (directory / "manifest.json").read_bytes()
@@ -107,7 +115,7 @@ def self_test() -> int:
         return 0
     finally:
         RUNTIME_ROOT = original_root
-        shutil.rmtree(RUNTIME_ROOT, ignore_errors=True)
+        shutil.rmtree(temp_root, ignore_errors=True)
 
 
 if __name__ == "__main__":
