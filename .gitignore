@@ -37,7 +37,7 @@ Desktop.ini
 # 工具生成
 .screenshots/
 
-# 词库同步生成备份（时间戳 .bak，见 structure-and-naming-spec §336）
+# 词库同步生成备份（时间戳 .bak）
 engine/vocabulary/data/sync-backups/
 
 # 自动化临时目录
@@ -46,5 +46,11 @@ engine/vocabulary/data/sync-backups/
 # HTML 与 md 同目录存放，随源文件入库；仅忽略临时文件
 *.html.tmp
 
-# 客户端会话 worktree 存储（非仓库内容；check_links / naming_check 同口径跳过）
+# 客户端会话 worktree 存储（非仓库内容）
 .meituan-catpaw/
+
+# Agent 运行期产物（runtime/agent/<run_id>/：幂等落盘，不入库）
+runtime/
+
+# 决策留痕（工作痕迹，不入库）
+.audit/
