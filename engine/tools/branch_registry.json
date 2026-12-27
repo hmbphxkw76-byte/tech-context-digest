@@ -105,6 +105,13 @@
       "slug": "ci-run-cleanup",
       "task": "ci-run-cleanup"
     },
+    "task/cleanup-agentic-e32481dd": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e32481dd989d4c7285a1b324a679f5f0",
+      "session_short": "e32481dd",
+      "slug": "cleanup-agentic",
+      "task": "cleanup-agentic"
+    },
     "task/cleanup-structure-b76ddf44": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "b76ddf4411584ff187a2ae9268aa96a3",
