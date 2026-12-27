@@ -115,7 +115,7 @@
 - **信息等级四级**：关键信息标注 `已核验 / 部分核验 / 推断 / 假设`（`class="lvl lvl-*"`）；决策摘要仅允许已核验 + 部分核验；market-sizing 数值必须标「假设乘积」。
 - **新增信息统计模块**：报告开头输出「本期新增 X 条 / 修正 Y 条 / 无变化 Z 条 / 假设核验进度 k/n」。
 - **指针引用**：事实唯一定义于台账 / 登记册 / 事实卡片（`[FC-…]`），正文用「指标编号 + 指针」引用，删除同义复述。
-- 完整规则见[信息分层规范](information-layering-spec.md)与[决策交付规范](decision-delivery-spec.md)；门禁为 `info_density_check.py` / `fact_card_check.py`。
+- 完整规则见[信息分层规范](information-layering-spec.md)与[决策交付规范](decision-delivery-spec.md)；校验由 `reviewer` 契约校验项承接（信息密度与事实卡片）。
 
 ---
 

@@ -196,7 +196,7 @@ tech-context-digest/
 7. **ex-ante 标注**：阈值校准完成前（至 2027-06），所有信号灯标注「预校准（ex-ante）」（同上第五节）。
 8. **版本治理**：核验 / 收敛型运行不新增版本号，统一标注「本期读数时点」；仅核心事实修正才升级版本号（同上第七节）。
 
-> 门禁工具：`info_density_check.py`（ID-01–ID-08、DC-05）、`fact_card_check.py`、`decision_hub_check.py`（DC-01–DC-04）、`blind_spot_check.py`（DC-06）。历史报告按门禁周期降级为 `[W]`。
+> 校验承接：上述规则由 `reviewer` 契约校验项（P4/P5/P6 不变量与引用闭合）承接；历史产物按宽限期口径降级为 `[W]`。
 
 ---
 
