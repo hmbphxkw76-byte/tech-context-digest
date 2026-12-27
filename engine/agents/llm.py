@@ -32,9 +32,11 @@ def load_llm_config() -> LLMConfig:
     missing = [name for name, value in values.items() if not value]
     if missing:
         raise RuntimeError(
-            "LLM 配置缺失，无法启动 agent 运行："
+            "LLM 配置缺失，无法启动真实 kickoff："
             + ", ".join(missing)
-            + "（默认 OpenAI 兼容协议；本地/国产端点同样适用）"
+            + "。执行策略：优先使用 IDE 内置模型通道；IDE 通道不可用时，再配置外部 "
+              "OpenAI 兼容端点（CREWAI_LLM_BASE_URL / CREWAI_LLM_API_KEY / CREWAI_LLM_MODEL）；"
+              "端点未就绪时可先跑 python -m engine.agents --rehearsal 做管道演练。"
         )
     return LLMConfig(
         base_url=values[_ENV_BASE_URL],

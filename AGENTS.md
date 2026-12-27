@@ -18,7 +18,8 @@
 - **契约 P1–P7**（`engine/agents/contracts.py`）：agent 间只传契约化产物；引用必须闭合；上层信息等级不得高于所引条目的核验上限。
 - **流程控制**：`engine/agents/orchestrator.py::run_pipeline`——固定顺序、reviewer 携 findings 回退 writer（≤2 次）、前置失败即停、不产生半成品下游契约。
 - **装配与 kickoff**：`engine/agents/crew.py`（CrewAI sequential）；CLI：`python -m engine.agents run --brief <path>`。
-- **LLM 端点**：环境变量 `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`；缺失即停，不静默降级。
+- **模型执行优先级**：优先使用 IDE 内置模型通道；IDE 通道不可用时，提示并改用外部 OpenAI 兼容端点。无端点阶段可用 `python -m engine.agents --rehearsal` 做合成样本演练（非真实生产证据）。
+- **LLM 端点（外部通道）**：环境变量 `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`；缺失即停，不静默降级。
 - **产物落盘**：`runtime/agent/<run_id>/`（run_id 由 brief_hash + scope_hash 派生；幂等、字节确定性、append-only `failures.jsonl`）。
 
 ## 验证（交付前必过）
