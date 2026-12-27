@@ -19,6 +19,8 @@ from engine.agents import store, tools
 from engine.agents.orchestrator import ALL_PHASES, PipelineContext, run_pipeline
 
 ANCHOR = "2026-12-27T12:00:00Z"
+# 合成演练产物隔离目录（与真实产物 runtime/agent/ 分开）
+REHEARSAL_ROOT = store.RUNTIME_ROOT.parent / "rehearsal"
 
 DEFAULT_BRIEF: dict[str, Any] = {
     "theme": "economy",
@@ -105,13 +107,22 @@ def build_samples(brief: dict[str, Any], anchor: str = ANCHOR):
 
 
 def run_rehearsal(brief: dict[str, Any] | None = None,
-                  anchor: str = ANCHOR) -> dict[str, Any]:
-    """执行一次演练：落盘 P1–P7，reviewer 校验，编排状态机判定。"""
+                  anchor: str = ANCHOR,
+                  root: Path | None = None) -> dict[str, Any]:
+    """执行一次演练：落盘 P1–P7，reviewer 校验，编排状态机判定。
+
+    合成产物隔离在 ``runtime/rehearsal/``（默认），与真实产物 ``runtime/agent/``
+    分开；anchor 计入 scope_hash，避免不同时间锚点静默复用同一 run。
+    """
     brief = dict(DEFAULT_BRIEF if brief is None else brief)
     brief_text = json.dumps(brief, sort_keys=True, ensure_ascii=False)
-    scope_text = json.dumps({k: brief[k] for k in ("theme", "region", "category")},
-                            sort_keys=True, ensure_ascii=False)
-    run_id, directory = store.ensure_run(_sha(brief_text)[:16], _sha(scope_text)[:16])
+    scope_text = json.dumps(
+        {k: brief[k] for k in ("theme", "region", "category")} | {"anchor": anchor},
+        sort_keys=True, ensure_ascii=False,
+    )
+    run_id, directory = store.ensure_run(
+        _sha(brief_text)[:16], _sha(scope_text)[:16], root=root or REHEARSAL_ROOT,
+    )
 
     samples = build_samples(brief, anchor=anchor)
     for name, payload in zip(("P1", "P2", "P3", "P4", "P5", "P6"), samples):
@@ -121,7 +132,7 @@ def run_rehearsal(brief: dict[str, Any] | None = None,
                    "<title>rehearsal sample</title></head><body><h1>演练样本（合成）</h1>"
                    "</body></html>\n")
     (directory / "sample_report.html").write_text(sample_html, encoding="utf-8")
-    artifact = f"runtime/agent/{run_id}/sample_report.html"
+    artifact = f"runtime/rehearsal/{run_id}/sample_report.html"
     store.write_json(directory / "P7.json", {
         "run_id": run_id,
         "verdict": "pass",
@@ -151,12 +162,17 @@ def run_rehearsal(brief: dict[str, Any] | None = None,
 
 
 def self_test() -> int:
-    """幂等性与确定性自检：同 brief 两次运行得到同一 run_id，reviewer 通过。"""
+    """幂等、anchor 敏感与目录隔离自检。"""
     first = run_rehearsal()
     second = run_rehearsal()
     assert first["run_id"] == second["run_id"], "演练幂等失败"
     assert first["reviewer"]["passed"] and first["pipeline"]["verdict"] == "pass", first
-    print(f"[OK] 演练自检通过：run_id={first['run_id']} reviewer=pass pipeline=pass（样本为合成数据）")
+    assert "runtime\\rehearsal" in first["directory"] or "runtime/rehearsal" in first["directory"], \
+        f"演练未隔离到 runtime/rehearsal：{first['directory']}"
+    other = run_rehearsal(anchor="2026-12-28T12:00:00Z")
+    assert other["run_id"] != first["run_id"], "anchor 变化未反映进 run_id"
+    print(f"[OK] 演练自检通过：run_id={first['run_id']} reviewer=pass pipeline=pass "
+          f"（合成数据，目录隔离于 runtime/rehearsal）")
     return 0
 
 

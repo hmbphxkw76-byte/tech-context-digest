@@ -287,6 +287,9 @@ def validate_report_references(
     problems: list[str] = []
     referenced: list[str] = []
     for section in draft.sections:
+        for source_id in section.sources:
+            if source_id not in records:
+                problems.append(f"P6 引用不存在的来源记录: {source_id!r}")
         for claim_id in section.claims:
             claim = claims.get(claim_id)
             if claim is None:
@@ -360,9 +363,11 @@ def self_test() -> int:
         schema_version=SCHEMA_VERSION,
         period="2026-12",
         declared_level="verified",
-        sections=[ReportSection(title="坏引用", claims=["clm-missing"], sources=[])],
+        sections=[ReportSection(title="坏引用", claims=["clm-missing"], sources=["rec-missing"])],
     )
-    assert validate_report_references(broken, {}, {}), "断裂引用未被拦截"
+    broken_problems = validate_report_references(broken, {}, {})
+    assert any("clm-missing" in p for p in broken_problems), "断裂 claim 引用未被拦截"
+    assert any("rec-missing" in p for p in broken_problems), "断裂来源引用未被拦截"
 
     weak_claim = VerifiedClaim(
         claim_id="clm-weak",
@@ -381,7 +386,7 @@ def self_test() -> int:
         "信息等级越界未被拦截"
     )
 
-    print("[OK] 契约自检通过：合法样本放行；非法 P1、断裂引用、等级越界均被拦截")
+    print("[OK] 契约自检通过：合法样本放行；非法 P1、断裂 claim/来源引用、等级越界均被拦截")
     return 0
 
 

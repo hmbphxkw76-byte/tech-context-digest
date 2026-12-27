@@ -122,27 +122,98 @@ def load_template(report_type: str, cycle: str) -> str | None:
 
 # --- reviewer -------------------------------------------------------------
 def check_draft(run_id: str, runtime_root: Path | None = None) -> dict:
-    """对落盘的 P3/P4/P6 执行契约校验（引用闭合 + 信息等级上限）。"""
+    """对落盘产物执行契约校验：条目级字段 + 引用闭合 + 信息等级上限。
+
+    容错约定：任何畸形条目（字段缺失 / 类型错误 / 枚举非法）一律转为 problems，
+    校验器自身不得因坏数据崩溃。
+    """
     from engine.agents import store
     from engine.agents.contracts import (
-        ReportDraft, ReportSection, SourceRecord, VerifiedClaim,
+        AnalysisUnit, ReportDraft, ReportSection, SourceRecord, VerifiedClaim,
         validate_report_references,
     )
 
     root = Path(runtime_root) if runtime_root else store.run_dir(run_id)
-    records_raw = store.read_json(root / "P3.json")
-    claims_raw = store.read_json(root / "P4.json")
-    draft_raw = store.read_json(root / "P6.json")
+    problems: list[str] = []
 
-    records = {r["record_id"]: SourceRecord(**r) for r in records_raw}
-    claims = {c["claim_id"]: VerifiedClaim(**c) for c in claims_raw}
-    draft = ReportDraft(
-        schema_version=draft_raw["schema_version"],
-        period=draft_raw["period"],
-        declared_level=draft_raw["declared_level"],
-        sections=[ReportSection(**s) for s in draft_raw["sections"]],
-    )
-    problems = draft.validate() + validate_report_references(draft, claims, records)
+    def _load(name: str):
+        try:
+            return store.read_json(root / name)
+        except FileNotFoundError:
+            return None
+
+    records_raw = _load("P3.json")
+    claims_raw = _load("P4.json")
+    draft_raw = _load("P6.json")
+    raw_items = _load("P2.json") or []
+    missing = [name for name, value in (("P3", records_raw), ("P4", claims_raw),
+                                        ("P6", draft_raw)) if value is None]
+    if missing:
+        return {"run_id": run_id, "passed": False,
+                "problems": [f"缺少必需产物：{', '.join(missing)}"]}
+
+    def _build(cls, item, label: str):
+        nonlocal problems
+        if not isinstance(item, dict):
+            problems.append(f"{label}: 必须是对象，收到 {type(item).__name__}")
+            return None
+        try:
+            obj = cls(**item)
+        except TypeError as exc:
+            problems.append(f"{label}: 字段结构非法（{exc}）")
+            return None
+        errs = obj.validate()
+        if errs:
+            problems.extend(f"{label}: {err}" for err in errs)
+            return None
+        return obj
+
+    records = {}
+    for index, item in enumerate(records_raw):
+        obj = _build(SourceRecord, item, f"P3[{index}]")
+        if obj is not None:
+            records[obj.record_id] = obj
+
+    claims = {}
+    for index, item in enumerate(claims_raw):
+        obj = _build(VerifiedClaim, item, f"P4[{index}]")
+        if obj is not None:
+            claims[obj.claim_id] = obj
+
+    for index, item in enumerate(_load("P5.json") or []):
+        _build(AnalysisUnit, item, f"P5[{index}]")
+
+    try:
+        draft = ReportDraft(
+            schema_version=draft_raw["schema_version"],
+            period=draft_raw["period"],
+            declared_level=draft_raw["declared_level"],
+            sections=[ReportSection(**section) for section in draft_raw["sections"]],
+        )
+    except (TypeError, KeyError) as exc:
+        problems.append(f"P6: 字段结构非法（{exc}）")
+        draft = None
+
+    if draft is not None:
+        problems.extend(draft.validate())
+        problems.extend(validate_report_references(draft, claims, records))
+
+    item_ids = {item.get("item_id") for item in raw_items if isinstance(item, dict)}
+    if item_ids:
+        for entry in records_raw:
+            if not isinstance(entry, dict):
+                continue
+            label = entry.get("record_id", "<无 record_id>")
+            raw_ids = entry.get("raw_item_ids") or []
+            if not isinstance(raw_ids, list):
+                problems.append(f"{label}: raw_item_ids 必须为字符串序列")
+                continue
+            for raw_id in raw_ids:
+                if raw_id not in item_ids:
+                    problems.append(
+                        f"{label} 的 raw_item_ids 引用不存在的采集条目: {raw_id!r}"
+                    )
+
     return {"run_id": run_id, "passed": not problems, "problems": problems}
 
 
@@ -285,7 +356,34 @@ def self_test() -> int:
 
     digest = fingerprint(Path(__file__))
     assert len(digest) == 64, "指纹长度异常"
-    print("[OK] 工具自检通过：layout 解析、抓取错误路径、归一化、等级分类、台账链、卡片加载、指纹")
+
+    # reviewer 校验器容错：畸形条目不得崩溃，且必须判不通过
+    import shutil
+    import tempfile
+
+    from engine.agents import store as _store
+
+    tmp_root = Path(tempfile.mkdtemp(prefix="agent-tools-invalid-"))
+    bad_id, bad_dir = _store.ensure_run("bad", "case", root=tmp_root)
+    _store.write_json(bad_dir / "P2.json", [])
+    _store.write_json(bad_dir / "P3.json", [
+        {"record_id": "r1", "norm_url": "https://e.com/a", "host": "e.com",
+         "institution": "E", "tier": "Tier9", "dedup_key": "k",
+         "first_seen_at": "2026-12-27T00:00:00Z", "raw_item_ids": ["ghost"]},
+    ])
+    _store.write_json(bad_dir / "P4.json", [
+        {"claim_id": "c1", "statement": "", "evidence_ids": [],
+         "verification_level": "VERIFIED", "ledger_ref": ""},
+    ])
+    _store.write_json(bad_dir / "P6.json", {
+        "schema_version": "1.0", "period": "2026-12", "declared_level": "verified",
+        "sections": [{"title": "t", "claims": ["c1"], "sources": ["r1"]}],
+    })
+    bad_out = check_draft(bad_id, runtime_root=bad_dir)
+    assert bad_out["passed"] is False and len(bad_out["problems"]) >= 3, bad_out
+    shutil.rmtree(tmp_root, ignore_errors=True)
+
+    print("[OK] 工具自检通过：layout 解析、抓取错误路径、归一化、等级分类、台账链、卡片加载、指纹、reviewer 容错")
     return 0
 
 

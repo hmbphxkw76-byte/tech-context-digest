@@ -7,13 +7,16 @@ reviewer 携 findings 回退 writer ≤2 次、前置失败即停）由
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
+from engine.agents import store, tools
 from engine.agents.llm import build_crewai_llm, load_llm_config
+from engine.agents.orchestrator import ALL_PHASES, PipelineContext, run_pipeline
 from engine.agents.roles import ROLE_SPECS, build_agents
 
-# 阶段③接入任务级工具与产物落盘；此处先固化编排顺序。
+# 编排顺序与各阶段产物文件名在此固化。
 PIPELINE_ORDER: tuple[str, ...] = tuple(spec.key for spec in ROLE_SPECS)
 
 MAX_REVIEW_RETRIES = 2
@@ -53,13 +56,74 @@ def build_crew(agents: list | None = None, tasks: list | None = None):
     return Crew(agents=agents, tasks=tasks, process=Process.sequential, verbose=True)
 
 
+_OUTPUT_FILE = {
+    "scope_resolver": "P1.json",
+    "collector": "P2.json",
+    "normalizer": "P3.json",
+    "verifier": "P4.json",
+    "analyst": "P5.json",
+    "writer": "P6.json",
+    "publisher": "P7.json",
+}
+
+
+def _write_step_output(run_id: str, directory: Path, phase: str, result_text: str) -> None:
+    """把 agent 输出解析为 JSON 并落盘；解析失败即视为阶段失败。"""
+    try:
+        payload = json.loads(result_text)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"阶段 {phase} 输出不是合法 JSON：{exc}") from exc
+    store.write_json(directory / _OUTPUT_FILE[phase], payload)
+
+
 def run_brief(brief_path: str) -> int:
-    """执行一次完整流程（阶段③启用落盘/工具层后闭环）。"""
+    """真实 kickoff：建 run → 经编排状态机执行各阶段 → 结论与留痕落盘。
+
+    缺 LLM 配置时在 load_llm_config 处明确报错（不静默降级）；任一阶段异常写入
+    failures.jsonl 并终止于该阶段；reviewer 一律由机器校验器 check_draft 判定。
+    """
     cfg = load_llm_config()
     llm = build_crewai_llm(cfg)
+
+    brief_file = Path(brief_path)
+    brief_hash = hashlib.sha256(brief_file.read_bytes()).hexdigest()[:16]
+    scope_hash = hashlib.sha256(brief_file.read_bytes() + b"|scope-v1").hexdigest()[:16]
+    run_id, directory = store.ensure_run(brief_hash, scope_hash)
+
     agents = build_agents(llm)
     tasks = build_tasks(agents)
-    crew = build_crew(agents, tasks)
-    result = crew.kickoff(inputs={"brief_path": str(Path(brief_path))})
-    print(json.dumps({"status": "finished", "result": str(result)[:2000]}, ensure_ascii=False))
+    tasks_by_key = dict(zip(PIPELINE_ORDER, tasks))
+
+    def make_step(phase: str):
+        index = PIPELINE_ORDER.index(phase)
+        agent = agents[index]
+        task = tasks_by_key[phase]
+
+        def step(_ctx: PipelineContext) -> dict:
+            if phase == "reviewer":
+                verdict = tools.check_draft(run_id, runtime_root=directory)
+                return {"status": "ok", "payload": verdict}
+            try:
+                result = agent.execute_task(task)
+                text = getattr(result, "raw", None) or str(result)
+                _write_step_output(run_id, directory, phase, text)
+                return {"status": "ok", "payload": {"written": _OUTPUT_FILE[phase]}}
+            except Exception as exc:  # noqa: BLE001 - 阶段失败必须结构化留痕
+                store.append_failure(run_id, phase, f"{type(exc).__name__}: {exc}")
+                return {"status": "failed",
+                        "problems": [f"{phase} 失败：{type(exc).__name__}: {exc}"]}
+
+        return step
+
+    steps = {phase: make_step(phase) for phase in ALL_PHASES}
+    outcome = run_pipeline(steps, PipelineContext(run_id=run_id))
+    if outcome["verdict"] != "pass":
+        store.append_failure(run_id, outcome["failed_at"] or "unknown",
+                             "; ".join(outcome["problems"]))
+        print(json.dumps({"run_id": run_id, **outcome}, ensure_ascii=False))
+        return 1
+    receipt = {"run_id": run_id, "verdict": "pass",
+               "artifacts": sorted(p.name for p in directory.glob("*.json"))}
+    store.write_json(directory / "run-result.json", receipt)
+    print(json.dumps(receipt, ensure_ascii=False))
     return 0
