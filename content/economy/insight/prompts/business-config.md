@@ -19,7 +19,7 @@
 {{DECISION_CARDS_PATH}}  = data/processed/economy/insight/decision_cards.json
 {{SLICES_PATH}}          = data/processed/economy/insight/scenario_slices.md
 {{BASELINE_REPORT_PATH}} = reports/2026-12_baseline_report.html
-{{READING_TIME}}         = 2026-11-15（本期读数时点）
+{{READING_TIME}}         = 2026-12-28（本期读数时点）
 {{REPORT_VERSION}}       = v1.0（仅核心事实修正时升级）
 {{FRESHNESS_PRIORITY}}   = 最新官方页 > 上期值 > 预测值
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（本业务线为综合层，无外部来源）
@@ -127,3 +127,4 @@
 |---|---|---|---|
 | v1.0 | 2026-11-15 | 初始版本 | 决策仪表盘业务配置：决策卡协议、三场景切片、ex-ante、盲区消号、版本治理、渲染差异 |
 | v1.1 | 2026-11-16 | 来源策略声明 | 新增 `{{SOURCE_STRATEGY}} = synthesis_only`，供 R1 区分「无外部来源的综合层」与「登记缺失」，消除误报 |
+| v1.2 | 2026-12-28 | 读数时点同步 | `{{READING_TIME}}` 由 2026-11-15 同步为 2026-12-28；`{{BASELINE_REPORT_PATH}}` 核对为 reports/2026-12_baseline_report.html |

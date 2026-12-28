@@ -13,7 +13,7 @@
 {{TOPIC}}                = 公寓住宅市场投资分析
 {{TOPIC_EN}}             = Dubai Apartment Investment Analysis
 {{REPORT_TYPE}}          = investment-research
-{{BASELINE_DATE}}        = 2026-11-26（基线报告完稿日期）
+{{BASELINE_DATE}}        = 2026-12-28（2026-12 重建基线完稿 / 读数时点；对比锚为 2026-11-26 旧基线）
 {{REGISTRY_PATH}}        = data/processed/economy/dubai/apartment-investment/dubai_apartment_investment_registry.md
 {{REGISTRY_FORMAT}}      = md-table
 {{SOURCE_REGISTRY_PATH}} = data/processed/economy/dubai/apartment-investment/source_registry.json

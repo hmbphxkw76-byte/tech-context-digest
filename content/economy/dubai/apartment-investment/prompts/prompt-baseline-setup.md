@@ -12,7 +12,7 @@
 ```
 {{REGION}} / {{TOPIC}}    = 迪拜（阿联酋） / 公寓住宅市场投资分析（见 business-config 第一节）
 {{CURRENT_DATE}}          = 本次执行日期，格式 YYYY-MM-DD
-{{BASELINE_DATE}}         = 2026-11-26
+{{BASELINE_DATE}}         = 2026-12-28（2026-12 重建基线；对比锚 2026-11-26）
 {{OUTPUT_PATH}}           = reports/2026-12_baseline_report.md（HTML 由 md2html.py 同步生成）
 {{REGISTRY_PATH}}         = data/processed/economy/dubai/apartment-investment/dubai_apartment_investment_registry.md
 {{REGISTRY_FORMAT}}       = md-table
