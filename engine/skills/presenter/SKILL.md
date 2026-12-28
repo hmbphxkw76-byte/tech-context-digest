@@ -30,7 +30,7 @@ description: 报告呈现单元。把 C6 Draft 派生为可追溯演示件，逐
 
 - 呈现句必须逐字命中 `C6.sections[].sentences[].text`；无法命中就进 `pending` 等人工。
 - `declared_level` 不得高于源草稿，也不得高于所引证据最低秩。
-- 视觉字段禁带来源、数字或判断；页面标题若含事实，须由同页某句承载。
+- `visual` 与 `speaker_notes` 禁带来源、数字或判断；门禁看不见这两栏，属人工清单必查项（见 blueprint §12.2）。页面标题若含事实，须由同页某句承载。
 
 ## 验收
 

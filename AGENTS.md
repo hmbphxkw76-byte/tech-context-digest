@@ -56,7 +56,7 @@ python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 - **冲突自动解决**：`rerere` 已启用——重复冲突按历史解法自动重放并自动暂存；复杂冲突用 zdiff3 标记手工裁定。
 - **数据完整**：服务端仍禁止 force-push 与删除 `main`；大改动 / 批量删除前先打 tag（如 `pre-<说明>-<日期>`）或建备份分支。
 - **提交与推送门禁**：`.githooks/pre-commit` 与 `.githooks/pre-push` 均执行 `python -m engine verify`，非 0 阻断；直推前先 `git pull --rebase --autostash`。
-- **并发会话**：多会话同仓并行时，各自使用独立 git worktree 与分支（`.worktrees/` 不入库），只 `git add` 自己改动的路径，禁用 `git add .`；合并靠 rerere 与手工裁定，禁止覆盖或回退他人提交。
+- **并发会话**：多会话同仓并行时，各自使用独立 git worktree 与分支（`.worktrees/` 不入库），只 `git add` 自己改动的路径，禁用 `git add .`；合并靠 rerere 与手工裁定，禁止覆盖或回退他人提交。共享热点：`engine/run_log/ledger.jsonl` 用 `engine/tools/ledger_merge.py` 缝合；`data/processed/**`、`content/**`、`engine/fact_cards|vocabulary/**` 按主题目录分片，禁止整目录覆写。
 - **不可逆操作**（删文件、force-push、修改共享状态）执行前必须取得确认（见下方 PCE）。
 
 <!-- BEGIN agent-rules managed -->

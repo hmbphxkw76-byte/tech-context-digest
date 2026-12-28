@@ -160,12 +160,13 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
             claim_levels[claim.claim_id] = "assumption"
     draft = payload.get("draft")
     result["G4"] = g4_draft(_draft(draft), claim_levels) if draft else ["G4：无草稿"]
-    if "deck" in payload:
-        if not draft:
-            result["G5"] = ["G5：缺少源草稿 C6"]
-        else:
-            source = _draft(draft)
-            result["G5"] = g5_deck(payload["deck"], source, claim_levels, source.level)
+    if "deck" not in payload:
+        result["G5"] = ["G5：未提供 C7 Deck"]
+    elif not draft:
+        result["G5"] = ["G5：缺少源草稿 C6"]
+    else:
+        source = _draft(draft)
+        result["G5"] = g5_deck(payload["deck"], source, claim_levels, source.level)
     return result
 
 
@@ -185,6 +186,9 @@ def g5_deck(deck: Any, draft: Any, claim_levels: dict[str, str],
             C.deck_level_ceiling_violations(_deck(deck), claim_levels, draft_level))
     except ValueError as exc:
         return [f"G5：{exc}"]
+    fake = C.broken_decision_refs(_deck(deck), source)
+    if fake:
+        problems.append(f"G5：decision_refs 指向不存在的决策件 {sorted(set(fake))}")
     gaps = C.deck_decision_gaps(_deck(deck), source)
     if gaps:
         problems.append(f"G5：决策件未上屏 {gaps}")
@@ -195,6 +199,15 @@ def g5_deck(deck: Any, draft: Any, claim_levels: dict[str, str],
 
 def is_clean(result: dict[str, list[str]]) -> bool:
     return all(not problems for problems in result.values())
+
+
+def sample_deck_payload() -> dict[str, Any]:
+    """合法 C7 样本，供聚合函数与演练复用。"""
+    return {"period": "2026-12", "declared_level": "single_source",
+            "source_draft": "C6.v1.json",
+            "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
+                        "sentences": [{"text": "指标上升。", "refs": ["clm-1"]}],
+                        "decision_refs": ["d-1"]}]}
 
 
 def _good_payload(archive_hash: str) -> dict[str, Any]:
@@ -226,8 +239,12 @@ def self_test() -> int:
     fake_hash = "a" * 64
     index = {fake_hash: "raw/demo.md"}
     good = _good_payload(fake_hash)
-    assert is_clean(run_pipeline_gates({**good, "_snapshot_index": index})), \
-        run_pipeline_gates({**good, "_snapshot_index": index})
+    assert is_clean(run_pipeline_gates(
+        {**good, "_snapshot_index": index, "deck": sample_deck_payload()})), \
+        run_pipeline_gates({**good, "_snapshot_index": index,
+                            "deck": sample_deck_payload()})
+    assert run_pipeline_gates({**good, "_snapshot_index": index})["G5"], \
+        "未提供 C7 时不得静默跳过呈现门"
 
     # 伪造 archive_hash 必须被 G2 拦下
     forged = _good_payload("deadbeef")
@@ -269,12 +286,8 @@ def self_test() -> int:
     assert run_pipeline_gates({**no_level, "_snapshot_index": index})["G4"], \
         "缺失 declared_level 未被拦截"
 
-    # G5 呈现门：正常样本全过，越界句子被拦
-    deck = {"period": "2026-12", "declared_level": "single_source",
-            "source_draft": "C6.v1.json",
-            "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
-                        "sentences": [{"text": "指标上升。", "refs": ["clm-1"]}],
-                        "decision_refs": ["d-1"]}]}
+    # G5 呈现门：正常样本全过，越界句子与假名 decision_refs 被拦
+    deck = sample_deck_payload()
     ok_deck = run_pipeline_gates({**good, "_snapshot_index": index, "deck": deck})
     assert is_clean(ok_deck), ok_deck
     assert "G5" in ok_deck

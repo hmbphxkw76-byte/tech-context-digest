@@ -327,7 +327,7 @@ class Receipt:
     def validate(self) -> list[str]:
         problems = []
         if not self.run_id.strip():
-            problems.append("C7.run_id 不能为空")
+            problems.append("C8.run_id 不能为空")
         if self.attempt < 1:
             problems.append("C7.attempt 从 1 起")
         return problems
@@ -424,20 +424,28 @@ def level_ceiling_violations(draft: Draft, levels: dict[str, str]) -> list[str]:
     return []
 
 
-def draft_sentence_texts(draft: Draft) -> set[str]:
-    """C6 全部句子文本集合，是呈现层唯一的可引用语料。"""
-    return {sent.text for section in draft.sections for sent in section.sentences}
+def draft_sentences(draft: Draft) -> set[tuple[str, tuple[str, ...]]]:
+    """C6 全部 (文本, refs) 二元组，是呈现层唯一的可引用语料。"""
+    return {(sent.text, tuple(sent.refs))
+            for section in draft.sections for sent in section.sentences}
 
 
 def slide_subset_violations(deck: Deck, draft: Draft) -> list[str]:
-    """呈现句必须逐字来自 C6（只删不造）。"""
-    allowed = draft_sentence_texts(draft)
+    """呈现句必须逐字来自 C6，且 refs 与该句在草稿中的绑定一致。"""
+    allowed = draft_sentences(draft)
     bad = []
     for slide in deck.slides:
         for sent in slide.sentences:
-            if sent.text not in allowed:
+            if (sent.text, tuple(sent.refs)) not in allowed:
                 bad.append(f"{slide.slide_id}: {sent.text}")
     return bad
+
+
+def broken_decision_refs(deck: Deck, draft: Draft) -> list[str]:
+    """decision_refs 必须回指本草稿的决策件，不能写假名。"""
+    known = {d.decision_id for d in draft.decisions}
+    return [ref for slide in deck.slides for ref in slide.decision_refs
+            if ref not in known]
 
 
 def deck_broken_refs(deck: Deck, claim_ids: set[str]) -> list[str]:
@@ -536,6 +544,23 @@ def self_test() -> int:
     assert slide_subset_violations(forged, draft), "越界句子未被拦截"
     assert deck_broken_refs(forged, set(levels)), "断裂引用未被拦截"
     assert deck_decision_gaps(forged, draft) == ["d-1"], "决策件未上屏未被拦截"
+    assert not broken_decision_refs(deck, draft)
+
+    mismatched = Deck(period="2026-12", declared_level="single_source",
+                      source_draft="C6.v1.json",
+                      slides=[Slide(slide_id="s-1", kind="content", title="读数",
+                                    sentences=[SlideSentence(text="指标上升。",
+                                                             refs=["clm-002"])],
+                                    decision_refs=["d-1"])])
+    assert slide_subset_violations(mismatched, draft), "refs 张冠李戴未被拦截"
+
+    fake_ref = Deck(period="2026-12", declared_level="single_source",
+                    source_draft="C6.v1.json",
+                    slides=[Slide(slide_id="s-1", kind="content", title="读数",
+                                  sentences=[SlideSentence(text="指标上升。",
+                                                           refs=["clm-01"])],
+                                  decision_refs=["d-99"])])
+    assert broken_decision_refs(fake_ref, draft) == ["d-99"], "假名 decision_refs 未被拦截"
 
     inflated = Deck(period="2026-12", declared_level="multi_confirmed",
                     source_draft="C6.v1.json",

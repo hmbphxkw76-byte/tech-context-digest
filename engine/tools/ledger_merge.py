@@ -30,8 +30,8 @@ def _records(path: Path) -> list[dict]:
             if line.strip()]
 
 
-def _stitch(chain: list[dict], incoming: list[dict]) -> list[dict]:
-    """把 incoming 中不属于公共前缀的事件接到 chain 末尾并重建哈希。"""
+def _stitch(chain: list[dict], incoming: list[dict]) -> tuple[list[dict], int]:
+    """把 incoming 的新事件接到 chain 末尾并重建哈希，重复事件丢弃并计数。"""
     base = [_event_blob(r["event"]) for r in chain]
     other = [_event_blob(r["event"]) for r in incoming]
     common = 0
@@ -40,14 +40,21 @@ def _stitch(chain: list[dict], incoming: list[dict]) -> list[dict]:
             break
         common += 1
     result = [dict(r) for r in chain]
+    seen = {_event_blob(r["event"]) for r in result}
     prev = result[-1]["hash"] if result else "0" * 64
+    dropped = 0
     for record in incoming[common:]:
+        blob = _event_blob(record["event"])
+        if blob in seen:
+            dropped += 1
+            continue
+        seen.add(blob)
         seq = result[-1]["seq"] + 1 if result else 1
         body = {"seq": seq, "prev_hash": prev, "event": record["event"]}
         prev = ledger._hash(body)
         result.append({"seq": seq, "prev_hash": body["prev_hash"],
                        "event": record["event"], "hash": prev})
-    return result
+    return result, dropped
 
 
 def merge_files(paths: list[Path], out: Path | None = None) -> dict:
@@ -55,20 +62,23 @@ def merge_files(paths: list[Path], out: Path | None = None) -> dict:
     chains = [_records(Path(p)) for p in paths]
     chains = [c for c in chains if c]
     if not chains:
-        return {"base": 0, "merged": 0, "total": 0, "out": str(out) if out else ""}
+        return {"base": 0, "merged": 0, "dropped": 0, "total": 0,
+                "out": str(out) if out else ""}
     result = chains[0]
     base_len = len(result)
     merged = 0
+    dropped = 0
     for other in chains[1:]:
         before = len(result)
-        result = _stitch(result, other)
+        result, dupes = _stitch(result, other)
         merged += len(result) - before
+        dropped += dupes
     if out is not None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
                               for r in result), encoding="utf-8")
-    return {"base": base_len, "merged": merged, "total": len(result),
-            "out": str(out) if out else ""}
+    return {"base": base_len, "merged": merged, "dropped": dropped,
+            "total": len(result), "out": str(out) if out else ""}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -78,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     stats = merge_files([Path(p) for p in args.paths], Path(args.out))
     print(f"[OK] base={stats['base']} merged={stats['merged']} "
-          f"total={stats['total']} -> {stats['out']}")
+          f"dropped={stats['dropped']} total={stats['total']} -> {stats['out']}")
     return 0
 
 
@@ -95,13 +105,23 @@ def self_test() -> int:
 
         out = d / "merged.jsonl"
         stats = merge_files([base, a, b], out)
-        assert stats == {"base": 1, "merged": 2, "total": 3, "out": str(out)}, stats
+        assert stats == {"base": 1, "merged": 2, "dropped": 0, "total": 3,
+                        "out": str(out)}, stats
         ok, problems = ledger.verify_chain(out)
         assert ok, problems
 
         first = out.read_text(encoding="utf-8")
         merge_files([base, a, b], out)
         assert out.read_text(encoding="utf-8") == first, "缝合不幂等"
+
+        # 重复事件落在公共前缀之外时必须去重，不得重复入链
+        branch_d = d / "d.jsonl"
+        for ev in ({"type": "BASE", "ref": "r0"}, {"type": "X1", "ref": "x1"},
+                   {"type": "A1", "ref": "a1"}, {"type": "C1", "ref": "c1"}):
+            ledger.append_event(ev, branch_d)
+        stats = merge_files([base, a, branch_d], out)
+        assert stats["total"] == 4 and stats["dropped"] == 1, stats
+        assert ledger.verify_chain(out)[0]
 
         # 无公共前缀时仍可合并，事件不丢失
         solo = d / "solo.jsonl"

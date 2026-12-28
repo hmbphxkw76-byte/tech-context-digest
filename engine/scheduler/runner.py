@@ -179,6 +179,7 @@ def rehearsal(snapshot_root: Path | None = None) -> dict:
                                  "evidence_level": "single_source", "confidence": "low",
                                  "counterevidence": ["样本单月"], "triggers": ["下行"],
                                  "vetoes": ["口径未核"], "uncertainty": ["季节因素"]}]},
+        "deck": G.sample_deck_payload(),
         "_snapshot_index": index,
     }
     leaked = json.loads(json.dumps(good))

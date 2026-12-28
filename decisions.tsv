@@ -7,3 +7,5 @@
 2026-12-28T14:22:29Z	gate-fix	修 ledger.self_test 的「台账必为空」前提	e2e 后台账非空，旧断言把正常态误判为失败	engine/tools/ledger.py	verify 全绿
 2026-12-28T14:22:29Z	ops	新增台账缝合工具并写入并发会话协议	并发 append 会断哈希链，git 合并会冲突，需确定性缝合	engine/tools/ledger_merge.py, AGENTS.md	自检与幂等通过
 2026-12-28T14:22:29Z	ops	分三次提交并快进远端 main	每提交独立可验证，不回退或不覆盖他人提交	origin/main 4e5153a..f63d530	已推送
+2026-12-28T14:22:29Z	ops	按独立审查堵四处门禁缺口：聚合门必检 G5、子集改 (text,refs) 二元组、decision_refs 闭合、台账跨分支去重	防止呈现层成为绕过证据纪律的后门	contracts.py:draft_sentences/broken_decision_refs; gates.py:run_pipeline_gates; ledger_merge.py:_stitch	自检通过
+2026-12-28T14:22:29Z	ops	主分支最终快进至 c8cad73；截图黑屏经对照实验判为截图工具捕不到 transform 合成层	正文 DOM 与计算样式均正常，去掉缩放即显示，非产物缺陷	origin/main=c8cad73; screenshot-1798468121978.png	已验证
