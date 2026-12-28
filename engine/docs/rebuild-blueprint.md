@@ -1,0 +1,392 @@
+# tech-context-digest 平台架构蓝图 v3.1
+
+> 状态：现行设计基线（唯一事实源）。
+> 定位调整（2026-12-28）：从「报告生产仓库」升级为「通用信息收集、分析与决策支撑底座」。
+> 前置版本：v1、v2 已归档于 `_backup_pre_rebuild_2026-12-28/`，不再作为施工依据。
+> v3.1 增补：方法论底座（§19）与完整闭环八环（§20），把信息论、决策论、博弈论与行业方法论落成机制。
+
+---
+
+## 1. 定位与边界
+
+### 1.1 定位
+
+一个通用的信息底座，做三件事的深度版本：
+
+1. **信息收集**：官方优先、可追溯、可校验的采集与整理。
+2. **信息分析**：结构化、有理论框架、标注不确定性的分析。
+3. **决策支撑**：给出结论、证据强度、反证、触发器与否决条件，不替人执行操作。
+
+主题（经济、科技、教育、国际、政治、社会，以及未来任意主题）通过声明式配置挂载，不改底座代码。
+
+### 1.2 边界
+
+- 只做决策支撑，不产生自动执行动作（下单、发消息、写外部系统）。
+- 不替代领域专家判断；平台输出的是可审计的判断依据。
+- 来源以官方一手为主，非官方来源只作线索，引用须标「需核实原文」。
+- 信息未通过官方校验时，不允许进入分析与报告阶段。
+
+---
+
+## 2. 设计原则
+
+1. **能力与主题分离**。底座不含主题知识；主题知识全部在 profile 与模板中。
+2. **真门禁与人工清单二分**。能离线验证的进机器门禁，其余进人工清单并留痕。
+3. **未核验，不前进**。核验门是唯一通道，官方源校验成功是硬性条件。
+4. **定级不可自证**。门禁用统一函数重算等级并与自报比对。
+5. **结论必可追溯**。每条论断绑回原文定位与证据秩。
+6. **失败要响**。空数据、空台账、缺失内容层一律非通过态。
+7. **幂等可续跑**。同一输入命中同一 run，中断按状态恢复。
+
+---
+
+## 3. 总体架构
+
+```mermaid
+flowchart TB
+    subgraph THEME["主题适配层 themes/"]
+        P["profile.json<br/>来源域·指标·节拍·模板·决策规则"]
+    end
+    subgraph CAP["能力层 engine/skills/"]
+        C1["collector"] --> C2["screener"] --> C3["organizer"]
+        C3 --> C4["verifier"] --> C5["analyst"] --> C6["author"]
+    end
+    subgraph RT["运行时 runtime/"]
+        SCH["调度器 · 阶段门 · chase"] --> ST["state.json"]
+        SK["按单元加载 skill + 脚本"]
+    end
+    subgraph G["引擎层 engine/"]
+        CT["契约与门禁"] --- TL["工具库"]
+    end
+    subgraph AS["资产层 data/"]
+        RAW["raw 快照"] --> PROC["processed 证据"]
+    end
+    subgraph CO["内容层 content/"]
+        REP["reports / decision briefs"]
+    end
+    B["brief"] --> SCH
+    P --> SCH
+    SCH --> SK
+    SK --> CAP
+    CAP <--> CT
+    CAP <--> AS
+    CAP --> CO
+```
+
+分层规则：主题层只声明；能力层只做通用方法；引擎层只做契约与门禁；资产层只存证据；内容层只放产物。
+
+---
+
+## 4. 六能力单元（skill 化）
+
+每个单元是一个标准 Agent Skill：`engine/skills/<unit>/SKILL.md`，可选 `scripts/`。调度器按单元加载对应 skill，由 IDE 模型执行并产出契约。
+
+| 单元 | 目录 | 职责 | 出口契约 |
+|---|---|---|---|
+| Collector 采集 | `skills/collector/` | 按 brief 与白名单抓取，落快照 | `C1 RawItems` |
+| Screener 筛选 | `skills/screener/` | 去重、相关度筛选、过滤低质与非官方 | `C2 Candidates` |
+| Organizer 整理 | `skills/organizer/` | 归一化字段、时间轴、口径对齐 | `C3 Intake` |
+| Verifier 核验 | `skills/verifier/` | 官方源校验、交叉核对、真实性校对、定级建议 | `C4 Evidence` |
+| Analyst 分析 | `skills/analyst/` | 框架化分析、置信与反证 | `C5 Analysis` |
+| Author 报告 | `skills/author/` | 成文与决策件组装 | `C6 Draft` |
+
+评审与签发不作为独立角色：机器评审是调度器内建步骤，签发由 Author 之后的发布步骤完成，避免被考核者自签。
+
+### 4.1 单元的通用接口
+
+每个 skill 的 `SKILL.md` 必须声明：输入契约路径、输出契约路径、可用脚本、失败处理、所需预算上限。底座不含业务知识，全部主题差异由 profile 注入。
+
+---
+
+## 5. 主题声明式接入
+
+### 5.1 profile 结构
+
+```jsonc
+// themes/<theme>/profile.json
+{
+  "theme_id": "economy",
+  "display_name": "经济",
+  "dimensions": ["region", "category"],
+  "sources": {
+    "allowed_domains": ["stat.gov.ae", "imf.org"],
+    "min_tier": "official",
+    "lead_lang": "en"
+  },
+  "metrics": [
+    {"id": "retail_mom", "name_zh": "零售额环比", "unit": "%",
+     "baseline_ref": "reports/2026-11_baseline.md"}
+  ],
+  "cadence": ["baseline", "monthly"],
+  "template_ref": "engine/templates/...",
+  "decision": {
+    "triggers": ["指标连续两期越过阈值"],
+    "vetoes": ["数据修订未闭环", "关键来源单一"]
+  }
+}
+```
+
+### 5.2 接入流程
+
+1. 新增 `themes/<theme>/profile.json` 与模板。
+2. 用一条已有业务线跑通端到端，验证门禁与来源白名单生效。
+3. 纳入索引与汇总页生成范围。
+
+新增主题不改任何底座代码。接不通的主题不许进入生产列表。
+
+---
+
+## 6. 契约链 C0–C7
+
+| 契约 | 产出单元 | 关键字段 |
+|---|---|---|
+| `C0 Brief` | 人 | scope、period、cycle、allowed_domains、metric_ids |
+| `C1 RawItems` | Collector | url、domain、tier、lang、snapshot_ref、fetched_at |
+| `C2 Candidates` | Screener | item_id、dedup_key、relevance_score、filter_reason |
+| `C3 Intake` | Organizer | items[]、caliber_map、timeline |
+| `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level |
+| `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、evidence_ids |
+| `C6 Draft` | Author | sections[]：title、sentences[]：text、refs[]；decisions[] |
+| `C7 Receipt` | 调度器 | run_id、attempt、artifact_paths、fingerprints、manual_checklist_path |
+
+不变量：引用闭合；等级上限；重算一致；单向依赖；通过后版本化不可变。
+
+### 6.1 正文与定位
+
+```jsonc
+// C6.sections[]
+{"title": "第二节 市场读数",
+ "sentences": [{"text": "11 月零售额环比上升 1.2%。", "refs": ["clm-017"]}]}
+```
+
+- 句子 refs 必须能在 `C4.claims` 解析，无 ref 句子数必须为 0。
+- `C4.claims[].locator` 指向快照段落或表格位置；缺失则该 claim 最高 `single_source`。
+
+---
+
+## 7. 阶段门（核心质量机制）
+
+阶段门是机器判定，不是提示。任一门未过，流程停在该单元，不产生下游契约。
+
+| 门 | 位置 | 通过条件 |
+|---|---|---|
+| G1 筛选门 | Screener 后 | 候选集非空；无禁用源命中；去重键唯一 |
+| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决冲突 |
+| G3 分析门 | Analyst 后 | 结论均挂证据；等级上限通过；反证已记录 |
+| G4 评审门 | 发布前 | 语义插件全过；指纹一致；人工清单留痕完成 |
+
+G2 是用户要求的硬通道：未通过官方校验的信息不得以任何形式流入分析与报告。
+
+---
+
+## 8. 信息质量保障体系
+
+### 8.1 管线
+
+采集 → 去重 → 筛选 → 过滤 → 校验 → 交叉核对 → 定级。每步留下结构化记录。
+
+### 8.2 官方源与快照
+
+- `official_verified` 必须同时具备官方来源、快照哈希、locator。
+- 缺任一项自动降为 `single_source`。
+- 快照原件存 `data/raw/`，索引入 `data/processed/**/source_registry.json`。
+
+### 8.3 交叉核对与独立性
+
+两个来源独立，当且仅当注册域不同、机构主体不同、非转载。任一不满足，最高 `single_source`。`cross_check` 记录 compared_fields、各自取值、一致性判定。
+
+### 8.4 时效与失效
+
+- claim 带 `valid_from`、`valid_to` 与业务线最大年龄。
+- 定期重抓比对快照哈希，内容变化触发状态事件，级联将引用它的 claim 标记待复核。
+
+### 8.5 定级重算
+
+`level_basis` 记录 source_count、independent_count、compared_fields、reason。门禁用同一函数重算并与 `self_level` 比对，不一致即失败。
+
+### 8.6 安全防线
+
+- 抓取正文视为数据，定界包裹，禁止其中指令进入指令区。
+- 演练样本包含注入回归用例。
+
+### 8.7 语义插件
+
+数字必须挂 ref；同名指标口径一致；推断必须标注依据；旧枚举未归一即失败。
+
+---
+
+## 9. 决策件结构
+
+C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 ＋ 置信与反证 ＋ 触发器与 veto ＋ 不确定性」。
+
+```jsonc
+{"decision_id": "d-01",
+ "statement": "维持中性观察",
+ "evidence_level": "multi_confirmed",
+ "confidence": "medium",
+ "counterevidence": ["clm-009 显示领先指标走弱"],
+ "triggers": ["连续两期环比低于 -1%"],
+ "vetoes": ["数据修订未闭环"],
+ "uncertainty": ["样本期为单月，季节调整口径待核"]}
+```
+
+平台不给具体买卖价位、仓位或操作指令。涉及个人行动的建议由人自行决定。
+
+---
+
+## 10. 分析框架（Analyst 默认）
+
+采用咨询结构化方法，写入 `skills/analyst/SKILL.md`：
+
+- MECE 拆解与 Issue Tree。
+- 金字塔原理与 SCQA 组织叙述。
+- 假设驱动：先立假设，再按证伪优先级取证。
+- 证据评估：CRAAP（时效、相关、权威、准确、目的）。
+- 置信与反证并列，不做单边论证。
+- 预注册阈值（ex-ante），避免事后调参。
+- 基线锚对比，环比同比分开陈述。
+- 相关不等于因果，推断必须标注推导链。
+
+更完整的理论底座与机制映射见 §19。
+
+---
+
+## 11. 来源治理
+
+| 层 | 位置 | 作用 |
+|---|---|---|
+| 域名政策 | `engine/tools/source_policy.json` | 允许与禁用清单，唯一裁决入口 |
+| 机构分级 | `institution_tiers.json` | 来源档位 |
+| 主题来源域 | `themes/<theme>/profile.json` | 主题级允许域与最低档位 |
+| 采用台账 | `data/processed/**/source_registry.json` | 实际采用情况 |
+
+所有判定复用同一函数。历史冲突域名逐个裁定，结果写入 source_policy 并留痕。新域名走申请、裁定、留痕流程，不静默放宽。
+
+---
+
+## 12. 门禁体系
+
+### 12.1 机器强制项
+
+契约 schema；引用闭合；无 ref 句子为 0；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法。
+
+### 12.2 人工清单
+
+结构规范、文风、图表美观度、措辞。清单写在独立 markdown，逐项勾选附证据链接。不进 C7，不在页面生成审计徽章。
+
+---
+
+## 13. IDE 驱动执行协议
+
+### 13.1 执行单
+
+`python -m engine.scheduler --plan brief.json` 生成机器可读 `phases.json`，字段含 phase_id、unit、input_contracts、output_contract、accept、max_retry。`accept` 必须是可离线执行的断言。
+
+### 13.2 状态机与阶段门
+
+planned → running → accepted／failed；failed 携上游契约重试，超过上限升级人工。每次转移同时校验对应的阶段门（G1–G4）。
+
+### 13.3 传递
+
+下游只接收 prev_contract_path、summary、evidence_index，按需回读，不复制全文。
+
+### 13.4 预算与并发
+
+每单元设 token 与时间上限；并发以主题为单位，主题内单元串行。
+
+---
+
+## 14. 存储布局
+
+```
+engine/skills/<unit>/SKILL.md (+ scripts/)
+engine/templates/                # 类型模板
+engine/tools/                    # 契约、门禁、来源政策、指纹与台账
+engine/run_log/                  # 回执哈希与关键留痕（入库）
+themes/<theme>/profile.json
+data/raw|processed/<theme>/...
+content/<theme>/<维度段>/prompts/business-config.md
+content/<theme>/<维度段>/reports/[<lang>/]<file>.{md,html}
+runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
+```
+
+`runtime/` 不入库；回执哈希入库 `engine/run_log/`。
+
+---
+
+## 15. 开工顺序与验收
+
+| 阶段 | 内容 | 验收 |
+|---|---|---|
+| P0 冻结 | 本蓝图为唯一基线；`AGENTS.md` 指针切换 | 仓库无第二份设计基线 |
+| P1 骨架 | 契约、状态机、阶段门、skill 目录骨架 | `--verify` 全绿；空台账判失败；重跑命中同 run |
+| P2 单主题试跑 | 一个主题端到端 | G2 拦截未官方校验条目；无 ref 句子为 0 |
+| P3 来源与安全 | source_policy、交叉核对、注入回归 | 违规样本被拦；冲突域名清零 |
+| P4 多主题铺开 | 分批挂载 | 每批门禁全绿；新主题零代码接入 |
+| P5 收口 | 清死配置、文档对齐、备份归档 | 无已删模块引用；备份完整 |
+
+---
+
+## 16. 风险与未决
+
+1. **技能格式兼容**：Agent Skills 格式在妙手与 Cursor 均可用，但脚本执行环境需固定解释器路径。
+2. **重审工作量**：模板与主题配置数量多，先用最小集单主题跑通，再铺开。
+3. **IDE 单点**：执行质量依赖 IDE 模型；外部端点仅显式兜底。
+4. **证据欠账**：历史证据无快照哈希，迁移期会整体降级，属修正而非回退。
+5. **决策边界**：结构化决策件可能诱导过度自信，需在模板中强制列反证与不确定性。
+
+---
+
+## 17. 决策记录
+
+- 2026-12-28：全量推倒；沿用六主题起步；先蓝图后骨架。
+- 2026-12-28：评审后确立证据链核心、真门禁与人工清单二分。
+- 2026-12-28：改为六通用单元；能力以标准 skill 承载；分析用咨询结构化框架。
+- 2026-12-28：定位为通用信息底座；主题声明式接入；输出结构化决策件；不自动执行。
+- 2026-12-28：并入信息论、证据理论、决策论、博弈论与行业方法论（§19）；定义完整闭环八环（§20）。
+
+## 19. 方法论底座与机制映射
+
+理论只在能改变一个判定或字段时写入本文。每层理论对应一个可执行的机制。
+
+| 理论层 | 核心概念 | 平台机制 |
+|---|---|---|
+| 信息论 | 信源、信道、熵、冗余、互信息、信噪比 | Screener 以内容哈希与相似度做冗余消除；相关度按与指标字典的共现评分；快照视为信道编码；抓取正文定界包裹隔离噪声；claim 计算相对基线的信息增量，无增量的句子不得进入报告 |
+| 证据理论 | CRAAP、来源分级、可追溯 | Verifier 定级与 locator；`level_basis` 强制留痕；缺快照自动降级 |
+| 决策论 | 期望效用、贝叶斯更新、前景理论、不确定性分类、最优停止 | Analyst 输出置信区间与对新证据的敏感度；收益与损失对称呈现；采集阶段设饱和判据，新增信息量低于阈值即停 |
+| 博弈论与机制设计 | 纳什均衡、信号与甄别、委托代理、防操纵 | 来源发布动机评估入字段；结论须含他方反应栏（竞争者、监管、市场）；等级不可自报，门禁重算即为可验证性机制 |
+| 咨询方法论 | 金字塔原理、MECE、Issue Tree、SCQA、假设驱动 | Analyst 与 Author 的硬性结构：结论先行、相互独立完全穷尽、先立假设再取证 |
+| 经济学框架 | 微观供需与弹性、宏观增长与周期、货币财政、国际收支、计量识别（DID/IV/RDD）、行为偏差 | 按主题挂 methods.yaml；把相关升级为因果必须声明识别策略；信息不对称用于解读来源动机 |
+
+### 19.1 机制落点
+
+- 信息增量判据写入 `screener/SKILL.md`，字段 `info_gain`，低于阈值的候选剔除。
+- 饱和判据写入 `collector/SKILL.md`，连续两轮信息增量低于阈值即结束采集。
+- 反证与他方反应写入 `C5 Analysis.units[]` 的必填字段。
+- 前景对称写入 `author/SKILL.md`：任何收益表述必须有对应风险表述。
+
+---
+
+## 20. 完整闭环八环
+
+收集 → 筛选 → 整理 → 核验 → 分析 → 决策件 → 发布 → 复盘。前六环由六单元承载，第七环由调度器执行，第八环跨 run。
+
+| 环 | 单元 | 理论依据 | 验收 |
+|---|---|---|---|
+| 1 收集 | Collector | 信源与信道、最优停止 | 白名单命中；快照完整；饱和判据 |
+| 2 筛选 | Screener | 冗余、互信息 | G1：非空、零禁用、去重唯一 |
+| 3 整理 | Organizer | 结构化、口径一致性 | 时间轴与口径映射完整 |
+| 4 核验 | Verifier | 证据理论、博弈论防操纵 | **G2：官方校验通过才可下行** |
+| 5 分析 | Analyst | 决策论、咨询与经济学框架 | G3：结论挂证据、反证齐、等级上限通过 |
+| 6 决策件 | Author | 前景对称、结构化决策 | G4：语义插件全过 |
+| 7 发布 | 调度器 | 可追溯性 | 指纹与台账链入库 |
+| 8 复盘 | 跨 run | 贝叶斯更新 | 预测与实际比对，回写阈值与来源可信度 |
+
+复盘结果写入 `data/processed/**/source_registry.json` 的可信度字段与 `themes/<theme>/profile.json` 的阈值，形成学习闭环。
+
+---
+
+## 21. 参考
+
+- 仓库规约：[AGENTS.md](../../AGENTS.md)
+- 归档备份：`_backup_pre_rebuild_2026-12-28/MANIFEST.md`

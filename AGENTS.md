@@ -1,47 +1,49 @@
 ## 总原则：agent 主导（硬性约束，适用于任何 Agent 平台）
 
-本仓库由 agent 主导开发与维护：需求解析、采集、核验、分析、写作、评审、发布均由 `engine/agents/` 的 agent 运行时承担；人只在大方向、发布与不可逆动作上把关。
+本仓库由 agent 主导开发与维护：采集、筛选、整理、核验、分析、写作、评审、发布由 `engine/skills/` 的六能力单元与调度器承担；人只在大方向、发布与不可逆动作上把关。
 
 ## 规范分层（硬性约束，适用于任何 Agent 平台）
 
 `AGENTS.md` 只保留**硬性约束 + 指针**；实现细节、清单、阈值与操作手册下沉到专用文档。新增规范内容遵循「新增即删旧」：每新增一层表述，同步删除等量旧表述，避免复述漂移。
 
-## 仓库三层架构（tech-context-digest）
+## 平台分层（tech-context-digest）
 
-- **`content/` — 内容层**：六主题 `economy`（经济）/ `tech`（科技）/ `education`（教育）/ `international`（国际）/ `political`（政治）/ `society`（社会）。业务线位于 `content/<theme>/<维度段...>/`，维度顺序由 `engine/tools/layout.json` 各主题声明（`economy` 为 `<region>/<category>` 地区优先，`tech` 为 `<category>/<subcategory>/<region>`，其余主题为 `<category>/<region>`）；`region` 为可选维度，省略时直接以 category（+subcategory）段落位。
-- **`engine/` — 引擎层**：跨主题能力与 agent 运行时——`templates/`、`prompts/`、`tools/`（能力库）、`fact_cards/`、`vocabulary/`、`agents/`（编排运行时）、`docs/`（唯一设计基线）。
-- **`data/` — 资产层**：`raw/`（原始抓取）、`processed/<theme>/<维度段...>/`（清洗后数据）、`assets/`（图片图表）。
+- **`themes/` — 主题适配层**：每主题一份 `profile.json`（来源域、指标字典、节拍、模板、决策规则）与 `methods.yaml`（方法论包）。新增主题零代码。
+- **`content/` — 内容层**：报告与决策件（md/html），路径规范见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §14。
+- **`engine/` — 引擎层**：`skills/`（六能力单元）、`tools/`（契约、门禁、来源政策、指纹与台账）、`templates/`、`docs/`（唯一设计基线）。
+- **`data/` — 资产层**：`raw/`（快照）、`processed/`（证据台账）。
+- **运行期**：`runtime/` 不入库；回执哈希入库 `engine/run_log/`。
 - **核心资产保护**：`content/**`、`data/**`、`engine/fact_cards/**`、`engine/vocabulary/**`、`engine/templates/**` 是仓库产出与参考数据，不得删除。
 
-## 报告生产：Agent 运行时（唯一生产方式）
+## 平台生产（唯一生产方式）
 
-报告由 `engine/agents/` 的 8 个 agent 完成，不再有人工脚本流水线：
+信息收集、分析、决策支撑由六能力单元串行完成，人工脚本流水线已废弃：
 
-- **固定顺序**：`scope-resolver → collector → normalizer → verifier → analyst → writer → reviewer → publisher`。
-- **单一事实源**：[agent-orchestration-design.md](engine/docs/agent-orchestration-design.md)（AGENT-ORCHESTRATION-DESIGN）。
-- **契约 P1–P7**（`engine/agents/contracts.py`）：agent 间只传契约化产物；引用必须闭合；上层信息等级不得高于所引条目的核验上限。
-- **流程控制**：`engine/agents/orchestrator.py::run_pipeline`——固定顺序、reviewer 携 findings 回退 writer（≤2 次）、前置失败即停、不产生半成品下游契约。
-- **装配与 kickoff**：`engine/agents/crew.py`（CrewAI sequential）；CLI：`python -m engine.agents run --brief <path>`。
-- **模型执行**：真实 kickoff 一律由 IDE 环境的模型执行——先用 `python -m engine.agents --plan <brief.json>` 生成分阶段执行单，再由 IDE 模型逐阶段产出契约并落盘（`--rehearsal` 仅用于管道演练，非生产证据）；外部 OpenAI 兼容端点仅作 IDE 通道不可用时的显式兜底。
-- **LLM 端点（外部通道）**：环境变量 `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`；缺失即停，不静默降级。
-- **产物落盘**：`runtime/agent/<run_id>/`（run_id 由 brief_hash + scope_hash 派生；幂等、字节确定性、append-only `failures.jsonl`）。
+- **六单元**：`collector → screener → organizer → verifier → analyst → author`，各自是 `engine/skills/<unit>/SKILL.md` 标准技能。机器评审是调度器内建步骤，作者不得自审签发。
+- **单一事实源**：[rebuild-blueprint.md](engine/docs/rebuild-blueprint.md)（平台架构蓝图 v3.1）。
+- **契约 C0–C7**：Brief → RawItems → Candidates → Intake → Evidence → Analysis → Draft → Receipt。正文逐句带 refs 与 locator；引用必须闭合；结论等级不得高于所引证据最低秩。
+- **阶段门 G1–G4**：任一未过即停。G2 为硬通道，未通过官方校验的信息不得进入分析与报告。
+- **定级重算**：门禁按 `level_basis` 重算信息等级并与自报比对，不一致即失败；单一来源封顶 `single_source`。
+- **执行**：IDE 模型按执行单加载对应 skill 产出契约；`state.json` 续跑，重试写入新 attempt，不覆盖已验收契约。
+- **LLM 端点（外部兜底）**：仅当 IDE 通道不可用时显式使用 `CREWAI_LLM_*`；缺失即停，不静默降级。
 
 ## 验证（交付前必过）
 
+门禁清单见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §12：契约 schema、引用闭合、无 ref 句子、等级重算一致、等级上限、白名单交叉、独立性、快照完备、台账链、语义插件、内容层存在性、指纹、阶段门状态合法。
+
 ```bash
-python -m engine.agents --verify                   # 聚合入口：契约 / 存储 / 工具 / 编排 / 反馈接线 / 存量产物
-python -m engine.agents --verify --with-rehearsal  # 追加端到端管道演练
+python -m engine.agents --verify
 ```
 
-分项入口（定位问题时用）：`--selftest` / `--store-test` / `--tools-test` / `python -m engine.agents.orchestrator`。
+该命令是当前提交网关的临时口径（旧实现，仅用于迁移期）；新门禁随骨架重建，切换完成前不允许把 `GATE_CMD` 指向未实现的命令。
 
-## 能力库使用（engine/tools/）
+## 能力与工具
 
-- **渲染 / 发布**：`md2html.py`、`report_style.py`、`build_hub.py`、`build_index.py`、`archive_reports.py`、`publish_fingerprint.py`
-- **采集 / 来源**：`hot-news-monitor/app/*`（抓取）、`source_normalize.py`、`verification_ledger.py` / `verification_vocab.py`、`institution_tiers.json`、`layout.json`
-- **量化分析**：`market_sizing.py`、`monte_carlo.py`、`policy_multiplier.py`、`valuation.py`、`signal_synth.py`、`_quant.py`
+- **能力**：`engine/skills/<unit>/SKILL.md`（可选 `scripts/`），六单元与新增单元都在此扩展。
+- **工具**：`engine/tools/` 下的契约、门禁、来源政策、指纹与台账模块。
+- **主题**：`themes/<theme>/profile.json` 与 `methods.yaml`，不得把主题知识写进能力层。
 
-不得为一次性任务另写平行工具；新能力并入上述模块或 `engine/agents/tools.py`。
+不得为一次性任务另写平行 skill 或工具；新能力并入对应单元 skill。
 
 ## 报告生成规则（硬性约束，适用于任何 Agent 平台）
 
