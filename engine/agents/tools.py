@@ -8,7 +8,7 @@ import json
 
 from crewai.tools import tool
 
-from engine.tools import fingerprint, ledger, policy
+from engine.tools import contracts, fingerprint, gates, ledger, policy
 from engine.tools.contracts import normalize_level, recompute_level
 
 
@@ -57,3 +57,25 @@ def append_ledger_event(event_json: str) -> str:
         return f"OK seq={record['seq']} hash={record['hash'][:12]}"
     except (TypeError, ValueError, json.JSONDecodeError) as exc:
         return f"ERROR: {exc}"
+
+
+@tool("check_deck")
+def check_deck_tool(deck_json: str, draft_json: str, claims_json: str) -> str:
+    """校验呈现件是否只删不造。传入 C7、C6 与 C4.claims 的 JSON，返回 PASS 或违规清单。"""
+    try:
+        draft = contracts.draft_from_dict(json.loads(draft_json))
+        claims = json.loads(claims_json)
+    except (ValueError, TypeError, json.JSONDecodeError) as exc:
+        return f"ERROR: {exc}"
+    levels: dict[str, str] = {}
+    for item in claims:
+        try:
+            claim = contracts.claim_from_dict(item)
+            levels[claim.claim_id] = claim.level
+        except (ValueError, KeyError):
+            continue
+    try:
+        problems = gates.g5_deck(json.loads(deck_json), draft, levels, draft.level)
+    except (ValueError, TypeError, json.JSONDecodeError, KeyError) as exc:
+        return f"ERROR: {exc}"
+    return "PASS" if not problems else "FAIL: " + "；".join(problems)

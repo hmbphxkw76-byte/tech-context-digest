@@ -1,4 +1,4 @@
-"""六能力单元的角色定义。每个 agent 绑定对应 skill 与工具子集。
+"""七能力单元的角色定义。每个 agent 绑定对应 skill 与工具子集。
 
 skill 是 IDE 模型执行时的方法包；CrewAI agent 只承载角色、目标与工具。
 """
@@ -45,6 +45,12 @@ UNIT_SPECS: dict[str, dict] = {
         "backstory": "方法见 engine/skills/author/SKILL.md。无 ref 句子进 pending。",
         "tools": ["fingerprint_file"],
     },
+    "presenter": {
+        "role": "呈现师",
+        "goal": "把 C6 草稿派生为可追溯演示件，产出 C7 Deck。",
+        "backstory": "方法见 engine/skills/presenter/SKILL.md。句子只取自 C6，视觉字段禁带新论断。",
+        "tools": ["check_deck"],
+    },
 }
 
 TOOL_REGISTRY = {
@@ -52,6 +58,7 @@ TOOL_REGISTRY = {
     "recompute_level": T.recompute_level_tool,
     "normalize_level": T.normalize_level_tool,
     "fingerprint_file": T.fingerprint_file_tool,
+    "check_deck": T.check_deck_tool,
 }
 
 

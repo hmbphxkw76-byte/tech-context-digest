@@ -17,5 +17,19 @@
   "decision": {
     "triggers": ["关键指标连续两期越过预注册阈值"],
     "vetoes": ["数据修订未闭环", "关键结论仅依赖单一来源"]
+  },
+  "presentation": {
+    "canvas": "16:9",
+    "stage_px": [1920, 1080],
+    "density_default": "reading-first",
+    "max_slides": 24,
+    "template_ref": "engine/templates/presenter/deck.html",
+    "style_tokens": {
+      "--bg": "#0b0d12",
+      "--fg": "#eef1f6",
+      "--accent": "#ffd166",
+      "--muted": "#8b93a7",
+      "--font": "Noto Sans CJK SC, sans-serif"
+    }
   }
 }

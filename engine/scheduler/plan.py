@@ -43,11 +43,14 @@ def build_plan(brief: dict) -> dict:
 
 def self_test() -> int:
     plan = build_plan({"theme": "economy", "period": "2026-12", "cycle": "monthly"})
-    assert len(plan["phases"]) == 7
+    assert len(plan["phases"]) == 8
     assert [p["output_contract"] for p in plan["phases"]] == [
-        "C1", "C2", "C3", "C4", "C5", "C6", "C7"]
+        "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]
     assert plan["phases"][1]["gate"] == "G1"
     assert plan["phases"][3]["gate"] == "G2"
+    assert plan["phases"][6]["unit"] == "presenter"
+    assert plan["phases"][6]["gate"] == "G5"
+    assert plan["phases"][7]["input_contracts"] == ["C7"]
     assert Path(SKILLS_DIR / plan["phases"][0]["unit"] / "SKILL.md").exists()
     print("[OK] 执行单自检通过")
     return 0

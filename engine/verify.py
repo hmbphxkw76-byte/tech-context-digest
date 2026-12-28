@@ -9,7 +9,8 @@ from pathlib import Path
 
 from engine.scheduler import plan as sched_plan
 from engine.scheduler import runner, state as sched_state
-from engine.tools import contracts, fingerprint, gates, ledger, policy, snapshots
+from engine.tools import (contracts, fingerprint, gates, ledger, ledger_merge,
+                          policy, snapshots)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,16 +47,17 @@ def check_content_layer() -> tuple[str, str]:
 
 def run_all() -> dict:
     checks: list[tuple[str, str, object]] = [
-        ("contracts", "契约 C0–C7 与不变量", contracts.self_test),
+        ("contracts", "契约 C0–C8 与不变量", contracts.self_test),
         ("policy", "来源政策唯一裁决", policy.self_test),
-        ("gates", "阶段门 G1–G4", gates.self_test),
+        ("gates", "阶段门 G1–G5", gates.self_test),
         ("ledger", "台账哈希链", ledger.self_test),
+        ("ledger_merge", "台账并发缝合", ledger_merge.self_test),
         ("fingerprint", "产物指纹", fingerprint.self_test),
         ("snapshots", "快照登记核验", snapshots.self_test),
         ("plan", "执行单与阶段绑定", sched_plan.self_test),
         ("state", "状态机与续跑", sched_state.self_test),
         ("rehearsal", "编排演练（含 G2 拦截）", runner.self_test),
-        ("agents", "CrewAI 六单元装配", _import_self_test("engine.agents.roles")),
+        ("agents", "CrewAI 七单元装配", _import_self_test("engine.agents.roles")),
         ("crew", "CrewAI 顺序 crew 装配", _import_self_test("engine.agents.crew")),
     ]
     results = []

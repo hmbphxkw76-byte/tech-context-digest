@@ -13,7 +13,8 @@ PHASES: tuple[tuple[str, str, tuple[str, ...], str, str], ...] = (
     ("verify", "verifier", ("C3",), "C4", "G2"),
     ("analyze", "analyst", ("C4",), "C5", "G3"),
     ("author", "author", ("C5",), "C6", "G4"),
-    ("publish", "scheduler", ("C6",), "C7", ""),
+    ("present", "presenter", ("C6",), "C7", "G5"),
+    ("publish", "scheduler", ("C7",), "C8", ""),
 )
 
 UNIT_ORDER = tuple(phase[1] for phase in PHASES)

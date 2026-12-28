@@ -48,6 +48,19 @@ def _structure_problems(output: str, run: Path) -> list[str]:
     return []
 
 
+def _claim_levels(run: Path) -> dict[str, str]:
+    """从 C4 读取各证据的 canonical 等级，供 G4/G5 共用。"""
+    evidence = _load(run, "C4") or {}
+    levels: dict[str, str] = {}
+    for item in evidence.get("claims", []):
+        claim = C.claim_from_dict(item)
+        try:
+            levels[claim.claim_id] = claim.level
+        except (ValueError, KeyError):
+            levels[claim.claim_id] = "assumption"
+    return levels
+
+
 def _gate_problems(name: str, run: Path, period: str) -> list[str]:
     index = SN.snapshot_index()
     if name == "G1":
@@ -71,16 +84,18 @@ def _gate_problems(name: str, run: Path, period: str) -> list[str]:
         return G.g3_analysis(units, {c["claim_id"] for c in evidence.get("claims", [])})
     if name == "G4":
         draft_data = _load(run, "C6")
-        evidence = _load(run, "C4") or {}
-        levels = {}
-        for item in evidence.get("claims", []):
-            claim = C.claim_from_dict(item)
-            try:
-                levels[claim.claim_id] = claim.level
-            except (ValueError, KeyError):
-                levels[claim.claim_id] = "assumption"
-        return G.g4_draft(C.draft_from_dict(draft_data), levels) \
+        return G.g4_draft(C.draft_from_dict(draft_data), _claim_levels(run)) \
             if draft_data else ["G4：缺少 C6 Draft"]
+    if name == "G5":
+        deck_data = _load(run, "C7")
+        draft_data = _load(run, "C6")
+        if not deck_data:
+            return ["G5：缺少 C7 Deck"]
+        if not draft_data:
+            return ["G5：缺少源草稿 C6"]
+        source = C.draft_from_dict(draft_data)
+        return G.g5_deck(C.deck_from_dict(deck_data), source,
+                          _claim_levels(run), source.level)
     return [f"未知门：{name}"]
 
 

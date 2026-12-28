@@ -1,10 +1,11 @@
-"""契约 C0–C7 与跨契约不变量。
+"""契约 C0–C8 与跨契约不变量。
 
 依据 engine/docs/rebuild-blueprint.md §6（契约链）、§7（阶段门）、§8（信息质量）。
 设计要点：
 - 信息等级统一为五级 canonical 枚举，旧词经别名归一，未知值拒绝；
 - 定级不可自报：``recompute_level(level_basis)`` 是唯一裁决；
 - 报告正文逐句带 refs，句子必须能回指 Evidence.claims；
+- 呈现层只翻译不创作：Deck 的句子必须逐字命中 Draft 的句子集合；
 - 通过验收的契约写入 ``<run>/<attempt>/CN.vK.json``，修订递增版本。
 """
 from __future__ import annotations
@@ -247,9 +248,75 @@ class Draft:
         return problems
 
 
+SLIDE_KINDS = ("title", "section", "content", "decision", "closing")
+
+
+@dataclass
+class SlideSentence:
+    """C7 单句。text 必须逐字来自 C6.sentences。"""
+
+    text: str
+    refs: list[str]
+
+
+@dataclass
+class Slide:
+    """C7 单页。句子只从 C6 选取，视觉字段不得携带新论断。"""
+
+    slide_id: str
+    kind: str
+    title: str
+    sentences: list[SlideSentence]
+    decision_refs: list[str] = field(default_factory=list)
+    speaker_notes: str = ""
+    visual: dict[str, Any] = field(default_factory=dict)
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.slide_id.strip():
+            problems.append("C7.slide_id 不能为空")
+        if self.kind not in SLIDE_KINDS:
+            problems.append(f"C7.kind 非法：{self.kind!r}")
+        if not self.title.strip():
+            problems.append("C7.title 不能为空")
+        return problems
+
+
+@dataclass
+class Deck:
+    """C7。Presenter 产出：把 C6 派生为演示件，只删不造。"""
+
+    period: str
+    declared_level: str
+    source_draft: str
+    slides: list[Slide]
+    style: dict[str, Any] = field(default_factory=dict)
+    pending: list[str] = field(default_factory=list)
+
+    @property
+    def level(self) -> str:
+        if not str(self.declared_level or "").strip():
+            raise ValueError("declared_level 缺失：呈现件必须声明信息等级")
+        return normalize_level(self.declared_level)
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.slides:
+            problems.append("C7 至少要有一页")
+        if not self.source_draft.strip():
+            problems.append("C7.source_draft 必须指回 C6")
+        seen: set[str] = set()
+        for slide in self.slides:
+            problems.extend(slide.validate())
+            if slide.slide_id in seen:
+                problems.append(f"C7.slide_id 重复 {slide.slide_id}")
+            seen.add(slide.slide_id)
+        return problems
+
+
 @dataclass
 class Receipt:
-    """C7。调度器产出。"""
+    """C8。调度器产出。"""
 
     run_id: str
     attempt: int
@@ -305,6 +372,22 @@ def draft_from_dict(data: dict) -> Draft:
                  pending=list(data.get("pending", [])))
 
 
+def deck_from_dict(data: dict) -> Deck:
+    slides = [Slide(
+        slide_id=s["slide_id"], kind=s["kind"], title=s["title"],
+        sentences=[SlideSentence(text=x["text"], refs=list(x.get("refs", [])))
+                   for x in s.get("sentences", [])],
+        decision_refs=list(s.get("decision_refs", [])),
+        speaker_notes=s.get("speaker_notes", ""),
+        visual=dict(s.get("visual", {})))
+        for s in data.get("slides", [])]
+    return Deck(period=data.get("period", ""),
+                declared_level=data.get("declared_level", ""),
+                source_draft=data.get("source_draft", ""),
+                slides=slides, style=dict(data.get("style", {})),
+                pending=list(data.get("pending", [])))
+
+
 # ---------------------------------------------------------------- 跨契约检查
 
 
@@ -339,6 +422,55 @@ def level_ceiling_violations(draft: Draft, levels: dict[str, str]) -> list[str]:
     if floor < RANK[draft.level]:
         return [f"报告声明 {draft.level}，但引用证据最低为 {floor}"]
     return []
+
+
+def draft_sentence_texts(draft: Draft) -> set[str]:
+    """C6 全部句子文本集合，是呈现层唯一的可引用语料。"""
+    return {sent.text for section in draft.sections for sent in section.sentences}
+
+
+def slide_subset_violations(deck: Deck, draft: Draft) -> list[str]:
+    """呈现句必须逐字来自 C6（只删不造）。"""
+    allowed = draft_sentence_texts(draft)
+    bad = []
+    for slide in deck.slides:
+        for sent in slide.sentences:
+            if sent.text not in allowed:
+                bad.append(f"{slide.slide_id}: {sent.text}")
+    return bad
+
+
+def deck_broken_refs(deck: Deck, claim_ids: set[str]) -> list[str]:
+    """呈现句的 ref 必须能在 C4 解析。"""
+    broken = []
+    for slide in deck.slides:
+        for sent in slide.sentences:
+            for ref in sent.refs:
+                if ref not in claim_ids:
+                    broken.append(ref)
+    return broken
+
+
+def deck_level_ceiling_violations(deck: Deck, levels: dict[str, str],
+                                  draft_level: str | None = None) -> list[str]:
+    """呈现件等级不高于所引证据最低秩，也不得高于源草稿。"""
+    referenced = [levels[r] for slide in deck.slides for sent in slide.sentences
+                  for r in sent.refs if r in levels]
+    if not referenced:
+        return ["呈现件未引用任何证据，却声明了等级"]
+    floor = min(RANK[lvl] for lvl in referenced)
+    problems = []
+    if floor < RANK[deck.level]:
+        problems.append(f"呈现件声明 {deck.level}，但引用证据最低为 {floor}")
+    if draft_level and RANK[deck.level] > RANK[draft_level]:
+        problems.append(f"呈现件声明 {deck.level}，高于源草稿 {draft_level}")
+    return problems
+
+
+def deck_decision_gaps(deck: Deck, draft: Draft) -> list[str]:
+    """每条决策件都必须上屏，避免呈现丢结论。"""
+    covered = {ref for slide in deck.slides for ref in slide.decision_refs}
+    return [d.decision_id for d in draft.decisions if d.decision_id not in covered]
 
 
 def no_gain_candidates(candidates: list[Candidate], threshold: float = 0.0) -> list[str]:
@@ -384,6 +516,34 @@ def self_test() -> int:
         raise AssertionError("verified 未被拒绝")
     except ValueError:
         pass
+
+    # C7 呈现层：正常样本全过，四类违规各被拦下
+    deck = Deck(period="2026-12", declared_level="single_source",
+                source_draft="C6.v1.json",
+                slides=[Slide(slide_id="s-1", kind="content", title="读数",
+                              sentences=[SlideSentence(text="指标上升。", refs=["clm-1"])],
+                              decision_refs=["d-1"])])
+    assert not deck.validate()
+    assert not slide_subset_violations(deck, draft)
+    assert not deck_broken_refs(deck, set(levels))
+    assert not deck_level_ceiling_violations(deck, levels, "single_source")
+    assert not deck_decision_gaps(deck, draft)
+
+    forged = Deck(period="2026-12", declared_level="single_source",
+                  source_draft="C6.v1.json",
+                  slides=[Slide(slide_id="s-1", kind="content", title="读数",
+                                sentences=[SlideSentence(text="编造的结论。", refs=["clm-x"])])])
+    assert slide_subset_violations(forged, draft), "越界句子未被拦截"
+    assert deck_broken_refs(forged, set(levels)), "断裂引用未被拦截"
+    assert deck_decision_gaps(forged, draft) == ["d-1"], "决策件未上屏未被拦截"
+
+    inflated = Deck(period="2026-12", declared_level="multi_confirmed",
+                    source_draft="C6.v1.json",
+                    slides=[Slide(slide_id="s-1", kind="content", title="读数",
+                                  sentences=[SlideSentence(text="指标上升。", refs=["clm-1"])],
+                                  decision_refs=["d-1"])])
+    assert deck_level_ceiling_violations(inflated, levels, "single_source"), \
+        "高于源草稿未被拦截"
     print("[OK] 契约自检通过")
     return 0
 

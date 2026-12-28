@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{deck_title}}</title>
+<style>
+/* === viewport-base：整屉统一缩放，禁止按设备重排 === */
+:root { {{style_tokens}} }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg, #0b0d12); }
+#viewport { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px;
+        transform-origin: center center; background: var(--bg, #0b0d12);
+        color: var(--fg, #eef1f6); font-family: var(--font, "Noto Sans CJK SC", sans-serif); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px;
+         padding: 96px 120px; visibility: hidden; opacity: 0; pointer-events: none; }
+.slide.active { visibility: visible; opacity: 1; pointer-events: auto; }
+/* === 版式 === */
+.kind-title { display: flex; flex-direction: column; justify-content: center; }
+.kind-title h2 { font-size: 96px; line-height: 1.15; letter-spacing: 0.01em; }
+.kind-section h2 { font-size: 72px; color: var(--accent, #ffd166); }
+h2 { font-size: 56px; margin-bottom: 48px; }
+p.s { font-size: 34px; line-height: 1.5; margin: 18px 0; max-width: 1560px; }
+.refs { display: block; font-size: 18px; color: var(--muted, #8b93a7);
+        letter-spacing: 0.08em; margin-top: 6px; }
+.refs::before { content: "refs: " attr(data-refs); }
+.meta { position: absolute; left: 120px; bottom: 64px; font-size: 20px;
+        color: var(--muted, #8b93a7); letter-spacing: 0.12em; }
+/* === 动效 === */
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active h2 { animation: rise .5s ease-out both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+{{slides}}
+    <div class="meta">{{deck_title}} · {{slide_count}} 页</div>
+  </div>
+</div>
+<script>
+// 统一缩放：只缩放，不重排；用 visibility/opacity 切页，避免 display 覆盖导致全显
+const stage = document.getElementById('stage');
+const slides = Array.from(document.querySelectorAll('.slide'));
+function fit() {
+  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${scale})`;
+}
+function show(index) {
+  slides.forEach((el, i) => el.classList.toggle('active', i === index));
+}
+let current = 0;
+show(current); fit();
+addEventListener('resize', fit);
+addEventListener('keydown', (event) => {
+  if (['ArrowRight', ' ', 'PageDown'].includes(event.key)) {
+    current = Math.min(current + 1, slides.length - 1);
+  } else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+    current = Math.max(current - 1, 0);
+  } else if (event.key === 'Home') {
+    current = 0;
+  } else if (event.key === 'End') {
+    current = slides.length - 1;
+  } else {
+    return;
+  }
+  show(current);
+});
+</script>
+</body>
+</html>

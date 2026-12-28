@@ -32,6 +32,10 @@ def _draft(value: Any) -> C.Draft:
     return value if isinstance(value, C.Draft) else C.draft_from_dict(value)
 
 
+def _deck(value: Any) -> C.Deck:
+    return value if isinstance(value, C.Deck) else C.deck_from_dict(value)
+
+
 def _expired(valid_to: str, period: str) -> bool:
     return bool(valid_to) and bool(period) and valid_to < period
 
@@ -156,7 +160,37 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
             claim_levels[claim.claim_id] = "assumption"
     draft = payload.get("draft")
     result["G4"] = g4_draft(_draft(draft), claim_levels) if draft else ["G4：无草稿"]
+    if "deck" in payload:
+        if not draft:
+            result["G5"] = ["G5：缺少源草稿 C6"]
+        else:
+            source = _draft(draft)
+            result["G5"] = g5_deck(payload["deck"], source, claim_levels, source.level)
     return result
+
+
+def g5_deck(deck: Any, draft: Any, claim_levels: dict[str, str],
+            draft_level: str | None = None) -> list[str]:
+    """呈现门：句子逐字来自 C6、引用闭合、等级不越界、决策件全部上屏。"""
+    problems = list(_deck(deck).validate())
+    source = _draft(draft)
+    bad = C.slide_subset_violations(_deck(deck), source)
+    if bad:
+        problems.append(f"G5：呈现句不在 C6 语料内 {len(bad)} 句，例如 {bad[0]!r}")
+    broken = C.deck_broken_refs(_deck(deck), set(claim_levels))
+    if broken:
+        problems.append(f"G5：断裂引用 {sorted(set(broken))}")
+    try:
+        problems.extend(
+            C.deck_level_ceiling_violations(_deck(deck), claim_levels, draft_level))
+    except ValueError as exc:
+        return [f"G5：{exc}"]
+    gaps = C.deck_decision_gaps(_deck(deck), source)
+    if gaps:
+        problems.append(f"G5：决策件未上屏 {gaps}")
+    if _deck(deck).pending:
+        problems.append(f"G5：呈现件待处理清单未清空：{_deck(deck).pending}")
+    return problems
 
 
 def is_clean(result: dict[str, list[str]]) -> bool:
@@ -234,6 +268,23 @@ def self_test() -> int:
     del no_level["draft"]["declared_level"]
     assert run_pipeline_gates({**no_level, "_snapshot_index": index})["G4"], \
         "缺失 declared_level 未被拦截"
+
+    # G5 呈现门：正常样本全过，越界句子被拦
+    deck = {"period": "2026-12", "declared_level": "single_source",
+            "source_draft": "C6.v1.json",
+            "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
+                        "sentences": [{"text": "指标上升。", "refs": ["clm-1"]}],
+                        "decision_refs": ["d-1"]}]}
+    ok_deck = run_pipeline_gates({**good, "_snapshot_index": index, "deck": deck})
+    assert is_clean(ok_deck), ok_deck
+    assert "G5" in ok_deck
+
+    forged = {"period": "2026-12", "declared_level": "single_source",
+              "source_draft": "C6.v1.json",
+              "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
+                          "sentences": [{"text": "编造的结论。", "refs": ["clm-1"]}]}]}
+    assert run_pipeline_gates({**good, "_snapshot_index": index, "deck": forged})["G5"], \
+        "呈现层越界句子未被拦截"
     print("[OK] 阶段门自检通过")
     return 0
 

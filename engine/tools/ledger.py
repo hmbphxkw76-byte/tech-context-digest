@@ -75,8 +75,12 @@ def self_test() -> int:
                         encoding="utf-8")
         ok, problems = verify_chain(path)
         assert not ok, "篡改未被发现"
-    empty_ok, _ = verify_chain(LEDGER_PATH) if LEDGER_PATH.exists() else (False, [])
-    assert not empty_ok
+    # 骨架期台账为空；一旦有真实 run 落账，链必须完整
+    if LEDGER_PATH.exists():
+        chain_ok, problems = verify_chain(LEDGER_PATH)
+        assert chain_ok, f"台账链不完整：{problems}"
+    else:
+        assert not verify_chain(LEDGER_PATH)[0]
     print("[OK] 台账自检通过")
     return 0
 
