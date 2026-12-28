@@ -94,7 +94,7 @@
     "political": { "name": "政治", "name_en": "Politics", "dimensions": ["category", "region"], "optional_dimensions": ["region"] },
     "society": { "name": "社会", "name_en": "Society", "dimensions": ["category", "region"], "optional_dimensions": ["region"] }
   },
-  "regions": ["dubai", "china"],
+  "regions": ["dubai", "china", "global"],
   "naming": {
     "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
     "max_depth": 6

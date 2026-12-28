@@ -231,6 +231,13 @@
       "slug": "git-history-audit",
       "task": "git-history-audit"
     },
+    "task/global-macro-outline-e32481dd": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e32481dd989d4c7285a1b324a679f5f0",
+      "session_short": "e32481dd",
+      "slug": "global-macro-outline",
+      "task": "global-macro-outline"
+    },
     "task/goal-alignment-batches-67312f84": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "67312f84befa4b8f888353b19c6abde5",
