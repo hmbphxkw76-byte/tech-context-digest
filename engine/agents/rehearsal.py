@@ -11,7 +11,6 @@ OpenAI 兼容端点（CREWAI_LLM_*）。
 from __future__ import annotations
 
 import hashlib
-import json
 from pathlib import Path
 from typing import Any
 
@@ -115,10 +114,9 @@ def run_rehearsal(brief: dict[str, Any] | None = None,
     分开；anchor 计入 scope_hash，避免不同时间锚点静默复用同一 run。
     """
     brief = dict(DEFAULT_BRIEF if brief is None else brief)
-    brief_text = json.dumps(brief, sort_keys=True, ensure_ascii=False)
-    scope_text = json.dumps(
-        {k: brief[k] for k in ("theme", "region", "category")} | {"anchor": anchor},
-        sort_keys=True, ensure_ascii=False,
+    brief_text = store.canonical_json(brief)
+    scope_text = store.canonical_json(
+        {k: brief.get(k) for k in ("theme", "region", "category")} | {"anchor": anchor}
     )
     run_id, directory = store.ensure_run(
         _sha(brief_text)[:16], _sha(scope_text)[:16], root=root or REHEARSAL_ROOT,

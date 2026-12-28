@@ -8,13 +8,15 @@ from __future__ import annotations
 import time
 from typing import Callable
 
-from engine.agents import contracts, orchestrator, store, tools
+from engine.agents import artifact_audit, contracts, crew, orchestrator, store, tools
 
 _BASE_CHECKS: tuple[tuple[str, str, Callable[[], int]], ...] = (
     ("contracts", "契约 P1–P7（引用闭合 + 等级上限）", contracts.self_test),
     ("store", "存储幂等与字节确定性", store.self_test),
     ("tools", "工具层离线自检", tools.self_test),
     ("orchestrator", "编排与回退语义", orchestrator.self_test),
+    ("crew", "装配与 reviewer 反馈接线", crew.self_test),
+    ("artifacts", "存量产物身份与契约闭合", artifact_audit.self_test),
 )
 
 

@@ -6,7 +6,6 @@
 """
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -37,11 +36,7 @@ _READS = {
 
 def build_plan(brief: dict[str, Any], create: bool = True) -> dict[str, Any]:
     """由 brief 派生 run_id 与 8 阶段执行单；``create=False`` 时不落盘目录。"""
-    brief_text = json.dumps(brief, sort_keys=True, ensure_ascii=False)
-    scope_text = json.dumps({k: brief.get(k) for k in ("theme", "region", "category")},
-                            sort_keys=True, ensure_ascii=False)
-    brief_hash = hashlib.sha256(brief_text.encode("utf-8")).hexdigest()[:16]
-    scope_hash = hashlib.sha256(scope_text.encode("utf-8")).hexdigest()[:16]
+    brief_hash, scope_hash = store.derive_hashes(brief)
     if create:
         run_id, directory = store.ensure_run(brief_hash, scope_hash)
     else:

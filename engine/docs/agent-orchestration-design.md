@@ -100,7 +100,7 @@ flowchart LR
 ## 5. 编排与失败语义
 
 - **流程**：`Process.sequential`，顺序固定为上表 1→8；不允许 agent 自行改序。
-- **回退**：reviewer 返回 `ReviewVerdict(pass=False, findings[])` 时，编排层携带 findings 重新调度 writer（最多 2 次）；仍失败则整个 run 标记 `blocked`，产物停在 P6，不发布。
+- **回退**：reviewer 返回 `ReviewVerdict(pass=False, findings[])` 时，编排层携带 findings 重新调度 writer（最多 2 次）；仍失败则整个 run 标记 `blocked`，产物停在 P6，不发布。findings 经 `crew.execute_phase` / `select_active_task` 注入 writer 的重跑提示词（缺少该接线时重试只是盲跑同一 Task——2026-12-28 修复）。
 - **部分失败**：单个 agent 异常由 CrewAI 的 task 级错误处理捕获，写入 `runtime/agent/<run_id>/failures.jsonl`，run 立即终止于该阶段，不产生半成品下游契约。
 - **幂等**：同一 `(brief_hash, scope_hash)` 的重复运行复用已有 run_id 目录，不重复抓取。
 
@@ -109,6 +109,7 @@ flowchart LR
 ## 6. LLM 后端与配置
 
 - **默认执行方式（IDE 模型）**：真实 kickoff 由 IDE 环境的模型承担——`python -m engine.agents --plan <brief.json>` 生成分阶段执行单（`engine/agents/plan.py`），IDE 模型逐阶段读入上游契约、产出并落盘本阶段契约；reviewer 由机器校验器判定，收尾以 `--verify` 聚合自检把关。
+- **run_id 派生（唯一口径）**：所有入口一律经 `store.derive_hashes(brief)` 计算 `(brief_hash, scope_hash)`，scope 键覆盖 theme/region/category/subcategory/period/cycle。历史上 `plan.py`（canonical JSON 子集）与 `crew.run_brief`（文件原始字节）各算一套，导致同一任务落到两个 run 目录、同维度跨期撞 run_id 而静默复用上一期契约；现收敛为单一函数。
 - **外部通道（兜底）**：Provider 抽象在 `engine/agents/llm.py`：OpenAI 兼容协议，配置取自环境变量 `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`；仅在 IDE 通道不可用时作为显式兜底。
 - 未配置外部端点时直连 kickoff 明确报错，不静默降级；模型端点保持 provider 可插拔。
 
@@ -150,6 +151,11 @@ flowchart LR
 | 无 API 凭证时全链不可跑 | 分阶段交付：契约与校验器可离线自测；LLM 环节配置齐备后启用 |
 | 旧资产删除不可逆 | 全部改动在 `task/*` 分支 + PR；删除前在 PR 中列明清单，可整批回退 |
 | 规范双轨期冲突 | 旧规范已随阶段④删除，无并行口径 |
+| 回退接线断开致 retry 盲跑 | `crew.self_test` 以录制 executor 验证 findings 确实送达 writer 执行路径（2026-12-28 修复） |
+| run_id 口径分裂 / 跨期碰撞 | 统一 `store.derive_hashes`；自测断言不同 period 产生不同 scope_hash |
+| 指纹 / 台账 / 归一化多口径 | agent 工具层与 `engine/tools` 对齐（CRLF 归一、紧凑 canonical、`source_normalize` 单一源） |
+| 网关门禁静默失效 | `repo_sync` 改用 `--verify --with-rehearsal`，任何非 0 退出码阻断 |
+| 存量产物污染不影响绿灯 | `--verify` 增 `artifacts` 项，扫描 `runtime/agent` 身份 / 引用闭合 / 指纹 |
 
 ---
 
@@ -159,3 +165,4 @@ flowchart LR
 |---|---|---|
 | v0.1 | 2026-12-27 | 初始草案：8 agent 划分、P1–P7 契约、编排/回退语义、迁移与删除原则 |
 | v1.0 | 2026-12-27 | 骨架落地：契约 / 存储 / 工具 / 编排状态机全部自检通过；传统门禁、CI、审计与测试层移除 |
+| v1.1 | 2026-12-28 | 架构审计修复：run_id 派生口径统一；reviewer findings 回退接线闭合且可测；网关门禁 fail-closed；三处平行口径统一；新增存量产物审计（`--verify` artifacts 项）；`.githooks` 落地 |

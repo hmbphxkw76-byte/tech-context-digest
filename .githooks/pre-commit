@@ -1,0 +1,4 @@
+#!/bin/sh
+# pre-commit 守卫：受管分支命名合规则放行，违规则阻断。
+# 判定逻辑的唯一事实源在 engine/tools/repo_sync.py::guard_commit。
+exec python engine/tools/repo_sync.py guard --stage commit

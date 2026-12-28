@@ -8,9 +8,12 @@ from __future__ import annotations
 import hashlib
 import json
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from typing import Any
+
+from engine.tools import source_normalize as sn
 
 ROOT = Path(__file__).resolve().parents[2]
 LAYOUT_PATH = ROOT / "engine" / "tools" / "layout.json"
@@ -45,8 +48,13 @@ def resolve_scope(theme: str, category: str, region: str | None = None,
 
 
 # --- collector ------------------------------------------------------------
+def _utc_now() -> str:
+    """UTC ISO8601（秒级，Z 后缀），供 P2 fetched_at 使用。"""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def fetch_url(url: str, timeout: int = 10, max_bytes: int = 65536) -> dict:
-    """抓取 URL 前若干字节并给出内容哈希；失败返回 ok=False，不抛异常。"""
+    """抓取 URL 前若干字节并给出 P2 所需字段；失败返回 ok=False，不抛异常。"""
     try:
         request = urllib.request.Request(
             url, headers={"User-Agent": "tech-context-digest-agent/0.1"}
@@ -63,28 +71,34 @@ def fetch_url(url: str, timeout: int = 10, max_bytes: int = 65536) -> dict:
             "status": status,
             "text_head": text[:4000],
             "content_hash": sha256_hex(text),
+            "item_id": sha256_hex(final_url or url)[:16],
+            "fetched_at": _utc_now(),
         }
     except Exception as exc:  # noqa: BLE001 - 工具层必须把失败结构化
-        return {"ok": False, "url": url, "error": f"{type(exc).__name__}: {exc}"}
+        return {"ok": False, "url": url, "item_id": sha256_hex(url)[:16],
+                "fetched_at": _utc_now(), "error": f"{type(exc).__name__}: {exc}"}
 
 
 # --- normalizer -----------------------------------------------------------
 def normalize_source(url: str, institution: str = "", tier: str = "") -> dict:
-    """归一化 URL / 主机 / 去重键；机构名仅做空白压缩。"""
-    stripped = url.strip()
-    if "#" in stripped:
-        stripped = stripped.split("#", 1)[0]
-    parsed = urlparse(stripped) if stripped.startswith("http") else None
-    host = parsed.netloc.lower() if parsed else ""
-    path = parsed.path.rstrip("/") if parsed else stripped.rstrip("/")
-    norm_url = f"{parsed.scheme}://{host}{path}" if parsed else path
-    dedup_key = f"{host}|{path}"
+    """归一化 URL / 主机 / 去重键。
+
+    单一事实源为 ``engine/tools/source_normalize.py``（NFKC、去跟踪参数、
+    注册域主机键）；本函数只补登记口径的 path/dedup_key，不再平行实现清洗。
+    """
+    norm_url = sn.normalize_url(url)
+    host = sn.host_key(url)
+    parsed = urlparse(norm_url) if norm_url else None
+    if parsed is not None and norm_url.endswith("/") and parsed.path != "/":
+        norm_url = norm_url.rstrip("/")
+        parsed = urlparse(norm_url)
+    path = parsed.path.rstrip("/") if parsed is not None else ""
     return {
         "norm_url": norm_url,
         "host": host,
-        "institution": " ".join(institution.split()),
+        "institution": sn.normalize_publisher(institution),
         "tier": tier,
-        "dedup_key": dedup_key,
+        "dedup_key": f"{host}|{path}",
     }
 
 
@@ -98,10 +112,19 @@ def classify_verification(evidence_count: int, has_primary: bool, cross_confirme
     return "unverifiable"
 
 
+LEDGER_GENESIS = "0" * 64
+
+
 def ledger_digest(prev_digest: str | None, payload: dict) -> str:
-    """台账哈希链：新条目 = sha256(前序摘要 + 规范化 JSON)。"""
-    body = json.dumps(payload, ensure_ascii=False, sort_keys=True)
-    return sha256_hex(f"{prev_digest or 'GENESIS'}|{body}")
+    """台账哈希链下一环。
+
+    口径与 ``engine/tools/verification_ledger.compute_hash`` 完全一致：
+    ``sha256((prev or GENESIS) + canonical_json(payload))``，使 agent 产出的
+    ``ledger_ref`` 能与审计台账互验。两套算法并存时台账无法对账。
+    """
+    body = json.dumps(payload, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"), default=str)
+    return sha256_hex(f"{prev_digest or LEDGER_GENESIS}{body}")
 
 
 # --- analyst --------------------------------------------------------------
@@ -219,8 +242,13 @@ def check_draft(run_id: str, runtime_root: Path | None = None) -> dict:
 
 # --- publisher ------------------------------------------------------------
 def fingerprint(path: Path) -> str:
-    """文件 sha256（十六进制）。"""
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    """文件 sha256（十六进制）。
+
+    先 CRLF→LF 归一再哈希，与 ``engine/tools/publish_fingerprint.fingerprint_file``
+    同口径；否则 Windows 检出（CRLF）与 CI（LF）对同一文件产出不同指纹。
+    """
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 # --- CrewAI 包装 ----------------------------------------------------------
@@ -383,7 +411,24 @@ def self_test() -> int:
     assert bad_out["passed"] is False and len(bad_out["problems"]) >= 3, bad_out
     shutil.rmtree(tmp_root, ignore_errors=True)
 
-    print("[OK] 工具自检通过：layout 解析、抓取错误路径、归一化、等级分类、台账链、卡片加载、指纹、reviewer 容错")
+    # 指纹口径：必须先 CRLF→LF 归一（Windows 检出 vs CI 同文件不同指纹）
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _td:
+        _p = Path(_td) / "crlf.txt"
+        _p.write_bytes(b"line1\r\nline2\r\n")
+        assert fingerprint(_p) == hashlib.sha256(b"line1\nline2\n").hexdigest(), \
+            "指纹未做 CRLF 归一"
+
+    # 台账口径：与 engine/tools/verification_ledger.compute_hash 完全一致
+    from engine.tools.verification_ledger import GENESIS_HASH as _GEN, compute_hash as _vh
+    _payload = {"b": 1, "a": "中文"}
+    assert ledger_digest(None, _payload) == _vh(_GEN, _payload), "台账哈希口径分叉"
+
+    # 归一化：host 必须走注册域（去 www），与 source_normalize 同源
+    assert normalize_source("https://www.Example.com/p/?utm_source=x")["host"] == "example.com"
+
+    print("[OK] 工具自检通过：layout 解析、抓取错误路径、归一化、等级分类、台账链、"
+          "卡片加载、指纹（CRLF 归一）、reviewer 容错、台账与归一化口径一致")
     return 0
 
 

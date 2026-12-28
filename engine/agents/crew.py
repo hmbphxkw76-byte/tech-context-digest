@@ -7,9 +7,9 @@ reviewer 携 findings 回退 writer ≤2 次、前置失败即停）由
 """
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
+from typing import Callable
 
 from engine.agents import store, tools
 from engine.agents.llm import build_crewai_llm, load_llm_config
@@ -41,6 +41,64 @@ def build_tasks(agents: list) -> list:
         Task(description=_task_description(spec), agent=agent, expected_output=spec.output_contract)
         for spec, agent in zip(ROLE_SPECS, agents)
     ]
+
+
+def with_feedback_description(spec, findings: list[str]) -> str:
+    """reviewer 失败清单 -> writer 重跑提示词（纯函数，可离线自测）。
+
+    回退语义要求「携带失败清单重新调度 writer」。把清单注入 prompt 是这一步的核心；
+    重跑同一静态 Task 时 findings 不会进入上下文，retry 退化为必然复现的盲跑。
+    """
+    return (
+        _task_description(spec)
+        + "\n\n上一轮 reviewer 判定不通过。必须逐条修复以下问题后重新产出契约：\n"
+        + "\n".join(f"- {item}" for item in findings)
+    )
+
+
+def _task_with_feedback(spec, agent, findings: list[str]):
+    """用 reviewer 的 findings 重建 writer 的重跑 Task。"""
+    try:
+        from crewai import Task  # type: ignore
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError("未安装 crewai，无法构造重试 Task") from exc
+    return Task(description=with_feedback_description(spec, findings), agent=agent,
+                expected_output=spec.output_contract)
+
+
+def select_active_task(phase: str, spec, agent, base_task, feedback: list[str]):
+    """按阶段与回退反馈决定实际执行的 Task。
+
+    这是回退语义的**唯一决策点**：writer 且有 findings → 重建带清单的 Task；
+    其余情况一律用原 Task。抽为纯逻辑以便离线验证（调用点断开是自测盲区）。
+    """
+    if phase == "writer" and feedback:
+        return _task_with_feedback(spec, agent, feedback)
+    return base_task
+
+
+def execute_phase(phase: str, spec, agent, base_task, ctx: PipelineContext,
+                  run_id: str, directory: Path, executor=None) -> dict:
+    """执行一个阶段：reviewer 机器判定，其余选任务→运行→落盘→结构化结果。
+
+    ``executor`` 缺省用 ``agent.execute_task``；测试可注入录制器，以便在不触发
+    真实 LLM 的前提下验证「哪个 Task 被送达执行」。
+    """
+    if phase == "reviewer":
+        verdict = tools.check_draft(run_id, runtime_root=directory)
+        return {"status": "ok", "payload": verdict}
+    active_task = select_active_task(phase, spec, agent, base_task,
+                                    getattr(ctx, "feedback", None))
+    run = executor if executor is not None else agent.execute_task
+    try:
+        result = run(active_task)
+        text = getattr(result, "raw", None) or str(result)
+        _write_step_output(run_id, directory, phase, text)
+        return {"status": "ok", "payload": {"written": _OUTPUT_FILE[phase]}}
+    except Exception as exc:  # noqa: BLE001 - 阶段失败必须结构化留痕
+        store.append_failure(run_id, phase, f"{type(exc).__name__}: {exc}")
+        return {"status": "failed",
+                "problems": [f"{phase} 失败：{type(exc).__name__}: {exc}"]}
 
 
 def build_crew(agents: list | None = None, tasks: list | None = None):
@@ -86,36 +144,29 @@ def run_brief(brief_path: str) -> int:
     llm = build_crewai_llm(cfg)
 
     brief_file = Path(brief_path)
-    brief_hash = hashlib.sha256(brief_file.read_bytes()).hexdigest()[:16]
-    scope_hash = hashlib.sha256(brief_file.read_bytes() + b"|scope-v1").hexdigest()[:16]
+    try:
+        brief_obj = json.loads(brief_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"brief 无法解析为 JSON：{exc}") from exc
+    brief_hash, scope_hash = store.derive_hashes(brief_obj)
     run_id, directory = store.ensure_run(brief_hash, scope_hash)
 
     agents = build_agents(llm)
     tasks = build_tasks(agents)
     tasks_by_key = dict(zip(PIPELINE_ORDER, tasks))
 
-    def make_step(phase: str):
-        index = PIPELINE_ORDER.index(phase)
-        agent = agents[index]
-        task = tasks_by_key[phase]
+    spec_by_key = {spec.key: spec for spec in ROLE_SPECS}
 
-        def step(_ctx: PipelineContext) -> dict:
-            if phase == "reviewer":
-                verdict = tools.check_draft(run_id, runtime_root=directory)
-                return {"status": "ok", "payload": verdict}
-            try:
-                result = agent.execute_task(task)
-                text = getattr(result, "raw", None) or str(result)
-                _write_step_output(run_id, directory, phase, text)
-                return {"status": "ok", "payload": {"written": _OUTPUT_FILE[phase]}}
-            except Exception as exc:  # noqa: BLE001 - 阶段失败必须结构化留痕
-                store.append_failure(run_id, phase, f"{type(exc).__name__}: {exc}")
-                return {"status": "failed",
-                        "problems": [f"{phase} 失败：{type(exc).__name__}: {exc}"]}
+    def make_step(phase: str, spec) -> Callable[[PipelineContext], dict]:
+        index = PIPELINE_ORDER.index(phase)
+
+        def step(ctx: PipelineContext) -> dict:
+            return execute_phase(phase, spec, agents[index], tasks_by_key[phase],
+                                 ctx, run_id, directory)
 
         return step
 
-    steps = {phase: make_step(phase) for phase in ALL_PHASES}
+    steps = {phase: make_step(phase, spec_by_key[phase]) for phase in ALL_PHASES}
     outcome = run_pipeline(steps, PipelineContext(run_id=run_id))
     if outcome["verdict"] != "pass":
         store.append_failure(run_id, outcome["failed_at"] or "unknown",
@@ -127,3 +178,56 @@ def run_brief(brief_path: str) -> int:
     store.write_json(directory / "run-result.json", receipt)
     print(json.dumps(receipt, ensure_ascii=False))
     return 0
+
+
+def _recorder():
+    class _Result:
+        raw = "{}"
+
+    seen = []
+
+    def run(task):
+        seen.append(task)
+        return _Result()
+
+    return seen, run
+
+
+def self_test() -> int:
+    """验证 reviewer findings 真的会进入 writer 的执行路径。"""
+    import shutil
+    import tempfile
+
+    from engine.agents.orchestrator import PipelineContext
+    from engine.agents.roles import ROLE_SPECS, build_agents
+
+    spec = next(s for s in ROLE_SPECS if s.key == "writer")
+    findings = ["P6.section[0]: 引用不存在的 claim: 'clm-missing'", "信息等级越界"]
+    text = with_feedback_description(spec, findings)
+    assert "reviewer 判定不通过" in text and all(i in text for i in findings), text
+
+    writer_agent = build_agents(llm=None, tools_map={})[ROLE_SPECS.index(spec)]
+    tmp = Path(tempfile.mkdtemp(prefix="crew-feedback-test-"))
+    try:
+        base_task = object()
+        seen, run = _recorder()
+        out = execute_phase("writer", spec, writer_agent, base_task,
+                            PipelineContext(run_id="t", feedback=findings),
+                            "t", tmp, executor=run)
+        assert out["status"] == "ok", out
+        assert seen and findings[0] in seen[0].description, \
+            "有 feedback 时未把 findings 注入执行路径"
+
+        seen2, run2 = _recorder()
+        execute_phase("writer", spec, writer_agent, base_task,
+                      PipelineContext(run_id="t", feedback=[]), "t", tmp, executor=run2)
+        assert seen2 and seen2[0] is base_task, "无 feedback 不应重建 Task"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    print("[OK] 反馈接线自检通过：findings 注入 writer 执行路径，空反馈不重建")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(self_test())

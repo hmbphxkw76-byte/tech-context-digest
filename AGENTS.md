@@ -29,7 +29,7 @@
 ## 验证（交付前必过）
 
 ```bash
-python -m engine.agents --verify                   # 聚合入口：契约 / 存储 / 工具 / 编排
+python -m engine.agents --verify                   # 聚合入口：契约 / 存储 / 工具 / 编排 / 反馈接线 / 存量产物
 python -m engine.agents --verify --with-rehearsal  # 追加端到端管道演练
 ```
 
