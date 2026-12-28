@@ -187,6 +187,38 @@ def push(allow_main: bool = False, branch: str | None = None) -> tuple[bool, str
     return _push(allow_main=allow_main, branch=branch, acquire=True)
 
 
+def _repo_slug() -> str:
+    """从 origin URL 解析 ``owner/repo``（供 ``gh api`` 使用）。"""
+    r = _git("remote", "get-url", "origin")
+    url = (r.stdout or "").strip()
+    m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", url)
+    if r.returncode != 0 or not m:
+        raise SyncError(f"无法从 origin 解析 GitHub 仓库：{url!r}")
+    return f"{m.group(1)}/{m.group(2)}"
+
+
+def _create_pr_via_api(title: str, body: str, head: str,
+                       base: str = BASE_BRANCH) -> tuple[bool, str]:
+    """``gh api`` 兜底创建 PR。
+
+    Windows 的 cmd/pwsh 会把 ``gh`` 内部调用的管线误交给 ``git.cmd``，
+    使 ``gh pr create`` 报 “'merge' is not recognized”；直接调 API 不受影响。
+    """
+    slug = _repo_slug()
+    r = subprocess.run(
+        ["gh", "api", f"repos/{slug}/pulls", "-X", "POST",
+         "-f", f"title={title}", "-f", f"head={head}", "-f", f"base={base}",
+         "-F", f"body={body}"],
+        cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        return False, r.stderr.strip()
+    try:
+        data = json.loads(r.stdout)
+        return True, data.get("html_url") or json.dumps(data, ensure_ascii=False)
+    except ValueError:
+        return True, r.stdout.strip()
+
+
 def create_pr(title: str, body: str, queue: bool = False,
               base: str = BASE_BRANCH) -> tuple[bool, str]:
     br = current_branch()
@@ -200,8 +232,13 @@ def create_pr(title: str, body: str, queue: bool = False,
                              "--title", title, "--body", body],
                             cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:
-            return False, f"创建 PR 失败：{r.stderr.strip()}"
-        out = r.stdout.strip()
+            ok, msg = _create_pr_via_api(title, body, br, base)
+            if not ok:
+                return False, (f"创建 PR 失败：{r.stderr.strip()}；"
+                               f"api 兜底亦失败：{msg}")
+            out = msg
+        else:
+            out = r.stdout.strip()
         if queue:
             # 与 .github/actions/submit-pr 口径一致：启用 auto-merge（仓库开启合并队列时自动入队）。
             # 注意：gh 2.103 无 `--queue` 标志，需显式给合并策略。

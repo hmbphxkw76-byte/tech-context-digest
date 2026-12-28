@@ -136,6 +136,18 @@ def load_fact_cards() -> list:
     return cards
 
 
+def fact_card_ids() -> set[str]:
+    """全部事实卡片的 ``card_id`` 集合（供 fc_refs 闭合校验）。"""
+    ids: set[str] = set()
+    for card in load_fact_cards():
+        data = card.get("data") or {}
+        for item in data.get("cards", []) or []:
+            cid = item.get("card_id")
+            if isinstance(cid, str):
+                ids.add(cid)
+    return ids
+
+
 # --- writer ---------------------------------------------------------------
 def load_template(report_type: str, cycle: str) -> str | None:
     """读取 engine/templates/<type>/prompt-<cycle>-template.md，不存在返回 None。"""
@@ -153,7 +165,7 @@ def check_draft(run_id: str, runtime_root: Path | None = None) -> dict:
     from engine.agents import store
     from engine.agents.contracts import (
         AnalysisUnit, ReportDraft, ReportSection, SourceRecord, VerifiedClaim,
-        validate_report_references,
+        validate_evidence_closure, validate_records, validate_report_references,
     )
 
     root = Path(runtime_root) if runtime_root else store.run_dir(run_id)
@@ -169,6 +181,7 @@ def check_draft(run_id: str, runtime_root: Path | None = None) -> dict:
     claims_raw = _load("P4.json")
     draft_raw = _load("P6.json")
     raw_items = _load("P2.json") or []
+    scope_raw = _load("P1.json")
     missing = [name for name, value in (("P3", records_raw), ("P4", claims_raw),
                                         ("P6", draft_raw)) if value is None]
     if missing:
@@ -203,8 +216,11 @@ def check_draft(run_id: str, runtime_root: Path | None = None) -> dict:
         if obj is not None:
             claims[obj.claim_id] = obj
 
+    units: list[AnalysisUnit] = []
     for index, item in enumerate(_load("P5.json") or []):
-        _build(AnalysisUnit, item, f"P5[{index}]")
+        unit = _build(AnalysisUnit, item, f"P5[{index}]")
+        if unit is not None:
+            units.append(unit)
 
     try:
         draft = ReportDraft(
@@ -220,6 +236,25 @@ def check_draft(run_id: str, runtime_root: Path | None = None) -> dict:
     if draft is not None:
         problems.extend(draft.validate())
         problems.extend(validate_report_references(draft, claims, records))
+        if isinstance(scope_raw, dict):
+            scope_period = scope_raw.get("period")
+            if scope_period and scope_period != draft.period:
+                problems.append(
+                    f"P6.period={draft.period!r} 与 P1.period={scope_period!r} 不一致")
+
+    # 登记唯一性 + 全量证据闭合（不限于被 P6 引用的 claim）
+    problems.extend(validate_records(records_raw))
+    problems.extend(validate_evidence_closure(claims, records))
+
+    # P5 的事实卡片指针必须存在
+    if units:
+        card_ids = fact_card_ids()
+        for unit in units:
+            for ref in unit.fc_refs:
+                if ref not in card_ids:
+                    problems.append(
+                        f"{unit.unit_id}: fc_refs 引用不存在的事实卡片 {ref!r}"
+                    )
 
     item_ids = {item.get("item_id") for item in raw_items if isinstance(item, dict)}
     if item_ids:
@@ -398,7 +433,16 @@ def self_test() -> int:
         {"record_id": "r1", "norm_url": "https://e.com/a", "host": "e.com",
          "institution": "E", "tier": "Tier9", "dedup_key": "k",
          "first_seen_at": "2026-12-27T00:00:00Z", "raw_item_ids": ["ghost"]},
+        {"record_id": "r2", "norm_url": "https://e.com/b", "host": "e.com",
+         "institution": "E", "tier": "Tier2", "dedup_key": "k",
+         "first_seen_at": "2026-12-27T00:00:00Z"},
     ])
+    _store.write_json(bad_dir / "P1.json", {
+        "theme": "economy", "dimension_path": ["insight"], "period": "2026-11",
+        "cycle": "monthly", "source_whitelist": ["e.com"]})
+    _store.write_json(bad_dir / "P5.json", [
+        {"unit_id": "u1", "metric": "m", "value": "1", "basis": "b",
+         "fc_refs": ["FC-GHOST-999"], "confidence": "low"}])
     _store.write_json(bad_dir / "P4.json", [
         {"claim_id": "c1", "statement": "", "evidence_ids": [],
          "verification_level": "VERIFIED", "ledger_ref": ""},
@@ -408,7 +452,11 @@ def self_test() -> int:
         "sections": [{"title": "t", "claims": ["c1"], "sources": ["r1"]}],
     })
     bad_out = check_draft(bad_id, runtime_root=bad_dir)
+    bad_text = "\n".join(bad_out["problems"])
     assert bad_out["passed"] is False and len(bad_out["problems"]) >= 3, bad_out
+    assert "dedup_key 重复" in bad_text, bad_text
+    assert "FC-GHOST-999" in bad_text, bad_text
+    assert "P1.period" in bad_text, bad_text
     shutil.rmtree(tmp_root, ignore_errors=True)
 
     # 指纹口径：必须先 CRLF→LF 归一（Windows 检出 vs CI 同文件不同指纹）
