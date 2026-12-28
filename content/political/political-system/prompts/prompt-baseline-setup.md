@@ -56,7 +56,7 @@
 
 ## 七、渲染与交付
 
-- 交付格式：md 源稿 + 同目录自包含 HTML（`python engine/tools/md2html.py`）；HTML 须通过 `python engine/tools/lint_reports.py`。
+- 交付格式：md 源稿 + 同目录自包含 HTML（`python engine/tools/md2html.py`）；HTML 由 `python -m engine.agents --verify` 把关。
 - 渲染差异实例化见 [business-config 第十二节](./business-config.md)。
 
 ---

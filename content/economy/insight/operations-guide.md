@@ -20,19 +20,17 @@
 ## 三、校验清单
 
 ```bash
-python engine/tools/info_density_check.py --file content/economy/insight/reports/2026-12_baseline_report.html
-python engine/tools/fact_card_check.py
-python engine/tools/decision_hub_check.py --file content/economy/insight/reports/2026-12_baseline_report.html
-python engine/tools/blind_spot_check.py
-python engine/tools/compliance_check.py --file content/economy/insight/reports/2026-12_baseline_report.html
-python engine/tools/page_build_check.py
+python -m engine.agents --verify --with-rehearsal
 ```
+
+原工具链（info_density / page_build / decision_hub / blind_spot / compliance /
+fact_card_check）已随门禁层移除；其语义由 P1–P7 契约不变量与 reviewer 机器校验器承接。
 
 ## 四、异常处理
 
 - 决策卡字段缺失 → 不发布，补齐五要素。
 - 行动协议缺要素 → 降级为「仅记录存档」或补齐。
-- 事实卡片引用不存在 → `fact_card_check` 阻断，先登记卡片。
+- 事实卡片引用不存在 → reviewer 校验（`check_draft` 的 fc_refs 闭合）阻断，先登记卡片。
 - 阈值校准未完成（至 2027-06）→ 信号灯一律标「预校准（ex-ante）」。
 
 ## 五、版本规则

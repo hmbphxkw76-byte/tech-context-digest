@@ -32,7 +32,7 @@
 | 事件解读 | `reports/{{YYYY-MM-DD}}-<主题>.html` | vYYYY.MM.DD | 直接相关的已发布解读 / 基线 |
 | 年度台账 | `reports/{{YEAR}}_annual.html` + 台账刷新 | vYYYY.MM.DD | 最近一期基线 / 事件解读 |
 
-**输出格式**：md 源稿 + 同目录自包含 HTML（`python engine/tools/md2html.py`），HTML 须过 `lint_reports.py`。
+**输出格式**：md 源稿 + 同目录自包含 HTML（`python engine/tools/md2html.py`），HTML 由 `python -m engine.agents --verify` 把关。
 
 ---
 

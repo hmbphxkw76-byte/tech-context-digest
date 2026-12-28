@@ -66,8 +66,8 @@
 
 ```powershell
 python engine/tools/validate.py                    # 0 错误
-python engine/tools/lint_reports.py                # 0 错误
-python engine/tools/compliance_check.py --file content/economy/trends/reports/{{PERIOD}}_monthly.html
+python -m engine.agents --verify                     # 0 失败
+python -m engine.agents --verify
 python engine/tools/build_index.py && python engine/tools/build_hub.py
 ```
 

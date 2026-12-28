@@ -134,7 +134,6 @@ def build_events(
     weights: dict[str, float],
     threshold: float,
     now: datetime,
-    interval_seconds: int,
 ) -> list[HotEvent]:
     series_by_id = {e.id: list(e.heat_series) for e in prev_events}
     ts = now.strftime("%Y-%m-%dT%H:%M:%SZ")

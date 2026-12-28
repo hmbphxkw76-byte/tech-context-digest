@@ -16,7 +16,7 @@ from typing import Any
 SCHEMA_VERSION = "1.0"
 
 THEMES = ("economy", "tech", "education", "international", "political", "society")
-CYCLES = ("baseline", "weekly", "monthly", "quarterly", "annual")
+CYCLES = ("baseline", "monthly", "quarterly", "annual")
 VERIFICATION_LEVELS = ("verified", "media_unverified", "unverifiable")
 # 秩越大越可信：verified > media_unverified > unverifiable
 LEVEL_RANK = {name: rank for rank, name in enumerate(reversed(VERIFICATION_LEVELS))}
@@ -312,6 +312,49 @@ def validate_report_references(
     return problems
 
 
+def validate_records(records) -> list[str]:
+    """登记唯一性：dedup_key 不得重复。
+
+    接受 ``SourceRecord`` 或其原始 dict（含字段非法者）：唯一性是登记层不变量，
+    不能因单条字段校验失败而被过滤掉，否则重复键会静默漏检。
+    normalizer 的语义是「冲突即合并」，重复键属必须拦截的结构错误。
+    """
+    def _field(item, name):
+        if isinstance(item, dict):
+            return item.get(name)
+        return getattr(item, name, None)
+
+    problems: list[str] = []
+    seen: dict[str, str] = {}
+    for item in records:
+        key = _field(item, "dedup_key")
+        rid = _field(item, "record_id")
+        owner = seen.get(key)
+        if owner is None:
+            seen[key] = rid
+        else:
+            problems.append(f"dedup_key 重复：{key!r}（{owner} 与 {rid}）")
+    return problems
+
+
+def validate_evidence_closure(claims: dict[str, "VerifiedClaim"],
+                             records: dict[str, "SourceRecord"]) -> list[str]:
+    """全部 claim 的证据指针必须落在登记记录上。
+
+    仅限被 P6 引用的 claim 会让「未被报告采用但已断裂」的 claim 长期潜伏；
+    证据闭合是结构不变量，与是否被引用无关。
+    """
+    record_ids = set(records)
+    problems: list[str] = []
+    for claim in claims.values():
+        for evidence_id in claim.evidence_ids:
+            if evidence_id not in record_ids:
+                problems.append(
+                    f"claim {claim.claim_id!r} 引用不存在的证据记录: {evidence_id!r}"
+                )
+    return problems
+
+
 # ---------------------------------------------------------------------------
 # 离线自检
 # ---------------------------------------------------------------------------
@@ -386,7 +429,28 @@ def self_test() -> int:
         "信息等级越界未被拦截"
     )
 
-    print("[OK] 契约自检通过：合法样本放行；非法 P1、断裂 claim/来源引用、等级越界均被拦截")
+    # 登记唯一性与全量证据闭合
+    dup_records = [
+        SourceRecord(record_id="r-dup", norm_url="https://e.com/a", host="e.com",
+                    institution="E", tier="Tier2", dedup_key="k",
+                    first_seen_at="2026-12-27T00:00:00Z"),
+        SourceRecord(record_id="r-dup2", norm_url="https://e.com/b", host="e.com",
+                    institution="E", tier="Tier2", dedup_key="k",
+                    first_seen_at="2026-12-27T00:00:00Z"),
+    ]
+    dup_problems = validate_records(dup_records)
+    assert any("dedup_key 重复" in p for p in dup_problems), dup_problems
+    orphan = {"clm-orphan": VerifiedClaim(
+        claim_id="clm-orphan", statement="未被报告引用的断裂论断",
+        evidence_ids=["rec-ghost"], verification_level="media_unverified",
+        ledger_ref="ledger:9") }
+    orphan_problems = validate_evidence_closure(orphan, {"rec-1": record})
+    assert any("rec-ghost" in p for p in orphan_problems), orphan_problems
+    assert validate_records([record]) == [] and validate_evidence_closure(
+        {"clm-1": claim}, {"rec-1": record}) == []
+
+    print("[OK] 契约自检通过：合法样本放行；非法 P1、断裂 claim/来源引用、等级越界、"
+          "dedup_key 重复、未引用 claim 的证据断裂均被拦截")
     return 0
 
 

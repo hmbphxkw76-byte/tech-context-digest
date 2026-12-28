@@ -47,7 +47,7 @@
 
 - 通用运维手册：[operations-guide.md](./operations-guide.md)
 - 全局索引：仓库根 `INDEX.md` / `index.html`（`build_index.py` + `build_hub.py` 自动维护）
-- CI 关卡：`validate.py` → `lint_reports.py` → `compliance_check.py` → `classify_reports.py`
+- 交付前门禁：`python -m engine.agents --verify --with-rehearsal`
 
 ## 版本记录
 

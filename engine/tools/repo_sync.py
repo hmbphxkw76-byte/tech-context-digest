@@ -17,7 +17,7 @@
   push [--allow-main]    推送当前分支（默认拒绝 main）
   pr [--queue]           创建 PR（--queue 启用自动合并，合并队列入队）
   run --message MSG --paths a b ...  锁 → 校验 → 提交 → sync → 推送
-                                        （默认先跑优化流程统一门禁 optimization_gate，含 source_check；
+                                        （默认先跑 engine.agents --verify --with-rehearsal；
                                           --no-gate 可显式跳过；--checks 追加自定义校验）
 
 退出码：0 成功；1 用法/冲突/被拒；2 检测到风险需人工确认。
@@ -43,12 +43,10 @@ BASE_BRANCH = "main"
 MAIN_REF = f"refs/heads/{BASE_BRANCH}"
 LOCK_PATH = Path(os.environ.get("CATPAW_SYNC_LOCK") or (ROOT / ".git" / "catpaw-sync.lock"))
 LOCK_TTL_SEC = 600
-GATE_SCRIPT = "engine/tools/optimization_gate.py"
-GATE_PERIOD = "auto"            # 内容门禁（研究内核/信息分层/事实卡片/决策交付）；滚动基线 = 当前自然月
-SOURCE_GATE_PERIOD = "auto"     # 来源登记门禁（source_check）
-
-# 任务计划四件套（与 task_plan.ARTIFACT_NAMES 同口径）：工件即门禁输入。
-TASK_ARTIFACTS = ("plan.json", "tasks.json", "risks.json", "task-start.md")
+# 统一门禁：提交前跑 agent 运行时的聚合自检（AGENTS.md「交付前必过」）。
+# 旧的 optimization_gate.py / task_plan.py 已于 2026-12-27 删除（设计基线 §8），
+# 残留调用会让门禁静默失效（脚本缺失时 rc=2 被旧逻辑当警告放行）。
+GATE_CMD = [sys.executable, "-m", "engine.agents", "--verify", "--with-rehearsal"]
 
 
 class SyncError(Exception):
@@ -75,28 +73,6 @@ def divergence(base: str = BASE_BRANCH) -> tuple[int, int]:
         return (0, 0)
     a, b = r.stdout.split()
     return int(a), int(b)
-
-
-def require_task_plan(branch: str | None = None, root: Path | None = None) -> tuple[bool, str]:
-    """治理标准 1「工件即门禁输入」：受管 task/* 分支 `run --gate` 前必须四件套齐备。
-
-    非受管分支（main / ci/* / 其它）不强制；工件目录为
-    `engine/audit/records/tasks/<slug>/`（由 task_plan.py 生成，与 task_plan.check 同口径）。
-    """
-    root = ROOT if root is None else root
-    br = current_branch() if branch is None else branch
-    parsed = branch_naming.parse_branch(br)
-    if parsed is None:
-        return True, f"非受管分支 {br}，不强制任务计划"
-    slug = parsed["slug"]
-    d = root / "engine" / "audit" / "records" / "tasks" / slug
-    missing = [name for name in TASK_ARTIFACTS if not (d / name).exists()]
-    if missing:
-        return False, (f"受管分支 {br} 缺任务计划工件 {d.relative_to(root)}："
-                       f"{', '.join(missing)}；"
-                       f"先执行 `python engine/tools/task_plan.py init --slug {slug} --title ...`"
-                       f"（或显式 --allow-no-plan 跳过）")
-    return True, f"任务计划就绪：{d.relative_to(root)}（四件套齐备）"
 
 
 # ---------------------------------------------------------------- 锁
@@ -211,6 +187,38 @@ def push(allow_main: bool = False, branch: str | None = None) -> tuple[bool, str
     return _push(allow_main=allow_main, branch=branch, acquire=True)
 
 
+def _repo_slug() -> str:
+    """从 origin URL 解析 ``owner/repo``（供 ``gh api`` 使用）。"""
+    r = _git("remote", "get-url", "origin")
+    url = (r.stdout or "").strip()
+    m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", url)
+    if r.returncode != 0 or not m:
+        raise SyncError(f"无法从 origin 解析 GitHub 仓库：{url!r}")
+    return f"{m.group(1)}/{m.group(2)}"
+
+
+def _create_pr_via_api(title: str, body: str, head: str,
+                       base: str = BASE_BRANCH) -> tuple[bool, str]:
+    """``gh api`` 兜底创建 PR。
+
+    Windows 的 cmd/pwsh 会把 ``gh`` 内部调用的管线误交给 ``git.cmd``，
+    使 ``gh pr create`` 报 “'merge' is not recognized”；直接调 API 不受影响。
+    """
+    slug = _repo_slug()
+    r = subprocess.run(
+        ["gh", "api", f"repos/{slug}/pulls", "-X", "POST",
+         "-f", f"title={title}", "-f", f"head={head}", "-f", f"base={base}",
+         "-F", f"body={body}"],
+        cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        return False, r.stderr.strip()
+    try:
+        data = json.loads(r.stdout)
+        return True, data.get("html_url") or json.dumps(data, ensure_ascii=False)
+    except ValueError:
+        return True, r.stdout.strip()
+
+
 def create_pr(title: str, body: str, queue: bool = False,
               base: str = BASE_BRANCH) -> tuple[bool, str]:
     br = current_branch()
@@ -224,8 +232,13 @@ def create_pr(title: str, body: str, queue: bool = False,
                              "--title", title, "--body", body],
                             cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:
-            return False, f"创建 PR 失败：{r.stderr.strip()}"
-        out = r.stdout.strip()
+            ok, msg = _create_pr_via_api(title, body, br, base)
+            if not ok:
+                return False, (f"创建 PR 失败：{r.stderr.strip()}；"
+                               f"api 兜底亦失败：{msg}")
+            out = msg
+        else:
+            out = r.stdout.strip()
         if queue:
             # 与 .github/actions/submit-pr 口径一致：启用 auto-merge（仓库开启合并队列时自动入队）。
             # 注意：gh 2.103 无 `--queue` 标志，需显式给合并策略。
@@ -243,23 +256,17 @@ def run(paths: list[str], message: str, allow_main: bool = False,
 
     先提交再 sync：`git rebase` 要求干净工作区，若先 sync 则带未提交改动时必然失败
     （与协议文档的标准用法矛盾）。sync 失败时提交已保留在本地，修复后可重试 push。
-    `gate` 默认 True：先运行优化流程统一门禁（optimization_gate.py，含 source_check），
-    [E] 直接拒绝提交；[E] 才拒绝（退出码 2=警告放行）。--no-gate 可显式跳过。
-    治理标准 1：受管 task/* 分支在 `--gate` 下必须先有任务计划四件套
-    （plan.json / tasks.json / risks.json / task-start.md），否则拒绝；
-    `--allow-no-plan` 仅用于应急并需人工确认。
+    `gate` 默认 True：先运行 agent 运行时聚合自检（``GATE_CMD`` = ``engine.agents
+    --verify --with-rehearsal``），**任何非 0 退出码都阻断提交**（fail-closed）。
+    ``--no-gate`` 可显式跳过。旧的任务计划四件套强制已随 ``task_plan.py`` 废弃；
+    ``--allow-no-plan`` 保留为 no-op 以兼容既有调用，不再影响判定。
     """
     with locked(holder="run"):
         if gate:
-            plan_ok, plan_why = require_task_plan()
-            if not plan_ok and not allow_no_plan:
-                return False, f"工件即门禁输入：{plan_why}"
-            r = subprocess.run([sys.executable, GATE_SCRIPT,
-                                "--gate-period", GATE_PERIOD,
-                                "--source-gate-period", SOURCE_GATE_PERIOD],
-                               cwd=ROOT, capture_output=True, text=True)
-            if r.returncode == 1:
-                return False, (f"优化流程统一门禁失败（[E]，阻断提交）：\n{r.stdout}\n{r.stderr}")
+            r = subprocess.run(GATE_CMD, cwd=ROOT, capture_output=True, text=True)
+            if r.returncode != 0:
+                return False, (f"统一门禁失败（退出码 {r.returncode}，阻断提交）："
+                               f"\n{r.stdout}\n{r.stderr}")
         if checks:
             for cmd in checks:
                 r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
@@ -559,10 +566,10 @@ def main() -> int:
     p = sub.add_parser("run"); p.add_argument("--message", required=True)
     p.add_argument("--paths", nargs="+", required=True); p.add_argument("--allow-main", action="store_true")
     p.add_argument("--gate", action=argparse.BooleanOptionalAction, default=True,
-                   help="提交前运行优化流程统一门禁（默认开启；--no-gate 跳过）")
+                   help="提交前运行 engine.agents 聚合自检（默认开启；--no-gate 跳过）")
     p.add_argument("--checks", nargs="*", help="追加自定义校验命令（每项为 shell 字符串）")
     p.add_argument("--allow-no-plan", action="store_true",
-                   help="受管 task/* 分支无任务计划时仍允许 --gate（应急，需人工确认）")
+                   help="已弃用（task_plan 已删）：保留以兼容既有调用，不影响门禁判定")
     sub.add_parser("session", help="解析并打印当前会话标识（含来源）")
     p = sub.add_parser("branch", help="按规范自动追加会话标识建分支")
     p.add_argument("slug"); p.add_argument("--from", dest="from_ref", default=f"origin/{BASE_BRANCH}")

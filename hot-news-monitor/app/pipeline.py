@@ -56,27 +56,27 @@ def refresh(
                 items = build_seed_items()
                 mode = "seed"
 
-    added = store.append_items(items)
-    events = build_events(
-        items,
-        prev_events=prev.events if prev else (),
-        weights=weights,
-        threshold=threshold,
-        now=now,
-        interval_seconds=interval_seconds,
-    )
-    metrics = build_metrics(events, total_items=len(items))
-    metrics["new_items_this_run"] = added
-    snapshot = Snapshot(
-        generated_at=utc_now_iso(),
-        interval_seconds=interval_seconds,
-        mode=mode,
-        threshold=threshold,
-        events=events,
-        source_status=status,
-        metrics=metrics,
-    )
-    store.save_state(snapshot)
+    with store.guard():
+        added = store.append_items(items)
+        events = build_events(
+            items,
+            prev_events=prev.events if prev else (),
+            weights=weights,
+            threshold=threshold,
+            now=now,
+        )
+        metrics = build_metrics(events, total_items=len(items))
+        metrics["new_items_this_run"] = added
+        snapshot = Snapshot(
+            generated_at=utc_now_iso(),
+            interval_seconds=interval_seconds,
+            mode=mode,
+            threshold=threshold,
+            events=events,
+            source_status=status,
+            metrics=metrics,
+        )
+        store.save_state(snapshot)
     try:  # 快照落盘后重建专题页（含 current 自动轮换）；失败不阻断刷新
         from .brief import rebuild_all
 

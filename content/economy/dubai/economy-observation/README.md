@@ -25,7 +25,7 @@
 
 1. 前置检查（`validate.py` / `classify_reports.py` / `build_hub.py --check`）通过。
 2. 打开 `prompts/prompt-monthly-monitor.md` 填写运行变量并执行。
-3. 落盘后收尾：`lint_reports.py` → `compliance_check.py` → `classify_reports.py` → `build_index.py` + `build_hub.py` → `archive_reports.py`。
+3. 落盘后收尾：`python -m engine.agents --verify` → `build_index.py` + `build_hub.py` → `archive_reports.py`。
 
 完整执行步骤、变量表与异常排查见 [operations-guide.md](./operations-guide.md)。
 

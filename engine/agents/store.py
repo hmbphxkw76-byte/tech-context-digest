@@ -19,6 +19,28 @@ from typing import Any
 
 RUNTIME_ROOT = Path(__file__).resolve().parents[2] / "runtime" / "agent"
 
+# 参与 scope_hash 的 brief 键：必须覆盖会改变产物内容的所有字段，
+# 否则同维度不同周期会撞进同一 run_id 并静默复用上一期契约。
+SCOPE_KEYS = ("theme", "region", "category", "subcategory", "period", "cycle")
+
+
+def canonical_json(payload: Any) -> str:
+    """紧凑确定性 JSON（哈希输入的唯一口径，跨模块共用）。"""
+    return json.dumps(payload, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"), default=str)
+
+
+def derive_hashes(brief: dict[str, Any]) -> tuple[str, str]:
+    """由 brief 对象派生 ``(brief_hash, scope_hash)``——plan 与 kickoff 的唯一口径。
+
+    任何入口都不得自行拼接哈希输入；口径分裂会让同一任务落到两个 run 目录，
+    幂等承诺随之失效（历史事故：plan 用 canonical JSON、crew 用文件原始字节）。
+    """
+    brief_hash = hashlib.sha256(canonical_json(brief).encode("utf-8")).hexdigest()[:16]
+    scope_text = canonical_json({k: brief.get(k) for k in SCOPE_KEYS})
+    scope_hash = hashlib.sha256(scope_text.encode("utf-8")).hexdigest()[:16]
+    return brief_hash, scope_hash
+
 
 def derive_run_id(brief_hash: str, scope_hash: str) -> str:
     """由简报哈希与范围哈希派生 12 位 run_id。
@@ -111,7 +133,14 @@ def self_test() -> int:
         assert len(lines) == 2 and '"stage": "collector"' in lines[0], "失败留痕未按预期追加"
 
         assert not list(directory.glob(".tmp-*")), "残留临时文件"
-        print("[OK] 存储自检通过：幂等命中、确定性字节一致、失败留痕追加、无临时残留")
+
+        brief_a = {"theme": "economy", "region": "dubai", "category": "apartment",
+                   "period": "2026-12", "cycle": "monthly"}
+        brief_b = {**brief_a, "period": "2026-11"}
+        assert derive_hashes(brief_a) == derive_hashes(dict(brief_a)), "哈希输入顺序敏感"
+        assert derive_hashes(brief_a)[1] != derive_hashes(brief_b)[1], "不同周期撞 scope_hash"
+        assert len(derive_hashes(brief_a)[0]) == 16, "brief_hash 长度异常"
+        print("[OK] 存储自检通过：幂等命中、确定性字节一致、失败留痕追加、无临时残留、哈希口径唯一")
         return 0
     finally:
         RUNTIME_ROOT = original_root

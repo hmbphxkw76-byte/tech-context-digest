@@ -29,7 +29,7 @@
 ## 验证（交付前必过）
 
 ```bash
-python -m engine.agents --verify                   # 聚合入口：契约 / 存储 / 工具 / 编排
+python -m engine.agents --verify                   # 聚合入口：契约 / 存储 / 工具 / 编排 / 反馈接线 / 存量产物
 python -m engine.agents --verify --with-rehearsal  # 追加端到端管道演练
 ```
 
@@ -38,7 +38,7 @@ python -m engine.agents --verify --with-rehearsal  # 追加端到端管道演练
 ## 能力库使用（engine/tools/）
 
 - **渲染 / 发布**：`md2html.py`、`report_style.py`、`build_hub.py`、`build_index.py`、`archive_reports.py`、`publish_fingerprint.py`
-- **采集 / 来源**：`hot-news-monitor/app/*`（抓取）、`source_normalize.py`、`verification_ledger.py` / `verification_review.py` / `verification_vocab.py`、`institution_tiers.json`、`layout.json`
+- **采集 / 来源**：`hot-news-monitor/app/*`（抓取）、`source_normalize.py`、`verification_ledger.py` / `verification_vocab.py`、`institution_tiers.json`、`layout.json`
 - **量化分析**：`market_sizing.py`、`monte_carlo.py`、`policy_multiplier.py`、`valuation.py`、`signal_synth.py`、`_quant.py`
 
 不得为一次性任务另写平行工具；新能力并入上述模块或 `engine/agents/tools.py`。

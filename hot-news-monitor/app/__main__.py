@@ -100,6 +100,8 @@ def _cmd_verify_brief(args: argparse.Namespace) -> int:
         argv += ["--out", args.out]
     if args.no_probe:
         argv += ["--no-probe"]
+    if getattr(args, "json", False):
+        argv += ["--json"]
     return int(vb_main(argv))
 
 
@@ -182,6 +184,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--source", default=None)
     p.add_argument("--out", default=None)
     p.add_argument("--no-probe", action="store_true")
+    p.add_argument("--json", action="store_true", help="向 stdout 打印核验报告 JSON")
     p.set_defaults(func=_cmd_verify_brief)
 
     args = ap.parse_args(argv)

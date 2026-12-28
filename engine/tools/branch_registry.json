@@ -28,6 +28,13 @@
       "slug": "ai-application-align",
       "task": "ai-application-align"
     },
+    "task/arch-audit-989d640a": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "989d640aa49c4c118134bcd8be85526c",
+      "session_short": "989d640a",
+      "slug": "arch-audit",
+      "task": "arch-audit"
+    },
     "task/audit-strict-local-273f7c79": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "273f7c79cc344e8b80a877c190717fe4",

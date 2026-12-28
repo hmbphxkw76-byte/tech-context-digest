@@ -73,8 +73,6 @@
     "index.html",
     "reader.html",
     "INDEX.md",
-    "automation-status.json",
-    "perf-status.json",
     "hot-news-monitor"
   ],
   "content_root": "content",

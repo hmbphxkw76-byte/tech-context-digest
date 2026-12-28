@@ -1,5 +1,5 @@
 # 静态检查配置（ruff / mypy）。
-# 供 engine/tools/static_check.py 复用，并纳入统一门禁 optimization_gate.py（默认 [W]）。
+# 由 engine/agents 校验链与 repo_sync 门禁按需复用；ruff / mypy 不单独设关卡。
 # 精确依赖版本见 requirements.txt；升级须同步核验。
 
 [tool.ruff]

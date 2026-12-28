@@ -75,7 +75,7 @@
 
 ## 第四步：校验与提交
 
-主代理依次执行：`validate.py`、`validate_layout.py`、`check_links.py`、`lint_reports.py`、`classify_reports.py`、`build_hub.py`；全部通过后提交（`engine/tools/repo_sync.py run --gate`，不直推 `main`）。
+主代理依次执行：`python -m engine.agents --verify`（如需刷新汇总页再追加 `python engine/tools/build_hub.py`）；全部通过后提交（`engine/tools/repo_sync.py run --gate`，不直推 `main`）。
 
 ---
 

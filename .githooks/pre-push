@@ -1,0 +1,4 @@
+#!/bin/sh
+# pre-push 守卫：把判定交给统一网关（拒绝直推 main、受管分支命名违规、GitLab 远端）。
+# 判定逻辑的唯一事实源在 engine/tools/repo_sync.py::guard_push；本文件只是入口。
+exec python engine/tools/repo_sync.py guard --stage push

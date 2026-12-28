@@ -50,6 +50,7 @@ from _common import (  # noqa: E402
     iter_business_dirs,
     iter_business_reports,
     load_layout,
+    parse_report_type,
     period_months,
     prev_period,
     report_title,
@@ -95,8 +96,6 @@ TYPE_SHORT_EN = {
     "panorama": "Tech Panorama",
 }
 
-# 类型模板引用正则（与 compliance_check.TYPE_REF_RE 保持一致）
-TYPE_REF_RE = re.compile(r"engine/templates/([a-z0-9]+(?:-[a-z0-9]+)*)/")
 # template-registry.md 第二节类型清单行：| 类型 ID | 类型名称 | ...
 TYPE_ROW_RE = re.compile(r"^\|\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*\|\s*([^|]+?)\s*\|", re.MULTILINE)
 # 英文名称列（第 3 列）：| 类型 ID | 类型名称 | 英文名称 | ...
@@ -948,7 +947,12 @@ def visible_types(topics: list[Topic]) -> list[tuple[str, str]]:
 
 
 def parse_business_meta(config_path: Path) -> tuple[str | None, str | None, str | None, str | None]:
-    """解析 business-config.md 的 {{REGION}} / {{TOPIC}} / {{TOPIC_EN}} / 类型模板引用。"""
+    """解析 business-config.md 的 {{REGION}} / {{TOPIC}} / {{TOPIC_EN}} / 报告类型。
+
+    类型解析复用 ``_common.parse_report_type``：结构化 ``{{REPORT_TYPE}}`` 优先，
+    否则回落 ``engine/templates/<类型>/`` 引用。旧实现只看后者，新增结构化声明
+    的配置会被误判为未分类。
+    """
     if not config_path.exists():
         return None, None, None, None
     text = config_path.read_text(encoding="utf-8", errors="replace")
@@ -958,8 +962,7 @@ def parse_business_meta(config_path: Path) -> tuple[str | None, str | None, str 
     topic = m.group(1).strip() if m else None
     m = re.search(r"\{\{TOPIC_EN\}\}\s*=\s*(.+)", text)
     topic_en = m.group(1).strip() if m else None
-    m = TYPE_REF_RE.search(text)
-    type_id = m.group(1) if m else None
+    type_id, _structured = parse_report_type(text)
     return region, topic, type_id, topic_en
 
 
@@ -1563,15 +1566,15 @@ def build_outputs() -> dict[str, str]:
     return {"index.html": render_hub(topics), "reader.html": render_reader(topics)}
 
 
-GENERATED_TS_RE = re.compile(r'(<p class="muted">最近生成：)[^<]*(</p>)')
+GENERATED_TS_RE = re.compile(r'(最近生成：)[^<"]*')
 
 
 def normalize_for_check(text: str) -> str:
-    """--check 比对专用归一化：抹平「最近生成」生成时刻时间戳（不参与一致性判定）。
+    """--check 比对专用归一化：抹平页脚「最近生成：<时刻>」文本（不参与一致性判定）。
 
     纯函数，供 tests/ 直接调用。
     """
-    return GENERATED_TS_RE.sub(r"\g<1>TIMESTAMP\g<2>", text)
+    return GENERATED_TS_RE.sub(r"\g<1>TIMESTAMP", text)
 
 
 def compare_outputs(outputs: dict[str, str]) -> tuple[list[str], list[str]]:

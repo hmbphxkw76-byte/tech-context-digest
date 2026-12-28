@@ -84,7 +84,7 @@ class TestHeatAndEvents(unittest.TestCase):
         prev = [HotEvent(id="c", title="Fed signals rate path shift", tag="金融", heat=40,
                          level=2, first_seen="", last_seen="", source_ids=["pbs"],
                          items=[items[2]], heat_series=[HeatPoint(ts="2026-11-26T00:00:00Z", value=40)])]
-        events = build_events(items, prev, self.WEIGHTS, threshold=50, now=now, interval_seconds=300)
+        events = build_events(items, prev, self.WEIGHTS, threshold=50, now=now)
         self.assertGreaterEqual(len(events), 2)
         fed = [e for e in events if e.id == "c"]  # 事件 id 取簇内最早报道 c
         self.assertTrue(fed)

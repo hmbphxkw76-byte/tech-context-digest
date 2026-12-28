@@ -66,7 +66,7 @@
 ## 十、渲染与交付
 
 - 主交付物：canonical 富样式自包含 HTML，落盘 `reports/{{YYYY-MM}}_baseline_report.html`；md 源稿存 `sources/` 同名存档，不参与 `md2html.py` 自动转换（防止覆盖手工渲染）。
-- HTML 须通过 `python engine/tools/lint_reports.py`（表格标签配对强制）；页面构建遵循 PAGE-BUILD-SPEC v1.0，只用 canonical 设计令牌；基线导航采用简化锚点目录。
+- HTML 结构项由 `python -m engine.agents --verify` 把关（表格配对等由契约/reviewer 承接）；页面构建遵循 PAGE-BUILD-SPEC v1.0，只用 canonical 设计令牌；基线导航采用简化锚点目录。
 - `.nav-url` 使用 `{{REPO_RAW_URL_BASE}}` + 业务目录相对路径。
 
 ---

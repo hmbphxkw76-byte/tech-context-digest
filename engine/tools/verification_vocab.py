@@ -16,7 +16,7 @@
 357 条登记），卡片 / 报告层中文仍为 canonical；本模块只做归一、映射与一致性判定，
 使门禁与工具对两套词形都能识别，避免「同一状态两种写法」导致的漏判。
 
-用法（纯函数，供 source_check / fact_card_check / 测试直接调用）：
+用法（纯函数，供校验器与测试直接调用）：
     from verification_vocab import normalize_source_status, is_consistent
     normalize_source_status("已核验")      # -> "verified"
     normalize_source_status("media_unverified")  # -> "media_unverified"
