@@ -74,7 +74,7 @@ flowchart LR
 | 4 | `verifier` | 双源核验、死链探测、分级标注、台账追加 | P3 | P4 | verification_ledger / vocab / institution_tiers 语义 |
 | 5 | `analyst` | 指标合成、信号过滤、产出事实卡片候选 | P4 | P5 | fact_cards、metric_registry、量化脚本语义 |
 | 6 | `writer` | 按类型模板 + 维度布局生成报告草稿 | P5 | P6 | 四层提示词、report_style、layout.json |
-| 7 | `reviewer` | 边界机器校验：引用闭合、信息等级不越界、结构合规、确定性 | P6 | ReviewVerdict | 内容四门禁与页面构建检查语义（编码为校验器） |
+| 7 | `reviewer` | 边界机器校验：引用闭合、信息等级不越界、登记唯一性（dedup_key）、fc_refs 闭合、P1↔P6 周期一致、全量证据闭合、结构合规、确定性 | P1–P6 | ReviewVerdict | check_draft 校验器（`engine/agents/tools.py`） |
 | 8 | `publisher` | 渲染 canonical HTML、索引、归档、发布留痕 | P6 + Verdict(pass) | P7 | md2html / build_hub / publish_fingerprint 语义 |
 
 ---
@@ -156,6 +156,8 @@ flowchart LR
 | 指纹 / 台账 / 归一化多口径 | agent 工具层与 `engine/tools` 对齐（CRLF 归一、紧凑 canonical、`source_normalize` 单一源） |
 | 网关门禁静默失效 | `repo_sync` 改用 `--verify --with-rehearsal`，任何非 0 退出码阻断 |
 | 存量产物污染不影响绿灯 | `--verify` 增 `artifacts` 项，扫描 `runtime/agent` 身份 / 引用闭合 / 指纹 |
+| reviewer 判定域窄（仅 P3/P4/P6） | `check_draft` 扩至 P1–P6：登记唯一性、fc_refs 闭合、周期一致、全量证据闭合（2026-12-28） |
+| 网关在 Windows 下无法建 PR | `repo_sync.create_pr` 于 `gh pr create` 失败时自动回退 `gh api` |
 
 ---
 
@@ -166,3 +168,4 @@ flowchart LR
 | v0.1 | 2026-12-27 | 初始草案：8 agent 划分、P1–P7 契约、编排/回退语义、迁移与删除原则 |
 | v1.0 | 2026-12-27 | 骨架落地：契约 / 存储 / 工具 / 编排状态机全部自检通过；传统门禁、CI、审计与测试层移除 |
 | v1.1 | 2026-12-28 | 架构审计修复：run_id 派生口径统一；reviewer findings 回退接线闭合且可测；网关门禁 fail-closed；三处平行口径统一；新增存量产物审计（`--verify` artifacts 项）；`.githooks` 落地 |
+| v1.2 | 2026-12-28 | 对齐批次：reviewer 判定域扩至 P1–P6；`create_pr` Windows 兜底；`build_index` 去除墙钟与 mtime（输出字节确定） |
