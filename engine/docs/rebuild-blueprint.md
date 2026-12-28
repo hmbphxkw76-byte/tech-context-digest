@@ -1,9 +1,10 @@
-# tech-context-digest 平台架构蓝图 v3.1
+# tech-context-digest 平台架构蓝图 v3.2
 
 > 状态：现行设计基线（唯一事实源）。
 > 定位调整（2026-12-28）：从「报告生产仓库」升级为「通用信息收集、分析与决策支撑底座」。
 > 前置版本：v1、v2 已归档于 `_backup_pre_rebuild_2026-12-28/`，不再作为施工依据。
 > v3.1 增补：方法论底座（§19）与完整闭环八环（§20），把信息论、决策论、博弈论与行业方法论落成机制。
+> v3.2 增补：新增第七单元 Presenter（§4、§6、§7、§20），报告可派生为逐句可追溯的演示件。
 
 ---
 
@@ -79,7 +80,7 @@ flowchart TB
 
 ---
 
-## 4. 六能力单元（skill 化）
+## 4. 七能力单元（skill 化）
 
 每个单元是一个标准 Agent Skill：`engine/skills/<unit>/SKILL.md`，可选 `scripts/`。调度器按单元加载对应 skill，由 IDE 模型执行并产出契约。
 
@@ -91,8 +92,9 @@ flowchart TB
 | Verifier 核验 | `skills/verifier/` | 官方源校验、交叉核对、真实性校对、定级建议 | `C4 Evidence` |
 | Analyst 分析 | `skills/analyst/` | 框架化分析、置信与反证 | `C5 Analysis` |
 | Author 报告 | `skills/author/` | 成文与决策件组装 | `C6 Draft` |
+| Presenter 呈现 | `skills/presenter/` | 由草稿派生演示件，只翻译不创作 | `C7 Deck` |
 
-评审与签发不作为独立角色：机器评审是调度器内建步骤，签发由 Author 之后的发布步骤完成，避免被考核者自签。
+评审与签发不作为独立角色：机器评审是调度器内建步骤，签发由 Author 与 Presenter 之后的发布步骤完成，避免被考核者自签。
 
 ### 4.1 单元的通用接口
 
@@ -140,7 +142,7 @@ flowchart TB
 
 ---
 
-## 6. 契约链 C0–C7
+## 6. 契约链 C0–C8
 
 | 契约 | 产出单元 | 关键字段 |
 |---|---|---|
@@ -151,9 +153,10 @@ flowchart TB
 | `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level |
 | `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、evidence_ids |
 | `C6 Draft` | Author | sections[]：title、sentences[]：text、refs[]；decisions[] |
-| `C7 Receipt` | 调度器 | run_id、attempt、artifact_paths、fingerprints、manual_checklist_path |
+| `C7 Deck` | Presenter | slides[]：slide_id、kind、title、sentences[]：text、refs[]、decision_refs；style |
+| `C8 Receipt` | 调度器 | run_id、attempt、artifact_paths、fingerprints、manual_checklist_path |
 
-不变量：引用闭合；等级上限；重算一致；单向依赖；通过后版本化不可变。
+不变量：引用闭合；等级上限；重算一致；呈现句逐字命中草稿；单向依赖；通过后版本化不可变。
 
 ### 6.1 正文与定位
 
@@ -166,6 +169,20 @@ flowchart TB
 - 句子 refs 必须能在 `C4.claims` 解析，无 ref 句子数必须为 0。
 - `C4.claims[].locator` 指向快照段落或表格位置；缺失则该 claim 最高 `single_source`。
 
+### 6.2 呈现件与草稿
+
+```jsonc
+// C7.slides[]
+{"slide_id": "s-02", "kind": "content", "title": "读数",
+ "sentences": [{"text": "11 月零售额环比上升 1.2%。", "refs": ["clm-017"]}],
+ "decision_refs": [], "speaker_notes": "...", "visual": {"palette": "dark"}}
+```
+
+- `sentences[].text` 必须逐字等于某条 `C6.sections[].sentences[].text`；改写、润色、缩略均视为越界。
+- 每条 `C6.decisions[].decision_id` 必须被至少一个 slide 的 `decision_refs` 覆盖，否则呈现丢结论。
+- `declared_level` 不得高于源草稿，也不得高于所引证据最低秩。
+- `visual`、`speaker_notes` 禁带来源、数字或判断，只描述版式与讲述提示。
+
 ---
 
 ## 7. 阶段门（核心质量机制）
@@ -177,7 +194,8 @@ flowchart TB
 | G1 筛选门 | Screener 后 | 候选集非空；无禁用源命中；去重键唯一 |
 | G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决冲突 |
 | G3 分析门 | Analyst 后 | 结论均挂证据；等级上限通过；反证已记录 |
-| G4 评审门 | 发布前 | 语义插件全过；指纹一致；人工清单留痕完成 |
+| G4 评审门 | Author 后 | 语义插件全过；指纹一致；人工清单留痕完成 |
+| G5 呈现门 | Presenter 后 | 呈现句逐字命中 C6；断裂引用 0；等级不高于源草稿与所引证据；决策件全部上屏 |
 
 G2 是用户要求的硬通道：未通过官方校验的信息不得以任何形式流入分析与报告。
 
@@ -272,7 +290,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-契约 schema；引用闭合；无 ref 句子为 0；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法。
+契约 schema；引用闭合；无 ref 句子为 0；呈现句逐字命中草稿；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法。
 
 ### 12.2 人工清单
 
@@ -304,7 +322,7 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 ```
 engine/skills/<unit>/SKILL.md (+ scripts/)
-engine/templates/                # 类型模板
+engine/templates/                # 类型模板（含 presenter/deck.html 固定舞台）
 engine/tools/                    # 契约、门禁、来源政策、指纹与台账
 engine/run_log/                  # 回执哈希与关键留痕（入库）
 themes/<theme>/profile.json
@@ -349,6 +367,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 - 2026-12-28：定位为通用信息底座；主题声明式接入；输出结构化决策件；不自动执行。
 - 2026-12-28：并入信息论、证据理论、决策论、博弈论与行业方法论（§19）；定义完整闭环八环（§20）。
 - 2026-12-28：agent 框架层确定为 CrewAI（`engine/agents/`）；契约与门禁保留在平台自有确定性层。
+- 2026-12-28：新增第七单元 Presenter，契约为 C7 Deck、阶段门 G5；参照 ppt-master 路由与 design_spec 骨架，载体为零依赖固定舞台 HTML。
 
 ## 19. 方法论底座与机制映射
 
@@ -372,9 +391,9 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 
 ---
 
-## 20. 完整闭环八环
+## 20. 完整闭环九环
 
-收集 → 筛选 → 整理 → 核验 → 分析 → 决策件 → 发布 → 复盘。前六环由六单元承载，第七环由调度器执行，第八环跨 run。
+收集 → 筛选 → 整理 → 核验 → 分析 → 决策件 → 呈现 → 发布 → 复盘。前七环由七单元承载，第八环由调度器执行，第九环跨 run。
 
 | 环 | 单元 | 理论依据 | 验收 |
 |---|---|---|---|
@@ -384,8 +403,9 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 | 4 核验 | Verifier | 证据理论、博弈论防操纵 | **G2：官方校验通过才可下行** |
 | 5 分析 | Analyst | 决策论、咨询与经济学框架 | G3：结论挂证据、反证齐、等级上限通过 |
 | 6 决策件 | Author | 前景对称、结构化决策 | G4：语义插件全过 |
-| 7 发布 | 调度器 | 可追溯性 | 指纹与台账链入库 |
-| 8 复盘 | 跨 run | 贝叶斯更新 | 预测与实际比对，回写阈值与来源可信度 |
+| 7 呈现 | Presenter | 只翻译不创作 | G5：越界句 0、决策件全上屏 |
+| 8 发布 | 调度器 | 可追溯性 | 指纹与台账链入库 |
+| 9 复盘 | 跨 run | 贝叶斯更新 | 预测与实际比对，回写阈值与来源可信度 |
 
 复盘结果写入 `data/processed/**/source_registry.json` 的可信度字段与 `themes/<theme>/profile.json` 的阈值，形成学习闭环。
 

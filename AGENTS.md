@@ -1,6 +1,6 @@
 ## 总原则：agent 主导（硬性约束，适用于任何 Agent 平台）
 
-本仓库由 agent 主导开发与维护：采集、筛选、整理、核验、分析、写作、评审、发布由 `engine/skills/` 的六能力单元与调度器承担；人只在大方向、发布与不可逆动作上把关。
+本仓库由 agent 主导开发与维护：采集、筛选、整理、核验、分析、写作、呈现、评审、发布由 `engine/skills/` 的七能力单元与调度器承担；人只在大方向、发布与不可逆动作上把关。
 
 ## 规范分层（硬性约束，适用于任何 Agent 平台）
 
@@ -10,26 +10,26 @@
 
 - **`themes/` — 主题适配层**：每主题一份 `profile.json`（来源域、指标字典、节拍、模板、决策规则）与 `methods.yaml`（方法论包）。新增主题零代码。
 - **`content/` — 内容层**：报告与决策件（md/html），路径规范见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §14。
-- **`engine/` — 引擎层**：`skills/`（六能力单元）、`tools/`（契约、门禁、来源政策、指纹与台账）、`templates/`、`docs/`（唯一设计基线）。
+- **`engine/` — 引擎层**：`skills/`（七能力单元）、`tools/`（契约、门禁、来源政策、指纹与台账）、`templates/`、`docs/`（唯一设计基线）。
 - **`data/` — 资产层**：`raw/`（快照）、`processed/`（证据台账）。
 - **运行期**：`runtime/` 不入库；回执哈希入库 `engine/run_log/`。
 - **核心资产保护**：`content/**`、`data/**`、`engine/fact_cards/**`、`engine/vocabulary/**`、`engine/templates/**` 是仓库产出与参考数据，不得删除。
 
 ## 平台生产（唯一生产方式）
 
-信息收集、分析、决策支撑由六能力单元串行完成，人工脚本流水线已废弃：
+信息收集、分析、决策支撑由七能力单元串行完成，人工脚本流水线已废弃：
 
-- **六单元**：`collector → screener → organizer → verifier → analyst → author`，各自是 `engine/skills/<unit>/SKILL.md` 标准技能。**agent 框架层为 CrewAI**（`engine/agents/`：角色、工具、顺序 crew）；机器评审是调度器内建步骤，作者不得自审签发。
-- **单一事实源**：[rebuild-blueprint.md](engine/docs/rebuild-blueprint.md)（平台架构蓝图 v3.1）。
-- **契约 C0–C7**：Brief → RawItems → Candidates → Intake → Evidence → Analysis → Draft → Receipt。正文逐句带 refs 与 locator；引用必须闭合；结论等级不得高于所引证据最低秩。
-- **阶段门 G1–G4**：任一未过即停。G2 为硬通道，未通过官方校验的信息不得进入分析与报告。
+- **七单元**：`collector → screener → organizer → verifier → analyst → author → presenter`，各自是 `engine/skills/<unit>/SKILL.md` 标准技能。**agent 框架层为 CrewAI**（`engine/agents/`：角色、工具、顺序 crew）；机器评审是调度器内建步骤，作者不得自审签发。
+- **单一事实源**：[rebuild-blueprint.md](engine/docs/rebuild-blueprint.md)（平台架构蓝图 v3.2）。
+- **契约 C0–C8**：Brief → RawItems → Candidates → Intake → Evidence → Analysis → Draft → Deck → Receipt。正文逐句带 refs 与 locator；引用必须闭合；结论等级不得高于所引证据最低秩；呈现句逐字取自草稿。
+- **阶段门 G1–G5**：任一未过即停。G2 为硬通道，未通过官方校验的信息不得进入分析与报告；G5 拦截越界呈现句与未上屏的决策件。
 - **定级重算**：门禁按 `level_basis` 重算信息等级并与自报比对，不一致即失败；单一来源封顶 `single_source`。
 - **执行**：IDE 模型按执行单加载对应 skill 产出契约；`state.json` 续跑，重试写入新 attempt，不覆盖已验收契约。
 - **LLM 端点（外部兜底）**：仅当 IDE 通道不可用时显式使用 `CREWAI_LLM_*`；缺失即停，不静默降级。
 
 ## 验证（交付前必过）
 
-门禁清单见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §12：契约 schema、引用闭合、无 ref 句子、等级重算一致、等级上限、白名单交叉、独立性、快照完备、台账链、语义插件、内容层存在性、指纹、阶段门状态合法。
+门禁清单见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §12：契约 schema、引用闭合、无 ref 句子、呈现句逐字命中草稿、等级重算一致、等级上限、白名单交叉、独立性、快照完备、台账链、语义插件、内容层存在性、指纹、阶段门状态合法。
 
 ```bash
 python -m engine verify          # 聚合门禁（兼容顶层 --verify）
@@ -39,7 +39,7 @@ python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 
 ## 能力与工具
 
-- **能力**：`engine/skills/<unit>/SKILL.md`（可选 `scripts/`），六单元与新增单元都在此扩展。
+- **能力**：`engine/skills/<unit>/SKILL.md`（可选 `scripts/`），七单元与新增单元都在此扩展。
 - **工具**：`engine/tools/` 下的契约、门禁、来源政策、指纹与台账模块。
 - **主题**：`themes/<theme>/profile.json` 与 `methods.yaml`，不得把主题知识写进能力层。
 
@@ -56,6 +56,7 @@ python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 - **冲突自动解决**：`rerere` 已启用——重复冲突按历史解法自动重放并自动暂存；复杂冲突用 zdiff3 标记手工裁定。
 - **数据完整**：服务端仍禁止 force-push 与删除 `main`；大改动 / 批量删除前先打 tag（如 `pre-<说明>-<日期>`）或建备份分支。
 - **提交与推送门禁**：`.githooks/pre-commit` 与 `.githooks/pre-push` 均执行 `python -m engine verify`，非 0 阻断；直推前先 `git pull --rebase --autostash`。
+- **并发会话**：多会话同仓并行时，各自使用独立 git worktree 与分支（`.worktrees/` 不入库），只 `git add` 自己改动的路径，禁用 `git add .`；合并靠 rerere 与手工裁定，禁止覆盖或回退他人提交。
 - **不可逆操作**（删文件、force-push、修改共享状态）执行前必须取得确认（见下方 PCE）。
 
 <!-- BEGIN agent-rules managed -->

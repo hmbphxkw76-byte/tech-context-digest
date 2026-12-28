@@ -60,3 +60,6 @@ runtime/
 
 # 重建前备份（恢复载体，不入库）
 _backup_pre_rebuild_2026-12-28/
+
+# 并发会话隔离工作树（各自分支提交，不入库）
+.worktrees/
