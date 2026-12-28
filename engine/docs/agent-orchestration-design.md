@@ -108,10 +108,9 @@ flowchart LR
 
 ## 6. LLM 后端与配置
 
-- Provider 抽象在 `engine/agents/llm.py`：默认 OpenAI 兼容协议，配置取自环境变量
-  `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`。
-- 未配置时 agent 无法 kickoff（明确报错，不静默降级）。
-- 模型端点保持 provider 可插拔（默认 OpenAI 兼容协议）；执行优先级：IDE 内置通道优先，其次外部端点（见 AGENTS.md）。
+- **默认执行方式（IDE 模型）**：真实 kickoff 由 IDE 环境的模型承担——`python -m engine.agents --plan <brief.json>` 生成分阶段执行单（`engine/agents/plan.py`），IDE 模型逐阶段读入上游契约、产出并落盘本阶段契约；reviewer 由机器校验器判定，收尾以 `--verify` 聚合自检把关。
+- **外部通道（兜底）**：Provider 抽象在 `engine/agents/llm.py`：OpenAI 兼容协议，配置取自环境变量 `CREWAI_LLM_BASE_URL` / `CREWAI_LLM_API_KEY` / `CREWAI_LLM_MODEL`；仅在 IDE 通道不可用时作为显式兜底。
+- 未配置外部端点时直连 kickoff 明确报错，不静默降级；模型端点保持 provider 可插拔。
 
 ---
 
