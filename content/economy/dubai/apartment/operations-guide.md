@@ -38,7 +38,7 @@ python engine/tools/build_hub.py --check # 汇总页时效，期望：均为最�
 
 并人工确认三点：
 
-1. 基线报告 `reports/2026-11_baseline_report.html` 存在（月/季/年的对比锚，缺失则**不得启动周期报告**，先走第 6.4 节）。
+1. 基线报告 `reports/2026-12_monthly.html` 存在（月/季/年的对比锚，缺失则**不得启动周期报告**，先走第 6.4 节）。
 2. 上期同类型报告存在（首期除外），路径记入运行变量 `{{PREVIOUS_REPORT_PATH}}`。
 3. 对应周期提示词存在且版本号 ≥ v1.1（继承声明指向 `engine/templates/`）。
 
@@ -49,7 +49,7 @@ python engine/tools/build_hub.py --check # 汇总页时效，期望：均为最�
 ### 1.1 启动入口与前置条件
 
 - 入口：[prompt-baseline-setup.md](./prompts/prompt-baseline-setup.md)
-- **重要**：本业务线基线已产出（`reports/2026-11_baseline_report.html` v1.0 + 台账 2026-11）。**正常运行永不重跑基线**。仅以下两种情形允许再次启动：
+- **重要**：本业务线基线已产出（`reports/2026-12_monthly.html` v1.0 + 台账 2026-11）。**正常运行永不重跑基线**。仅以下两种情形允许再次启动：
   - 台账与报告全部丢失（灾难恢复）；
   - 报告 10 节结构发生经维护规范批准的变更（走 prompt-baseline-setup.md 第十一节流程）。
 - 前置条件：无上期报告依赖；须完成来源清单与官方发布节奏调研；确认 `{{REGISTRY_PATH}}` 指向的台账不存在或已获准重建。
@@ -60,7 +60,7 @@ python engine/tools/build_hub.py --check # 汇总页时效，期望：均为最�
 |---|---|---|
 | `{{CURRENT_DATE}}` | 本次执行日期 | `2026-11-13` |
 | `{{CADENCE}}` | 固定填 `月`（基线不区分节拍） | `月` |
-| `{{OUTPUT_PATH}}` | 固定 `reports/2026-11_baseline_report.html` | 同左 |
+| `{{OUTPUT_PATH}}` | 固定 `reports/2026-12_monthly.html` | 同左 |
 | `{{REPORT_VERSION}}` | 固定 `v1.0`；灾难恢复重建时按业务配置版本记录递增 | `v1.0` |
 
 ### 1.3 执行步骤
@@ -97,7 +97,7 @@ node --check 校验报告内联 JS（或由 Agent 完成语法检查）
 | 变量 | 填写规则 | 示例（2026 年 12 月期） |
 |---|---|---|
 | `{{CURRENT_DATE}}` | 本次执行日期 | `2026-12-05` |
-| `{{PREVIOUS_REPORT_PATH}}` | `reports/` 中最近一期月度简报 | `reports/2026-11_monthly.html` |
+| `{{PREVIOUS_REPORT_PATH}}` | `reports/` 中最近一期月度简报 | `reports/2026-12_monthly.html` |
 | `{{OUTPUT_PATH}}` | `reports/{{YYYY-MM}}_monthly.html`，月份＝执行月（当前自然月） | `reports/2026-12_monthly.html` |
 | `{{REPORT_VERSION}}` | `v` + 执行日期 | `v2026.12.05` |
 
@@ -193,7 +193,7 @@ python engine/tools/build_index.py && python engine/tools/build_hub.py
 | `{{NEXT_YEAR}}` | 台账新版生效年份 | `2027` |
 | `{{DATA_CUTOFF}}` | 数据截止日；未发布写最近已发布周期 | `2026-12-31` |
 | `{{OUTPUT_REGISTRY}}` | `data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_{{NEXT_YEAR}}-01.xlsx` | `data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_2027-01.xlsx` |
-| `{{PREVIOUS_REPORT_PATH}}` | 最近一期月度或季度报告 | `reports/2026-11_monthly.html` |
+| `{{PREVIOUS_REPORT_PATH}}` | 最近一期月度或季度报告 | `reports/2026-12_monthly.html` |
 | `{{OUTPUT_PATH}}` | `reports/{{YEAR}}_annual.html` | `reports/2026_annual.html` |
 | `{{REPORT_VERSION}}` | `v` + 执行日期 | `v2027.01.15` |
 

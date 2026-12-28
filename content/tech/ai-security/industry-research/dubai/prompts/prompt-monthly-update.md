@@ -10,7 +10,7 @@
 ## 运行变量
 
 ```
-{{BASELINE_REPORT}}  = content/tech/ai-security/industry-research/dubai/reports/2026-11_baseline_report.html
+{{BASELINE_REPORT}}  = content/tech/ai-security/industry-research/dubai/reports/2026-12_monthly.html
 {{CURRENT_DATE}}     = 本次运行日期（YYYY-MM-DD）
 {{YYYY-MM}}          = 目标月份（YYYY-MM）
 {{OUTPUT_PATH}}      = content/tech/ai-security/industry-research/dubai/reports/{{YYYY-MM}}_monthly.html

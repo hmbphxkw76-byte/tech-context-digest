@@ -12,7 +12,7 @@
 ```
 {{CURRENT_DATE}}         = 本次执行日期，格式 YYYY-MM-DD
 {{PREVIOUS_REPORT_PATH}} = 最近一期月度报告路径（首期更新时为空，仅锚定基线）
-{{BASELINE_REPORT_PATH}} = reports/2026-11_baseline_report.html
+{{BASELINE_REPORT_PATH}} = reports/2026-12_monthly.html
 {{REPORT_VERSION}}       = 本次版本号，格式 vYYYY.MM.DD（写入报告文首/文末，不进入文件名）
 {{OUTPUT_PATH}}          = reports/{{YYYY-MM}}_monthly.html
 {{REGISTRY_PATH}}        = data/processed/education/study-abroad/study_abroad_ledger.md

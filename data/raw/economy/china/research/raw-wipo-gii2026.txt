@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta
+    http-equiv="content-language" content="en"><meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.wipo.int https://webcomponents.wipo.int https://cdnjs.wipo.int https://patentscope.wipo.int https://datawrapper.dwcdn.net https://www.googletagmanager.com https://unpkg.com https://wipoanalytics.wipo.int https://script.crazyegg.com;
+      style-src 'self' 'unsafe-inline' https://www.wipo.int https://webcomponents.wipo.int https://cdnjs.wipo.int https://datawrapper.dwcdn.net https://pt.dwcdn.net https://*.crazyegg.com https://fonts.googleapis.com;
+      img-src 'self' https://www.wipo.int https://datawrapper.dwcdn.net data: https://www.googletagmanager.com https://*.crazyegg.com https://user-images.crazyeggcdn.com;
+      font-src 'self' https://webcomponents.wipo.int https://www.wipo.int https://cdn.jsdelivr.net https://datawrapper.dwcdn.net https://static.dwcdn.net https://fonts.gstatic.com;
+      connect-src 'self' https://e.infogram.com https://patentscope.wipo.int https://datawrapper.dwcdn.net https://tiles.dwcdn.net https://cdnjs.wipo.int https://www.googletagmanager.com https://webcomponents.wipo.int https://*.google-analytics.com https://*.analytics.google.com https://wipoanalytics.wipo.int https://www.google.com https://www.wipo.int https://gateway-fra2.wipo.int https://stats.g.doubleclick.net https://ad.doubleclick.net https://*.crazyegg.com;
+      frame-src 'self' https://datawrapper.dwcdn.net https://www.canva.com https://www.wipo.int https://*.crazyegg.com;
+      worker-src 'self' blob:;
+      object-src 'none';
+      base-uri 'self';
+">
+    <!-- SEO -->
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="The GII unveils the world&#39;s innovation leaders and measures the performance of 139 economies.">
+    <meta
+    name="keywords" content="policy-areas-economics,ip-business-innovation">
+    <!-- OGP Social Media -->
+    <meta property="og:site_name" content="Global Innovation Index 2026"/>
+    <meta property="og:locale" content="en_US"/>
+    <meta property="og:title" content="Global Innovation Index 2026 - GII 2026 results">
+    <meta property="og:description" content="The GII unveils the world&#39;s innovation leaders and measures the performance of 139 economies.">
+    <meta property="og:image" content="https://www.wipo.int/web-publications/global-innovation-index-2026/assets/100732/GII-2026- Main Look - Asset Batch_OGP.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="">
+    <meta property="og:url" content="https://www.wipo.int/web-publications/global-innovation-index-2026/en/gii-2026-results.html">
+    <meta
+    property="og:type" content="article">
+    <!-- Twitter specific metadata.
+      https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@WIPO">
+    <meta name="twitter:creator" content="@WIPO">
+    <meta name="twitter:title" content="Global Innovation Index 2026 - GII 2026 results">
+    <meta name="twitter:description" content="The GII unveils the world&#39;s innovation leaders and measures the performance of 139 economies.">
+    <meta name="twitter:image" content="https://www.wipo.int/web-publications/global-innovation-index-2026/assets/100732/GII-2026- Main Look - Asset Batch_OGP.png">
+    <meta name="twitter:image:alt" content="">
+    <meta name="twitter:image:type" content="image/png"/><!-- citation -->
+  <meta property="citation_title" content="Global Innovation Index 2026" />
+  <meta property="citation_doi" content="10.34667/tind.59194" />
+  <meta property="citation_issn" content="2788-6972" />
+  <meta property="citation_date" content="2026-09-29" />
+    <!-- explicitly load font css for Asian languages (not loaded by default) -->
+    
+    <title>Global Innovation Index 2026 - GII 2026 results</title>
+    <!-- Stylesheets -->
+    <link href="https://webcomponents.wipo.int/wipo-navbar/ulf-fonts.css" rel="stylesheet">
+    
+  <link rel="stylesheet" href="https://www.wipo.int/export/sites/www/universal-design-system/css/ulf-wipo-2025.min.css">
+  <link rel="stylesheet" href="https://www.wipo.int/universal-design-system/css/ulf-web-publication.css">
+
+    
+  
+  <style>
+    .ulf-offcanvas-page {
+      --ulf-highlight-color: var(--ulf-color-primary);
+    }
+    .ulf-wipo mark {
+      font-weight: 700;
+    }
+    .ulf-publication-chapter-title {
+      font-weight: 600;
+    }
+    
+    .current-page p:hover {
+      color: var(--ulf-color-primary);
+    }
+    .card > p {
+      white-space: pre-line;
+    }
+  </style>
+
+    <!--Footer scripts-->
+      <script type="module" src="https://cdnjs.wipo.int/universal-lf-webcomponents/latest/components/wipo-footer.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.wipo.int/universal-lf-webcomponents/latest/style/footer.css">
+      <!-- Google Tag Manager -->
+      <script>
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer'
+              ? '&l=' + l
+              : '';
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+          f
+            .parentNode
+            .insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-P7RLS2');
+      </script>
+      <!-- End Google Tag Manager -->
+      <!-- Start Matomo -->
+      <script type="text/javascript" src="https://webcomponents.wipo.int/wipo-analytics/wipo-analytics-oj6DkAWh.js"></script>
+      <!-- End Matomo -->
+      <!-- Start Crazy Egg -->
+      <script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0115/2064.js" async="async"></script>
+      <!-- End Crazy Egg --><!-- lunr -->
+
+<style>
+  mark {
+    scroll-margin-top: 80px;
+  }
+</style>
+<script>
+  let codes = [];
+  const pubCode = "global-innovation-index-2026";
+  const pageCode = "gii-2026-results";
+  
+    codes.push("foreword");
+  
+    codes.push("acknowledgments");
+  
+    codes.push("gii-advisory-committee");
+  
+    codes.push("gii-industry-association-network");
+  
+    codes.push("gii-2026-at-a-glance");
+  
+    codes.push("global-innovation-tracker");
+  
+    codes.push("gii-2026-results");
+  
+    codes.push("gii-2026-ranking-of-world-s-top-100-innovation-clusters");
+  
+    codes.push("special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines");
+  
+    codes.push("gii-innovation-ecosystems-and-data-explorer");
+  
+    codes.push("appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index");
+  
+    codes.push("appendix-ii-joint-research-centre-jrc-statistical-audit-of-the-2026-global-innovation-index");
+  
+    codes.push("appendix-iii-sources-and-definitions");
+  
+    codes.push("appendix-iv-global-innovation-index-innovation-cluster-methodology");
+  
+    codes.push("appendix-v-methodology-of-the-special-theme");
+  
+</script>
+
+  <script src="https://unpkg.com/lunr@2.3.9/lunr.js"></script>
+  
+
+<script src="../common/local-index.js"></script>
+<script>
+  const language = "en";
+  console.log('language: ', language);
+</script>
+<!-- we need stemmer for anything but English and we exclude Chinese plugin that fails -->
+
+      <script src="../common/flourish/embed.js"></script>
+      <script>
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker
+            .register('../infogram_sw.js')
+            .then(reg => console.log('ℹ️ SW registered:', reg.scope))
+          .catch(err => console.error('⚠️Infogram SW registration failed:', err));
+        }
+      </script>
+    <!-- Block for page-specific scripts in head -->
+    
+  </head>
+  <body class="ulf-wipo ulf-publication" data-spy="scroll" data-target="#ulf-toc">
+    <button type="button" class="btn btn-secondary btn-lg" id="btn-back-to-top">
+      <span class="wipo-icon">arrow_upward</span>
+    </button>
+    <!--Nav Group Icons start-->
+<div class="ulf-nav-group-icons">
+  <ul>
+    <li>
+      <a href="./index.html">
+        <button type="button" class="btn btn-icon btn-secondary" data-toggle="tooltip" title="Back to Publication index">
+          <i class="bi bi-box-arrow-in-left" aria-label="Back to Publication index"></i>
+        </button>
+      </a>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="btn btn-icon btn-secondary"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#tableOfContents"
+        aria-controls="tableOfContents"
+        data-toggle="tooltip"
+        title="Table of content"
+        aria-label="Table of content">
+        <i class="bi bi-list-task"></i>
+      </button>
+    </li>
+      <li>
+        <button
+          type="button"
+          class="btn btn-icon btn-secondary"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#searchCanvas"
+          aria-controls="searchCanvas"
+          data-toggle="tooltip"
+          title="Search"
+          aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+      </li>
+      <li>
+        <a href="../assets/110523/2000-GII-2026 - EN-local_150dpi.pdf" target="_blank">
+          <button
+            type="button"
+            class="btn btn-icon btn-secondary"
+            data-toggle="tooltip"
+            title="Download publication"
+            aria-label="Download publication">
+            <i class="bi bi-cloud-arrow-down"></i>
+          </button>
+        </a>
+      </li>
+  </ul>
+</div>
+<!--Nav Group Icon end-->
+<div
+  class="ulf-offcanvas-page">
+  <!--Offcanvas Publication Table of content start-->
+  <div
+    class="offcanvas ulf-offcanvas offcanvas-start ulf-offcanvas-push-start ulf-offcanvas-toc"
+    data-bs-backdrop="false"
+    data-bs-scroll="true"
+    tabindex="-1"
+    id="tableOfContents"
+    aria-labelledby="offcanvasTitleTOC">
+    <div class="offcanvas-header">
+      <p class="offcanvas-title my-auto" id="offcanvasTitleTOC">Table of contents</p>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div
+      class="offcanvas-body p-0">
+      <!--Offcanvas Publication Table of content navbar start-->
+      <nav class="navbar ulf-navbar navbar-vertical navbar-expand-lg navbar-light" aria-label="Publication chapters">
+        <div>
+          <ul id="ulf-publication-toc" class="nav nav-vertical-2 flex-column needTranslation">
+            
+              
+              
+              
+                  <li class="nav-item">
+                    <a class="nav-link " href="foreword.html">Foreword</a>
+                  </li>
+                
+              
+              
+              
+              
+                  <li class="nav-item">
+                    <a class="nav-link " href="acknowledgments.html">Acknowledgments</a>
+                  </li>
+                
+              
+              
+              
+              
+                  <li class="nav-item">
+                    <a class="nav-link " href="gii-advisory-committee.html">GII Advisory Committee</a>
+                  </li>
+                
+              
+              
+              
+              
+                  <li class="nav-item">
+                    <a class="nav-link " href="gii-industry-association-network.html">GII Industry Association Network</a>
+                  </li>
+                
+              
+              
+              
+              
+                <li class="nav-item ">
+                  <a class="ulf-nav-collapse nav-link" data-bs-toggle="collapse" href="#menu-gii-2026-at-a-glance" role="button" aria-expanded="false" aria-controls="menu-gii-2026-at-a-glance">GII 2026 at a glance</a>
+                  <div class="collapse " id="menu-gii-2026-at-a-glance">
+                    <div>
+                      <ul class="nav flex-column nav-child">
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-at-a-glance.html#h2-1-global-leaders-in-innovation-2026">Global leaders in innovation, 2026</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-at-a-glance.html#h2-2-key-takeaways">Key takeaways</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-1-1-in-2025-innovation-investments-largely-positive-again-after-the-2023-downturn-but-growth-mostly-below-trend">1. In 2025, innovation investments largely positive again after the 2023 downturn, but growth mostly below trend</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-2-2-technological-progress-continued-advances-at-a-slower-pace">2. Technological progress: continued advances at a slower pace</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-3-3-technology-adoption-wider-diffusion-with-uneven-access">3. Technology adoption: wider diffusion with uneven access</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-4-4-socioeconomic-impact-social-gains-continue-climate-pressures-persist">4. Socioeconomic impact: social gains continue, climate pressures persist</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-5-5-in-a-turbulent-year-the-innovation-frontier-holds-switzerland-sweden-and-the-united-states-lead-again">5. In a turbulent year, the innovation frontier holds: Switzerland, Sweden and the United States lead again</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-6-6-a-few-other-economies-reach-key-milestones-including-portugal-latvia-kuwait-and-costa-rica-bhutan-joins-the-gii">6. A few other economies reach key milestones including Portugal, Latvia, Kuwait and Costa Rica; Bhutan joins the GII</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-7-7-middle-income-economies-keep-climbing-but-an-innovation-glass-ceiling-is-becoming-more-apparent">7. Middle-income economies keep climbing, but an innovation glass ceiling is becoming more apparent</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-8-8-since-2019-a-newer-wave-of-climbers-has-gathered-pace-powered-by-investment-digital-transformation-and-services">8. Since 2019, a newer wave of climbers has gathered pace, powered by investment, digital transformation and services</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-9-9-who-converts-inputs-into-outputs">9. Who converts inputs into outputs?</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-10-10-switzerland-china-india-and-rwanda-lead-their-income-groups-momentum-in-africa">10. Switzerland, China, India and Rwanda lead their income groups; momentum in Africa</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-11-11-new-green-field-r-d-and-high-tech-fdi-indicator-investment-is-highly-concentrated-but-middle-income-magnets-emerge">11. New green-field R&amp;D and high-tech FDI indicator: investment is highly concentrated, but middle-income magnets emerge</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-12-12-twenty-one-economies-innovate-above-their-level-of-development-led-by-india-and-viet-nam-for-a-16th-year">12. Twenty-one economies innovate above their level of development, led by India and Viet Nam for a 16th year</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-13-13-the-world-s-top-innovation-clusters-span-six-out-of-the-seven-continents-with-shenzhen-hong-kong-guangzhou-leading-globally-for-a-second-year">13. The world’s top innovation clusters span six out of the seven continents, with Shenzhen–Hong Kong–Guangzhou leading globally for a second year</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-2-14-14-san-jose-san-francisco-and-cambridge-are-the-most-innovation-intensive-clusters-with-several-smaller-hubs-close-behind">14. San Jose–San Francisco and Cambridge are the most innovation-intensive clusters, with several smaller hubs close behind</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-at-a-glance.html#h2-3-this-year-s-special-gii-theme-looks-to-the-future-of-science-powered-entrepreneurship">This year’s special GII theme looks to the future of science-powered entrepreneurship</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-3-1-15-a-deep-science-wave-more-than-30-000-startups-since-2000-now-worth-usd-7-6-trillion">15. A deep science wave: more than 30,000 startups since 2000, now worth USD 7.6 trillion</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-3-2-16-patents-anchor-deep-science-ventures-and-their-use-widens-with-maturity">16. Patents anchor deep science ventures, and their use widens with maturity</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-3-3-17-deep-science-takes-root-beyond-leading-hubs-but-ventures-stall-at-predictable-transitions">17. Deep science takes root beyond leading hubs, but ventures stall at predictable transitions</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-at-a-glance.html#h3-3-4-18-policy-priorities-finance-the-full-translation-stack-and-activate-demand">18. Policy priorities: finance the full translation stack and activate demand</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                      </div>
+                    </div>
+                  </li>
+                
+              
+              
+              
+              
+                <li class="nav-item ">
+                  <a class="ulf-nav-collapse nav-link" data-bs-toggle="collapse" href="#menu-global-innovation-tracker" role="button" aria-expanded="false" aria-controls="menu-global-innovation-tracker">Global Innovation Tracker</a>
+                  <div class="collapse " id="menu-global-innovation-tracker">
+                    <div>
+                      <ul class="nav flex-column nav-child">
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-1-global-innovation-tracker-dashboard">Global Innovation Tracker Dashboard</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-2-key-messages">Key messages</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-3-science-and-innovation-investment">Science and innovation investment</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-3-1-scientific-publications">Scientific publications</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-3-2-research-and-development-r-d">Research and development (R&amp;D)</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-3-3-venture-capital">Venture capital</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-3-4-international-patent-filings">International patent filings</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-4-technological-progress">Technological progress</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-4-1-computing-power">Computing power</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-4-2-costs-of-renewable-energy">Costs of renewable energy</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-4-3-electric-battery-price">Electric battery price</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-4-4-cost-of-genome-sequencing">Cost of genome sequencing</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-4-5-drug-approvals">Drug approvals</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-5-technology-adoption">Technology adoption</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-5-1-safe-sanitation">Safe sanitation</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-5-2-connectivity">Connectivity</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-5-3-robots">Robots</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-5-4-electric-cars">Electric cars</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-5-5-high-speed-rail-network">High-speed rail network</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-5-6-cancer-radiotherapy">Cancer radiotherapy</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-6-socioeconomic-impact">Socioeconomic impact</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-6-1-labor-productivity">Labor productivity</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-6-2-poverty">Poverty</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-6-3-life-expectancy">Life expectancy</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="global-innovation-tracker.html#h3-6-4-global-warming">Global warming</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-7-conclusion-and-outlook">Conclusion and outlook</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-8-data-notes">Data notes</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="global-innovation-tracker.html#h2-9-references">References</a>
+                            
+                          </li>
+                        
+                      </div>
+                    </div>
+                  </li>
+                
+              
+              
+              
+              
+                <li class="nav-item active">
+                  <a class="ulf-nav-collapse nav-link" data-bs-toggle="collapse" href="#menu-gii-2026-results" role="button" aria-expanded="true" aria-controls="menu-gii-2026-results">GII 2026 results</a>
+                  <div class="collapse show" id="menu-gii-2026-results">
+                    <div>
+                      <ul class="nav flex-column nav-child">
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="#h2-1-who-leads-global-innovation-in-2026">Who leads global innovation in 2026?</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-1-1-switzerland-sweden-and-the-united-states-remain-the-world-s-top-three-innovation-economies-despite-global-economic-and-geopolitical-turbulence-the-top-25-at-the-innovation-frontier-remains-persistent-but-not-frozen">Switzerland, Sweden and the United States remain the world’s top three innovation economies. Despite global economic and geopolitical turbulence, the top 25 at the innovation frontier remains persistent, but not frozen</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-1-2-beneath-the-continuity-there-is-still-movement-australia-canada-and-new-zealand-regain-ground">Beneath the continuity, there is still movement: Australia, Canada and New Zealand regain ground</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-1-3-several-economies-reach-new-ranking-milestones-in-2026">Several economies reach new ranking milestones in 2026</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-1-4-switzerland-china-india-and-rwanda-are-income-group-leaders-thailand-ramps-up-among-upper-middle-income-economies-while-kazakhstan-bhutan-and-saudi-arabia-reach-the-top-of-their-regions">Switzerland, China, India and Rwanda are income group leaders; Thailand ramps up among upper middle-income economies; while Kazakhstan, Bhutan and Saudi Arabia reach the top of their regions</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="#h2-2-who-is-gaining-momentum-and-who-are-the-innovation-climbers-in-2026">Who is gaining momentum? And who are the innovation climbers in 2026?</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-2-1-a-group-of-middle-income-economies-has-climbed-the-upper-half-of-the-gii-as-far-as-the-top-40-but-the-road-ahead-gets-steeper">A group of middle-income economies has climbed the upper half of the GII as far as the top 40, but the road ahead gets steeper</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-2-2-since-2019-and-beyond-the-longer-term-innovation-climbers-a-newer-group-has-gained-momentum-often-through-investment-digital-transformation-and-services">Since 2019, and beyond the longer-term innovation climbers, a newer group has gained momentum, often through investment, digital transformation and services</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="#h2-3-which-economies-do-more-with-less">Which economies do more with less?</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-3-1-india-and-viet-nam-are-the-longest-standing-overperformers-mozambique-pakistan-and-the-republic-of-moldova-return-to-the-group-in-2026-and-bhutan-is-an-overperformer-in-its-first-year">India and Viet Nam are the longest-standing overperformers. Mozambique, Pakistan and the Republic of Moldova return to the group in 2026, and Bhutan is an overperformer in its first year</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-3-2-china-generates-innovation-outputs-comparable-to-high-income-economies-while-others-like-morocco-pakistan-madagascar-and-zimbabwe-generate-higher-than-expected-outputs-from-more-limited-innovation-inputs">China generates innovation outputs comparable to high-income economies, while others like Morocco, Pakistan, Madagascar and Zimbabwe generate higher-than-expected outputs from more limited innovation inputs</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="#h2-4-where-are-innovation-systems-unbalanced">Where are innovation systems unbalanced?</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-4-1-innovation-leaders-have-balanced-innovation-ecosystems-while-emerging-economies-such-as-rwanda-algeria-cambodia-and-pakistan-can-build-on-standout-strengths-to-improve-their-overall-innovation-performance">Innovation leaders have balanced innovation ecosystems, while emerging economies such as Rwanda, Algeria, Cambodia and Pakistan can build on standout strengths to improve their overall innovation performance</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="#h2-5-what-do-regional-patterns-tell-us-about-the-geography-of-innovation">What do regional patterns tell us about the geography of innovation?</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-5-1-central-and-southern-asia-consolidates-its-lead-over-latin-america-and-the-caribbean-through-having-stronger-innovation-outputs-while-regional-gaps-increasingly-reflect-how-effectively-innovation-inputs-are-being-converted-into-results">Central and Southern Asia consolidates its lead over Latin America and the Caribbean through having stronger innovation outputs, while regional gaps increasingly reflect how effectively innovation inputs are being converted into results</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-5-2-western-asia-s-gulf-economies-continue-to-climb-with-the-united-arab-emirates-reaching-the-top-25-and-saudi-arabia-qatar-and-kuwait-also-advancing-as-investment-in-innovation-capacity-begins-to-show-in-the-rankings">Western Asia’s Gulf economies continue to climb, with the United Arab Emirates reaching the top 25 and Saudi Arabia, Qatar and Kuwait also advancing – as investment in innovation capacity begins to show in the rankings</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-5-3-morocco-leads-north-africa-s-innovation-rise-as-algeria-egypt-and-tunisia-also-move-up">Morocco leads North Africa’s innovation rise, as Algeria, Egypt and Tunisia also move up</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="#h3-5-4-innovation-in-sub-saharan-africa-is-becoming-more-visible-in-2026-with-several-economies-showing-important-gains">Innovation in Sub-Saharan Africa is becoming more visible in 2026, with several economies showing important gains</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="#h2-6-conclusion">Conclusion</a>
+                            
+                          </li>
+                        
+                      </div>
+                    </div>
+                  </li>
+                
+              
+              
+              
+              
+                <li class="nav-item ">
+                  <a class="ulf-nav-collapse nav-link" data-bs-toggle="collapse" href="#menu-gii-2026-ranking-of-world-s-top-100-innovation-clusters" role="button" aria-expanded="false" aria-controls="menu-gii-2026-ranking-of-world-s-top-100-innovation-clusters">GII 2026 Ranking of World’s Top 100 Innovation Clusters</a>
+                  <div class="collapse " id="menu-gii-2026-ranking-of-world-s-top-100-innovation-clusters">
+                    <div>
+                      <ul class="nav flex-column nav-child">
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h2-1-top-10-clusters-and-other-top-tier-rankings">Top 10 clusters and other top-tier rankings</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h3-1-1-shenzhen-hong-kong-guangzhou-tokyo-yokohama-and-san-jose-san-francisco-lead-riyadh-joins-the-top-100">Shenzhen–Hong Kong–Guangzhou, Tokyo–Yokohama, and San Jose–San Francisco lead; Riyadh joins the top 100</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h2-2-biggest-rank-movements-among-the-top-100">Biggest rank movements among the top 100</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h2-3-innovation-clusters-by-economy">Innovation clusters by economy</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h3-3-1-china-and-the-united-states-lead-in-number-of-top-innovation-clusters">China and the United States lead in number of top innovation clusters</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h2-4-regional-distribution-of-innovation-clusters">Regional distribution of innovation clusters</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h3-4-1-map-2-top-innovation-clusters-by-region-2026">Map 2 Top innovation clusters by region, 2026</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h2-5-top-innovation-intensive-clusters-per-capita">Top innovation-intensive clusters per capita</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h3-5-1-san-jose-san-francisco-and-cambridge-lead-daejeon-republic-of-korea-enters-top-10-for-the-first-time">San Jose–San Francisco and Cambridge lead; Daejeon (Republic of Korea) enters top 10 for the first time</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h3-5-2-different-paths-to-innovation-intensity-among-top-clusters">Different paths to innovation intensity among top clusters</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h3-5-3-eindhoven-and-helsinki-lead-the-european-union-in-innovation-cluster-intensity">Eindhoven and Helsinki lead the European Union in innovation cluster intensity</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="gii-2026-ranking-of-world-s-top-100-innovation-clusters.html#h2-6-scale-versus-intensity">Scale versus intensity</a>
+                            
+                          </li>
+                        
+                      </div>
+                    </div>
+                  </li>
+                
+              
+              
+              
+              
+                <li class="nav-item ">
+                  <a class="ulf-nav-collapse nav-link" data-bs-toggle="collapse" href="#menu-special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines" role="button" aria-expanded="false" aria-controls="menu-special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines">Special theme 2026: Powering entrepreneurs at the frontier of science, turning pilots into pipelines</a>
+                  <div class="collapse " id="menu-special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines">
+                    <div>
+                      <ul class="nav flex-column nav-child">
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-1-what-is-deep-science-entrepreneurship-why-does-it-matter-and-what-is-new">What is deep science entrepreneurship, why does it matter, and what is new?</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-2-how-large-and-important-is-deep-science-entrepreneurship">How large and important is deep science entrepreneurship?</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-2-1-deep-science-firms-vs-startups-and-spinouts-since-2000">Deep science firms vs. startups and spinouts since 2000</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-2-2-university-spinouts">University spinouts</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-3-obstacles-to-scaling-deep-science-ventures">Obstacles to scaling deep science ventures</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-4-deep-science-entrepreneurship-in-developing-economies-building-translation-capacity-where-it-matters-most">Deep science entrepreneurship in developing economies: building translation capacity where it matters most</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-4-1-four-commercialization-pathways">Four commercialization pathways</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-4-2-structural-constraints">Structural constraints</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-4-3-policy-from-copying-to-fit">Policy: from copying to fit</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-5-what-role-does-intellectual-property-play-in-deep-science-entrepreneurship">What role does intellectual property play in deep science entrepreneurship?</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-5-1-patent-adoption-is-rising-faster-among-deep-science-startups-but-substantial-gaps-remain">Patent adoption is rising faster among deep science startups, but substantial gaps remain</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-5-2-geographic-variation-in-patent-adoption-reflects-institutional-capacity-and-innovation-system-maturity">Geographic variation in patent adoption reflects institutional capacity and innovation system maturity</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-5-3-patent-adoption-rates-rise-systematically-with-economic-income-level-confirming-that-institutional-capacity-matters">Patent adoption rates rise systematically with economic income level, confirming that institutional capacity matters</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-5-4-sectoral-patterns-reveal-where-ip-architecture-defines-commercialization-pathways">Sectoral patterns reveal where IP architecture defines commercialization pathways</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-5-5-patent-adoption-increases-sharply-with-venture-maturity-but-the-transition-cliff-is-steeper-than-is-often-realised">Patent adoption increases sharply with venture maturity, but the transition cliff is steeper than is often realised</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h3-5-6-east-asia-and-northern-america-dominate-deep-science-patent-output-but-regional-innovation-ecosystems-are-at-very-different-stages-of-maturity">East Asia and Northern America dominate deep science patent output, but regional innovation ecosystems are at very different stages of maturity</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-6-what-policies-and-practices-can-strengthen-deep-science-entrepreneurship-ecosystems">What policies and practices can strengthen deep science entrepreneurship ecosystems?</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-7-conclusion">Conclusion</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="special-theme-2026-powering-entrepreneurs-at-the-frontier-of-science-turning-pilots-into-pipelines.html#h2-8-references">References</a>
+                            
+                          </li>
+                        
+                      </div>
+                    </div>
+                  </li>
+                
+              
+              
+              
+              
+                  <li class="nav-item">
+                    <a class="nav-link " href="gii-innovation-ecosystems-and-data-explorer.html">GII Innovation Ecosystems and Data Explorer</a>
+                  </li>
+                
+              
+              
+              
+              
+                <li class="nav-item ">
+                  <a class="ulf-nav-collapse nav-link" data-bs-toggle="collapse" href="#menu-appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index" role="button" aria-expanded="false" aria-controls="menu-appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index">Appendix I – Conceptual and measurement framework of the Global Innovation Index</a>
+                  <div class="collapse " id="menu-appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index">
+                    <div>
+                      <ul class="nav flex-column nav-child">
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-1-rationale-and-origins">Rationale and origins</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-2-defining-innovation-in-the-gii">Defining innovation in the GII</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-3-the-gii-conceptual-framework">The GII conceptual framework</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-3-1-origins-as-world-business-magazine-article-insead-and-cii-2007-to-2010">Origins as World Business magazine article,  INSEAD and CII; 2007 to 2010</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-3-2-wipo-as-knowledge-partner-and-co-publisher-2011-to-2020">WIPO as knowledge partner and co-publisher, 2011 to 2020</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-3-3-wipo-as-sole-publisher-2021">WIPO as sole publisher,  2021</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-3-4-beyond-the-economy-ranking">Beyond the economy ranking</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-3-5-governance-and-quality-assurance">Governance and quality assurance</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-3-6-data-infrastructure">Data infrastructure</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-3-7-use-by-member-states">Use by Member States</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-4-adjustments-to-the-gii-model-in-2026">Adjustments to the GII model in 2026</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-5-data-limitations-and-treatment">Data limitations and treatment</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-6-missing-values">Missing values</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-7-treatment-of-series-with-outliers">Treatment of series with outliers</a>
+                            
+                              <ul class="nav flex-column nav-child">
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-7-1-first-rule-selection">First rule: selection</a>
+                                  </li>
+                                
+                                  <li class="nav-item">
+                                    <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h3-7-2-second-rule-treatment">Second rule: treatment</a>
+                                  </li>
+                                
+                              </ul>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-8-normalization">Normalization</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-9-weights">Weights</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-10-strengths-and-weaknesses">Strengths and weaknesses</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-11-caveats-regarding-the-year-to-year-comparison-of-rankings">Caveats regarding the year-to-year comparison of rankings</a>
+                            
+                          </li>
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-i-conceptual-and-measurement-framework-of-the-global-innovation-index.html#h2-12-references">References</a>
+                            
+                          </li>
+                        
+                      </div>
+                    </div>
+                  </li>
+                
+              
+              
+              
+              
+                <li class="nav-item ">
+                  <a class="ulf-nav-collapse nav-link" data-bs-toggle="collapse" href="#menu-appendix-ii-joint-research-centre-jrc-statistical-audit-of-the-2026-global-innovation-index" role="button" aria-expanded="false" aria-controls="menu-appendix-ii-joint-research-centre-jrc-statistical-audit-of-the-2026-global-innovation-index">Appendix II – Joint Research Centre (JRC) statistical audit of the 2026 Global Innovation Index</a>
+                  <div class="collapse " id="menu-appendix-ii-joint-research-centre-jrc-statistical-audit-of-the-2026-global-innovation-index">
+                    <div>
+                      <ul class="nav flex-column nav-child">
+                        
+                          <li class="nav-item">
+                            <a class="nav-link" href="appendix-ii-joint-research-centre-jrc-statistical-audit-of-the-2026-global-innovation-index.html#h2-1-introduction">Introduction</a

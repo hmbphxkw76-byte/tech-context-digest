@@ -6,7 +6,7 @@
 - **采集期**：2026-11（基线期）
 - **核验状态**：已核验
 - **对应台账**：`data/processed/tech/ai-security/competitive-intelligence/dubai/ai_cyber_competition_registry.md`
-- **对应报告**：`content/tech/ai-security/competitive-intelligence/dubai/reports/2026-11_baseline_report.html`
+- **对应报告**：`content/tech/ai-security/competitive-intelligence/dubai/reports/2026-12_monthly.html`
 
 ## 已核验摘录
 

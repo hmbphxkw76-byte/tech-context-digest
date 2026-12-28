@@ -17,7 +17,7 @@
 {{REGISTRY_PATH}}        = data/processed/tech/ai-application/industry-research/dubai/ai_application_industry_indicator_registry.md（运行期创建，基线可缺）
 {{REGISTRY_FORMAT}}      = md-table
 {{SOURCE_REGISTRY_PATH}} = data/processed/tech/ai-application/industry-research/dubai/source_registry.json
-{{BASELINE_REPORT_PATH}} = reports/2026-11_baseline_report.html
+{{BASELINE_REPORT_PATH}} = reports/2026-12_monthly.html
 {{FRESHNESS_PRIORITY}}   = 近 12 个月内数据优先；超过 24 个月须标注年份并谨慎使用
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（严禁中文来源）
 {{REPO_RAW_URL_BASE}}    = https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/tech/ai-application/industry-research/dubai

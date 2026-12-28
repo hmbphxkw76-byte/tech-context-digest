@@ -19,7 +19,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方页核验（页面标注 Updated On 28 Jul 2026）", "snapshot_date": "2026-11-21"}
@@ -34,7 +34,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方指南页核验（页面标注 Last updated 12 September 2026）", "snapshot_date": "2026-11-21"}
@@ -49,7 +49,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方指南页核验（页面标注 Last updated 12 September 2026）", "snapshot_date": "2026-11-21"}
@@ -64,7 +64,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方页核验（页面日期 Monday 22 November 2021）", "snapshot_date": "2026-11-21"}
@@ -79,7 +79,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方服务清单页核验", "snapshot_date": "2026-11-21"}
@@ -94,7 +94,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方页核验（列联邦法令与法规）", "snapshot_date": "2026-11-21"}
@@ -109,7 +109,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开 GDRFA 官网核验服务入口", "snapshot_date": "2026-11-21"}
@@ -124,7 +124,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方页核验（列黄金 / 访问 / 工作 / 居留 / 学生 / 投资者 / 旅游 / 过境 / 医疗 / 蓝色签证）", "snapshot_date": "2026-11-21"}
@@ -139,7 +139,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "实际打开官方页核验（普通居留签家属 / 退休等子类）", "snapshot_date": "2026-11-21"}
@@ -154,7 +154,7 @@
       "verify_status": "unverifiable",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "u.ae 黄金签证页相关链接；多次抓取失败，内容待复核（U-02）", "snapshot_date": "2026-11-21"}
@@ -169,7 +169,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "media",
       "statement_type": "restatement",
       "evidence": {"method": "manual", "note": "英文媒体转述（2022 新规），仅作线索，数值以官方页为准", "snapshot_date": "2026-11-21"}

@@ -21,7 +21,7 @@
 {{REGISTRY_PATH}}        = data/processed/international/immigration/immigration_ledger.md
 {{REGISTRY_FORMAT}}      = md-table
 {{SOURCE_REGISTRY_PATH}} = data/processed/international/immigration/source_registry.json
-{{BASELINE_REPORT_PATH}} = sources/2026-11_baseline_report.md
+{{BASELINE_REPORT_PATH}} = reports/2026-12_monthly.html
 {{FRESHNESS_PRIORITY}}   = 近 12 个月内数据优先；超过 24 个月须标注年份并谨慎使用
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（严禁中文来源）
 {{REPO_RAW_URL_BASE}}    = https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/international/immigration
@@ -73,7 +73,7 @@
 
 ## 第四步：主代理解读与报告生成
 
-按基线模板生成 `sources/2026-11_baseline_report.md`（含 canonical HTML 结构，用于生成 `reports/2026-11_baseline_report.html`）。要求：
+按基线模板生成 `reports/2026-12_monthly.html`（含 canonical HTML 结构，用于生成 `reports/2026-12_monthly.html`）。要求：
 
 - **九节结构逐字继承**：按 [基线模板](../../../../engine/templates/policy-analysis/prompt-baseline-setup-template.md) 与上方「九节固化锚」，九节全模块（不得只写摘要 + 来源）；第一节决策摘要 ≤1 屏。
 - **第一节**：`结论先行`（核心判断 3–6 条）+ 一句话定位 + 场景切片（主：赴外就业 / 定居决策；次：政策研究 / 比较）。

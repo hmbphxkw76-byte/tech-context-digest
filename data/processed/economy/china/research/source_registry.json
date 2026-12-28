@@ -1,308 +1,477 @@
 {
-  "schema_version": "1.1",
   "business_line": "content/economy/china/research",
   "path_rule": "business-config {{SOURCE_REGISTRY_PATH}} = data/processed/economy/china/research/source_registry.json",
+  "schema_version": "1.1",
+  "sources": [
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "IMF 第四条磋商：地产外溢地方财政、债务拖累与通缩、债务融资投资削弱生产率、政策偏温和",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "International Monetary Fund (IMF)",
+      "source_id": "S-001",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "People's Republic of China: 2025 Article IV Consultation",
+      "updated": "2026-12-28",
+      "url": "https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "primary_data",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "IMF WEO 2026-07：全球 2026 年 3.0% / 2027 年 3.4%，去通胀停滞",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "International Monetary Fund (IMF)",
+      "source_id": "S-002",
+      "statement_type": "forecast",
+      "tier": 1,
+      "title": "World Economic Outlook Update, July 2026",
+      "updated": "2026-12-28",
+      "url": "https://www.imf.org/en/publications/weo/issues/2026/07/08/world-economic-outlook-update-july-2026",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "ADB ADO 2026：亚洲及中国增长预测（历史登记，本轮未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Asian Development Bank (ADB)",
+      "source_id": "S-003",
+      "statement_type": "forecast",
+      "tier": 1,
+      "title": "Asian Development Outlook 2026",
+      "updated": "2026-12-28",
+      "url": "https://www.adb.org/outlook",
+      "used_in": [],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "世行 2026-12-21：2026F 4.5%、2027F 4.3%、2028F 4.2%；投资于人与地方财政改革",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "World Bank",
+      "source_id": "S-004",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "China Economic Update — Investing in People to Unlock Demand and Opportunity (December 2026)",
+      "updated": "2026-12-28",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "德商会商业景气（历史登记，本轮未取得一手，未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "AHK Greater China (German Chamber of Commerce)",
+      "source_id": "S-005",
+      "statement_type": "restatement",
+      "tier": 2,
+      "title": "Business Barometer China",
+      "updated": "2026-12-28",
+      "url": "https://china.ahk.de/en",
+      "used_in": [],
+      "verify_status": "media_unverified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "Rhodium 中国研究（历史登记，本轮未取得一手序列，未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Rhodium Group",
+      "source_id": "S-006",
+      "statement_type": "fact",
+      "tier": 2,
+      "title": "China Research — economy, property and local finance",
+      "updated": "2026-12-28",
+      "url": "https://rhg.com/china/research/",
+      "used_in": [],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "惠誉中国银行业与主权（历史登记，本轮未取得一手，未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Fitch Ratings",
+      "source_id": "S-007",
+      "statement_type": "forecast",
+      "tier": 2,
+      "title": "China banking sector and sovereign outlook reports",
+      "updated": "2026-12-28",
+      "url": "https://www.fitchratings.com/",
+      "used_in": [],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "primary_data",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "UN WPP 2024：第 28 版官方人口估计与预测（237 国、1,910 次普查、3,189 项调查）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "United Nations Department of Economic and Social Affairs",
+      "source_id": "S-008",
+      "statement_type": "forecast",
+      "tier": 1,
+      "title": "World Population Prospects 2024",
+      "updated": "2026-12-28",
+      "url": "https://population.un.org/wpp/",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "WIPO GII 2026：中国第 10，创新产出第 5 / 投入第 22",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "World Intellectual Property Organization (WIPO)",
+      "source_id": "S-009",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Global Innovation Index 2026 — Results",
+      "updated": "2026-12-28",
+      "url": "https://www.wipo.int/web-publications/global-innovation-index-2026/en/gii-2026-results.html",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "IFR：中国机器人密度 193 台/万人，全球第 19，2020—2025 +147%；全球均值 152",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "International Federation of Robotics (IFR)",
+      "source_id": "S-010",
+      "statement_type": "fact",
+      "tier": 2,
+      "title": "World Robotics 2026 — Robot Density",
+      "updated": "2026-12-28",
+      "url": "https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "Clarksons 造船手持订单（历史登记，本轮未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Clarksons Research",
+      "source_id": "S-011",
+      "statement_type": "fact",
+      "tier": 2,
+      "title": "Shipping registers and shipbuilding orderbook",
+      "updated": "2026-12-28",
+      "url": "https://www.clarksons.net/",
+      "used_in": [],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "欧盟 2026/2614：混动临时配额自 2026-12-01 起最长 200 天，中国原产 191,780 辆",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "EUR-Lex（EU 官方）",
+      "source_id": "S-012",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Commission Implementing Regulation (EU) 2026/2614",
+      "updated": "2026-12-28",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602614",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "OECD 经济展望（历史登记，本轮未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Organisation for Economic Co-operation and Development (OECD)",
+      "source_id": "S-013",
+      "statement_type": "forecast",
+      "tier": 1,
+      "title": "OECD Economic Outlook",
+      "updated": "2026-12-28",
+      "url": "https://www.oecd.org/en/publications/economic-outlook.html",
+      "used_in": [],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "中国欧盟商会年度会议（历史登记，本轮未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "European Union Chamber of Commerce in China",
+      "source_id": "S-014",
+      "statement_type": "opinion",
+      "tier": 2,
+      "title": "Annual Conference 2026: Addressing Imbalances",
+      "updated": "2026-12-28",
+      "url": "https://www.europeanchamber.com.cn/en",
+      "used_in": [],
+      "verify_status": "media_unverified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "Rhodium 2026Q3 中国对外投资更新（历史登记，本轮未引用）",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Rhodium Group",
+      "source_id": "S-015",
+      "statement_type": "fact",
+      "tier": 2,
+      "title": "Autos and Materials; Real Estate Making a Comeback (Q3 2026 Update)",
+      "updated": "2026-12-28",
+      "url": "https://rhg.com/research/autos-and-materials-strong-real-estate-making-a-comeback-q3-2026-update/",
+      "used_in": [],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "Rhodium：英国或在 12 个月内跟进；双重配额或分流 80–90 万辆",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "Rhodium Group",
+      "source_id": "S-016",
+      "statement_type": "fact",
+      "tier": 2,
+      "title": "Wonderwall? The UK Eyes Barriers to Chinese Car Imports",
+      "updated": "2026-12-28",
+      "url": "https://rhg.com/research/wonderwall-the-uk-eyes-barriers-to-chinese-car-imports/",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "industry_report",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "Rhodium：化工产能 25 年增 18 倍、占全球 >45%，价格/库存/利润承压",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "Rhodium Group",
+      "source_id": "S-017",
+      "statement_type": "fact",
+      "tier": 2,
+      "title": "Global Impacts of China's Chemicals Buildout",
+      "updated": "2026-12-28",
+      "url": "https://rhg.com/wp-content/uploads/2026/11/Chinas-Chemicals-Capacity-Buildout.pdf",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "世行 EAP 2026-10：区域 4.5% / 中国 4.4%；AI 采用落后、复杂岗位占比 13%",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "World Bank",
+      "source_id": "S-018",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "East Asia and Pacific Holds Steady Amid Global Uncertainty (October 2026)",
+      "updated": "2026-12-28",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "世行中国国别材料：增长模式极限、老龄化与财政压力、再平衡方向",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "World Bank",
+      "source_id": "S-019",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "China — Country Overview",
+      "updated": "2026-12-28",
+      "url": "https://www.worldbank.org/en/country/china",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "primary_data",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "WDI：总和生育率 1.013（2024），序列更新至 2026-12-16",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "World Bank WDI",
+      "source_id": "S-020",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Fertility rate, total (births per woman), China",
+      "updated": "2026-12-28",
+      "url": "https://api.worldbank.org/v2/country/CHN/indicator/SP.DYN.TFRT.IN?format=json&per_page=10",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "primary_data",
+      "evidence": {
+        "method": "web_fetch",
+        "note": "WDI：老年抚养比 21.4%（2025），2016 年为 14.7%",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": true,
+      "lang": "en",
+      "publisher": "World Bank WDI",
+      "source_id": "S-021",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Age dependency ratio, old (% of working-age population), China",
+      "updated": "2026-12-28",
+      "url": "https://api.worldbank.org/v2/country/CHN/indicator/SP.POP.DPND.OL?format=json&per_page=10",
+      "used_in": [
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    }
+  ],
   "tier_legend": {
     "1": "官方一手 / 多边机构（国际组织、官方公报）",
     "2": "行业机构与咨询（研究 / 数据 / 评级）",
     "3": "挂牌门户（仅作卖方预期）",
     "4": "媒体转述（须标『需核实原文』）"
-  },
-  "sources": [
-    {
-      "source_id": "S-001",
-      "tier": 1,
-      "publisher": "International Monetary Fund (IMF)",
-      "title": "People's Republic of China: 2025 Article IV Consultation",
-      "url": "https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html",
-        "reports/en/2026-11_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "IMF Article IV 报告正文与新闻稿交叉核对",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-002",
-      "tier": 1,
-      "publisher": "International Monetary Fund (IMF)",
-      "title": "World Economic Outlook (July 2026 update and database)",
-      "url": "https://www.imf.org/en/Publications/WEO",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "primary_data",
-      "statement_type": "forecast",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "WEO 更新页与中国国别条目核对",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-003",
-      "tier": 1,
-      "publisher": "Asian Development Bank (ADB)",
-      "title": "Asian Development Outlook 2026",
-      "url": "https://www.adb.org/outlook",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "forecast",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "ADB ADO 发布页",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-004",
-      "tier": 1,
-      "publisher": "World Bank",
-      "title": "China Economic Update — Rebalancing Growth",
-      "url": "https://www.worldbank.org/en/country/china/publication/china-economic-update",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "世行中国经济简报 2026-07",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-005",
-      "tier": 2,
-      "publisher": "AHK Greater China (German Chamber of Commerce)",
-      "title": "Business Barometer China — November 2026",
-      "url": "https://china.ahk.de/en",
-      "lang": "en",
-      "verify_status": "media_unverified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "industry_report",
-      "statement_type": "restatement",
-      "evidence": {
-        "method": "manual",
-        "note": "德商会月度商业景气指标，转引官方统计口径",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-006",
-      "tier": 2,
-      "publisher": "Rhodium Group",
-      "title": "China Research — economy, property and local finance",
-      "url": "https://rhg.com/china/research/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "industry_report",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "Rhodium 中国研究页与相关报告摘要",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-007",
-      "tier": 2,
-      "publisher": "Fitch Ratings",
-      "title": "China banking sector and sovereign outlook reports",
-      "url": "https://www.fitchratings.com/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "industry_report",
-      "statement_type": "forecast",
-      "evidence": {
-        "method": "manual",
-        "note": "惠誉中国银行业与主权评级行动公开摘要",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-008",
-      "tier": 1,
-      "publisher": "United Nations Department of Economic and Social Affairs",
-      "title": "World Population Prospects 2024",
-      "url": "https://population.un.org/wpp/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "primary_data",
-      "statement_type": "forecast",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "UN WPP 2024 国别人口条目",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-009",
-      "tier": 1,
-      "publisher": "World Intellectual Property Organization (WIPO)",
-      "title": "World Intellectual Property Indicators 2026",
-      "url": "https://www.wipo.int/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "WIPO 知识产权指标发布页",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-010",
-      "tier": 2,
-      "publisher": "International Federation of Robotics (IFR)",
-      "title": "World Robotics 2026",
-      "url": "https://ifr.org/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "industry_report",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "IFR 全球机器人密度统计",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-011",
-      "tier": 2,
-      "publisher": "Clarksons Research",
-      "title": "Shipping registers and shipbuilding orderbook",
-      "url": "https://www.clarksons.net/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "industry_report",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "Clarksons 造船手持订单月度统计",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-012",
-      "tier": 1,
-      "publisher": "European Union Official Journal",
-      "title": "EU safeguard measures on motor vehicle imports",
-      "url": "https://eur-lex.europa.eu/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "欧盟官方公报进口保障措施条款",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-013",
-      "tier": 1,
-      "publisher": "Organisation for Economic Co-operation and Development (OECD)",
-      "title": "OECD Economic Outlook",
-      "url": "https://www.oecd.org/en/publications/economic-outlook.html",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "forecast",
-      "evidence": {
-        "method": "web_fetch",
-        "note": "OECD 经济展望发布页",
-        "snapshot_date": "2026-11-30"
-      }
-    },
-    {
-      "source_id": "S-014",
-      "tier": 2,
-      "publisher": "European Union Chamber of Commerce in China",
-      "title": "Annual Conference 2026: Addressing Imbalances",
-      "url": "https://www.europeanchamber.com.cn/en",
-      "lang": "en",
-      "verify_status": "media_unverified",
-      "updated": "2026-11-30",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-11_baseline_report.html"
-      ],
-      "document_tier": "industry_report",
-      "statement_type": "opinion",
-      "evidence": {
-        "method": "manual",
-        "note": "中国欧盟商会年度会议公开材料",
-        "snapshot_date": "2026-11-30"
-      }
-    }
-  ]
+  }
 }

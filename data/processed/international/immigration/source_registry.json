@@ -19,7 +19,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -34,7 +34,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}
@@ -49,7 +49,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}
@@ -64,7 +64,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验（含工资页）", "snapshot_date": "2026-11-21"}
@@ -79,7 +79,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -94,7 +94,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -109,7 +109,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -124,7 +124,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -139,7 +139,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -154,7 +154,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -169,7 +169,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "immi 子域被 Akamai 拦截，仅摘要", "snapshot_date": "2026-11-21"}
@@ -184,7 +184,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "immi 子域被 Akamai 拦截，仅摘要", "snapshot_date": "2026-11-21"}
@@ -199,7 +199,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "immi 子域被 Akamai 拦截，仅摘要", "snapshot_date": "2026-11-21"}
@@ -214,7 +214,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "immi 子域被 Akamai 拦截，仅摘要", "snapshot_date": "2026-11-21"}
@@ -229,7 +229,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -244,7 +244,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -259,7 +259,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -274,7 +274,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方入口核验", "snapshot_date": "2026-11-21"}
@@ -289,7 +289,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -304,7 +304,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}
@@ -319,7 +319,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -334,7 +334,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验（页面状态 Closed）", "snapshot_date": "2026-11-21"}
@@ -349,7 +349,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}
@@ -364,7 +364,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -379,7 +379,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方政策手册核验", "snapshot_date": "2026-11-21"}
@@ -394,7 +394,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -409,7 +409,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}
@@ -424,7 +424,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -439,7 +439,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -454,7 +454,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -469,7 +469,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "travel.state.gov 被 Cloudflare 拦截，仅摘要", "snapshot_date": "2026-11-21"}
@@ -484,7 +484,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}
@@ -499,7 +499,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验（页脚更新 2026-11-03）", "snapshot_date": "2026-11-21"}
@@ -514,7 +514,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -529,7 +529,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -544,7 +544,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -559,7 +559,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验", "snapshot_date": "2026-11-21"}
@@ -574,7 +574,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "仅核验一般规则；2025/2026 数值页被机器人防护拦截", "snapshot_date": "2026-11-21"}
@@ -589,7 +589,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "官方法规数据库（德语）", "snapshot_date": "2026-11-21"}
@@ -604,7 +604,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "官方法规数据库（德语）", "snapshot_date": "2026-11-21"}
@@ -619,7 +619,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "官方法规数据库（德语）", "snapshot_date": "2026-11-21"}
@@ -634,7 +634,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "官方法规数据库（德语）", "snapshot_date": "2026-11-21"}
@@ -649,7 +649,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "页面被机器人防护拦截，仅摘要", "snapshot_date": "2026-11-21"}
@@ -664,7 +664,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方页核验（Vérifié le 01 juin 2026）", "snapshot_date": "2026-11-21"}
@@ -679,7 +679,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}
@@ -694,7 +694,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方入口核验", "snapshot_date": "2026-11-21"}
@@ -709,7 +709,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方入口核验", "snapshot_date": "2026-11-21"}
@@ -724,7 +724,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方入口核验", "snapshot_date": "2026-11-21"}
@@ -739,7 +739,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方入口核验", "snapshot_date": "2026-11-21"}
@@ -754,7 +754,7 @@
       "verify_status": "verified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "web_fetch", "note": "子代理实际打开官方入口核验", "snapshot_date": "2026-11-21"}
@@ -769,7 +769,7 @@
       "verify_status": "media_unverified",
       "updated": "2026-11-21",
       "in_synthesis": false,
-      "used_in": ["reports/2026-11_baseline_report.html"],
+      "used_in": ["reports/2026-12_monthly.html"],
       "document_tier": "official_release",
       "statement_type": "fact",
       "evidence": {"method": "manual", "note": "仅搜索结果摘要，未打开原文", "snapshot_date": "2026-11-21"}

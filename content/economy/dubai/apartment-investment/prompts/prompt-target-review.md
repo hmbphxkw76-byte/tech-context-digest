@@ -14,7 +14,7 @@
 {{CURRENT_DATE}}          = 本次执行日期，格式 YYYY-MM-DD
 {{TRIGGER_TYPE}}          = 本次触发类型（季度复核 / 年度复核 / 事件名称）
 {{PREVIOUS_REPORT_PATH}}  = 最近一期更新版路径（首次复核时为空，仅锚定首次覆盖）
-{{BASELINE_REPORT_PATH}}  = reports/2026-11_baseline_report.html
+{{BASELINE_REPORT_PATH}}  = reports/2026-12_baseline_report.html
 {{REGISTRY_PATH}}         = data/processed/economy/dubai/apartment-investment/dubai_apartment_investment_registry.md
 {{OUTPUT_PATH}}           = 由 {{TRIGGER_TYPE}} 决定（见用途）
 {{REPORT_VERSION}}        = 本次版本号，格式 vYYYY.MM.DD

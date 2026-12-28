@@ -17,7 +17,7 @@
 {{REGISTRY_PATH}}        = data/processed/education/study-abroad/study_abroad_ledger.md
 {{REGISTRY_FORMAT}}      = md-table
 {{SOURCE_REGISTRY_PATH}} = data/processed/education/study-abroad/source_registry.json
-{{BASELINE_REPORT_PATH}} = reports/2026-11_baseline_report.html
+{{BASELINE_REPORT_PATH}} = reports/2026-12_monthly.html
 {{FRESHNESS_PRIORITY}}   = 近 12 个月内数据优先；超过 24 个月须标注年份并谨慎使用
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（严禁中文来源）
 {{REPO_RAW_URL_BASE}}    = https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/education/study-abroad
@@ -46,7 +46,7 @@
 
 | 节拍 | 输出路径 | 定位 | 上期报告 |
 |---|---|---|---|
-| 基线 | `reports/2026-11_baseline_report.html`（md 源稿同目录） | 对比锚，常驻顶层 | 无 |
+| 基线 | `reports/2026-12_monthly.html`（md 源稿同目录） | 对比锚，常驻顶层 | 无 |
 | 月度 | `reports/{{YYYY-MM}}_monthly.html`（md 源稿同目录） | 主更新节拍，九节全模块刷新 | 最近一期月度报告 + 基线 |
 | 事件触发解读 | `reports/{{YYYY-MM-DD}}-<slug>.html`（md 源稿同目录） | 单国政策 / 项目变更解读 | 基线 + 相关月度 |
 

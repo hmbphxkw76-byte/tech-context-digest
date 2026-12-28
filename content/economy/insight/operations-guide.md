@@ -1,6 +1,6 @@
 # 决策仪表盘运维手册（insight）
 
-> **类型**：decision-dashboard ｜ **节拍**：季度主更新 + 事件触发插刷 ｜ **读数时点**：2026-11-15 ｜ **版本**：v1.0
+> **类型**：decision-dashboard ｜ **节拍**：季度主更新 + 事件触发插刷 ｜ **读数时点**：2026-12-28 ｜ **版本**：v1.0
 
 ## 一、生命周期
 
@@ -20,11 +20,11 @@
 ## 三、校验清单
 
 ```bash
-python engine/tools/info_density_check.py --file content/economy/insight/reports/2026-11_baseline_report.html
+python engine/tools/info_density_check.py --file content/economy/insight/reports/2026-12_baseline_report.html
 python engine/tools/fact_card_check.py
-python engine/tools/decision_hub_check.py --file content/economy/insight/reports/2026-11_baseline_report.html
+python engine/tools/decision_hub_check.py --file content/economy/insight/reports/2026-12_baseline_report.html
 python engine/tools/blind_spot_check.py
-python engine/tools/compliance_check.py --file content/economy/insight/reports/2026-11_baseline_report.html
+python engine/tools/compliance_check.py --file content/economy/insight/reports/2026-12_baseline_report.html
 python engine/tools/page_build_check.py
 ```
 

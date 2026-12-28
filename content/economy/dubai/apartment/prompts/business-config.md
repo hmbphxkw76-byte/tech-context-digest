@@ -17,7 +17,7 @@
 {{REGISTRY_PATH}}        = data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_2027-01.xlsx
 {{REGISTRY_FORMAT}}      = xlsx-ledger
 {{SOURCE_REGISTRY_PATH}} = data/processed/economy/dubai/apartment/source_registry.json
-{{BASELINE_REPORT_PATH}} = reports/2026-11_baseline_report.html
+{{BASELINE_REPORT_PATH}} = reports/2026-12_monthly.html
 {{FRESHNESS_PRIORITY}}   = 最新官方页 > 上期值 > 预测值（本项目时效优先级）
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（严禁中文来源）
 {{REPO_RAW_URL_BASE}}    = https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/economy/dubai/apartment
@@ -27,7 +27,7 @@
 
 | 周期 | 输出路径 | 版本号 | 上期报告 |
 |---|---|---|---|
-| 基线 | `reports/2026-11_baseline_report.html` | v1.0（首期固定） | 无 |
+| 基线 | `reports/2026-12_monthly.html` | v1.0（首期固定） | 无 |
 | 月度 | `reports/{{YYYY-MM}}_monthly.html` | vYYYY.MM.DD | `reports/` 最近一期月度简报 |
 | 季度 | `reports/{{YYYY-Qn}}_quarterly.html` | vYYYY.MM.DD | `reports/` 最近一期季度报告 |
 | 年度 | `reports/{{YEAR}}_annual.html` + `data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_{{NEXT_YEAR}}-01.xlsx` | vYYYY.MM.DD | `reports/` 最近一期月度 / 季度报告 |

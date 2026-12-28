@@ -1,7 +1,7 @@
 # 迪拜 AI 网络安全 · 首期基线报告提示词（职业就业调研型）
 
 > **用途**：执行「迪拜 AI 网络安全行业持续调研机制」的**机制建立**任务：产出首期基线（深度调研）报告与配套指标登记册，作为后续所有周期更新的对比锚与制度基础。可直接复制，替换顶部变量后提交给 AI 执行。
-> **产出**：中文九节调研报告（canonical 富样式自包含 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-11_baseline_report.html`）+ 指标登记册（`data/processed/tech/ai-security/dubai/ai_cybersecurity_indicator_registry.md`）；md 源稿存 `sources/` 同名存档。
+> **产出**：中文九节调研报告（canonical 富样式自包含 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-12_monthly.html`）+ 指标登记册（`data/processed/tech/ai-security/dubai/ai_cybersecurity_indicator_registry.md`）；md 源稿存 `sources/` 同名存档。
 >
 > **继承声明（四层体系）**：本文件 = [通用基座](../../../../../engine/templates/prompt-generic-base.md) × [监测报告通用规范](../../../../../engine/templates/monitoring-common-spec.md) × [基线报告类型模板（职业就业调研型）](../../../../../engine/templates/employment-research/prompt-baseline-setup-template.md) × [业务专属配置](./business-config.md)。质量规则（中文输出、逐点引用、事实与推断分离、口径标注、来源分级框架、基线锚定、执行方式、质量自检）见通用基座与通用规范；基线差异与九节骨架见基线类型模板；业务变量、来源优先级、受众定位、触发器、已修正事实清单见业务配置；冲突时以本文件为准。
 
@@ -20,7 +20,7 @@
 | 维护责任 | 项目维护者 |
 | 冲突优先级 | 本文件 ＞ 业务配置 ＞ 类型模板 ＞ 通用基座 ＞ 通用规范 |
 
-> **固化结论**：本报告九节结构为强制结构（清单见[业务配置第八节](./business-config.md)），顺序、编号、层级不得调整，节标题与已产出基线报告 `sources/2026-11_baseline_report.md` 逐字一致。结构变更须走基线类型模板维护规范。
+> **固化结论**：本报告九节结构为强制结构（清单见[业务配置第八节](./business-config.md)），顺序、编号、层级不得调整，节标题与已产出基线报告 `reports/2026-12_monthly.html` 逐字一致。结构变更须走基线类型模板维护规范。
 
 ---
 
@@ -30,7 +30,7 @@
 
 ```
 {{CURRENT_DATE}}         = 本次执行日期，格式 YYYY-MM-DD
-{{OUTPUT_PATH}}          = reports/2026-11_baseline_report.html
+{{OUTPUT_PATH}}          = reports/2026-12_monthly.html
 {{REPORT_VERSION}}       = v1.0（首期基线固定）
 ```
 
@@ -56,7 +56,7 @@
 基线报告的对比锚属性、无上期报告、登记册首建等通用差异见[基线类型模板第一节](../../../../../engine/templates/employment-research/prompt-baseline-setup-template.md)。本项目实例化：
 
 - 基线报告**无上期报告**：不读取 `{{PREVIOUS_REPORT_PATH}}`；「已修正事实清单」以[业务配置第七节](./business-config.md)六条为初始锚，产生修正后逐条补记（每条附 `[Source: URL, 年份]`）。
-- **已产出基线的维护**：`sources/2026-11_baseline_report.md` 已存在且为固化锚，正常运行**永不重跑**基线提示词；本文件仅用于结构重置（如年度复盘重置基线）时参照。
+- **已产出基线的维护**：`reports/2026-12_monthly.html` 已存在且为固化锚，正常运行**永不重跑**基线提示词；本文件仅用于结构重置（如年度复盘重置基线）时参照。
 
 ---
 

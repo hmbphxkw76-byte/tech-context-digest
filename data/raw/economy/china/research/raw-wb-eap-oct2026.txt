@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>East Asia and Pacific Sees Steady Growth Amid Global Uncertainty</title>
+    <link rel="canonical" href="https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful">
+    <meta name="description" content="East Asia and Pacific Sees Steady Growth Amid Global Uncertainty">
+    <meta property="og:title" content="East Asia and Pacific Sees Steady Growth Amid Global Uncertainty">
+    <meta property="og:description" content="East Asia and Pacific Sees Steady Growth Amid Global Uncertainty">
+    <meta property="og:url" content="https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful">
+    <meta property="og:image" content="https://www.worldbank.org/default-meta-image.png?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta property="og:image:secure_url" content="https://www.worldbank.org/default-meta-image.png?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="East Asia and Pacific Sees Steady Growth Amid Global Uncertainty">
+    <meta name="twitter:description" content="East Asia and Pacific Sees Steady Growth Amid Global Uncertainty">
+    <meta name="twitter:image" content="https://www.worldbank.org/default-meta-image.png?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta name="page-style" content="expressive">
+    <meta name="information_classification" content="PUB_AI">
+    <meta name="pagecategory" content="navigation landing">
+    <meta name="schema-type" content="WebPage">
+    <meta name="originating_unit" content="External and Corporate Relations - Corporate Communications, ECRCC">
+    <meta name="published-time" content="2026-10-06T03:42:11.337Z">
+    <meta name="languages" content="English, ENG">
+    <meta name="channel" content="EXT Work with us EN EXT">
+    <meta name="page-swoosh" content="page-swoosh-half-curve">
+    <meta name="cq-tags" content="wbg:regions/east-asia-and-pacific, wbg:topic/fiscal-policy_broad/fiscal-policy_jobs-growth">
+    <meta name="content_type" content="Press Release">
+    <meta name="transparent-header" content="no">
+    <meta name="navtitle" content="East Asia and Pacific Sees Steady Growth Amid Global Uncertainty">
+    <meta name="content_date" content="2026-10-06T05:00:00.000Z">
+    <meta name="pageuid" content="f98b33fe390d93a89583557cc68f6664">
+    <meta name="pagetitle" content="East Asia and Pacific Sees Steady Growth Amid Global Uncertainty">
+    <meta name="content-page-ref" content="yxdlEeBbV-Pv4477mdyCcg8L62AttbKi4B6tWF58j8_yNJrIGYAqYep3cKFgOsIkLj1Q4OW-W-nL_xh3cJU3nlQmYdRh_uyI-zFcypinz8OsNLzrwtsRfl484eSMZeP-nW66lr24dMEI8cNujwlHqa58FvqPcEOcKR13YAiSuwOmx8BgTYDd4PkMKCPch9NPTMj5vB_VEVrReUeC8jnGcNTE8dSqK-y_Wf6_zlyVkVw">
+    <meta name="modified-time" content="2026-10-06T03:41:38.261Z">
+    <meta name="pagename" content="en:work-with-us">
+    <script type="application/ld+json">{
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "East Asia and Pacific Sees Steady Growth Amid Global Uncertainty",
+      "about": {
+        "@id": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful#article"
+      },
+      "inLanguage": "en",
+      "description": "East Asia and Pacific Sees Steady Growth Amid Global Uncertainty",
+      "@id": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful"
+    },
+    {
+      "datePublished": "2026-10-06T05:00:00.000Z",
+      "@type": "NewsArticle",
+      "description": "East Asia and Pacific Sees Steady Growth Amid Global Uncertainty",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "World Bank Group",
+        "logo": {
+          "@type": "ImageObject",
+          "width": "780",
+          "url": "https://www.worldbank.org/content/dam/wbr/share-logo/social-share.jpg",
+          "height": "439"
+        },
+        "url": "https://www.worldbank.org/ext/en/home",
+        "sameAs": [
+          "https://twitter.com/WorldBank",
+          "http://www.youtube.com/WorldBank",
+          "https://www.linkedin.com/company/the-world-bank/",
+          "https://www.facebook.com/worldbank",
+          "https://www.instagram.com/worldbank/",
+          "https://www.flickr.com/photos/worldbank"
+        ]
+      },
+      "dateModified": "2026-07-23T18:39:36Z",
+      "@id": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful#article",
+      "mainEntityOfPage": {
+        "@id": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful"
+      },
+      "headline": "East Asia and Pacific Sees Steady Growth Amid Global Uncertainty",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful"
+    },
+    {
+      "itemListElement": [
+        {
+          "item": "https://www.worldbank.org/ext/en/home",
+          "@type": "ListItem",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "item": "https://www.worldbank.org/ext/en/news",
+          "@type": "ListItem",
+          "name": "News",
+          "position": 2
+        },
+        {
+          "item": "https://www.worldbank.org/en/news/all?displayconttype_exact=Press+Release&lang_exact=English",
+          "@type": "ListItem",
+          "name": "Press Release",
+          "position": 3
+        },
+        {
+          "item": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful",
+          "@type": "ListItem",
+          "name": "East Asia and Pacific Sees Steady Growth Amid Global Uncertainty",
+          "position": 4
+        }
+      ],
+      "@type": "BreadcrumbList",
+      "@id": "https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful#breadcrumb"
+    }
+  ],
+  "@context": "https://schema.org"
+}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="/ext/scripts/aem.js" type="module"></script>
+    <script src="/ext/scripts/utils-core.js" type="module"></script>
+    <script src="/ext/scripts/scripts.js" type="module"></script>
+    <link rel="stylesheet" href="/ext/styles/components-variable.css">
+    <link rel="stylesheet" href="/ext/styles/lcp.css">
+    <link rel="stylesheet" href="/ext/styles/grid.css">
+    <link rel="icon" type="image/png" href="/content/dam/wbr-redesign/logos/wbg-favicon.png">
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <div>
+        <div class="breadcrumb spacing-bottom-xxlarge">
+          <div>
+            <div>false</div>
+          </div>
+          <div>
+            <div>
+              <hr>
+              <p>Home</p>
+              <p><a href="https://www.worldbank.org/ext/en/home">https://www.worldbank.org/ext/en/home</a></p>
+              <hr>
+              <p>News</p>
+              <p><a href="https://www.worldbank.org/ext/en/news">https://www.worldbank.org/ext/en/news</a></p>
+              <hr>
+              <p>Press Release</p>
+              <p><a href="https://www.worldbank.org/en/news/all?displayconttype_exact=Press+Release&#x26;lang_exact=English">https://www.worldbank.org/en/news/all?displayconttype_exact=Press+Release&#x26;lang_exact=English</a></p>
+              <hr>
+              <p>East Asia and Pacific Sees Steady Growth Amid Global Uncertainty</p>
+              <p><a href="https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful">https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful</a></p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-1</div>
+          </div>
+          <div>
+            <div>col-lg-1</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-8</div>
+          </div>
+          <div>
+            <div>col-lg-8</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="news-metadata">
+          <div>
+            <div>jcrtitle</div>
+            <div><strong>East Asia and Pacific Sees Steady Growth Amid Global Uncertainty</strong></div>
+          </div>
+          <div>
+            <div>jcrpagetitle</div>
+            <div>East Asia and Pacific Sees Steady Growth Amid Global Uncertainty</div>
+          </div>
+          <div>
+            <div>jcrnavtitle</div>
+            <div>East Asia and Pacific Sees Steady Growth Amid Global Uncertainty</div>
+          </div>
+          <div>
+            <div>jcrdescription</div>
+            <div>East Asia and Pacific Sees Steady Growth Amid Global Uncertainty</div>
+          </div>
+          <div>
+            <div>jcrtags</div>
+            <div>
+              <ul>
+                <li>wbg:regions/east-asia-and-pacific</li>
+                <li>wbg:topic/fiscal-policy_broad/fiscal-policy_jobs-growth</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div>content-type</div>
+            <div>Press Release</div>
+          </div>
+          <div>
+            <div>press-release-no</div>
+            <div>2027/020/EAP</div>
+          </div>
+          <div>
+            <div>speakers</div>
+            <div>Speakers</div>
+          </div>
+          <div>
+            <div>city</div>
+            <div>City</div>
+          </div>
+          <div>
+            <div>country</div>
+            <div>Bahamas</div>
+          </div>
+          <div>
+            <div>occasion</div>
+            <div>Occasion</div>
+          </div>
+          <div>
+            <div>prepared-transcript</div>
+            <div>TRANS-SP</div>
+          </div>
+          <div>
+            <div>show-date</div>
+            <div>yes</div>
+          </div>
+          <div>
+            <div>date-format</div>
+            <div>MMM D, YYYY</div>
+          </div>
+          <div>
+            <div>content-date</div>
+            <div>October 6, 2026</div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-3</div>
+          </div>
+          <div>
+            <div>col-lg-3</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-xlarge</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-1</div>
+          </div>
+          <div>
+            <div>col-lg-1</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="social-share tui-sticky-list-left">
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-7</div>
+          </div>
+          <div>
+            <div>col-lg-7</div>
+          </div>
+          <div>
+            <div>
+              <ul>
+                <li>add-style</li>
+                <li>font-medium</li>
+                <li>lp-body-content</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="custom-text">
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>
+              <p><em>Bold reforms in infrastructure, skills, and policy are needed to maintain growth and turn AI’s potential into jobs.</em></p>
+              <p><strong>WASHINGTON, October 6, 2026</strong> — East Asia and Pacific (EAP) is projected to grow at 4.5% in 2026, demonstrating resilience in the face of global headwinds. Growth remains uneven across economies and sectors, while growing adoption of Artificial Intelligence (AI) is creating new opportunities, according to the latest bi-annual Economic Update for the region. The report examines both the region’s near-term economic prospects and the transformative—even if still unevenly distributed—role of AI in shaping its future workforce and economies.</p>
+              <p>Across the region, several economies have grown more quickly than anticipated in 2026, propelled by the manufacture and export of high-tech goods that have underpinned a global surge in AI-related activity. The growth forecast for 2026 has been revised up by 1.1 percentage point to 7.4% for Viet Nam, by 0.7 percentage point to 5.1% for Malaysia, and by 0.7 to 2.0% for Thailand. Pacific Island countries—particularly vulnerable to high energy prices and with limited buffers against external shocks—are growing at 2.2%, a 0.5 percentage point slower than previously anticipated. China, the region’s largest economy, is growing at 4.4% as domestic demand remains constrained by a soft labor market and ongoing adjustments in the property sector.</p>
+              <p>“<em>East Asia and Pacific’s deep integration into global value chains and economic dynamism have positioned the region to benefit from the surge in global AI-related activity,</em>” <strong>said Carlos Felipe Jaramillo, World Bank Vice President for East Asia and Pacific</strong>. <em>“The challenge now is to turn the region’s strength in producing AI-related goods into widespread AI adoption that boosts productivity and creates more and better jobs for millions of people. If countries act boldly now, AI can become a powerful engine for opportunity, rising incomes, and a more prosperous future for all.”</em></p>
+              <p>In a special analysis on AI in the region, the report finds that several economies are benefiting from supplying the goods that underpin the global surge of AI investment, but the technology’s reach across the wider economy remains uneven. Adoption among individuals and firms is rising, yet still trails advanced economies, as businesses grapple with high costs, limited expertise, and security and privacy concerns. For most countries, the biggest near-term gains will come from “Small AI”: adopting and adapting existing technologies, particularly more accessible AI tools.</p>
+              <p>“<em>The private sector can play a central role in translating AI’s promise into more and better jobs across East Asia and Pacific</em>,” <strong>said Sarvesh Suri, IFC Regional Vice President for Asia and the Pacific.</strong> “<em>By mobilizing private capital for digital and energy infrastructure, expanding financing for businesses, and investing in workforce skills, countries can accelerate AI adoption across the economy while helping small firms become more competitive, dynamic, and resilient</em>.”</p>
+              <p>AI has yet to significantly impact automatable jobs, but it is already reshaping skills demand. Firms increasingly seek AI expertise alongside analytical abilities and social skills. AI is most effective at supporting jobs that require complex thinking and judgment, yet only 13% of jobs in the region fall into this category compared to 39% in advanced economies.</p>
+              <p>To sustain growth and foster more productive jobs, the report recommends bold action in three areas:</p>
+              <ul>
+                <li><strong>Enable AI adoption</strong>, through a strong business environment, energy and digital infrastructure, financing, and skills that allow workers to benefit from AI.</li>
+                <li><strong>Adapt AI locally to create better jobs,</strong> using affordable local language tools in sectors that can employ workers at scale and all skill levels, such as tourism and agribusiness.</li>
+                <li><strong>Harness the key role of governments as AI users and regulators</strong> to improve public services, digital foundations, regulations, and regional cooperation.</li>
+              </ul>
+              <p><strong><a href="https://www.worldbank.org/en/publication/east-asia-and-pacific-economic-update">DOWNLOAD THE REPORT</a></strong></p>
+            </div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="contact-cards">
+          <div>
+            <div>Contacts</div>
+          </div>
+          <div>
+            <div>
+              <h3 id="world-bank-media-relations">World Bank Media Relations</h3>
+            </div>
+            <div></div>
+            <div></div>
+            <div>press@worldbank.org</div>
+            <div>(202) 473-7660</div>
+            <div>In Washington</div>
+          </div>
+        </div>
+        <div class="about-world-bank">
+          <div>
+            <div>about-world-bank-i18n-key</div>
+            <div>about-world-bank</div>
+          </div>
+          <div>
+            <div>about-world-bank-description-i18n-key</div>
+            <div>about-world-bank-description</div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-1</div>
+          </div>
+          <div>
+            <div>col-lg-1</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-3</div>
+          </div>
+          <div>
+            <div>col-lg-3</div>
+          </div>
+          <div>
+            <div>
+              <ul>
+                <li>add-style</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="custom-text">
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>
+              <h2 id="related-content"><strong>Related Content</strong></h2>
+            </div>
+          </div>
+        </div>
+        <div class="related-links">
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>East Asia and Pacific Economic Update, October 2026</div>
+            <div><a href="https://www.worldbank.org/en/publication/east-asia-and-pacific-economic-update">https://www.worldbank.org/en/publication/east-asia-and-pacific-economic-update</a></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div>Publication Page</div>
+          </div>
+          <div>
+            <div>World Bank in East Asia and Pacific</div>
+            <div><a href="https://www.worldbank.org/ext/en/region/eap">https://www.worldbank.org/ext/en/region/eap</a></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div>Website</div>
+          </div>
+          <div>
+            <div>Office of the Chief Economist, Asia</div>
+            <div><a href="https://www.worldbank.org/en/region/eap/brief/office-of-the-chief-economist-east-asia-and-pacific">https://www.worldbank.org/en/region/eap/brief/office-of-the-chief-economist-east-asia-and-pacific</a></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div>Website</div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-padding-between</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ombc">
+          <div>
+            <div>ombc-i18n-key</div>
+            <div>ombc</div>
+          </div>
+          <div>
+            <div>ombc-description-i18n-key</div>
+            <div>ombc-description</div>
+          </div>
+          <div>
+            <div>signup-i18n-key</div>
+            <div>signup</div>
+          </div>
+          <div>
+            <div>register-i18n-key</div>
+            <div>register</div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-padding-between</div>
+          </div>
+          <div>
+            <div>sec-swoosh</div>
+            <div>sec-swoosh-type12</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default, lp-signup-wrapper, border-radius-medium, bg-primary-blue-80, heading-v1</div>
+          </div>
+          <div>
+            <div>sec-inside-container</div>
+            <div>true</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="inline-search horizontal">
+          <div>
+            <div>everything</div>
+          </div>
+          <div>
+            <div><a href="https://webapi.worldbank.org/aemsite/everything/search">https://webapi.worldbank.org/aemsite/everything/search</a></div>
+          </div>
+          <div>
+            <div>true</div>
+          </div>
+          <div>
+            <div>{"facets":[],"orderby":"contentDate desc","select":"*","searchFields":"*","search":"*","filter":"contentType eq 'Press Release'","top":20,"skip":0}</div>
+          </div>
+          <div>
+            <div>3</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>no</div>
+          </div>
+          <div>
+            <div>yes</div>
+          </div>
+          <div>
+            <div>no</div>
+          </div>
+          <div>
+            <div>whats_news</div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-padding-between</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default, bg-neutrals-15-gradient</div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer></footer>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7dac4fb1b54e48a6bd15186e9d7c09f2","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

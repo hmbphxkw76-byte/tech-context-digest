@@ -1,7 +1,7 @@
 # 迪拜（阿联酋） · 公寓住宅市场投资分析 · 首次覆盖提示词（投资分析与尽调型）
 
 > **用途**：执行「迪拜公寓住宅市场投资分析机制」的**机制建立**任务：产出首期标的覆盖报告（首次覆盖）与配套标的档案。建新业务线时复制本文件至 `{REGION}/{PROPERTY}/prompts/`，替换变量与 TODO 后即可运行。
-> **产出**：中文八节覆盖报告（md 源稿 + 同目录自包含 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-11_baseline_report.md` → `reports/2026-11_baseline_report.html`）+ 标的档案（`{{REGISTRY_PATH}}`）。
+> **产出**：中文八节覆盖报告（md 源稿 + 同目录自包含 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-12_baseline_report.md` → `reports/2026-12_baseline_report.html`）+ 标的档案（`{{REGISTRY_PATH}}`）。
 >
 > **继承声明（四层体系）**：本文件 = [通用基座](../../../../../engine/templates/prompt-generic-base.md) × [监测报告通用规范](../../../../../engine/templates/monitoring-common-spec.md) × [基线报告类型模板（投资分析与尽调型）](../../../../../engine/templates/investment-research/prompt-baseline-setup-template.md) × [业务专属配置](./business-config.md)。冲突时以业务提示词（即本文件实例化版）为准。
 
@@ -12,8 +12,8 @@
 ```
 {{REGION}} / {{TOPIC}}    = 迪拜（阿联酋） / 公寓住宅市场投资分析（见 business-config 第一节）
 {{CURRENT_DATE}}          = 本次执行日期，格式 YYYY-MM-DD
-{{BASELINE_DATE}}         = 2026-11-26
-{{OUTPUT_PATH}}           = reports/2026-11_baseline_report.md（HTML 由 md2html.py 同步生成）
+{{BASELINE_DATE}}         = 2026-12-28（2026-12 重建基线；对比锚 2026-11-26）
+{{OUTPUT_PATH}}           = reports/2026-12_baseline_report.md（HTML 由 md2html.py 同步生成）
 {{REGISTRY_PATH}}         = data/processed/economy/dubai/apartment-investment/dubai_apartment_investment_registry.md
 {{REGISTRY_FORMAT}}       = md-table
 {{SOURCE_LANGUAGE_RULE}}  = 仅英文（默认；中国宏观例外见 engine/docs/source-language-policy.md）
