@@ -497,6 +497,13 @@
       "slug": "report-cycle-windows",
       "task": "report-cycle-windows"
     },
+    "task/report-global-macro-2027-e32481dd": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e32481dd989d4c7285a1b324a679f5f0",
+      "session_short": "e32481dd",
+      "slug": "report-global-macro-2027",
+      "task": "report-global-macro-2027"
+    },
     "task/report-period-current-month-5856e15f": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "5856e15f62094997b2cde88bffaac0be",

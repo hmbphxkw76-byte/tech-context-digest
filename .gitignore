@@ -52,5 +52,8 @@ engine/vocabulary/data/sync-backups/
 # Agent 运行期产物（runtime/agent/<run_id>/：幂等落盘，不入库）
 runtime/
 
+# 客户端在工作区写出的临时构建产物
+.tmp_*.js
+
 # 决策留痕（工作痕迹，不入库）
 .audit/
