@@ -266,6 +266,13 @@
       "slug": "hub-chips-investment-line",
       "task": "hub-chips-investment-line"
     },
+    "task/ide-execution-e32481dd": {
+      "note": "source=env:CATPAW_CONVERSATION_ID",
+      "session": "e32481dd989d4c7285a1b324a679f5f0",
+      "session_short": "e32481dd",
+      "slug": "ide-execution",
+      "task": "ide-execution"
+    },
     "task/immigration-baseline-c5a88c1e": {
       "note": "source=env:CATPAW_CONVERSATION_ID",
       "session": "c5a88c1e4ebe4538b05ce6659b54532e",
