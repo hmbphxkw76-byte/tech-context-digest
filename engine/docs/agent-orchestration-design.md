@@ -158,6 +158,8 @@ flowchart LR
 | 存量产物污染不影响绿灯 | `--verify` 增 `artifacts` 项，扫描 `runtime/agent` 身份 / 引用闭合 / 指纹 |
 | reviewer 判定域窄（仅 P3/P4/P6） | `check_draft` 扩至 P1–P6：登记唯一性、fc_refs 闭合、周期一致、全量证据闭合（2026-12-28） |
 | 网关在 Windows 下无法建 PR | `repo_sync.create_pr` 于 `gh pr create` 失败时自动回退 `gh api` |
+| 采集语义平行实现 | feed 解析 / ID / 日期归一至 `engine/tools/feed_fetch.py` 单一事实源（2026-12-28） |
+| 现行文档指向已删脚本 | 全库悬空引用清零；交付前门禁统一 `--verify --with-rehearsal`（2026-12-28） |
 
 ---
 
@@ -169,3 +171,4 @@ flowchart LR
 | v1.0 | 2026-12-27 | 骨架落地：契约 / 存储 / 工具 / 编排状态机全部自检通过；传统门禁、CI、审计与测试层移除 |
 | v1.1 | 2026-12-28 | 架构审计修复：run_id 派生口径统一；reviewer findings 回退接线闭合且可测；网关门禁 fail-closed；三处平行口径统一；新增存量产物审计（`--verify` artifacts 项）；`.githooks` 落地 |
 | v1.2 | 2026-12-28 | 对齐批次：reviewer 判定域扩至 P1–P6；`create_pr` Windows 兜底；`build_index` 去除墙钟与 mtime（输出字节确定） |
+| v1.3 | 2026-12-28 | 清理收口：删死模块与悬空工具引用；feed 采集语义收敛为 `engine/tools/feed_fetch.py`；hot-news-monitor 并发串行化与 HTTP 兜底；build_hub 类型解析走 canonical |
