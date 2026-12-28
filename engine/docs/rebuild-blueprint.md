@@ -75,6 +75,8 @@ flowchart TB
 
 分层规则：主题层只声明；能力层只做通用方法；引擎层只做契约与门禁；资产层只存证据；内容层只放产物。
 
+**框架层分工**：agent 定义、工具装配、顺序编排与回退语义由 CrewAI 承担（`engine/agents/`），不重造编排轮子；契约、阶段门、状态机与台账属于平台自有确定性层（`engine/tools/`、`engine/scheduler/`），是 CrewAI 不提供的部分，也不外包给 LLM。
+
 ---
 
 ## 4. 六能力单元（skill 化）
@@ -95,6 +97,8 @@ flowchart TB
 ### 4.1 单元的通用接口
 
 每个 skill 的 `SKILL.md` 必须声明：输入契约路径、输出契约路径、可用脚本、失败处理、所需预算上限。底座不含业务知识，全部主题差异由 profile 注入。
+
+**agent 与 skill 的关系**：`engine/agents/roles.py` 用 CrewAI Agent 承载角色、目标与工具；skill 是 IDE 模型执行时的���法包。两者一一对应，同一单元既可被 CrewAI 编排调用，也可被 IDE 模型按 skill 直接驱动。
 
 ---
 
@@ -280,7 +284,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 13.1 执行单
 
-`python -m engine.scheduler --plan brief.json` 生成机器可读 `phases.json`，字段含 phase_id、unit、input_contracts、output_contract、accept、max_retry。`accept` 必须是可离线执行的断言。
+`python -m engine plan --brief <brief.json>` 生成机器可读 `phases.json`，字段含 phase_id、unit、input_contracts、output_contract、accept、max_retry。`accept` 必须是可离线执行的断言。
 
 ### 13.2 状态机与阶段门
 
@@ -319,7 +323,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 | 阶段 | 内容 | 验收 |
 |---|---|---|
 | P0 冻结 | 本蓝图为唯一基线；`AGENTS.md` 指针切换 | 仓库无第二份设计基线 |
-| P1 骨架 | 契约、状态机、阶段门、skill 目录骨架 | `--verify` 全绿；空台账判失败；重跑命中同 run |
+| P1 骨架 | 契约、状态机、阶段门、skill 目录骨架 | `python -m engine verify` 全绿；空台账判失败；重跑命中同 run |
 | P2 单主题试跑 | 一个主题端到端 | G2 拦截未官方校验条目；无 ref 句子为 0 |
 | P3 来源与安全 | source_policy、交叉核对、注入回归 | 违规样本被拦；冲突域名清零 |
 | P4 多主题铺开 | 分批挂载 | 每批门禁全绿；新主题零代码接入 |
@@ -344,6 +348,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 - 2026-12-28：改为六通用单元；能力以标准 skill 承载；分析用咨询结构化框架。
 - 2026-12-28：定位为通用信息底座；主题声明式接入；输出结构化决策件；不自动执行。
 - 2026-12-28：并入信息论、证据理论、决策论、博弈论与行业方法论（§19）；定义完整闭环八环（§20）。
+- 2026-12-28：agent 框架层确定为 CrewAI（`engine/agents/`）；契约与门禁保留在平台自有确定性层。
 
 ## 19. 方法论底座与机制映射
 

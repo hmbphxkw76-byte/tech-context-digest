@@ -1,0 +1,392 @@
+"""契约 C0–C7 与跨契约不变量。
+
+依据 engine/docs/rebuild-blueprint.md §6（契约链）、§7（阶段门）、§8（信息质量）。
+设计要点：
+- 信息等级统一为五级 canonical 枚举，旧词经别名归一，未知值拒绝；
+- 定级不可自报：``recompute_level(level_basis)`` 是唯一裁决；
+- 报告正文逐句带 refs，句子必须能回指 Evidence.claims；
+- 通过验收的契约写入 ``<run>/<attempt>/CN.vK.json``，修订递增版本。
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+SCHEMA_VERSION = "3.1"
+
+# 秩越大越可信：assumption < inference < single_source < multi_confirmed < official_verified
+LEVELS = ("assumption", "inference", "single_source", "multi_confirmed", "official_verified")
+RANK = {name: rank for rank, name in enumerate(LEVELS)}
+
+# verified 不直接映射，必须由 level_basis 重算。
+ALIASES = {
+    "media_unverified": "single_source",
+    "unverifiable": "assumption",
+    "已核验": "official_verified",
+    "部分核验": "multi_confirmed",
+    "单源待证": "single_source",
+    "推断": "inference",
+    "假设": "assumption",
+    "未核验": "assumption",
+}
+
+
+def normalize_level(value: str) -> str:
+    """把任意旧词归一到 canonical 等级。未知值报错，不做模糊匹配。"""
+    if value in LEVELS:
+        return value
+    if value == "verified":
+        raise ValueError("verified 属自报词，必须按 level_basis 重算，不得直接采信")
+    mapped = ALIASES.get(value)
+    if mapped:
+        return mapped
+    raise ValueError(f"未知信息等级：{value!r}")
+
+
+def recompute_level(basis: dict[str, Any]) -> str:
+    """按定级依据重算等级。门禁与自报比对都调用本函数。
+
+    独立性不变量：独立来源数不得超过来源总数；多源确认至少两个来源。
+    """
+    source_count = int(basis.get("source_count", 0) or 0)
+    independent_count = int(basis.get("independent_count", 0) or 0)
+    has_snapshot = bool(basis.get("archive_hash")) and bool(basis.get("locator"))
+    is_official = basis.get("tier") == "official"
+
+    if source_count <= 0:
+        return "assumption"
+    independent_count = min(independent_count, source_count)
+    if is_official and has_snapshot:
+        return "official_verified"
+    if source_count >= 2 and independent_count >= 2:
+        return "multi_confirmed"
+    if source_count >= 1:
+        return "single_source"
+    return "assumption"
+
+
+# ---------------------------------------------------------------- 契约定义
+
+
+@dataclass
+class Brief:
+    """C0。人给出，调度器派生执行单。"""
+
+    scope: str
+    period: str
+    cycle: str
+    theme: str
+    allowed_domains: list[str] = field(default_factory=list)
+    metric_ids: list[str] = field(default_factory=list)
+
+    def validate(self) -> list[str]:
+        problems = []
+        for name in ("scope", "period", "cycle", "theme"):
+            if not str(getattr(self, name, "")).strip():
+                problems.append(f"C0.{name} 不能为空")
+        return problems
+
+
+@dataclass
+class RawItem:
+    """C1。Collector 产出，一条对应一次抓取。"""
+
+    item_id: str
+    url: str
+    domain: str
+    tier: str
+    lang: str
+    snapshot_ref: str
+    fetched_at: str
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.item_id.strip():
+            problems.append("C1.item_id 不能为空")
+        if not self.url.startswith(("http://", "https://")):
+            problems.append(f"C1.url 非法：{self.url!r}")
+        if not self.snapshot_ref.strip():
+            problems.append("C1.snapshot_ref 不能为空（无快照不可回溯）")
+        return problems
+
+
+@dataclass
+class Candidate:
+    """C2。Screener 产出，过滤后待整理的候选。"""
+
+    item_id: str
+    dedup_key: str
+    relevance_score: float
+    info_gain: float
+    filter_reason: str = ""
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.item_id.strip() or not self.dedup_key.strip():
+            problems.append("C2.item_id 与 dedup_key 均必填")
+        return problems
+
+
+@dataclass
+class EvidenceClaim:
+    """C4 的单条证据。locator 指向快照内的段落或表格位置。"""
+
+    claim_id: str
+    statement: str
+    locator: str
+    level_basis: dict[str, Any]
+    self_level: str
+    valid_from: str = ""
+    valid_to: str = ""
+
+    @property
+    def level(self) -> str:
+        return normalize_level(self.self_level)
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.claim_id.strip() or not self.statement.strip():
+            problems.append("C4.claim_id 与 statement 必填")
+        try:
+            expected = recompute_level(self.level_basis)
+        except (TypeError, ValueError) as exc:
+            problems.append(f"C4.level_basis 无法解析：{exc}")
+            return problems
+        if RANK[expected] < RANK[self.level]:
+            problems.append(
+                f"C4 定级高于依据可支撑上限：自报 {self.level}，重算 {expected}")
+        if self.level == "official_verified":
+            if not self.locator.strip():
+                problems.append("official_verified 必须带 locator")
+            if not self.level_basis.get("archive_hash"):
+                problems.append("official_verified 必须有 archive_hash")
+        return problems
+
+
+@dataclass
+class AnalysisUnit:
+    """C5。Analyst 产出，结论与反证并存。"""
+
+    unit_id: str
+    statement: str
+    confidence: str
+    counterevidence: list[str]
+    third_party_response: str
+    evidence_ids: list[str]
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.unit_id.strip() or not self.statement.strip():
+            problems.append("C5.unit_id 与 statement 必填")
+        if not self.evidence_ids:
+            problems.append("C5 结论必须挂证据（evidence_ids 非空）")
+        if self.confidence not in ("high", "medium", "low"):
+            problems.append(f"C5.confidence 非法：{self.confidence!r}")
+        return problems
+
+
+@dataclass
+class Sentence:
+    text: str
+    refs: list[str]
+
+
+@dataclass
+class Section:
+    title: str
+    sentences: list[Sentence]
+
+
+@dataclass
+class DecisionItem:
+    decision_id: str
+    statement: str
+    evidence_level: str
+    confidence: str
+    counterevidence: list[str]
+    triggers: list[str]
+    vetoes: list[str]
+    uncertainty: list[str]
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.decision_id.strip() or not self.statement.strip():
+            problems.append("C6.decisions 条目 id 与 statement 必填")
+        if not self.counterevidence:
+            problems.append("决策件必须列反证（前景对称）")
+        if not self.uncertainty:
+            problems.append("决策件必须列不确定性")
+        try:
+            normalize_level(self.evidence_level)
+        except ValueError as exc:
+            problems.append(f"决策件 evidence_level 非法：{exc}")
+        return problems
+
+
+@dataclass
+class Draft:
+    """C6。Author 产出。"""
+
+    period: str
+    declared_level: str
+    sections: list[Section]
+    decisions: list[DecisionItem]
+    pending: list[str] = field(default_factory=list)
+
+    @property
+    def level(self) -> str:
+        if not str(self.declared_level or "").strip():
+            raise ValueError("declared_level 缺失：报告必须声明信息等级")
+        return normalize_level(self.declared_level)
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.sections:
+            problems.append("C6 至少要有一个 section")
+        return problems
+
+
+@dataclass
+class Receipt:
+    """C7。调度器产出。"""
+
+    run_id: str
+    attempt: int
+    artifact_paths: list[str]
+    fingerprints: dict[str, str]
+    manual_checklist_path: str
+
+    def validate(self) -> list[str]:
+        problems = []
+        if not self.run_id.strip():
+            problems.append("C7.run_id 不能为空")
+        if self.attempt < 1:
+            problems.append("C7.attempt 从 1 起")
+        return problems
+
+
+# ---------------------------------------------------------------- 解码
+
+
+def candidate_from_dict(data: dict) -> Candidate:
+    return Candidate(**{k: v for k, v in data.items()
+                        if k in {"item_id", "dedup_key", "relevance_score",
+                                 "info_gain", "filter_reason"}})
+
+
+def claim_from_dict(data: dict) -> EvidenceClaim:
+    return EvidenceClaim(**{k: v for k, v in data.items()
+                            if k in {"claim_id", "statement", "locator",
+                                     "level_basis", "self_level",
+                                     "valid_from", "valid_to"}})
+
+
+def unit_from_dict(data: dict) -> AnalysisUnit:
+    return AnalysisUnit(**{k: v for k, v in data.items()
+                           if k in {"unit_id", "statement", "confidence",
+                                    "counterevidence", "third_party_response",
+                                    "evidence_ids"}})
+
+
+def draft_from_dict(data: dict) -> Draft:
+    sections = [Section(title=s["title"],
+                        sentences=[Sentence(text=x["text"], refs=list(x.get("refs", [])))
+                                   for x in s.get("sentences", [])])
+                for s in data.get("sections", [])]
+    decisions = [DecisionItem(**{k: v for k, v in d.items()
+                                 if k in {"decision_id", "statement", "evidence_level",
+                                          "confidence", "counterevidence", "triggers",
+                                          "vetoes", "uncertainty"}})
+                 for d in data.get("decisions", [])]
+    return Draft(period=data.get("period", ""),
+                 declared_level=data.get("declared_level", ""),
+                 sections=sections, decisions=decisions,
+                 pending=list(data.get("pending", [])))
+
+
+# ---------------------------------------------------------------- 跨契约检查
+
+
+def unreferenced_sentences(draft: Draft) -> list[str]:
+    """返回没有 ref 的句子文本。门禁要求为 0。"""
+    bad = []
+    for section in draft.sections:
+        for sentence in section.sentences:
+            if not sentence.refs:
+                bad.append(sentence.text)
+    return bad
+
+
+def broken_refs(draft: Draft, claim_ids: set[str]) -> list[str]:
+    """返回无法在 C4 中解析的 ref。"""
+    broken = []
+    for section in draft.sections:
+        for sentence in section.sentences:
+            for ref in sentence.refs:
+                if ref not in claim_ids:
+                    broken.append(ref)
+    return broken
+
+
+def level_ceiling_violations(draft: Draft, levels: dict[str, str]) -> list[str]:
+    """报告声称等级不得高于所引证据的最低秩。"""
+    referenced = [levels[r] for s in draft.sections for sent in s.sentences
+                  for r in sent.refs if r in levels]
+    if not referenced:
+        return ["报告未引用任何证据，却声明了等级"]
+    floor = min(RANK[lvl] for lvl in referenced)
+    if floor < RANK[draft.level]:
+        return [f"报告声明 {draft.level}，但引用证据最低为 {floor}"]
+    return []
+
+
+def no_gain_candidates(candidates: list[Candidate], threshold: float = 0.0) -> list[str]:
+    """信息增量为 0 的候选不得进入整理（信息论落点）。"""
+    return [c.item_id for c in candidates if c.info_gain <= threshold]
+
+
+# ---------------------------------------------------------------- 自检
+
+def _sample() -> tuple[Draft, dict[str, str]]:
+    claim = EvidenceClaim(
+        claim_id="clm-1", statement="官方统计显示指标上升。", locator="p.1#para-2",
+        level_basis={"tier": "official", "source_count": 1, "independent_count": 0,
+                     "archive_hash": "a" * 64, "locator": "p.1#para-2"},
+        self_level="official_verified")
+    draft = Draft(period="2026-12", declared_level="single_source",
+                  sections=[Section(title="读数", sentences=[
+                      Sentence(text="指标上升。", refs=["clm-1"])])],
+                  decisions=[DecisionItem(decision_id="d-1", statement="观察",
+                                          evidence_level="single_source",
+                                          confidence="low", counterevidence=["样本单月"],
+                                          triggers=["连续两期下行"], vetoes=["口径未核"],
+                                          uncertainty=["季节调整待核"])])
+    return draft, {"clm-1": claim.level}
+
+
+def self_test() -> int:
+    draft, levels = _sample()
+    assert not draft.validate()
+    assert not unreferenced_sentences(draft)
+    assert not broken_refs(draft, set(levels))
+    assert not level_ceiling_violations(draft, levels)
+    assert recompute_level({"tier": "official", "source_count": 1,
+                            "independent_count": 0, "archive_hash": "x",
+                            "locator": "p"}) == "official_verified"
+    assert recompute_level({"tier": "media", "source_count": 2,
+                            "independent_count": 2}) == "multi_confirmed"
+    assert recompute_level({"tier": "media", "source_count": 1,
+                            "independent_count": 9}) == "single_source"
+    assert normalize_level("已核验") == "official_verified"
+    try:
+        normalize_level("verified")
+        raise AssertionError("verified 未被拒绝")
+    except ValueError:
+        pass
+    print("[OK] 契约自检通过")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(self_test())

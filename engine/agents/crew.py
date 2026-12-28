@@ -1,0 +1,53 @@
+"""CrewAI 装配：六单元顺序 crew 与机器评审边界。
+
+顺序固定（collector → screener → organizer → verifier → analyst → author）。
+阶段门由 engine/scheduler/runner 在单元之间推进；本模块不做门禁，
+避免把确定性判定塞进 LLM 编排。
+"""
+from __future__ import annotations
+
+from crewai import Crew, Process, Task
+
+from engine.agents.roles import UNIT_SPECS, build_agents
+
+OUTPUTS = {"collector": "C1", "screener": "C2", "organizer": "C3",
+           "verifier": "C4", "analyst": "C5", "author": "C6"}
+
+
+def build_tasks(run_id: str) -> list[Task]:
+    tasks = []
+    previous = None
+    for unit in UNIT_SPECS:
+        task = Task(
+            description=f"按 engine/skills/{unit}/SKILL.md 产出 {OUTPUTS[unit]}，"
+                        f"写入 runtime/agent/{run_id}/<attempt>/{OUTPUTS[unit]}.json。",
+            expected_output=f"{OUTPUTS[unit]} 契约文件",
+            agent=None,
+        )
+        if previous is not None:
+            task.context = [previous]
+        tasks.append(task)
+        previous = task
+    for task, agent in zip(tasks, build_agents()):
+        task.agent = agent
+    return tasks
+
+
+def build_crew(run_id: str) -> Crew:
+    return Crew(agents=build_agents(), tasks=build_tasks(run_id),
+                process=Process.sequential, verbose=False)
+
+
+def self_test() -> int:
+    crew = build_crew("selftest-run")
+    assert len(crew.agents) == 6
+    assert len(crew.tasks) == 6
+    assert [t.expected_output or "" for t in crew.tasks] == [
+        f"{code} 契约文件" for code in ("C1", "C2", "C3", "C4", "C5", "C6")]
+    assert all(task.agent is not None for task in crew.tasks)
+    print("[OK] CrewAI crew 装配自检通过")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(self_test())

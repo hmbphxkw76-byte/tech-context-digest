@@ -1,0 +1,57 @@
+"""执行单生成：由 brief 派生 run_id 与阶段序列（不写 runtime）。
+
+依据 engine/docs/rebuild-blueprint.md §13.1。真实内容生产由 IDE 模型按
+skill 执行；本模块只负责编排数据与验收门。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+from engine.scheduler.phases import PHASES
+
+SKILLS_DIR = Path(__file__).resolve().parents[1] / "skills"
+
+
+def build_run_id(brief: dict) -> str:
+    blob = json.dumps(brief, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()[:16]
+
+
+def build_phases() -> list[dict]:
+    phases = []
+    for phase_id, unit, inputs, output, gate in PHASES:
+        phases.append({
+            "phase_id": phase_id,
+            "unit": unit,
+            "skill_path": f"engine/skills/{unit}/SKILL.md",
+            "input_contracts": list(inputs),
+            "output_contract": output,
+            "gate": gate,
+            "accept": f"产出 {output} 且通过 {gate}" if gate else f"产出 {output}",
+            "max_retry": 2,
+        })
+    return phases
+
+
+def build_plan(brief: dict) -> dict:
+    return {"schema_version": "3.1", "run_id": build_run_id(brief),
+            "brief": brief, "phases": build_phases()}
+
+
+def self_test() -> int:
+    plan = build_plan({"theme": "economy", "period": "2026-12", "cycle": "monthly"})
+    assert len(plan["phases"]) == 7
+    assert [p["output_contract"] for p in plan["phases"]] == [
+        "C1", "C2", "C3", "C4", "C5", "C6", "C7"]
+    assert plan["phases"][1]["gate"] == "G1"
+    assert plan["phases"][3]["gate"] == "G2"
+    assert Path(SKILLS_DIR / plan["phases"][0]["unit"] / "SKILL.md").exists()
+    print("[OK] 执行单自检通过")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(self_test())

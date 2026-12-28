@@ -1,0 +1,4 @@
+#!/bin/sh
+# pre-commit 守卫：跑平台聚合门禁，非 0 即阻断提交。
+# 唯一事实源：engine/verify.py::run_all
+exec python -m engine verify

@@ -1,0 +1,28 @@
+{
+  "version": "3.1",
+  "rules": {
+    "lang_priority": ["en"],
+    "zh_as_lead_only": true,
+    "min_tier_for_fact": "official",
+    "exemption_requires_event": true
+  },
+  "allowed_domains": [
+    "stat.gov.ae", "imf.org", "worldbank.org", "opec.org", "bIS.org",
+    "sec.gov", "federalreserve.gov", "ecb.europa.eu", "ons.gov.uk",
+    "stats.gov.cn", "mof.gov.cn", "pbc.gov.cn", "wto.org", "unctad.org",
+    "bls.gov", "bea.gov", "ecb.europa.eu", "eurostat.ec.europa.eu"
+  ],
+  "blocked_domains": [
+    "example-gossip.com", "paidwire.example"
+  ],
+  "conflicts_resolved": [
+    {"domain": "163.com", "verdict": "lead_only", "reason": "门户转载，非一手"},
+    {"domain": "mp.weixin.qq.com", "verdict": "lead_only", "reason": "自媒体载体"},
+    {"domain": "people.com.cn", "verdict": "allow_official_only", "reason": "官方媒体，转载须回溯原文"},
+    {"domain": "qq.com", "verdict": "lead_only", "reason": "门户转载"},
+    {"domain": "sina.com.cn", "verdict": "lead_only", "reason": "门户转载"},
+    {"domain": "sohu.com", "verdict": "lead_only", "reason": "门户转载"},
+    {"domain": "thepaper.cn", "verdict": "lead_only", "reason": "转载为主"},
+    {"domain": "xinhuanet.com", "verdict": "allow_official_only", "reason": "官方媒体，转载须回溯原文"}
+  ]
+}

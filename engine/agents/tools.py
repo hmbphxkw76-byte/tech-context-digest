@@ -1,0 +1,59 @@
+"""平台工具函数包装为 CrewAI 工具，供各单元 agent 调用。
+
+入参统一用 JSON 字符串，降低 LLM 传参出错概率；返回值带明确判定词。
+"""
+from __future__ import annotations
+
+import json
+
+from crewai.tools import tool
+
+from engine.tools import fingerprint, ledger, policy
+from engine.tools.contracts import normalize_level, recompute_level
+
+
+@tool("check_source")
+def check_source(domain: str) -> str:
+    """校验域名是否允许入库。传入域名，返回 ALLOWED 或 BLOCKED 与理由。"""
+    ok, why = policy.check_domain(domain)
+    return f"{'ALLOWED' if ok else 'BLOCKED'}: {why}"
+
+
+@tool("recompute_level")
+def recompute_level_tool(level_basis_json: str) -> str:
+    """按定级依据重算信息等级。传入 level_basis 的 JSON，返回 canonical 等级。"""
+    try:
+        basis = json.loads(level_basis_json)
+        return recompute_level(basis)
+    except (ValueError, TypeError, json.JSONDecodeError) as exc:
+        return f"ERROR: {exc}"
+
+
+@tool("normalize_level")
+def normalize_level_tool(value: str) -> str:
+    """把旧词归一到 canonical 等级；未知值返回 ERROR。"""
+    try:
+        return normalize_level(value)
+    except ValueError as exc:
+        return f"ERROR: {exc}"
+
+
+@tool("fingerprint_file")
+def fingerprint_file_tool(path: str) -> str:
+    """计算产物指纹（CRLF 归一后的 sha256）。"""
+    from pathlib import Path
+    target = Path(path)
+    if not target.exists():
+        return "ERROR: 文件不存在"
+    return fingerprint.fingerprint_file(target)
+
+
+@tool("append_ledger_event")
+def append_ledger_event(event_json: str) -> str:
+    """向核验台账追加一条事件并维护哈希链。"""
+    try:
+        event = json.loads(event_json)
+        record = ledger.append_event(event)
+        return f"OK seq={record['seq']} hash={record['hash'][:12]}"
+    except (TypeError, ValueError, json.JSONDecodeError) as exc:
+        return f"ERROR: {exc}"

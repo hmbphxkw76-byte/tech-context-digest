@@ -1,0 +1,20 @@
+# 经济主题的方法论包。底座按此清单约束 analyst/author 的结构与因果纪律。
+theme_id: economy
+frameworks:
+  - mece
+  - issue_tree
+  - hypothesis_driven
+  - pyramid_principle
+  - scqa
+economic_lenses:
+  - supply_demand
+  - cycle_phase
+  - policy_shock
+  - balance_of_payments
+identification:
+  allowed: [did, iv, rdd, natural_experiment]
+  note: 使用识别策略必须写明假设与威胁；否则只能表述为相关。
+source_evaluation: craap
+caliber_notes:
+  - 同名指标须区分统计范围与季节调整方式
+  - 汇率钉住或浮动需在文中标明

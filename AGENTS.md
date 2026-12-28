@@ -19,7 +19,7 @@
 
 信息收集、分析、决策支撑由六能力单元串行完成，人工脚本流水线已废弃：
 
-- **六单元**：`collector → screener → organizer → verifier → analyst → author`，各自是 `engine/skills/<unit>/SKILL.md` 标准技能。机器评审是调度器内建步骤，作者不得自审签发。
+- **六单元**：`collector → screener → organizer → verifier → analyst → author`，各自是 `engine/skills/<unit>/SKILL.md` 标准技能。**agent 框架层为 CrewAI**（`engine/agents/`：角色、工具、顺序 crew）；机器评审是调度器内建步骤，作者不得自审签发。
 - **单一事实源**：[rebuild-blueprint.md](engine/docs/rebuild-blueprint.md)（平台架构蓝图 v3.1）。
 - **契约 C0–C7**：Brief → RawItems → Candidates → Intake → Evidence → Analysis → Draft → Receipt。正文逐句带 refs 与 locator；引用必须闭合；结论等级不得高于所引证据最低秩。
 - **阶段门 G1–G4**：任一未过即停。G2 为硬通道，未通过官方校验的信息不得进入分析与报告。
@@ -32,10 +32,10 @@
 门禁清单见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §12：契约 schema、引用闭合、无 ref 句子、等级重算一致、等级上限、白名单交叉、独立性、快照完备、台账链、语义插件、内容层存在性、指纹、阶段门状态合法。
 
 ```bash
-python -m engine.agents --verify
+python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 ```
 
-该命令是当前提交网关的临时口径（旧实现，仅用于迁移期）；新门禁随骨架重建，切换完成前不允许把 `GATE_CMD` 指向未实现的命令。
+该命令为新体系门禁入口；提交钩子 `.githooks/pre-commit` 调用同一命令。
 
 ## 能力与工具
 
@@ -55,7 +55,7 @@ python -m engine.agents --verify
 - **直推 `main` 允许**：单人项目，`add → commit → git sync`（= `pull --rebase --autostash` 后 `push`）即可，无需 PR。
 - **冲突自动解决**：`rerere` 已启用——重复冲突按历史解法自动重放并自动暂存；复杂冲突用 zdiff3 标记手工裁定。
 - **数据完整**：服务端仍禁止 force-push 与删除 `main`；大改动 / 批量删除前先打 tag（如 `pre-<说明>-<日期>`）或建备份分支。
-- **可选协作模式**：多 agent 并行或大改造时仍可用 `task/<slug>-<session8>` 分支 + `python engine/tools/repo_sync.py`（run / push / pr / branch 等子命令），完成后 merge 回 main；轻量开关用 `git config techctx.lightweight true`（不开则恢复完整守卫）。
+- **提交与推送门禁**：`.githooks/pre-commit` 与 `.githooks/pre-push` 均执行 `python -m engine verify`，非 0 阻断；直推前先 `git pull --rebase --autostash`。
 - **不可逆操作**（删文件、force-push、修改共享状态）执行前必须取得确认（见下方 PCE）。
 
 <!-- BEGIN agent-rules managed -->

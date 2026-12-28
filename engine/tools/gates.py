@@ -1,0 +1,242 @@
+"""阶段门 G1–G4 与机器强制门禁。
+
+依据 engine/docs/rebuild-blueprint.md §7 与 §12.1。要点：
+- G2 为硬通道：official 等级必须有真实快照指纹与 locator，索引为空即拒绝；
+- 定级不得超过 level_basis 可支撑的上限；独立数受来源数约束；
+- 时效字段参与判定，过期证据降级并阻断；
+- 决策件等级必须归一并不超过全文证据上限。
+本模块同时接受数据类与 JSON 负载，便于编排器直接消费落盘契约。
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from engine.tools import contracts as C
+from engine.tools import policy as P
+from engine.tools import snapshots as S
+
+
+def _candidates(values: list[Any]) -> list[C.Candidate]:
+    return [v if isinstance(v, C.Candidate) else C.candidate_from_dict(v) for v in values]
+
+
+def _claims(values: list[Any]) -> list[C.EvidenceClaim]:
+    return [v if isinstance(v, C.EvidenceClaim) else C.claim_from_dict(v) for v in values]
+
+
+def _units(values: list[Any]) -> list[C.AnalysisUnit]:
+    return [v if isinstance(v, C.AnalysisUnit) else C.unit_from_dict(v) for v in values]
+
+
+def _draft(value: Any) -> C.Draft:
+    return value if isinstance(value, C.Draft) else C.draft_from_dict(value)
+
+
+def _expired(valid_to: str, period: str) -> bool:
+    return bool(valid_to) and bool(period) and valid_to < period
+
+
+def g1_candidates(candidates: list[Any], policy: dict | None = None) -> list[str]:
+    """筛选门：候选非空、去重唯一、有信息增量。"""
+    candidates = _candidates(candidates)
+    problems = []
+    if not candidates:
+        return ["G1：候选集为空"]
+    seen = set()
+    for cand in candidates:
+        problems.extend(cand.validate())
+        if cand.dedup_key in seen:
+            problems.append(f"G1：去重键重复 {cand.dedup_key}")
+        seen.add(cand.dedup_key)
+    no_gain = C.no_gain_candidates(candidates)
+    if no_gain:
+        problems.append(f"G1：信息增量为零的候选不得进入整理 {no_gain}")
+    return problems
+
+
+def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
+                snapshot_index: dict[str, str] | None = None) -> list[str]:
+    """核验门：字段完整、定级不高于依据、官方等级必须命中真实快照、时效有效。"""
+    claims = _claims(claims)
+    index = S.snapshot_index() if snapshot_index is None else snapshot_index
+    problems: list[str] = []
+    seen_ids: set[str] = set()
+
+    if not claims:
+        return ["G2：无可用证据，分析与报告被阻断"]
+
+    for claim in claims:
+        if claim.claim_id in seen_ids:
+            problems.append(f"G2：claim_id 重复 {claim.claim_id}")
+        seen_ids.add(claim.claim_id)
+        problems.extend(claim.validate())
+
+        basis = claim.level_basis or {}
+        ok, why = P.check_domain(basis.get("domain", ""), policy)
+        if not ok:
+            problems.append(f"G2：{claim.claim_id} 来源不合规：{why}")
+
+        if claim.self_level == "official_verified":
+            digest = basis.get("archive_hash", "")
+            hit = index.get(digest)
+            if not hit:
+                problems.append(
+                    f"G2：{claim.claim_id} 声称官方核验，但 archive_hash 未命中任何真实快照")
+            elif not claim.locator.strip():
+                problems.append(f"G2：{claim.claim_id} 官方等级缺少 locator")
+
+        if _expired(claim.valid_to, period):
+            problems.append(f"G2：{claim.claim_id} 证据已过有效期（{claim.valid_to} < {period}）")
+    return problems
+
+
+def g3_analysis(units: list[Any], claim_ids: set[str]) -> list[str]:
+    """分析门：结论挂证据、引用闭合、反证存在。"""
+    units = _units(units)
+    problems = []
+    for unit in units:
+        problems.extend(unit.validate())
+        for ref in unit.evidence_ids:
+            if ref not in claim_ids:
+                problems.append(f"G3：{unit.unit_id} 引用不存在的证据 {ref}")
+    if not units:
+        problems.append("G3：无分析单元")
+    return problems
+
+
+def g4_draft(draft: Any, claim_levels: dict[str, str]) -> list[str]:
+    """评审门：逐句有 ref、引用闭合、声明等级必填且不越界、决策件合法。"""
+    draft = _draft(draft)
+    problems = list(draft.validate())
+    try:
+        declared = draft.level
+    except ValueError as exc:
+        return [f"G4：{exc}"]
+    claim_ids = set(claim_levels)
+    bad = C.unreferenced_sentences(draft)
+    if bad:
+        problems.append(f"G4：无 ref 句子 {len(bad)} 句，例如 {bad[0]!r}")
+    broken = C.broken_refs(draft, claim_ids)
+    if broken:
+        problems.append(f"G4：断裂引用 {sorted(set(broken))}")
+    problems.extend(C.level_ceiling_violations(draft, claim_levels))
+
+    referenced = [claim_levels[r] for s in draft.sections for sent in s.sentences
+                  for r in sent.refs if r in claim_levels]
+    floor = min((C.RANK[lvl] for lvl in referenced), default=C.RANK["assumption"])
+    for decision in draft.decisions:
+        problems.extend(decision.validate())
+        try:
+            rank = C.RANK[C.normalize_level(decision.evidence_level)]
+        except ValueError:
+            continue
+        if rank > C.RANK[declared] or (referenced and rank > floor):
+            problems.append(
+                f"G4：{decision.decision_id} 决策等级高于全文或所引证据上限")
+    if draft.pending:
+        problems.append(f"G4：待核实清单未清空：{draft.pending}")
+    return problems
+
+
+def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
+    """对一份运行产物依次跑四道门，返回每道门的问题清单。"""
+    period = payload.get("period", "")
+    claims = _claims(payload.get("claims", []))
+    result = {
+        "G1": g1_candidates(payload.get("candidates", [])),
+        "G2": g2_evidence(claims, period=period,
+                          snapshot_index=payload.get("_snapshot_index")),
+        "G3": g3_analysis(payload.get("units", []), {c.claim_id for c in claims}),
+    }
+    claim_levels = {}
+    for claim in claims:
+        try:
+            claim_levels[claim.claim_id] = claim.level
+        except ValueError:
+            claim_levels[claim.claim_id] = "assumption"
+    draft = payload.get("draft")
+    result["G4"] = g4_draft(_draft(draft), claim_levels) if draft else ["G4：无草稿"]
+    return result
+
+
+def is_clean(result: dict[str, list[str]]) -> bool:
+    return all(not problems for problems in result.values())
+
+
+def _good_payload(archive_hash: str) -> dict[str, Any]:
+    return {
+        "period": "2026-12",
+        "candidates": [{"item_id": "i-1", "dedup_key": "k-1",
+                        "relevance_score": 0.9, "info_gain": 0.4}],
+        "claims": [{"claim_id": "clm-1", "statement": "官方指标上升。",
+                    "locator": "p.1#para-2",
+                    "level_basis": {"tier": "official", "domain": "imf.org",
+                                    "source_count": 1, "independent_count": 0,
+                                    "archive_hash": archive_hash,
+                                    "locator": "p.1#para-2"},
+                    "self_level": "official_verified"}],
+        "units": [{"unit_id": "u-1", "statement": "上升", "confidence": "medium",
+                   "counterevidence": ["基数效应"], "third_party_response": "竞争者扩产",
+                   "evidence_ids": ["clm-1"]}],
+        "draft": {"period": "2026-12", "declared_level": "single_source",
+                  "sections": [{"title": "读数", "sentences": [
+                      {"text": "指标上升。", "refs": ["clm-1"]}]}],
+                  "decisions": [{"decision_id": "d-1", "statement": "观察",
+                                 "evidence_level": "single_source", "confidence": "low",
+                                 "counterevidence": ["样本单月"], "triggers": ["下行"],
+                                 "vetoes": ["口径未核"], "uncertainty": ["季节因素"]}]},
+    }
+
+
+def self_test() -> int:
+    fake_hash = "a" * 64
+    index = {fake_hash: "raw/demo.md"}
+    good = _good_payload(fake_hash)
+    assert is_clean(run_pipeline_gates({**good, "_snapshot_index": index})), \
+        run_pipeline_gates({**good, "_snapshot_index": index})
+
+    # 伪造 archive_hash 必须被 G2 拦下
+    forged = _good_payload("deadbeef")
+    assert run_pipeline_gates(forged)["G2"], "伪造快照哈希未被拦截"
+
+    # 单一来源伪报独立确认无效
+    inflated = _good_payload(fake_hash)
+    inflated["claims"][0]["level_basis"] = {
+        "tier": "media", "domain": "imf.org", "source_count": 1,
+        "independent_count": 9}
+    inflated["claims"][0]["self_level"] = "multi_confirmed"
+    assert run_pipeline_gates({**inflated, "_snapshot_index": index})["G2"], \
+        "独立性自报未被约束"
+
+    leaked = _good_payload(fake_hash)
+    leaked["claims"] = [{
+        "claim_id": "clm-x", "statement": "网传消息。", "locator": "",
+        "level_basis": {"tier": "media", "domain": "example-gossip.com",
+                        "source_count": 1, "independent_count": 0},
+        "self_level": "single_source"}]
+    assert run_pipeline_gates(leaked)["G2"], "未过官方校验的信息未被 G2 拦下"
+
+    expired = _good_payload(fake_hash)
+    expired["claims"][0]["valid_to"] = "2020-12"
+    assert run_pipeline_gates({**expired, "_snapshot_index": index})["G2"], \
+        "过期证据未被降级拦截"
+
+    no_ref = _good_payload(fake_hash)
+    no_ref["draft"] = {
+        "period": "2026-12", "declared_level": "single_source",
+        "sections": [{"title": "读数",
+                     "sentences": [{"text": "未核实传言。", "refs": []}]}],
+        "decisions": []}
+    assert run_pipeline_gates({**no_ref, "_snapshot_index": index})["G4"], \
+        "无 ref 句子未被 G4 拦下"
+
+    no_level = _good_payload(fake_hash)
+    del no_level["draft"]["declared_level"]
+    assert run_pipeline_gates({**no_level, "_snapshot_index": index})["G4"], \
+        "缺失 declared_level 未被拦截"
+    print("[OK] 阶段门自检通过")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(self_test())
