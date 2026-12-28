@@ -325,6 +325,22 @@ def parse_push_refs(text: str) -> list[tuple[str, str, str, str]]:
     return refs
 
 
+def lightweight_mode() -> bool:
+    """个人轻量模式开关：git config techctx.lightweight=true 时放行直推 main 与非 task 分支。
+
+    仅供单人项目使用：数据完整性仍由远端分支保护兜底（禁 force-push、禁删除）。
+    多人 / 多 agent 协作场景不要开启。
+    """
+    try:
+        val = subprocess.run(
+            ["git", "config", "--get", "techctx.lightweight"],
+            capture_output=True, text=True, timeout=10,
+        ).stdout.strip().lower()
+    except Exception:
+        return False
+    return val in ("true", "1", "yes", "on")
+
+
 def guard_push(text: str | None = None) -> tuple[bool, str]:
     """判断本次推送是否属于「直推 main」。
 
@@ -332,6 +348,8 @@ def guard_push(text: str | None = None) -> tuple[bool, str]:
     无 stdin（手动调用 / 交互终端）时回退到当前分支判定。
     返回 (是否阻断, 依据)。
     """
+    if lightweight_mode():
+        return False, "轻量模式（techctx.lightweight=true）：放行（数据完整由远端分支保护兜底）"
     if text is None:
         text = "" if sys.stdin.isatty() else sys.stdin.read()
     refs = parse_push_refs(text)
@@ -356,6 +374,8 @@ def guard_push(text: str | None = None) -> tuple[bool, str]:
 
 def guard_commit() -> tuple[bool, str]:
     """pre-commit 阶段：当前检出若为受管分支，命名不合规则阻断提交。"""
+    if lightweight_mode():
+        return False, "轻量模式（techctx.lightweight=true）：跳过受管分支命名检查"
     br = current_branch()
     if branch_naming.is_managed(br):
         ok, why = branch_naming.validate_managed(br)

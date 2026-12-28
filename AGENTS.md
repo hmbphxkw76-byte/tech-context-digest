@@ -48,10 +48,12 @@ python -m engine.agents --verify --with-rehearsal  # 追加端到端管道演练
 1. **触发词「执行xx报告」**：用户说「执行xx报告」（如「执行 AI 安全周报」）时，视为完整下达报告生成指令：①定位并读取对应类型模板与业务提示词（含 business-config 单一事实源）作为规范依据；②内容结构、章节层级、格式排版、数据呈现、术语与输出格式全维度对齐模板；③完成后逐项对照模板交叉校验后才交付。
 2. **触发词「执行报告」**：未指明具体报告时等效处理；对象按上下文最近提及的报告/当前打开的业务线确定，无法确定时向用户确认一次后立即执行。
 
-## Git 协作（硬性约束，适用于任何 Agent 平台）
+## Git 协作（个人轻量流程，适用于任何 Agent 平台）
 
-- **禁止直推 `main`**：任务在 `task/<slug>-<session8>` 分支进行，经 PR 合并。
-- **统一网关**：提交 / 推送使用 `python engine/tools/repo_sync.py`（run / push / pr / branch / branch-rename / branch-delete / branch-audit）。
+- **直推 `main` 允许**：单人项目，`add → commit → git sync`（= `pull --rebase --autostash` 后 `push`）即可，无需 PR。
+- **冲突自动解决**：`rerere` 已启用——重复冲突按历史解法自动重放并自动暂存；复杂冲突用 zdiff3 标记手工裁定。
+- **数据完整**：服务端仍禁止 force-push 与删除 `main`；大改动 / 批量删除前先打 tag（如 `pre-<说明>-<日期>`）或建备份分支。
+- **可选协作模式**：多 agent 并行或大改造时仍可用 `task/<slug>-<session8>` 分支 + `python engine/tools/repo_sync.py`（run / push / pr / branch 等子命令），完成后 merge 回 main；轻量开关用 `git config techctx.lightweight true`（不开则恢复完整守卫）。
 - **不可逆操作**（删文件、force-push、修改共享状态）执行前必须取得确认（见下方 PCE）。
 
 <!-- BEGIN agent-rules managed -->
