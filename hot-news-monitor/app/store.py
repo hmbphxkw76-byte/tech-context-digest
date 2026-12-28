@@ -10,6 +10,8 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import threading
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -28,6 +30,14 @@ class Store:
         self.prev_path = self.root / "state.prev.json"
         self.log_path = self.root / "fetch_log.jsonl"
         self.items_path = self.root / "items.jsonl"
+        # 调度 tick 与 HTTP 刷新共享同一 Store 实例；RLock 串行化「读改写」
+        self._lock = threading.RLock()
+
+    @contextmanager
+    def guard(self):
+        """跨线程互斥区：包住一次刷新的台账→快照写入序列，避免交错与丢行。"""
+        with self._lock:
+            yield
 
     def ensure(self) -> None:
         self.root.mkdir(parents=True, exist_ok=True)
@@ -38,9 +48,10 @@ class Store:
         self.ensure()
         data = snapshot.to_dict()
         tmp = self.root / "state.tmp.json"
-        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(tmp, self.state_path)
-        shutil.copy2(self.state_path, self.prev_path)
+        with self._lock:
+            tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+            os.replace(tmp, self.state_path)
+            shutil.copy2(self.state_path, self.prev_path)
 
     def load_state(self) -> Snapshot | None:
         """读取快照；主文件缺失 / 损坏时回退 state.prev.json。"""
@@ -57,8 +68,9 @@ class Store:
     def append_fetch_log(self, record: dict[str, Any]) -> None:
         self.ensure()
         record = {"ts": utc_now_iso(), **record}
-        with self.log_path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        with self._lock:
+            with self.log_path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     def append_items(self, items: Iterable[NewsItem]) -> int:
         """台账追加（按 id 去重），返回新增条数。"""
@@ -74,13 +86,14 @@ class Store:
                 except (json.JSONDecodeError, KeyError):
                     continue
         added = 0
-        with self.items_path.open("a", encoding="utf-8") as fh:
-            for it in items:
-                if it.id in seen:
-                    continue
-                seen.add(it.id)
-                fh.write(json.dumps(it.to_dict(), ensure_ascii=False) + "\n")
-                added += 1
+        with self._lock:
+            with self.items_path.open("a", encoding="utf-8") as fh:
+                for it in items:
+                    if it.id in seen:
+                        continue
+                    seen.add(it.id)
+                    fh.write(json.dumps(it.to_dict(), ensure_ascii=False) + "\n")
+                    added += 1
         return added
 
     def known_item_ids(self) -> set[str]:

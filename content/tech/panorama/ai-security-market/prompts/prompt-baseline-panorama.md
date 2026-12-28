@@ -11,7 +11,7 @@
 1. 读取 `./business-config.md` 与类型模板，确认模块骨架与变量区。
 2. 采集与装配：仅英文一手来源，逐项登记 `{{SOURCE_REGISTRY_PATH}}`（tier 1–4）；数值写入 `{{DATASET_PATH}}` 并标注 `verify_status` 与 `source_id`。
 3. 生成：`python engine/tools/build_panorama.py --config prompts/business-config.md`
-4. 校验：`python engine/tools/build_panorama.py --check`；`python engine/tools/page_build_check.py`；统一门禁 `--only page_build,naming`。
+4. 校验：`python engine/tools/build_panorama.py --check`；`python engine/tools/build_hub.py --check`；交付前 `python -m engine.agents --verify`。
 5. 完成后在 `sources/` 留过程稿与待复核清单。
 
 ## TODO（运行期填写）

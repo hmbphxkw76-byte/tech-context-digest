@@ -60,7 +60,7 @@
 ```powershell
 python engine/tools/validate.py                    # 0 错误
 python engine/tools/lint_reports.py                # 0 错误
-python engine/tools/compliance_check.py --file content/economy/dubai/economy-observation/reports/{{BASELINE_DATE}}_baseline_report.html
+python -m engine.agents --verify
 python engine/tools/build_index.py && python engine/tools/build_hub.py
 ```
 

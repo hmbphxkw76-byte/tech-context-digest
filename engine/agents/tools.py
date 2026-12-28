@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from typing import Any
 
+from engine.tools import feed_fetch as ff
 from engine.tools import source_normalize as sn
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -77,6 +78,31 @@ def fetch_url(url: str, timeout: int = 10, max_bytes: int = 65536) -> dict:
     except Exception as exc:  # noqa: BLE001 - 工具层必须把失败结构化
         return {"ok": False, "url": url, "item_id": sha256_hex(url)[:16],
                 "fetched_at": _utc_now(), "error": f"{type(exc).__name__}: {exc}"}
+
+
+def fetch_feed(url: str, timeout: int = 10) -> dict:
+    """抓取 RSS/Atom 并解析为 P2 兼容条目（与采集器同一解析口径）。
+
+    热点监测系统与 agent 采集器共用 ``feed_fetch`` 原语，避免两处平行实现
+    导致去重键、日期与 ID 口径分裂。
+    """
+    payload, status, note = ff.download(url, timeout)
+    if payload is None:
+        return {"ok": False, "url": url, "status": status, "error": note}
+    fetched_at = _utc_now()
+    items = [{
+        "item_id": row["id"],
+        "url": row["url"],
+        "title": row["title"],
+        "snippet": row["summary"],
+        "published_at": row["published_at"] or None,
+        "fetched_at": fetched_at,
+        "source_hint": row["source_name"],
+        "content_hash": sha256_hex(row["summary"]),
+    } for row in ff.parse_feed(payload, {"id": "agent-collector",
+                                        "name": url, "tier": "media"})]
+    return {"ok": True, "url": url, "status": status, "items": items,
+            "fetched_at": fetched_at}
 
 
 # --- normalizer -----------------------------------------------------------
@@ -289,7 +315,7 @@ def fingerprint(path: Path) -> str:
 # --- CrewAI 包装 ----------------------------------------------------------
 AGENT_TOOLS: dict[str, tuple[str, ...]] = {
     "scope_resolver": ("load_layout", "resolve_scope"),
-    "collector": ("fetch_url",),
+    "collector": ("fetch_url", "fetch_feed"),
     "normalizer": ("normalize_source",),
     "verifier": ("classify_verification", "ledger_digest"),
     "analyst": ("load_fact_cards",),
@@ -312,6 +338,11 @@ def tool_resolve_scope(theme: str, category: str, region: str | None = None,
 def tool_fetch_url(url: str, timeout: int = 10) -> str:
     """抓取 URL，返回状态、正文摘要与内容哈希；失败时 ok=false。"""
     return json.dumps(fetch_url(url, timeout), ensure_ascii=False)
+
+
+def tool_fetch_feed(url: str, timeout: int = 10) -> str:
+    """抓取 RSS/Atom 并解析为 P2 兼容条目；与采集器共用解析口径。"""
+    return json.dumps(fetch_feed(url, timeout), ensure_ascii=False)
 
 
 def tool_normalize_source(url: str, institution: str = "", tier: str = "") -> str:
@@ -354,6 +385,7 @@ _TOOL_REGISTRY = {
     "load_layout": tool_load_layout,
     "resolve_scope": tool_resolve_scope,
     "fetch_url": tool_fetch_url,
+    "fetch_feed": tool_fetch_feed,
     "normalize_source": tool_normalize_source,
     "classify_verification": tool_classify_verification,
     "ledger_digest": tool_ledger_digest,
@@ -400,6 +432,15 @@ def self_test() -> int:
 
     failed_fetch = fetch_url("http://127.0.0.1:1/unreachable", timeout=2)
     assert failed_fetch["ok"] is False and "error" in failed_fetch, "抓取失败未结构化"
+
+    # 采集语义单一事实源：feed 解析的 id / 日期口径与 hot-news-monitor 一致
+    sample = (b"<rss><channel>"
+              b"<item><title>Fed shifts</title><link>https://e.com/a</link>"
+              b"<pubDate>Mon, 27 Dec 2026 00:00:00 GMT</pubDate><description>d</description></item>"
+              b"</channel></rss>")
+    rows = ff.parse_feed(sample, {"id": "s", "name": "S", "tier": "Tier2"})
+    assert rows and rows[0]["id"] == ff.feed_item_id("https://e.com/a", "Fed shifts"), rows
+    assert rows[0]["published_at"].endswith("Z") and "T00:00:00Z" in rows[0]["published_at"], rows
 
     norm = normalize_source("https://Example.com/a/#frag", institution="  Wire  Desk ", tier="Tier2")
     assert norm["norm_url"] == "https://example.com/a" and norm["host"] == "example.com", norm

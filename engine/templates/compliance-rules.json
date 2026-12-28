@@ -1,11 +1,11 @@
 {
   "version": "v1.4",
   "updated": "2026-11-21",
-  "comment": "报告模板合规校验规则（CI: compliance_check.py）。section_titles 为类型模板骨架的模块名参考（业务提示词可细化措辞，不得增删节、调整顺序）；校验口径：h2 节数缺失=错误（阻断）、超额=警告（业务固化锚需人工确认）。quarterly 第 11 节页脚为 footer 元素（可选 h2），故 h2 期望值为 10。weekly 命名日期 = 数据截止日。",
+  "comment": "报告模板合规校验规则（由 reviewer 校验器与审计消费）。section_titles 为类型模板骨架的模块名参考（业务提示词可细化措辞，不得增删节、调整顺序）；校验口径：h2 节数缺失=错误（阻断）、超额=警告（业务固化锚需人工确认）。quarterly 第 11 节页脚为 footer 元素（可选 h2），故 h2 期望值为 10。",
   "common": {
     "require_title": true,
     "anchor_check": true,
-    "nav_required_cycles": ["monthly", "quarterly", "annual", "weekly"]
+    "nav_required_cycles": ["monthly", "quarterly", "annual"]
   },
   "business_overrides": {
     "content/economy/trends": {

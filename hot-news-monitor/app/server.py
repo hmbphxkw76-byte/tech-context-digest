@@ -90,7 +90,13 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, _json_bytes(load_manifest()), "application/json; charset=utf-8")
             return
         if path == "/api/state":
-            self._send(200, _json_bytes(self._snapshot()), "application/json; charset=utf-8")
+            try:
+                state = self._snapshot()
+            except Exception:  # noqa: BLE001 - HTTP 边界必须把运行期异常变成 503
+                self._send(503, _json_bytes({"error": "snapshot unavailable"}),
+                           "application/json; charset=utf-8")
+                return
+            self._send(200, _json_bytes(state), "application/json; charset=utf-8")
             return
         if path == "/api/health":
             snap = self.store.load_state()
@@ -100,7 +106,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path.startswith("/api/events/"):
             eid = unquote(path[len("/api/events/"):])
-            state = self._snapshot()
+            try:
+                state = self._snapshot()
+            except Exception:  # noqa: BLE001
+                self._send(503, _json_bytes({"error": "snapshot unavailable"}),
+                           "application/json; charset=utf-8")
+                return
             event_dict = next((e for e in state["events"] if e["id"] == eid), None)
             if event_dict is None:
                 self._send(404, _json_bytes({"error": "not found"}), "application/json; charset=utf-8")
@@ -115,8 +126,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         if urlparse(self.path).path == "/api/refresh":
-            snap = refresh(self.store, config=self.config, threshold=self.threshold,
-                           interval_seconds=self.interval)
+            try:
+                snap = refresh(self.store, config=self.config, threshold=self.threshold,
+                               interval_seconds=self.interval)
+            except Exception:  # noqa: BLE001 - 刷新异常不得中断连接
+                self._send(503, _json_bytes({"error": "refresh failed"}),
+                           "application/json; charset=utf-8")
+                return
             self._send(200, _json_bytes(snap.to_dict()), "application/json; charset=utf-8")
             return
         self._send(404, b"not found", "text/plain; charset=utf-8")

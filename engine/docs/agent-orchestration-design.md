@@ -72,7 +72,7 @@ flowchart LR
 | 2 | `collector` | 按白名单检索并抓取，落原始证据 | P1 | P2 | 现有抓取模块（hot-news-monitor/fetch 语义）、source registry |
 | 3 | `normalizer` | URL/机构名/主机/日期归一化，去重登记 | P2 | P3 | source_normalize 语义、登记册读写 |
 | 4 | `verifier` | 双源核验、死链探测、分级标注、台账追加 | P3 | P4 | verification_ledger / vocab / institution_tiers 语义 |
-| 5 | `analyst` | 指标合成、信号过滤、产出事实卡片候选 | P4 | P5 | fact_cards、metric_registry、量化脚本语义 |
+| 5 | `analyst` | 指标合成、信号过滤、产出事实卡片候选 | P4 | P5 | fact_cards、量化脚本语义 |
 | 6 | `writer` | 按类型模板 + 维度布局生成报告草稿 | P5 | P6 | 四层提示词、report_style、layout.json |
 | 7 | `reviewer` | 边界机器校验：引用闭合、信息等级不越界、登记唯一性（dedup_key）、fc_refs 闭合、P1↔P6 周期一致、全量证据闭合、结构合规、确定性 | P1–P6 | ReviewVerdict | check_draft 校验器（`engine/agents/tools.py`） |
 | 8 | `publisher` | 渲染 canonical HTML、索引、归档、发布留痕 | P6 + Verdict(pass) | P7 | md2html / build_hub / publish_fingerprint 语义 |

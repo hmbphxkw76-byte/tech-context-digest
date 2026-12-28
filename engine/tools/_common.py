@@ -1,7 +1,7 @@
 """公共模块：仓库结构识别、报告命名解析、周期计算。
 
 所有 engine/tools/*.py 共享；纯函数部分供 engine/tests/ 直接调用。
-目录结构单一事实源为 engine/tools/layout.json（校验见 validate_layout.py）。
+目录结构单一事实源为 engine/tools/layout.json（本模块提供其强类型视图与解析）。
 
 三层架构：content/（内容层：主题 → 业务线）、
 engine/（引擎层：跨主题复用的模板 / 提示词 / 工具 / 质量 / 审计）、
@@ -21,7 +21,7 @@ content/tech/ai-security），其层级深度须小于该主题维度数。
 layout.json 的 themes 中显式声明 dimensions。
 
 分类体系版本号：layout.json 的 classification_version（YYYY-MM-DD.<n>）+ changelog
-留痕分类变更；跨主题互斥性检查见 validate_layout.py（重合度 > 0.9 判疑似，先 [W]）。
+留痕分类变更；分类体系的影响评估与互斥性提示由消费侧（build_hub / 审计）按需计算（历史独立校验器已随门禁层移除）。
 """
 from __future__ import annotations
 

@@ -27,17 +27,11 @@
 | `level` | 已核验事实 / 部分核验 / 推断 / 假设 |
 | `updated` | 最近更新日期（YYYY-MM-DD）与更新内容摘要 |
 | `indicators` | 关联指标编号（指针） |
-| `used_by` | 引用该卡片的业务线标识（可多个；`fact_card_check` 据此动态派生共享事实域） |
+| `used_by` | 引用该卡片的业务线标识（可多个；reviewer 据此校验收缩共享域） |
 
 ## 校验
 
-```bash
-python engine/tools/fact_card_check.py            # 卡片库结构 + 引用可解析 + 共享域覆盖 + FC-04 一致性
-python engine/tools/fact_card_check.py --json
-```
+- **引用闭合**：报告的 `[FC-*]` 指针由 agent reviewer 的 `check_draft`（`engine/agents/tools.py`）在 P5 层强制——`fc_refs` 必须命中本库 `card_id`。
+- **一致性口径（FC-04 概念）**：卡片 `level` 不得高于 `verify_status` 允许上限，口径由 `engine/tools/verification_vocab.py` 定义。
 
-退出码 0/1/2（通过 / 有 `[E]` / 仅 `[W]`）。
-
-- FC-01–03：结构 / 引用可解析 / 共享域覆盖（新报告 `[E]`，历史 `[W]`）；
-- FC-04：卡片 `level` 不得高于 `verify_status` 允许上限（`verification_vocab.is_consistent`，
-  恒 `[E]`，结构性，与 FC-01/02 同档）。
+> 独立的 `fact_card_check.py` 工具尚未落地；卡片结构核对纳入上述 reviewer 校验与交付前 `--verify`。

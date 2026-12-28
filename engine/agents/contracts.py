@@ -16,7 +16,7 @@ from typing import Any
 SCHEMA_VERSION = "1.0"
 
 THEMES = ("economy", "tech", "education", "international", "political", "society")
-CYCLES = ("baseline", "weekly", "monthly", "quarterly", "annual")
+CYCLES = ("baseline", "monthly", "quarterly", "annual")
 VERIFICATION_LEVELS = ("verified", "media_unverified", "unverifiable")
 # 秩越大越可信：verified > media_unverified > unverifiable
 LEVEL_RANK = {name: rank for rank, name in enumerate(reversed(VERIFICATION_LEVELS))}
