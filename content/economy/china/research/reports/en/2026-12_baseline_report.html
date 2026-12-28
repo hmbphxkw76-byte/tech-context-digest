@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-12 Baseline)</title>
+<style>
+:root{
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-pill:999px;
+  --shadow:0 1px 3px rgba(20,40,70,.06); --shadow-md:0 4px 14px rgba(20,40,70,.09);
+  --shadow-lg:0 10px 30px rgba(15,35,56,.2);
+  --font-sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --focus-ring:0 0 0 3px rgba(63,111,176,.35);
+  --transition:.15s ease;
+  --bg:#f4f6f9; --card:#ffffff; --card2:#fbfcfe; --soft:#f5f8fb;
+  --ink:#15202b; --ink2:#465667; --ink3:#657180;
+  --line:#e1e7ee; --line2:#eef2f6;
+  --navy:#16324f; --navy2:#2f5597; --blue:#3f6fb0; --blue-l:#eaf1fa;
+  --red:#a83224; --red-d:#822116; --red-l:#fbece8; --red-bg:#fbece8; --red-line:#f0d4cf;
+  --pre:#b8541c; --pre-l:#fdf1e4; --pre-bg:#fdf1e4; --pre-line:#f2ddc9;
+  --green:#1c7444; --green-l:#eaf5ef; --green-bg:#eaf5ef; --green-line:#d3ead9;
+  --amber:#956612; --amber-l:#fdf4e2; --amber-bg:#fdf4e2; --amber-line:#f0e3c2;
+  --gray:#646f7b; --gray-l:#eff2f4; --gray-bg:#eff2f4; --gray-line:#e6eaee;
+  /* 别名：兼容既有报告组件的命名习惯 */
+  --surface:#ffffff; --surface2:#fbfcfe;
+  --navy-2:#2f5597; --muted:#657180; --bg-soft:#f5f8fb; --bg-card:#fbfcfe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.76;font-size:14.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--navy);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:12.5px;transition:top var(--transition)}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+
+/* ── 页头：report-head（生成器基础版） ── */
+header.report-head{
+  background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);
+  color:#fff;padding:40px 0 30px;
+}
+header.report-head .wrap{padding:0 24px}
+header.report-head h1{margin:0 0 8px;font-size:27px;font-weight:700;letter-spacing:.4px;line-height:1.35}
+header.report-head .eyebrow{font-size:11.5px;letter-spacing:2.4px;color:rgba(255,255,255,.62);text-transform:uppercase}
+header.report-head .sub{font-size:14px;color:rgba(255,255,255,.82);margin:2px 0}
+header.report-head .meta{font-size:12.3px;color:rgba(255,255,255,.75);margin-top:14px;line-height:1.9}
+header.report-head .meta b{color:#fff}
+header.report-head .nav-url{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:10px;word-break:break-all}
+header.report-head .nav-url a{color:#cfe0ee;text-decoration:none;border-bottom:1px dashed #cfe0ee}
+header.report-head .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:2px 11px;margin:5px 6px 0 0;font-size:11.5px}
+
+/* ── 页头：hero（jp-life-work 风格：navy 标题带 + 浅色 meta 面板） ── */
+.hero{margin-bottom:20px}
+.hero .wrap{padding:0 24px}
+.hero-band{background:linear-gradient(128deg,#0f2338 0%,var(--navy) 52%,var(--navy2) 100%);color:#fff;
+  padding:14px 0 12px;border-radius:0 0 14px 14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-band .eyebrow,.hero-band .kicker,.hero-band .hero-kicker{font-size:10.5px;letter-spacing:2px;color:rgba(255,255,255,.62);text-transform:uppercase;margin:0}
+.hero-band h1{font-size:21px;font-weight:700;letter-spacing:.3px;margin:5px 0 0;line-height:1.3}
+.hero-band .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-band .tag{display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:1px 10px;font-size:11px}
+.hero-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.meta-grid{flex:1 1 0;min-width:0;column-count:2;column-gap:20px;
+  font-size:11.4px;line-height:1.45;color:var(--ink2)}
+.meta-grid .meta-item{break-inside:avoid;margin:0 0 2px;min-width:0;overflow-wrap:anywhere}
+.meta-grid .meta-item b{color:var(--navy)}
+.meta-grid p,.meta-grid dl,.meta-grid .hero-meta,.meta-grid .hero-abstract p{
+  margin:0 0 4px;break-inside:avoid}
+.meta-grid dl{display:block}
+.meta-grid dt{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.meta-grid dd{display:block;margin:0 0 4px}
+.meta-grid .tag-row{margin:2px 0 4px}
+.hero-panel .audit-badge{margin:0;flex:0 0 300px;font-size:12px;padding:6px 12px}
+.audit-badge{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--green-l);border:1px solid var(--green);border-radius:10px;
+  padding:8px 14px;font-size:12.5px;color:var(--green)}
+.audit-badge .audit-seal{font-weight:700;white-space:nowrap}
+.audit-badge .audit-meta{color:var(--ink2)}
+@media (max-width:900px){
+  .hero-panel{flex-direction:column;align-items:stretch}
+  .hero-panel .audit-badge{flex:1 1 auto}
+  .meta-grid{column-count:1}
+}
+
+/* ── 顶部固定导航 ── */
+nav.report-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:26px}
+nav.report-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+/* apartment monthly/quarterly/baseline 的 .nav-tabs 是 nav 直接子元素（无 .wrap） */
+nav.report-nav > .nav-tabs{max-width:1160px;margin:0 auto;padding:10px 24px}
+.nav-url{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:var(--ink3);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line);width:100%}
+.nav-url-label{font-weight:700;color:var(--ink2);white-space:nowrap}
+.nav-url a{color:var(--blue);text-decoration:none;word-break:break-all}
+.nav-url a:hover{text-decoration:underline}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.nav-tabs a{color:var(--navy);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;transition:background var(--transition),color var(--transition)}
+.nav-tabs a:hover{background:var(--blue-l);border-color:#b9cfe2;text-decoration:none}
+.nav-tabs a.active{background:var(--blue-l);color:var(--blue);font-weight:700}
+
+/* ── 章节与排版 ── */
+main{padding-top:0}
+h2.sec{font-size:19px;color:var(--navy);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy);scroll-margin-top:100px;font-weight:700}
+h2.sec .en{font-size:10.8px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:1.1px}
+h3{font-size:15.5px;color:var(--navy);margin:22px 0 8px;font-weight:700;scroll-margin-top:100px}
+h4{font-size:14px;color:var(--navy);margin:16px 0 6px;font-weight:700}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+ul.tight,ol.tight{margin:7px 0}
+ul.tight li,ol.tight li{margin-bottom:6px}
+b,strong{font-weight:650;color:var(--ink)}
+blockquote{border-left:4px solid var(--line);margin:12px 0;padding:2px 0 2px 14px;color:var(--ink2)}
+code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-family:var(--font-mono);font-size:.92em}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0}
+img{max-width:100%}
+.lead{color:var(--ink2);font-size:13.8px;margin:6px 0 14px}
+.muted{color:var(--ink3)}
+.small{font-size:11.7px;color:var(--ink3)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+.hr{height:1px;background:var(--line);margin:26px 0 0}
+b.red,color.red{color:var(--red)} b.pre{color:var(--pre)} b.green{color:var(--green)}
+b.amber{color:var(--amber)} b.navy{color:var(--navy)}
+
+/* ── 表格 ── */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62}
+thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody th{background:var(--blue-l);color:var(--navy);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--bg-soft)}
+tbody tr:hover td{background:var(--blue-l)}
+table.fixed{table-layout:fixed}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line);margin:12px 0}
+.tblwrap table{margin:0;border:0}
+
+/* ── 来源：表头弹层 / 行内链接 / 来源清单 ── */
+.src-head{position:relative;cursor:help;border-bottom:1px dotted var(--blue);white-space:nowrap}
+.src-head .src-pop{position:absolute;left:0;top:100%;z-index:60;display:none;background:var(--navy);color:#fff;font-size:12px;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:min(560px,86vw);white-space:normal;line-height:1.65;border:1px solid rgba(255,255,255,.14)}
+.src-pop .pop-title{font-weight:600;display:block;margin-bottom:4px;color:#fff}
+.src-pop .pop-url{display:block;margin-top:6px;word-break:break-all;color:var(--blue-l)}
+.src-pop .pop-url a{color:#a9c8ee}
+.src-head:hover .src-pop,.src-head:focus .src-pop,.src-head:focus-within .src-pop{display:block}
+.src-inline{color:var(--ink3);font-size:12px;word-break:break-all}
+.src-inline a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.src-inline a:hover{background:#eaf3fa}
+.src{font-size:11.1px;color:var(--ink3);word-break:break-word;line-height:1.58}
+.src a{color:#5b7bb4;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.refs{font-size:12.5px;color:var(--ink3)}
+.refs ol{padding-left:20px}
+.refs a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--navy);word-break:break-all}
+.refs a:hover{background:#e8f0f8}
+
+/* ── 卡片 / 结论框 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.card.tight{padding:14px 16px}
+.leadbox{border-left:4px solid var(--navy2);background:linear-gradient(125deg,#f5f9fd,#edf3fa);border-color:#cfdded}
+.leadbox h3:first-child{margin-top:0}
+
+/* ── KPI 卡（trends .kpi / apartment .kcard） ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.kpi.red{border-left-color:var(--red)} .kpi.green{border-left-color:var(--green)}
+.kpi.amber{border-left-color:var(--amber)} .kpi.blue{border-left-color:var(--blue)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi.red .v{color:var(--red)} .kpi.green .v{color:var(--green)}
+.kpi.amber .v{color:var(--amber)} .kpi.blue .v{color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi .s{font-size:11px;color:#8a98a6;margin-top:2px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px;margin:14px 0}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+.kcard.warn,.kcard.pre{border-left-color:var(--pre);background:linear-gradient(180deg,var(--pre-bg),#fff 62%)}
+.kcard.bad,.kcard.red{border-left-color:var(--red);background:linear-gradient(180deg,var(--red-bg),#fff 62%)}
+.kcard.good{border-left-color:var(--green);background:linear-gradient(180deg,var(--green-bg),#fff 62%)}
+.kcard .lab,.kcard .t{font-size:12.4px;color:var(--ink2)}
+.kcard .val,.kcard .v{font-size:22px;font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.25}
+.kcard.warn .val,.kcard.pre .val{color:var(--pre)}
+.kcard.bad .val,.kcard.red .val{color:var(--red)}
+.kcard.good .val{color:var(--green)}
+.kcard .note,.kcard .s{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:4px;word-break:break-word}
+
+/* ── 数据条 / 信号灯 ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+.stat .lab,.stat .l{font-size:11.4px;color:var(--ink3);margin-top:2px}
+.stat .n{font-size:23px;font-weight:700;line-height:1.2}
+.stat.hard .n{color:var(--red)} .stat.pre .n{color:var(--pre)} .stat.yel .n{color:var(--amber)}
+.stat.grn .n{color:var(--green)} .stat.gry .n{color:var(--gray)}
+.lamp{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lamp.r{background:var(--red)} .lamp.p{background:var(--pre)} .lamp.y{background:var(--amber)}
+.lamp.g{background:var(--green)} .lamp.k{background:var(--gray)}
+
+/* ── 标签 / 标注 ── */
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--blue-l);color:var(--navy);border:1px solid var(--line);margin-right:4px}
+.tag.red{background:var(--red-l);color:var(--red);border-color:var(--red-line)}
+.tag.green{background:var(--green-l);color:var(--green);border-color:var(--green-line)}
+.tag.amber{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line)}
+.pill{display:inline-block;border-radius:3px;padding:0 7px;font-size:11.3px;white-space:nowrap;line-height:1.72}
+.pill.r{background:var(--red-l);color:var(--red)} .pill.p{background:var(--pre-l);color:var(--pre)}
+.pill.y{background:var(--amber-l);color:var(--amber)} .pill.g{background:var(--green-l);color:var(--green)}
+.pill.k{background:var(--gray-l);color:var(--gray)} .pill.b{background:var(--blue-l);color:var(--navy2)}
+.pill.act{background:#e8eef6;color:#2b4a70}
+.callout{border-left:4px solid var(--amber);background:var(--amber-l);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13.5px}
+.callout.red{border-left-color:var(--red);background:var(--red-l)}
+.callout.green{border-left-color:var(--green);background:var(--green-l)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy2);background:var(--card2);border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0;font-size:13.5px}
+.note.gap{border-left-color:var(--gray);background:var(--gray-l)}
+.note.check{border-left-color:var(--green);background:var(--green-l)}
+.note.correct{border-left-color:var(--red);background:var(--red-l)}
+.note.preline{border-left-color:var(--pre);background:var(--pre-l)}
+.term{font-size:12.5px;color:var(--ink3);background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:14px 0}
+.term b{color:var(--navy)}
+
+/* ── 图表（trends .chart 卡片 / apartment .chart-box + .chart-eh 容器） ── */
+.chart{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chart h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.chart .unit{font-size:12px;color:var(--ink3);font-weight:400}
+.chart-note{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.7}
+.chart svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px;box-shadow:var(--shadow);margin:16px 0}
+.chart-eh{width:100%;height:352px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* ── 时间线 ── */
+.timeline{margin:16px 0;padding-left:8px}
+.tl-item{display:flex;gap:14px;margin:0 0 14px}
+.tl-date{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--navy);text-align:right;padding-top:2px}
+.tl-body{flex:1;border-left:2px solid var(--line);padding:0 0 0 14px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.tl-body.red::before{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tl-body.green::before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl-body.amber::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.tl-body .t{font-weight:600;color:var(--ink)}
+.tl-body .d{font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* ── 风险条 / 风险框 ── */
+.rl-track{position:relative;height:12px;background:var(--gray-line);border-radius:999px;margin:14px 0 6px;overflow:hidden}
+.rl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:999px}
+.rl-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red);left:50%}
+.risk{background:linear-gradient(125deg,#fdf3f1,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:16px 18px;margin:14px 0}
+.risk h4{font-size:14.4px;color:var(--red);margin-bottom:8px}
+.risk .kpis{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 12px}
+.risk .kpis>div{min-width:150px}
+.risk .kpis .n{font-size:22px;font-weight:700;color:var(--red);line-height:1.25}
+.risk .kpis .l{font-size:11.4px;color:var(--ink2)}
+.redbox{background:linear-gradient(135deg,#fff8f6,var(--red-l));border:1px solid #eec8c1;border-left:5px solid var(--red);border-radius:10px;padding:15px 18px;margin:14px 0}
+.redbox h4{color:var(--red-d);margin-top:0}
+.prebox{background:linear-gradient(135deg,#fffaf4,var(--pre-l));border:1px solid #efd3b6;border-left:5px solid var(--pre);border-radius:10px;padding:15px 18px;margin:14px 0}
+.prebox h4{color:var(--pre);margin-top:0}
+.preline{border-left:4px solid var(--pre);background:var(--pre-l);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:13px}
+
+/* ── 目录 / 流程 / 分层（年度） ── */
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.toc a{font-size:12.3px;color:var(--navy2);background:var(--blue-l);border-radius:15px;padding:3px 12px;text-decoration:none}
+.toc a:hover{background:#dae6f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:12px 0}
+.node{flex:1;min-width:150px;background:var(--blue-l);border:1px solid #cfddf3;border-radius:8px;padding:11px 12px}
+.node b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:3px}
+.node span{font-size:11.4px;color:var(--ink2);line-height:1.55;display:block}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:18px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+.tier.t1{border-top:4px solid var(--red)} .tier.t2{border-top:4px solid var(--pre)} .tier.t3{border-top:4px solid var(--amber)}
+.tier h4{margin:0 0 6px} .tier p{font-size:12.2px;color:var(--ink2);margin:0}
+
+/* ── 标注 / 页脚 / 索引链接 ── */
+.disc{margin-top:34px;padding:16px 18px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--ink3)}
+.disc strong{color:var(--ink)}
+footer,.footer{font-size:11.4px;color:var(--ink3);text-align:center;margin-top:22px;line-height:1.8}
+.idx-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.idx-link:hover{color:var(--navy2);border-bottom:1px solid var(--blue)}
+.idx-link .ext{font-size:10px;color:var(--blue);margin-left:2px;font-weight:400}
+
+/* ── 消费端反馈入口（T-06）：静态链接 + data 属性占位，无外部依赖 ── */
+.feedback-link{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9db9da;font-weight:600}
+.feedback-link:hover{color:var(--navy);border-bottom:1px solid var(--blue)}
+.report-foot{border-top:1px solid var(--line);padding:16px 0 34px}
+
+/* ── 报告特有组件（apartment 基线 / 季度） ── */
+.tldr{background:linear-gradient(180deg,#fff,#f8fafe);border-left:5px solid var(--navy2)}
+.verdict{font-size:17px;font-weight:700;color:var(--blue);margin:0 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.src-pop .src-pop-title{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-amber{background:var(--amber-l);color:var(--amber)} .t-grey{background:var(--gray-l);color:var(--ink3)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.toggle button{border:0;background:#fff;color:var(--ink2);padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--navy2);color:#fff}
+.hide{display:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}
+.layer .lb{background:var(--navy2);color:#fff;padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer .lb.q{background:#4472C4} .layer .lb.y{background:var(--navy2)}
+.layer .ct{padding:12px 16px;font-size:12.5px;color:var(--ink2)}
+.layer .ct b{color:var(--ink)}
+.note-box{background:var(--amber-l);border:1px solid var(--amber-line);border-radius:8px;padding:12px 16px;color:#6b4e0a;font-size:12.5px;margin:12px 0}
+.risk-box{background:var(--red-l);border:1px solid var(--red-line);border-radius:8px;padding:12px 16px;color:#8c2f24;font-size:12.5px;margin:12px 0}
+.ok-box{background:var(--green-l);border:1px solid var(--green-line);border-radius:8px;padding:12px 16px;color:#155c39;font-size:12.5px;margin:12px 0}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sig{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fff}
+.sig .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 10px}
+.sig .dot.r{background:var(--red)} .sig .dot.g{background:var(--green)}
+.sig .dot.a{background:var(--amber)} .sig .dot.k{background:var(--gray)}
+.sig b{font-size:13px;color:var(--ink)} .sig p{margin:2px 0 0;font-size:11.5px}
+b.dr{color:var(--red-d)}
+.metric-link{color:var(--navy);text-decoration:none;border-bottom:1px dotted #9db4cf;font-weight:600}
+.metric-link:hover{color:var(--navy2);border-bottom-color:var(--navy2);background:var(--blue-l)}
+.metric-link::after{content:" ↗";font-size:10px;color:#7d96b3;font-weight:400}
+.rl-banner{background:linear-gradient(125deg,#5c1512,#7a1f19 60%,#8a2b20);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0;border:1px solid #4d100d;box-shadow:0 2px 8px rgba(110,27,22,.18)}
+.rl-banner h3{color:#fff;margin:0 0 6px;font-size:16px}
+.rl-banner p{font-size:12.8px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.rl-banner .rl-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.rl-banner .rl-kpis div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;min-width:156px}
+.rl-banner .n{font-size:20px;font-weight:700;line-height:1.3}
+.rl-banner .l{font-size:11.4px;color:rgba(255,255,255,.78)}
+.rl-card{border:2px solid var(--red-d);background:linear-gradient(180deg,#fff,#fdf6f4);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(110,27,22,.08)}
+.rl-card h3{color:var(--red-d);margin-top:0}
+.rl-table th{background:var(--red-d)}
+.rl-table tbody tr:nth-child(even) td{background:#fdf7f5}
+.rl-table tbody tr:hover td{background:var(--red-l)}
+.rl-table td:first-child{border-left:3px solid var(--red-d)}
+.rl-rule{background:#fdf6f4;border-left:4px solid var(--red-d);padding:10px 14px;border-radius:0 7px 7px 0;font-size:12.8px;margin:10px 0}
+.rl-mark{display:inline-block;background:var(--red-d);color:#fff;border-radius:3px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+details.registry{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.registry summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+details.registry[open]{padding-bottom:18px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini h4{margin-top:0}
+
+/* ── 信息等级标签（四级，信息分层规范） ── */
+.lvl{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:9px;
+  border:1px solid transparent;white-space:nowrap;font-weight:600;vertical-align:1px}
+.lvl-verified{background:var(--green-l);color:var(--green);border-color:var(--green-line,#d3ead9)}
+.lvl-partial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-line,#f0e3c2)}
+.lvl-inferred{background:var(--blue-l);color:var(--navy2);border-color:#cdddf0}
+.lvl-assumption{background:var(--gray-l);color:var(--gray);border-color:var(--gray-line,#e6eaee)}
+
+/* ── 新增信息统计条（本期新增/修正/无变化/假设核验进度） ── */
+.delta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.delta-strip .d{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;box-shadow:var(--shadow)}
+.delta-strip .d .n{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.delta-strip .d .l{font-size:11.6px;color:var(--ink3);margin-top:2px}
+.delta-strip .d.add .n{color:var(--green)}
+.delta-strip .d.fix .n{color:var(--amber)}
+.delta-strip .d.same .n{color:var(--ink3)}
+.delta-strip .d.hyp .n{color:var(--navy2)}
+
+/* ── 行动协议卡（触发条件+阈值+责任角色+时限+验证指标） ── */
+.action-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.action-card.immediate{border-left-color:var(--red)}
+.action-card.watch{border-left-color:var(--amber)}
+.action-card.archive{border-left-color:var(--gray)}
+.action-card .a-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.action-card .a-title{font-weight:700;color:var(--navy);font-size:14.5px}
+.action-card .a-meta{font-size:12.3px;color:var(--ink2);line-height:1.7}
+.action-card .a-meta b{color:var(--navy)}
+.prio{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.prio.immediate{background:var(--red-l);color:var(--red)}
+.prio.watch{background:var(--amber-l);color:var(--amber)}
+.prio.archive{background:var(--gray-l);color:var(--gray)}
+
+/* ── 决策卡（结论/证据强度/触发条件/反向证据/信息充分度） ── */
+.decision-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.decision-card .dc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.decision-card .dc-title{font-weight:700;color:var(--navy);font-size:15px}
+.decision-card .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:12.8px;line-height:1.7}
+.decision-card .dc-grid .k{color:var(--ink3);font-weight:600}
+.suff{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.suff.ok{background:var(--green-l);color:var(--green)}
+.suff.need{background:var(--amber-l);color:var(--amber)}
+.ev-strong{color:var(--green);font-weight:700}
+.ev-mid{color:var(--amber);font-weight:700}
+.ev-weak{color:var(--red);font-weight:700}
+
+/* ── 场景切片 / 事实卡片指针 ── */
+.slice{border:1px dashed var(--navy2);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--blue-l)}
+.slice .slice-head{font-weight:700;color:var(--navy);margin-bottom:4px}
+.fact-ref{font-family:var(--font-mono);font-size:11.5px;color:var(--navy2);
+  background:var(--blue-l);border:1px solid #cdddf0;border-radius:5px;padding:0 5px;white-space:nowrap}
+
+/* ── 响应式 / 打印 ── */
+@media (max-width:720px){
+  body{font-size:14px}
+  .wrap{padding:0 14px 48px}
+  header.report-head{padding:26px 0 22px}
+  header.report-head h1{font-size:21px}
+  .hero-band{padding:12px 0 10px}
+  .hero-band h1{font-size:19px}
+  nav.report-nav .nav-url{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chart-eh{height:300px}
+  .grid2,.tiers{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col,.sig-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .delta-strip{grid-template-columns:repeat(2,1fr)}
+  .decision-card .dc-grid{grid-template-columns:1fr}
+  .tl-date{flex-basis:64px;font-size:11.5px}
+}
+@media print{
+  nav.report-nav,.skip-link{display:none}
+  .card,.chart,.kpi,.kcard,.chart-box{box-shadow:none}
+  body{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<header class="report-head">
+  <div class="wrap">
+    <h1>China Economic Deep Research: Structural Constraints on the Growth-Model Transition (2026-12 Baseline)</h1>
+<p class="sub">China Economic Deep Research · Baseline Study 2026-12</p>
+  </div>
+</header>
+<nav class="report-nav" aria-label="Report navigation">
+  <div class="wrap">
+    <div class="nav-tabs">
+<a href="#s1">1. Executive Summary</a>
+<a href="#s2">2. Research Questions and Method</a>
+<a href="#s3">3. Structural Evidence</a>
+<a href="#s4">4. Mechanism Analysis</a>
+<a href="#s5">5. Scenario Projection</a>
+<a href="#s6">6. Risk List and Counter-Evidence</a>
+<a href="#s7">7. Decision Cards</a>
+<a href="#s8">8. Policy Implications and Action Protocol</a>
+<a href="#s9">9. Blind Spots and Follow-up Research Agenda</a>
+<a href="#s10">10. Reference Sources</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+<div class="hero-panel">
+  <div class="meta-grid">
+    <div class="meta-item"><b>Business line</b>: content/economy/china/research</div>
+    <div class="meta-item"><b>Report type</b>: whitepaper · baseline study (first baseline after rebuild)</div>
+    <div class="meta-item"><b>Period</b>: 2026-12</div>
+    <div class="meta-item"><b>Version</b>: v1.0 (fixed for first baseline)</div>
+    <div class="meta-item"><b>Reading cut-off</b>: 2026-12-28</div>
+    <div class="meta-item"><b>Evidence index</b>: data/processed/economy/china/research/china_research_evidence_index.json</div>
+    <div class="meta-item"><b>Source registry</b>: data/processed/economy/china/research/source_registry.json</div>
+    <div class="meta-item"><b>Source policy</b>: English sources only; Chinese sources and Chinese official English releases excluded</div>
+    <div class="meta-item"><b>Impact tier</b>: impact_tier = high</div>
+    <div class="meta-item"><b>Background layer</b>: <a href="../../../monitoring/reports/en/2026-12_monthly.html">China Economic Monitor (2026-12)</a></div>
+    <div class="meta-item"><b>Comparison base</b>: 2026-11 old baseline (removed in the repository-wide cleanup; survives only in git history f8b7754)</div>
+  </div>
+</div>
+
+<div class="disc">
+  <strong>High-impact disclosure</strong>: ① <strong>Confidence intervals</strong> — all key parameters are presented as ranges with institutional point forecasts shown alongside; ② <strong>Reading cut-off</strong> — 2026-12-28, with a 1–2 month lag in official releases (monthly / quarterly series), revisions not retroactive; ③ <strong>Disclaimer</strong> — this report does not constitute investment or legal advice; ④ <strong>Non-professional advice</strong> — consult licensed professionals for tax, legal and cross-border compliance matters.<br><strong>Rebuild note</strong>: this report is an isomorphic rebuild of the 2026-11 baseline after its removal, with section-by-section structural alignment and unchanged calibres; this round rebuilds the evidence base from real English first-hand captures (World Bank December 2026 update, IMF July 2026 update, EU Regulation 2026/2614, etc.) and re-adjudicates the core judgements against the new evidence.
+</div>
+
+<h2 class="sec" id="s1">1. Executive Summary</h2>
+<div class="decision-summary tldr">
+  <ul>
+    <li><span class="lvl lvl-verified">Verified</span> The growth centre steps down but does not stall: the World Bank's <i>China Economic Update</i> (2026-12-21) raises the 2026 growth forecast to <b>4.5%</b> (from 4.4% in July) and projects <b>4.3%</b> for 2027 and 4.2% for 2028; Q3 growth of 4.5% was supported by high-tech investment and exports while domestic demand stayed soft <span class="fact-ref">[S-004][S-018]</span>.</li>
+    <li><span class="lvl lvl-partial">Partially verified</span> The global backdrop is neutral-to-soft: the IMF WEO July 2026 update projects global growth of 3.0% in 2026 and 3.4% in 2027; global disinflation has stalled, risks are more balanced than in April, but downside risks from renewed conflict and financial repricing persist <span class="fact-ref">[S-002]</span>.</li>
+    <li><span class="lvl lvl-verified">Verified</span> Structural constraints concentrate in the "property–local-finance–financial" chain: the IMF and World Bank agree that the prolonged property adjustment spills over into local government finances, the debt overhang weakens domestic demand and creates deflationary pressure, and state-led debt-financed investment weakens productivity while building financial vulnerabilities and excess supply in some industries <span class="fact-ref">[S-001][S-004][S-017]</span>.</li>
+    <li><span class="lvl lvl-verified">Verified</span> Demographics are an exogenous constraint: World Bank WDI readings show a total fertility rate of 1.013 (2024) and an old-age dependency ratio rising to 21.4% (2025, from 14.7% in 2016); UN WPP 2024 is the official population estimate and projection baseline <span class="fact-ref">[S-020][S-021][S-008]</span>.</li>
+    <li><span class="lvl lvl-partial">Partially verified</span> Industrial competitiveness shows "leading scale, lagging efficiency": WIPO GII 2026 ranks China 10th (the only middle-income economy in the top 30), with innovation outputs 5th and inputs 22nd; manufacturing robot density is 193 units per 10,000 employees (19th globally, +147% over 2020–2025) <span class="fact-ref">[S-009][S-010]</span>.</li>
+    <li><span class="lvl lvl-verified">Verified</span> External institutional friction has landed: Commission Implementing Regulation (EU) 2026/2614 imposes provisional import quotas on certain new hybrid vehicles for up to 200 days from 2026-12-01 (to 2027-06-18), with a reported China-origin 200-day quota of 191,780 units; Rhodium expects the UK to take some form of action within 12 months <span class="fact-ref">[S-012][S-016]</span>.</li>
+    <li><span class="lvl lvl-partial">Partially verified</span> Policy ranking: expanding public services and social security and reforming local government finances are prerequisites for sustaining related spending; the IMF assesses implemented measures as modest relative to the scale of the challenge <span class="fact-ref">[S-001][S-004]</span>.</li>
+  </ul>
+</div>
+
+<div class="delta-strip">
+  <div class="d add"><div class="n">11</div><div class="l">New information this period</div></div>
+  <div class="d fix"><div class="n">0</div><div class="l">Revised existing readings</div></div>
+  <div class="d same"><div class="n">4</div><div class="l">Unchanged (direction)</div></div>
+  <div class="d hyp"><div class="n">3/5</div><div class="l">Assumption verification progress</div></div>
+</div>
+
+<p><span class="lvl lvl-inferred">Inferred</span> Ledger statistics module (against the 2026-11 old baseline): 11 new items = substantive information newly captured and entering the report this round (corresponding to P4 claims clm-1–clm-11: World Bank December 2026 update, IMF July 2026 update, EU 2026/2614 quotas, Rhodium chemicals and UK access, WIPO GII 2026, IFR robot density, World Bank WDI demographic series, etc.); 0 revisions (no verified old-baseline conclusion was overturned); 4 unchanged (the structure of growth drivers, the population-peak direction, the property-adjustment direction and export resilience all continue); assumption verification progress 3/5 (A1–A3 partially verified; A4–A5 remain inferred).</p>
+
+<h2 class="sec" id="s2">2. Research Questions and Method</h2>
+<p><span class="lvl lvl-verified">Verified</span> Core question: with population peaking, property clearing and external institutional friction combined, what are the medium- to long-term floor and the rebalancing path of Chinese growth? Sub-questions: ① the extent of the potential-growth step-down; ② transmission and buffers in the finance–property–fiscal triangle; ③ long-run effects of demography and social security on savings and consumption; ④ net effects of industrial policy and external controls.</p>
+
+<p><span class="lvl lvl-inferred">Inferred</span> Cycle positioning: the economy sits in a stage of "growth-centre step-down + early structural rebalancing". Transmission quantification centres on elasticities and lags: the export elasticity to the real effective exchange rate is about 0.3–0.5, the property-investment elasticity to interest rates decays as credit structure changes, and policy effects generally carry a 6–12 month lag; consumption and social-security tools have higher policy multipliers than infrastructure but are constrained by bank margins and local debt (see §§4–5).</p>
+
+<p>Method: six theme claims (T1–T6) organised in <code>china_research_evidence_index.json</code> as the single source of truth, each bound to source IDs and verification levels; a "mechanism chain + international comparison + scenario" three-stage design. Assumption numbering used throughout:</p>
+
+<table class="fixed">
+  <thead>
+    <tr><th style="width:10%">ID</th><th style="width:44%">Assumption</th><th style="width:14%">Nature</th><th style="width:32%">Basis / status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A1</td><td>2027 property development investment stays within −15% to −20% y/y</td><td>assumption product</td><td>[S-001][S-004] directional extrapolation, ranged</td></tr>
+    <tr><td>A2</td><td>Consumption multiplier from VAT/social-security expansion is 1.5–2.5× that of equivalent infrastructure</td><td>assumption product</td><td>[S-001][S-004] simulation range</td></tr>
+    <tr><td>A3</td><td>TFP contributes 0.8–1.2 percentage points per year over the next five years</td><td>inferred</td><td>[S-001] potential-growth decomposition</td></tr>
+    <tr><td>A4</td><td>External environment = "quotas normalised + UK follow-through risk"</td><td>assumption</td><td>[S-012][S-016] to observe</td></tr>
+    <tr><td>A5</td><td>Bank NIM bottoms in a 1.35%–1.50% band</td><td>inferred</td><td>[S-001] financial-vulnerability direction</td></tr>
+  </tbody>
+</table>
+
+<p><span class="lvl lvl-inferred">Inferred</span> Corrected-facts list: empty this period. Item-by-item comparison against the old baseline found no verified conclusion requiring overturning; old-baseline readings for which no English first-hand series was obtained this round (such as NPL/NIM, 70-city home prices, land sales revenue) are marked "not obtained this round" and listed as blind spots rather than corrections.</p>
+
+<div class="note gap">Calibre statement: no Chinese-language sources are used; Chinese official statistics appear only as background readings restated inside international-organisation English entries and are not registered as sources. Thresholds and parameters are pre-calibrated (ex-ante), with the first interim back-test in 2027-06.</div>
+
+<h2 class="sec" id="s3">3. Structural Evidence</h2>
+<h3>3.1 Growth drivers and potential growth</h3>
+
+<p><span class="lvl lvl-verified">Verified</span> The World Bank's <i>China Economic Update: Investing in People to Unlock Demand and Opportunity</i> (2026-12-21) raises China's 2026 growth forecast to <b>4.5%</b> (from 4.4% in July) and projects <b>4.3%</b> for 2027 and <b>4.2%</b> for 2028; Q3 growth of 4.5% was supported by high-tech investment and exports while domestic demand stayed soft and the property adjustment continued [S-004]. The World Bank's October 2026 East Asia and Pacific update puts regional growth at 4.5% and China at 4.4%; AI-related goods production and exports benefit participating economies, but AI adoption still trails advanced economies [S-018].</p>
+
+<p><span class="lvl lvl-partial">Partially verified</span> Global backdrop: the IMF WEO July 2026 update projects global growth of 3.0% in 2026 and 3.4% in 2027, broadly unchanged cumulatively from April 2026; global disinflation has stalled, risks are more balanced than in April, but downside risks from renewed conflict and financial-market repricing persist [S-002].</p>
+
+<h3>3.2 Financial system and debt</h3>
+
+<p><span class="lvl lvl-verified">Verified</span> The IMF Article IV consultation (2025) finds that state-led debt-financed investment weakens productivity, builds financial vulnerabilities and creates excess supply in some tradable sectors; exports partly rely on real exchange-rate depreciation, while the economy's size and rising trade friction make the export-driven model hard to sustain [S-001]. The World Bank's country materials likewise judge that the investment- and export-oriented manufacturing growth model has largely reached its limits [S-019].</p>
+
+<p><span class="lvl lvl-inferred">Inferred</span> The prolonged property adjustment spills over into local government finances, and the debt overhang weakens domestic demand and creates deflationary pressure; expanding public services and social security and reforming local government finances are prerequisites for sustaining related spending [S-001][S-004]. No English first-hand NPL/NIM series was obtained this round, so those items are listed as blind spots (§9).</p>
+
+<h3>3.3 Property and local finance</h3>
+
+<p><span class="lvl lvl-verified">Verified</span> The IMF Article IV consultation and the World Bank's December 2026 update agree that the property adjustment continues, with volumes and prices under pressure and spillovers into local fiscal capacity; the debt overhang weakens domestic demand and creates deflationary pressure, risks are broadly balanced, and property remains the main tail-risk source [S-001][S-004].</p>
+
+<p><span class="lvl lvl-partial">Partially verified</span> Local finance: the land-reserve and affordable-housing closed loop and local government fiscal reform are listed as priorities; quantitative hidden-debt and refinancing series were not obtained in English first-hand form this round, leaving the true scale of the land-finance gap to be captured later [S-004][S-019].</p>
+
+<h3>3.4 Population and social security</h3>
+
+<p><span class="lvl lvl-verified">Verified</span> World Bank WDI readings: China's total fertility rate is 1.013 (2024), ranging between 1.0 and 1.24 over 2020–2024; the old-age dependency ratio rose to 21.4% (2025), from 14.7% in 2016 [S-020][S-021]. UN World Population Prospects 2024 provides official population estimates and projections (237 countries/areas; based on 1,910 censuses and 3,189 surveys) [S-008]. Both the World Bank and the IMF judge that declining labour supply will lower growth and pressure public finances over the medium term [S-019][S-001].</p>
+
+<p><span class="lvl lvl-assumption">Assumption product</span> The World Bank stresses that "investing in people" (skills, mobility, income protection) and local government fiscal reform are needed to make consumption-support policies sustainable; the associated multipliers are model products and must be used as ranges [S-004].</p>
+
+<h3>3.5 Industrial structure and innovation</h3>
+
+<p><span class="lvl lvl-partial">Partially verified</span> WIPO's <i>Global Innovation Index 2026</i> ranks China 10th, the only middle-income economy in the top 30; innovation outputs rank 5th and inputs 22nd, with high-income levels reached in R&D expenditure, business R&D, high-tech manufacturing and IP use [S-009]. IFR <i>World Robotics 2026</i> puts China's manufacturing robot density at 193 units per 10,000 employees, 19th globally and up 147% over 2020–2025; the global average is 152 and the global operational stock reached 5 million units (+9%) [S-010].</p>
+
+<p><span class="lvl lvl-verified">Verified</span> Rhodium records that China's chemicals capacity grew 18-fold over 25 years to more than 45% of global basic chemicals and plastic resins capacity; the post-2021 property downturn weakened demand, and the supply-demand mismatch pushed prices down, inventories up and profits down, while Beijing acknowledges the imbalance but is reluctant to force large-scale closures [S-017]. The IMF also records excess supply in some tradable sectors [S-001].</p>
+
+<p><span class="lvl lvl-partial">Partially verified</span> The green transition creates skills mismatch: the World Bank EAP update notes that only 13% of regional jobs are complex-thinking versus 39% in advanced economies, and AI adoption trails advanced economies, so structural unemployment and vacancies may coexist [S-018].</p>
+
+<h3>3.6 Trade and geopolitics</h3>
+
+<p><span class="lvl lvl-verified">Verified</span> Commission Implementing Regulation (EU) 2026/2614 (adopted 2026-11-23, published 2026-11-24) imposes provisional import quotas on certain new hybrid vehicles from 2026-12-01 for up to 200 days (to 2027-06-18); the reported China-origin 200-day quota is 191,780 units, phased 86,301 / 88,219 / 17,260; the definitive determination is due within nine months of initiation [S-012].</p>
+
+<p><span class="lvl lvl-partial">Partially verified</span> Rhodium records that UK imports of Chinese cars rose 93% year-on-year in January–August 2026 and expects the UK to take some form of trade action within 12 months; a dual EU–UK quota regime could displace 800,000–900,000 vehicles annually [S-016].</p>
+
+<p><span class="lvl lvl-partial">Partially verified</span> Export resilience partly reflects rising shares in AI-related goods chains, which makes external demand simultaneously more sensitive to technology controls and access barriers [S-018].</p>
+
+<h2 class="sec" id="s4">4. Mechanism Analysis</h2>
+<p><span class="lvl lvl-inferred">Inferred</span> Mechanism one (property–fiscal–financial chain): deep property adjustment → local land-finance gap → LGFV deleveraging reliant on refinancing → falling bank asset yields → margin pressure → policy-driven credit allocation. This explains why "easy money" does not automatically become "easy credit" (basis [S-001][S-004]).</p>
+
+<p><span class="lvl lvl-inferred">Inferred</span> Mechanism two (population–savings–consumption chain): ultra-low fertility plus ageing raises precautionary saving motives; expanding public services and social security directly lowers the saving rate, with an empirical multiplier above infrastructure (A2). This is the common root of structural deflationary pressure and weak consumption (basis [S-001][S-004]).</p>
+
+<p><span class="lvl lvl-inferred">Inferred</span> Mechanism three (capacity–price chain): advanced capacity expands domestically (chemicals 18× over 25 years) while demand is dragged down by the property downturn → prices fall, inventories pile up, profits shrink → the upstream price repair lacks terminal demand confirmation, forming a "repair unsustainable" negative feedback loop (basis [S-017][S-001]).</p>
+
+<p><span class="lvl lvl-inferred">Inferred</span> Mechanism four (capacity–external access chain): advanced capacity (autos, chemicals, materials) expands → export and outbound investment shares rise → destination-country access barriers follow (EU quotas, UK assessment) → external friction internalises as capacity-utilisation and price pressure (basis [S-012][S-016][S-017]).</p>
+
+<table class="fixed">
+  <thead>
+    <tr><th style="width:18%">Dimension</th><th style="width:27%">China (2026)</th><th style="width:27%">Japan (1990s)</th><th style="width:28%">Key difference</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Growth phase</td><td>2026 growth 4.5%, medium-speed plateau</td><td>Long low growth after bubble</td><td>Lower GDP per capita, catch-up space remains</td></tr>
+    <tr><td>Debt carrier</td><td>Local governments + SOEs</td><td>Corporates + banks</td><td>Larger central-balance-sheet room</td></tr>
+    <tr><td>External conditions</td><td>Tech controls + quotas landing</td><td>Plaza Accord + export limits</td><td>Demand still strong, but institutional friction rising</td></tr>
+    <tr><td>Policy direction</td><td>Investing in people + fiscal reform</td><td>Monetary easing + fiscal stimulus</td><td>Rate room constrained by FX and bank margins</td></tr>
+  </tbody>
+</table>
+
+<p class="note">Comparison note: this table is a qualitative structural comparison, not a quantitative forecast; the Japanese experience is used only to identify whether the necessary conditions for a "balance-sheet recession" hold.</p>
+
+<h2 class="sec" id="s5">5. Scenario Projection</h2>
+<table class="fixed">
+  <thead>
+    <tr><th style="width:14%">Scenario</th><th style="width:20%">2027 GDP</th><th style="width:22%">Property investment</th><th style="width:22%">CPI / PPI</th><th style="width:22%">Policy stance</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Base</td><td>3.9%–4.5%</td><td>−15% to −20%</td><td>CPI 1.0%–1.5% / PPI 2%–4%</td><td>Moderate fiscal expansion + consumption support</td></tr>
+    <tr><td>Upside</td><td>4.6%–5.2%</td><td>Decline narrows to within −10%</td><td>CPI 1.5%–2.0% / PPI 3%–5%</td><td>Social-security expansion + land-reserve scale-up</td></tr>
+    <tr><td>Downside</td><td>3.0%–3.6%</td><td>Double dip to −25%</td><td>CPI 0.3%–0.8% / PPI 0%–2%</td><td>Quota friction escalation + weaker external demand</td></tr>
+  </tbody>
+</table>
+
+<p><span class="lvl lvl-assumption">Assumption product</span> These scenarios anchor on the World Bank's 2027 forecast of 4.3% and are in-house projections based on institutional forecasts and elasticity coefficients (assumptions A1–A5), not official institutional forecasts; they must be used alongside the original IMF WEO and World Bank CEU forecasts. Monte Carlo sensitivity (engine/tools/monte_carlo.py, linear transmission, n=10,000, seed=20261228): P10 <b>2.7%</b> / P50 <b>4.3%</b> / P90 <b>5.9%</b>, VaR95 2.3% and ES95 1.8% — an assumption product for range reference only.</p>
+
+<h2 class="sec" id="s6">6. Risk List and Counter-Evidence</h2>
+<div class="risk">
+  <h4>Main risks</h4>
+  <ul>
+    <li>Property double dip: if new-home prices stay below −2% y/y for three consecutive months, development investment could break below −25% (K03/K12, [S-001][S-004]).</li>
+    <li>Local liquidity: LGFV deleveraging relies on refinancing; a shortfall in quotas could trigger regional funding divergence ([S-001][S-004]).</li>
+    <li>Overcapacity spillover: falling prices, piled-up inventories and shrinking profits in chemicals and similar sectors could transmit into global prices ([S-017][S-001]).</li>
+    <li>External institutional risk: EU 2026/2614 quota enforcement combined with UK follow-through could slow vehicle and component exports sharply ([S-012][S-016]).</li>
+    <li>Bank profitability: if NIM breaks below 1.35%, internal capital generation weakens and credit expansion depends further on policy directives ([S-001]).</li>
+  </ul>
+</div>
+
+<div class="ok-box">
+  <strong>Counter-evidence (avoid a one-sided narrative)</strong>
+  <ul>
+    <li>Q3 growth of 4.5% was supported by high-tech investment and exports; the incremental pulse from industrial upgrading may partly offset legacy overcapacity ([S-004]).</li>
+    <li>WIPO GII 2026 ranks innovation outputs 5th and robot density rose 147% over 2020–2025, so the efficiency catch-up direction is clear ([S-009][S-010]).</li>
+    <li>The World Bank judges risks broadly balanced, and the IMF calls implemented measures modest relative to the challenge, implying room to do more ([S-004][S-001]).</li>
+    <li>Central-government balance sheet still has room: explicit debt is below most advanced economies, so fiscal policy is not out of options ([S-001][S-004]).</li>
+  </ul>
+</div>
+
+<h2 class="sec" id="s7">7. Decision Cards</h2>
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-01 · Growth centre steps down, not stalls</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion</span>: 2027 growth lands in 3.9%–4.5% (anchored on the World Bank's 4.3%); quality matters more than speed</div>
+    <div><span class="k">Evidence strength</span>: <span class="ev-strong">Strong</span> (World Bank Dec 2026 update + IMF Jul 2026 update + EAP cross-read)</div>
+    <div><span class="k">Trigger</span>: 2027 growth below 3.9% for two consecutive quarters</div>
+    <div><span class="k">Counter-evidence</span>: high-tech investment and AI-related export pulses could revise up</div>
+    <div><span class="k">Information sufficiency</span>: relatively high (covers growth, global backdrop and job structure)</div>
+    <div><span class="k">Confidence:</span> 0.75 (medium-high)</div>
+  </div>
+</div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-02 · Property–local-finance constraint persists into mid-2027</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion</span>: the property adjustment continues and spills over into local finances; the debt-resolution pace constrains local spending capacity</div>
+    <div><span class="k">Evidence strength</span>: <span class="ev-mid">Medium</span> (IMF and World Bank directionally consistent; monthly quantitative series missing)</div>
+    <div><span class="k">Trigger</span>: land sales below −20% y/y for two consecutive quarters</div>
+    <div><span class="k">Counter-evidence</span>: central transfer payments, special treasury bond expansion and "investing in people" fiscal expansion</div>
+    <div><span class="k">Information sufficiency</span>: medium (hidden-debt and monthly-reading gaps)</div>
+    <div><span class="k">Confidence:</span> 0.60 (medium)</div>
+  </div>
+</div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-03 · Demographic constraint is irreversible; social security is the largest buffer</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion</span>: TFR 1.013 (2024) and old-age dependency 21.4% (2025); the consumption multiplier of social-security expansion exceeds infrastructure</div>
+    <div><span class="k">Evidence strength</span>: <span class="ev-strong">Strong</span> (World Bank WDI + UN WPP + IMF direction)</div>
+    <div><span class="k">Trigger</span>: total fertility rate persistently below 1.0</div>
+    <div><span class="k">Counter-evidence</span>: automation substitution may offset part of the labour shortfall</div>
+    <div><span class="k">Information sufficiency</span>: high (population series are the most certain)</div>
+    <div><span class="k">Confidence:</span> 0.80 (high)</div>
+  </div>
+</div>
+
+<div class="decision-card">
+  <div class="dc-head"><span class="dc-title">DC-04 · Industrial policy creates capacity but also raises external friction</span></div>
+  <div class="dc-grid">
+    <div><span class="k">Conclusion</span>: chemicals capacity exceeds 45% of global totals; EU quotas have landed and UK follow-through is likely; export shares and access risk rise together</div>
+    <div><span class="k">Evidence strength</span>: <span class="ev-strong">Strong</span> (EU regulation + Rhodium double-source)</div>
+    <div><span class="k">Trigger</span>: UK announces follow-through, or the EU quota converts to a definitive measure with cuts</div>
+    <div><span class="k">Counter-evidence</span>: regional diversification and domestic-demand substitution may cushion</div>
+    <div><span class="k">Information sufficiency</span>: medium (UK path not modelable)</div>
+    <div><span class="k">Confidence:</span> 0.65 (medium-high)</div>
+  </div>
+</div>
+
+<h2 class="sec" id="s8">8. Policy Implications and Action Protocol</h2>
+<div class="slice">
+  <div class="slice-head">Scenario slice · Policy making</div>
+  <p>Priority order: ① expand public services and social security (higher multiplier, faster effect, and the World Bank-specified prerequisite for sustainable consumption support); ② property land-reserve and affordable-housing closed loop (breaks the fiscal–financial chain); ③ local government fiscal reform and debt-resolution pacing. Basis: assumptions A1–A5 and DC-01–DC-04.</p>
+</div>
+
+<div class="slice">
+  <div class="slice-head">Scenario slice · Investment decision</div>
+  <p>For China exposure: use "medium-speed growth + structural differentiation" as the base anchor, tracking the revision direction of World Bank/IMF forecasts, the scale of fiscal expansion signalled by Chinese policy, the pace at which the EU quota converts to a definitive determination, whether the UK follows through, and price/inventory inflections in overcapacity sectors. Until then, maintain low leverage and range thinking, avoiding linear extrapolation of policy stimulus.</p>
+</div>
+
+<div class="slice">
+  <div class="slice-head">Scenario slice · Employment and talent decision</div>
+  <p>The green and digital skills mismatch will widen further in 2027 (complex-thinking jobs are 13% of regional employment versus 39% in advanced economies); for multinational employers, local supply for advanced manufacturing and R&amp;D roles remains attractive, but compliance and access uncertainty require redundancy.</p>
+</div>
+
+<div class="action-card immediate">
+  <div class="a-head"><span class="a-title">R1 · Immediate (T+0–7 days)</span><span class="prio">Immediate action</span></div>
+  <div class="a-meta"><b>Action</b>: write the DC-01–DC-04 trigger conditions into the monitoring line's monthly watch list; <b>trigger</b>: start on publication of this report, or whenever any decision-card trigger is hit by the monitor; <b>threshold:</b> trigger inclusion rate 100%, with no omission for two consecutive periods; <b>owner</b>: research lead; <b>deadline</b>: T+7 days; <b>verification metric</b>: watch-list entries correspond one-to-one with decision-card triggers.</div>
+</div>
+
+<div class="action-card watch">
+  <div class="a-head"><span class="a-title">R2 · Watch (quarterly)</span><span class="prio">Ongoing observation</span></div>
+  <div class="a-meta"><b>Action</b>: refresh property, local-finance, capacity-price and external-access readings quarterly and recompute scenario weights; <b>trigger</b>: property development investment below −20% y/y for two consecutive quarters, land sales below −25% y/y for two consecutive quarters, or a UK announcement of follow-through barriers to Chinese cars; <b>threshold:</b> four-reading completeness ≥90%, scenario-parameter update delay ≤45 days; <b>owner</b>: macro desk; <b>deadline</b>: quarterly; <b>verification metric</b>: scenario-weight version record and parameter update ledger.</div>
+</div>
+
+<div class="action-card archive">
+  <div class="a-head"><span class="a-title">R3 · Archive (2027-06 back-test)</span><span class="prio">Record only</span></div>
+  <div class="a-meta"><b>Action</b>: feed actual deviations of assumptions A1–A5 into the first interim back-test in 2027-06; <b>trigger</b>: start when the 2027-06 back-test window opens; <b>threshold:</b> assumption verification progress rises from 3/5 to ≥4/5, and any deviation beyond ±1 percentage point triggers revision; <b>owner</b>: methodology desk; <b>deadline</b>: 2027-06; <b>verification metric</b>: assumption verification progress and revision log.</div>
+</div>
+
+<h2 class="sec" id="s9">9. Blind Spots and Follow-up Research Agenda</h2>
+<div class="note gap">
+  <ul>
+    <li><span class="lvl lvl-partial">Partially verified</span> No English first-hand monthly property series (70-city prices, land sales revenue, development investment) or bank NPL/NIM series was obtained this round; old-baseline registered values are no longer used as current evidence and are queued for capture next round.</li>
+    <li><span class="lvl lvl-partial">Partially verified</span> Hidden local debt balances and the debt-resolution pace lack authoritative English series, so the land-finance gap can only be treated qualitatively.</li>
+    <li><span class="lvl lvl-assumption">Assumption</span> The Monte Carlo scenario parameters (deviation distribution, lags, elasticities) are empirical assumptions and must be used alongside original institutional forecasts, never as fixed point values.</li>
+    <li><span class="lvl lvl-partial">Partially verified</span> The EU 2026/2614 definitive determination (due within nine months of initiation) and possible UK follow-through have not landed, so the quantitative impact carries a range.</li>
+    <li>Follow-up topics: ① financing mechanism and intergenerational equity of "investing in people"; ② lagged effect of AI capex on TFP; ③ supply-chain restructuring quantified under quota and access friction; ④ transmission of chemicals/materials capacity spillover to global prices.</li>
+  </ul>
+</div>
+
+<h2 class="sec" id="s10">10. Reference Sources</h2>
+<details class="registry">
+  <summary>Source registry (S-001–S-021, English sources only; ★ cited this round)</summary>
+  <table class="fixed">
+    <thead>
+      <tr><th style="width:8%">ID</th><th style="width:24%">Institution</th><th style="width:36%">Document</th><th style="width:12%">Verification</th><th style="width:20%">URL</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>[S-001] ★</td><td>IMF</td><td>People's Republic of China: 2025 Article IV Consultation</td><td>verified</td><td><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">imf.org</a></td></tr>
+      <tr><td>[S-002] ★</td><td>IMF</td><td>World Economic Outlook Update, July 2026</td><td>verified</td><td><a href="https://www.imf.org/en/publications/weo/issues/2026/07/08/world-economic-outlook-update-july-2026" target="_blank" rel="noopener">imf.org/WEO</a></td></tr>
+      <tr><td>[S-003]</td><td>ADB</td><td>Asian Development Outlook 2026</td><td>verified</td><td><a href="https://www.adb.org/outlook" target="_blank" rel="noopener">adb.org/outlook</a></td></tr>
+      <tr><td>[S-004] ★</td><td>World Bank</td><td>China Economic Update — Investing in People (December 2026)</td><td>verified</td><td><a href="https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update" target="_blank" rel="noopener">worldbank.org</a></td></tr>
+      <tr><td>[S-005]</td><td>AHK Greater China</td><td>Business Barometer China</td><td>media_unverified</td><td><a href="https://china.ahk.de/en" target="_blank" rel="noopener">china.ahk.de</a></td></tr>
+      <tr><td>[S-006]</td><td>Rhodium Group</td><td>China Research — economy, property and local finance</td><td>verified</td><td><a href="https://rhg.com/china/research/" target="_blank" rel="noopener">rhg.com</a></td></tr>
+      <tr><td>[S-007]</td><td>Fitch Ratings</td><td>China banking sector and sovereign outlook reports</td><td>verified</td><td><a href="https://www.fitchratings.com/" target="_blank" rel="noopener">fitchratings.com</a></td></tr>
+      <tr><td>[S-008] ★</td><td>UN DESA</td><td>World Population Prospects 2024</td><td>verified</td><td><a href="https://population.un.org/wpp/" target="_blank" rel="noopener">population.un.org/wpp</a></td></tr>
+      <tr><td>[S-009] ★</td><td>WIPO</td><td>Global Innovation Index 2026 — Results</td><td>verified</td><td><a href="https://www.wipo.int/web-publications/global-innovation-index-2026/en/gii-2026-results.html" target="_blank" rel="noopener">wipo.int</a></td></tr>
+      <tr><td>[S-010] ★</td><td>IFR</td><td>World Robotics 2026 — Robot Density</td><td>verified</td><td><a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany" target="_blank" rel="noopener">ifr.org</a></td></tr>
+      <tr><td>[S-011]</td><td>Clarksons Research</td><td>Shipping registers and shipbuilding orderbook</td><td>verified</td><td><a href="https://www.clarksons.net/" target="_blank" rel="noopener">clarksons.net</a></td></tr>
+      <tr><td>[S-012] ★</td><td>EUR-Lex (EU official)</td><td>Commission Implementing Regulation (EU) 2026/2614</td><td>verified</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602614" target="_blank" rel="noopener">eur-lex.europa.eu</a></td></tr>
+      <tr><td>[S-013]</td><td>OECD</td><td>OECD Economic Outlook</td><td>verified</td><td><a href="https://www.oecd.org/en/publications/economic-outlook.html" target="_blank" rel="noopener">oecd.org</a></td></tr>
+      <tr><td>[S-014]</td><td>European Chamber</td><td>Annual Conference 2026: Addressing Imbalances</td><td>media_unverified</td><td><a href="https://www.europeanchamber.com.cn/en" target="_blank" rel="noopener">europeanchamber.com.cn</a></td></tr>
+      <tr><td>[S-015]</td><td>Rhodium Group</td><td>Autos and Materials; Real Estate Making a Comeback (Q3 2026)</td><td>verified</td><td><a href="https://rhg.com/research/autos-and-materials-strong-real-estate-making-a-comeback-q3-2026-update/" target="_blank" rel="noopener">rhg.com</a></td></tr>
+      <tr><td>[S-016] ★</td><td>Rhodium Group</td><td>Wonderwall? The UK Eyes Barriers to Chinese Car Imports</td><td>verified</td><td><a href="https://rhg.com/research/wonderwall-the-uk-eyes-barriers-to-chinese-car-imports/" target="_blank" rel="noopener">rhg.com</a></td></tr>
+      <tr><td>[S-017] ★</td><td>Rhodium Group</td><td>Global Impacts of China's Chemicals Buildout</td><td>verified</td><td><a href="https://rhg.com/wp-content/uploads/2026/11/Chinas-Chemicals-Capacity-Buildout.pdf" target="_blank" rel="noopener">rhg.com</a></td></tr>
+      <tr><td>[S-018] ★</td><td>World Bank</td><td>East Asia and Pacific Steady Growth (October 2026)</td><td>verified</td><td><a href="https://www.worldbank.org/en/news/press-release/2026/10/06/east-asia-and-pacific-holds-steady-amid-global-uncertainty-but-harnessing-ai-s-ful" target="_blank" rel="noopener">worldbank.org</a></td></tr>
+      <tr><td>[S-019] ★</td><td>World Bank</td><td>China — Country Overview</td><td>verified</td><td><a href="https://www.worldbank.org/en/country/china" target="_blank" rel="noopener">worldbank.org</a></td></tr>
+      <tr><td>[S-020] ★</td><td>World Bank WDI</td><td>Fertility rate, total (births per woman), China</td><td>verified</td><td><a href="https://api.worldbank.org/v2/country/CHN/indicator/SP.DYN.TFRT.IN?format=json&amp;per_page=10" target="_blank" rel="noopener">worldbank.org/wdi</a></td></tr>
+      <tr><td>[S-021] ★</td><td>World Bank WDI</td><td>Age dependency ratio, old (% of working-age population), China</td><td>verified</td><td><a href="https://api.worldbank.org/v2/country/CHN/indicator/SP.POP.DPND.OL?format=json&amp;per_page=10" target="_blank" rel="noopener">worldbank.org/wdi</a></td></tr>
+    </tbody>
+  </table>
+</details>
+
+<p class="note">Version governance: v1.0 baseline study (fixed for the first baseline after rebuild), parameters pre-calibrated (ex-ante); verification runs do not bump the version number. Related monitor: <a href="../../../monitoring/reports/en/2026-12_monthly.html">China Economic Monitor (2026-12)</a>. Old-baseline comparison: <a href="https://github.com/hmbphxkw76-byte/tech-context-digest/blob/f8b7754/content/economy/china/research/reports/2026-11_baseline_report.md" target="_blank" rel="noopener">2026-11 old baseline (git history)</a>.</p>
+</main>
+<footer class="report-foot"><p><a class="feedback-link" data-feedback="consumer-feedback-v1" href="https://github.com/hmbphxkw76-byte/tech-context-digest/issues/new?title=%E5%8F%8D%E9%A6%88%20/%20%E7%BA%A0%E9%94%99" target="_blank" rel="noopener">反馈 / 纠错</a></p></footer>
+
+</body>
+</html>

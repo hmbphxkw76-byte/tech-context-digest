@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Investing in People to Unlock Demand and Opportunity: China Economic Update</title>
+    <link rel="canonical" href="https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update">
+    <meta name="description" content="China&#x27;s economic growth picked up in the third quarter of 2026, supported by high-tech investment and exports, according to the World Bank&#x27;s latest China Economic Update: Bridging Divides, Building Demand. Growth is on track to reach 4.5 percent this year, even as domestic demand has remained soft.">
+    <meta property="og:title" content="Investing in People to Unlock Demand and Opportunity: China Economic Update">
+    <meta property="og:description" content="China&#x27;s economic growth picked up in the third quarter of 2026, supported by high-tech investment and exports, according to the World Bank&#x27;s latest China Economic Update: Bridging Divides, Building Demand. Growth is on track to reach 4.5 percent this year, even as domestic demand has remained soft.">
+    <meta property="og:url" content="https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update">
+    <meta property="og:image" content="https://www.worldbank.org/default-meta-image.png?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta property="og:image:secure_url" content="https://www.worldbank.org/default-meta-image.png?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Investing in People to Unlock Demand and Opportunity: China Economic Update">
+    <meta name="twitter:description" content="China&#x27;s economic growth picked up in the third quarter of 2026, supported by high-tech investment and exports, according to the World Bank&#x27;s latest China Economic Update: Bridging Divides, Building Demand. Growth is on track to reach 4.5 percent this year, even as domestic demand has remained soft.">
+    <meta name="twitter:image" content="https://www.worldbank.org/default-meta-image.png?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta name="page-style" content="expressive">
+    <meta name="information_classification" content="PUB_AI">
+    <meta name="pagecategory" content="navigation landing">
+    <meta name="schema-type" content="WebPage">
+    <meta name="originating_unit" content="External and Corporate Relations - Corporate Communications, ECRCC">
+    <meta name="published-time" content="2026-12-21T01:28:51.610Z">
+    <meta name="languages" content="English, ENG">
+    <meta name="channel" content="EXT Work with us EN EXT">
+    <meta name="page-swoosh" content="page-swoosh-half-curve">
+    <meta name="cq-tags" content="wbg:country/china, wbg:regions/east-asia-and-pacific, wbg:subject/economic growth, wbg:subject/economic growth analytics, wbg:subject/jobs and development, wbg:subject/macroeconomic and structural policies, wbg:regions/East Asia and Pacific">
+    <meta name="content_type" content="Press Release">
+    <meta name="transparent-header" content="no">
+    <meta name="navtitle" content="Investing in People to Unlock Demand and Opportunity: China Economic Update">
+    <meta name="content_date" content="2026-12-21T01:30:00.000Z">
+    <meta name="pageuid" content="976befeb7de1efeb9a3760942c54405f">
+    <meta name="pagetitle" content="Investing in People to Unlock Demand and Opportunity: China Economic Update">
+    <meta name="content-page-ref" content="yxdlEeBbV-Pv4477mdyCcg8L62AttbKi4B6tWF58j8_yNJrIGYAqYep3cKFgOsIkLj1Q4OW-W-nL_xh3cJU3niC9PmA2t86KkD8bZDayyWMsQo7qKgdwBeOu0gO6hg-nlMGcT0QwJH7JoMJ8CwCXRrT-PD8zcrMNXBgJnIH0RB9rPVS9htnB59D0eWg-M8Dfv7ZbYeL9LMrkoeOhZAwWIbyxi3Ug6pkIGHfb3N78U0Q">
+    <meta name="modified-time" content="2026-12-20T09:16:00.961Z">
+    <meta name="pagename" content="en:work-with-us">
+    <script type="application/ld+json">{
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Investing in People to Unlock Demand and Opportunity: China Economic Update",
+      "about": {
+        "@id": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update#article"
+      },
+      "inLanguage": "en",
+      "description": "China's economic growth picked up in the third quarter of 2026, supported by high-tech investment and exports, according to the World Bank's latest China Economic Update: Bridging Divides, Building Demand. Growth is on track to reach 4.5 percent this year, even as domestic demand has remained soft.",
+      "@id": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update"
+    },
+    {
+      "datePublished": "2026-12-21T01:30:00.000Z",
+      "@type": "NewsArticle",
+      "description": "China's economic growth picked up in the third quarter of 2026, supported by high-tech investment and exports, according to the World Bank's latest China Economic Update: Bridging Divides, Building Demand. Growth is on track to reach 4.5 percent this year, even as domestic demand has remained soft.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "World Bank Group",
+        "logo": {
+          "@type": "ImageObject",
+          "width": "780",
+          "url": "https://www.worldbank.org/content/dam/wbr/share-logo/social-share.jpg",
+          "height": "439"
+        },
+        "url": "https://www.worldbank.org/ext/en/home",
+        "sameAs": [
+          "https://twitter.com/WorldBank",
+          "http://www.youtube.com/WorldBank",
+          "https://www.linkedin.com/company/the-world-bank/",
+          "https://www.facebook.com/worldbank",
+          "https://www.instagram.com/worldbank/",
+          "https://www.flickr.com/photos/worldbank"
+        ]
+      },
+      "dateModified": "2026-12-20T08:41:14Z",
+      "@id": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update#article",
+      "mainEntityOfPage": {
+        "@id": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update"
+      },
+      "headline": "Investing in People to Unlock Demand and Opportunity: China Economic Update",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update"
+    },
+    {
+      "itemListElement": [
+        {
+          "item": "https://www.worldbank.org/ext/en/home",
+          "@type": "ListItem",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "item": "https://www.worldbank.org/ext/en/news",
+          "@type": "ListItem",
+          "name": "News",
+          "position": 2
+        },
+        {
+          "item": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update",
+          "@type": "ListItem",
+          "name": "Investing in People to Unlock Demand and Opportunity: China Economic Update",
+          "position": 3
+        }
+      ],
+      "@type": "BreadcrumbList",
+      "@id": "https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update#breadcrumb"
+    }
+  ],
+  "@context": "https://schema.org"
+}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="/ext/scripts/aem.js" type="module"></script>
+    <script src="/ext/scripts/utils-core.js" type="module"></script>
+    <script src="/ext/scripts/scripts.js" type="module"></script>
+    <link rel="stylesheet" href="/ext/styles/components-variable.css">
+    <link rel="stylesheet" href="/ext/styles/lcp.css">
+    <link rel="stylesheet" href="/ext/styles/grid.css">
+    <link rel="icon" type="image/png" href="/content/dam/wbr-redesign/logos/wbg-favicon.png">
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <div>
+        <div class="breadcrumb spacing-bottom-xxlarge">
+          <div>
+            <div>true</div>
+          </div>
+          <div>
+            <div>
+              <hr>
+              <p>Home</p>
+              <p><a href="https://www.worldbank.org/ext/en/home">https://www.worldbank.org/ext/en/home</a></p>
+              <hr>
+              <p>News</p>
+              <p><a href="https://www.worldbank.org/ext/en/news">https://www.worldbank.org/ext/en/news</a></p>
+              <hr>
+              <p>Investing in People to Unlock Demand and Opportunity: China Economic Update</p>
+              <p><a href="https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update">https://www.worldbank.org/en/news/press-release/2026/12/21/investing-in-people-to-unlock-demand-and-opportunity-china-economic-update</a></p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-1</div>
+          </div>
+          <div>
+            <div>col-lg-1</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-8</div>
+          </div>
+          <div>
+            <div>col-lg-8</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="news-metadata">
+          <div>
+            <div>jcrtitle</div>
+            <div>Investing in People to Unlock Demand and Opportunity: China Economic Update</div>
+          </div>
+          <div>
+            <div>jcrpagetitle</div>
+            <div>Investing in People to Unlock Demand and Opportunity: China Economic Update</div>
+          </div>
+          <div>
+            <div>jcrnavtitle</div>
+            <div>Investing in People to Unlock Demand and Opportunity: China Economic Update</div>
+          </div>
+          <div>
+            <div>jcrdescription</div>
+            <div>China's economic growth picked up in the third quarter of 2026, supported by high-tech investment and exports, according to the World Bank's latest China Economic Update: Bridging Divides, Building Demand. Growth is on track to reach 4.5 percent this year, even as domestic demand has remained soft.</div>
+          </div>
+          <div>
+            <div>jcrtags</div>
+            <div>
+              <ul>
+                <li>wbg:country/china</li>
+                <li>wbg:regions/East Asia and Pacific</li>
+                <li>wbg:subject/economic growth</li>
+                <li>wbg:subject/economic growth analytics</li>
+                <li>wbg:subject/macroeconomic and structural policies</li>
+                <li>wbg:subject/jobs and development</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div>content-type</div>
+            <div>Press Release</div>
+          </div>
+          <div>
+            <div>press-release-no</div>
+            <div>123456</div>
+          </div>
+          <div>
+            <div>speakers</div>
+            <div>Speakers</div>
+          </div>
+          <div>
+            <div>city</div>
+            <div>City</div>
+          </div>
+          <div>
+            <div>country</div>
+            <div>Bahamas</div>
+          </div>
+          <div>
+            <div>occasion</div>
+            <div>Occasion</div>
+          </div>
+          <div>
+            <div>prepared-transcript</div>
+            <div>TRANS-SP</div>
+          </div>
+          <div>
+            <div>show-date</div>
+            <div>yes</div>
+          </div>
+          <div>
+            <div>date-format</div>
+            <div>MMM D, YYYY</div>
+          </div>
+          <div>
+            <div>content-date</div>
+            <div>December 21, 2026</div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-3</div>
+          </div>
+          <div>
+            <div>col-lg-3</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-xlarge</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-1</div>
+          </div>
+          <div>
+            <div>col-lg-1</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="social-share tui-sticky-list-left">
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-7</div>
+          </div>
+          <div>
+            <div>col-lg-7</div>
+          </div>
+          <div>
+            <div>
+              <ul>
+                <li>add-style</li>
+                <li>font-medium</li>
+                <li>lp-body-content</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="custom-text">
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>
+              <p><strong>BEIJING, December 21, 2026</strong> — China's economic growth picked up in the third quarter of 2026, supported by high-tech investment and exports, according to the World Bank's latest <strong><a href="https://thedocs.worldbank.org/en/doc/6e7eeab953424bb554f67350d048e50f-0070012026/original/CEU-December-2026-EN.pdf">China Economic Update: Bridging Divides, Building Demand</a></strong>. Growth is on track to reach 4.5 percent this year, even as domestic demand has remained soft.</p>
+              <p>Growth is projected to ease to 4.3 percent in 2027 and 4.2 percent in 2028 amid more moderate export growth and continued adjustment in the property sector. Household consumption growth is projected to remain broadly stable over the next two years, with incremental support from social protection measures.</p>
+            </div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="expert-quotes experts-quote-vertical">
+          <div>
+            <div>true</div>
+          </div>
+          <div>
+            <div>expert-quote, expert-quote-slider</div>
+            <div></div>
+            <div><strong>Investing more in people can help improve household well-being, boost productivity, and support domestic demand. Devoting greater resources to public services and social protection can enhance household income security, while reforms to strengthen local government finances can make such investments sustainable over time.</strong></div>
+            <div>Tatiana Rosito</div>
+            <div></div>
+            <div><strong>World Bank Division Director for China, Mongolia, and Korea</strong></div>
+            <div>false</div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+        <div class="custom-text">
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>
+              <p>Risks to the outlook are broadly balanced. Prolonged disruptions to global energy supplies and heightened trade policy uncertainty could weigh on China's exports and investment, particularly if global AI-related demand slows more sharply than expected. A deeper property downturn could further dampen household confidence and investment. Conversely, stronger-than-expected fiscal stimulus, sustained AI-related investment, or an earlier stabilization of the property market could lift growth above current projections.</p>
+              <p>Household well-being is also being reshaped by the changing geography of job opportunities. This Economic Update also examines the evolution of China's investment-driven regional convergence. Per capita GDP increased in nearly every province relative to Beijing’s between 2000 and 2015, but catch-up weakened considerably in 2015-19 and largely disappeared in 2020-25. Today, emerging knowledge-intensive industries and high-paying jobs are increasingly concentrated in regions with stronger innovation capacity, established supplier networks, and skilled workers.</p>
+              <p><em>“As China's economic geography evolves, narrowing differences in living standards will depend on helping workers access new opportunities,”</em> said <strong>Elitza Mileva, World Bank Lead Economist for China.</strong> <em>“Investing in skills, mobility, and income security will equip workers to succeed across sectors and regions.”</em></p>
+            </div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="contact-cards">
+          <div>
+            <div>Contacts</div>
+          </div>
+          <div>
+            <div>
+              <h3 id="tianshu-chen">Tianshu Chen</h3>
+            </div>
+            <div></div>
+            <div></div>
+            <div>tchen@worldbank.org</div>
+            <div>(86-10) 5861-7851</div>
+            <div>Beijing</div>
+          </div>
+          <div>
+            <div>
+              <h3 id="world-bank-media-relations">World Bank Media Relations</h3>
+            </div>
+            <div></div>
+            <div></div>
+            <div>press@worldbankgroup.org</div>
+            <div>+1 (202) 473 7660</div>
+            <div>Washington DC</div>
+          </div>
+        </div>
+        <div class="about-world-bank">
+          <div>
+            <div>about-world-bank-i18n-key</div>
+            <div>about-world-bank</div>
+          </div>
+          <div>
+            <div>about-world-bank-description-i18n-key</div>
+            <div>about-world-bank-description</div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-1</div>
+          </div>
+          <div>
+            <div>col-lg-1</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="wbgcolumn">
+          <div>
+            <div>col-xs-12</div>
+          </div>
+          <div>
+            <div>col-sm-12</div>
+          </div>
+          <div>
+            <div>col-md-3</div>
+          </div>
+          <div>
+            <div>col-lg-3</div>
+          </div>
+          <div>
+            <div>
+              <ul>
+                <li>add-style</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="custom-text">
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>
+              <h2 id="related-content"><strong>Related Content</strong></h2>
+            </div>
+          </div>
+        </div>
+        <div class="related-links">
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>China Economic Update: Bridging Divides, Building Demand (PDF)</div>
+            <div><a href="https://thedocs.worldbank.org/en/doc/6e7eeab953424bb554f67350d048e50f-0070012026/original/CEU-December-2026-EN.pdf">https://thedocs.worldbank.org/en/doc/6e7eeab953424bb554f67350d048e50f-0070012026/original/CEU-December-2026-EN.pdf</a></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div>Download Report</div>
+          </div>
+          <div>
+            <div>World Bank in China</div>
+            <div><a href="https://www.worldbank.org/china">https://www.worldbank.org/china</a></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div>Website</div>
+          </div>
+          <div>
+            <div>Previous Issues of the China Economic Update</div>
+            <div><a href="https://openknowledge.worldbank.org/search?query=china%20economic%20update&#x26;showStatistics=true&#x26;showCitations=true">https://openknowledge.worldbank.org/search?query=china%20economic%20update&#x26;showStatistics=true&#x26;showCitations=true</a></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div>Report</div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-padding-between</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ombc">
+          <div>
+            <div>ombc-i18n-key</div>
+            <div>ombc</div>
+          </div>
+          <div>
+            <div>ombc-description-i18n-key</div>
+            <div>ombc-description</div>
+          </div>
+          <div>
+            <div>signup-i18n-key</div>
+            <div>signup</div>
+          </div>
+          <div>
+            <div>register-i18n-key</div>
+            <div>register</div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-padding-between</div>
+          </div>
+          <div>
+            <div>sec-swoosh</div>
+            <div>sec-swoosh-type12</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default, lp-signup-wrapper, border-radius-medium, bg-primary-blue-80, heading-v1</div>
+          </div>
+          <div>
+            <div>sec-inside-container</div>
+            <div>true</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="inline-search horizontal">
+          <div>
+            <div>everything</div>
+          </div>
+          <div>
+            <div><a href="https://webapi.worldbank.org/aemsite/everything/search">https://webapi.worldbank.org/aemsite/everything/search</a></div>
+          </div>
+          <div>
+            <div>true</div>
+          </div>
+          <div>
+            <div>{"facets":[],"orderby":"contentDate desc","select":"*","searchFields":"*","search":"*","filter":"contentType eq 'Press Release'","top":20,"skip":0}</div>
+          </div>
+          <div>
+            <div>3</div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div></div>
+          </div>
+          <div>
+            <div>no</div>
+          </div>
+          <div>
+            <div>yes</div>
+          </div>
+          <div>
+            <div>no</div>
+          </div>
+          <div>
+            <div>whats_news</div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>sec-spacing</div>
+            <div>section-none</div>
+          </div>
+          <div>
+            <div>sec-spacing-bottom</div>
+            <div>section-padding-between</div>
+          </div>
+          <div>
+            <div>style</div>
+            <div>default, bg-neutrals-15-gradient</div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer></footer>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7dac4fb1b54e48a6bd15186e9d7c09f2","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

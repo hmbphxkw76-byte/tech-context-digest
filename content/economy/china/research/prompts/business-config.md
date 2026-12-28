@@ -13,7 +13,7 @@
 {{TOPIC}}                = 中国经济中长期结构性问题与风险
 {{TOPIC_EN}}             = China's Long-Term Structural Challenges and Risks
 {{REPORT_TYPE}}          = whitepaper
-{{BASELINE_DATE}}        = 2026-11（首个选题研究）
+{{BASELINE_DATE}}        = 2026-12（重建后首期基线）
 {{REGISTRY_PATH}}        = data/processed/economy/china/research/china_research_evidence_index.json
 {{REGISTRY_FORMAT}}      = json-index
 {{SOURCE_REGISTRY_PATH}} = data/processed/economy/china/research/source_registry.json
@@ -62,3 +62,4 @@
 | 版本 | 日期 | 变更 | 说明 |
 |---|---|---|---|
 | v1.0 | 2026-11-30 | 初始版本 | 新建 China 经济深度研究线（whitepaper） |
+| v1.0 | 2026-12-28 | 重建后首期基线 | run_id 18daad258ebe（契约链 P1–P7）；结构与口径与 2026-11 旧基线同构，新增 C1-03、C6-03 断言与 S-015–S-017 来源 |
