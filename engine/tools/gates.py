@@ -9,11 +9,14 @@
 """
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from engine.tools import contracts as C
 from engine.tools import policy as P
 from engine.tools import snapshots as S
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _candidates(values: list[Any]) -> list[C.Candidate]:
@@ -59,10 +62,12 @@ def g1_candidates(candidates: list[Any], policy: dict | None = None) -> list[str
 
 
 def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
-                snapshot_index: dict[str, str] | None = None) -> list[str]:
-    """核验门：字段完整、定级不高于依据、官方等级必须命中真实快照、时效有效。"""
+                snapshot_index: dict[str, str] | None = None,
+                snapshot_root: Path | None = None) -> list[str]:
+    """核验门：字段完整、定级不高于依据、官方等级必须命中真实快照且锚点可回查、时效有效。"""
     claims = _claims(claims)
     index = S.snapshot_index() if snapshot_index is None else snapshot_index
+    root = ROOT if snapshot_root is None else Path(snapshot_root)
     problems: list[str] = []
     seen_ids: set[str] = set()
 
@@ -88,6 +93,12 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
                     f"G2：{claim.claim_id} 声称官方核验，但 archive_hash 未命中任何真实快照")
             elif not claim.locator.strip():
                 problems.append(f"G2：{claim.claim_id} 官方等级缺少 locator")
+            elif not str(basis.get("anchor", "")).strip():
+                problems.append(
+                    f"G2：{claim.claim_id} 缺 anchor：无法机器校验内容是否出自该快照")
+            elif not S.anchor_resolves(hit, str(basis["anchor"]), root):
+                problems.append(
+                    f"G2：{claim.claim_id} 的 anchor 未在快照正文中命中，内容不可回溯")
 
         if _expired(claim.valid_to, period):
             problems.append(f"G2：{claim.claim_id} 证据已过有效期（{claim.valid_to} < {period}）")
@@ -149,7 +160,8 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
     result = {
         "G1": g1_candidates(payload.get("candidates", [])),
         "G2": g2_evidence(claims, period=period,
-                          snapshot_index=payload.get("_snapshot_index")),
+                          snapshot_index=payload.get("_snapshot_index"),
+                          snapshot_root=payload.get("_snapshot_root")),
         "G3": g3_analysis(payload.get("units", []), {c.claim_id for c in claims}),
     }
     claim_levels = {}
@@ -210,8 +222,7 @@ def sample_deck_payload() -> dict[str, Any]:
                         "decision_refs": ["d-1"]}]}
 
 
-def _good_payload(archive_hash: str) -> dict[str, Any]:
-    return {
+def _good_payload(archive_hash: str, anchor: str = "官方指标上升。") -> dict[str, Any]:    return {
         "period": "2026-12",
         "candidates": [{"item_id": "i-1", "dedup_key": "k-1",
                         "relevance_score": 0.9, "info_gain": 0.4}],
@@ -220,7 +231,8 @@ def _good_payload(archive_hash: str) -> dict[str, Any]:
                     "level_basis": {"tier": "official", "domain": "imf.org",
                                     "source_count": 1, "independent_count": 0,
                                     "archive_hash": archive_hash,
-                                    "locator": "p.1#para-2"},
+                                    "locator": "p.1#para-2",
+                                    "anchor": anchor},
                     "self_level": "official_verified"}],
         "units": [{"unit_id": "u-1", "statement": "上升", "confidence": "medium",
                    "counterevidence": ["基数效应"], "third_party_response": "竞争者扩产",
@@ -236,68 +248,76 @@ def _good_payload(archive_hash: str) -> dict[str, Any]:
 
 
 def self_test() -> int:
-    fake_hash = "a" * 64
-    index = {fake_hash: "raw/demo.md"}
-    good = _good_payload(fake_hash)
-    assert is_clean(run_pipeline_gates(
-        {**good, "_snapshot_index": index, "deck": sample_deck_payload()})), \
-        run_pipeline_gates({**good, "_snapshot_index": index,
-                            "deck": sample_deck_payload()})
-    assert run_pipeline_gates({**good, "_snapshot_index": index})["G5"], \
-        "未提供 C7 时不得静默跳过呈现门"
+    import tempfile
+    from engine.tools.fingerprint import fingerprint_file
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        raw = root / "data" / "raw" / "demo"
+        raw.mkdir(parents=True)
+        (raw / "demo.md").write_text("官方统计：官方指标上升。\r\n", encoding="utf-8")
+        digest = fingerprint_file(raw / "demo.md")
+        index = S.snapshot_index(root)
 
-    # 伪造 archive_hash 必须被 G2 拦下
-    forged = _good_payload("deadbeef")
-    assert run_pipeline_gates(forged)["G2"], "伪造快照哈希未被拦截"
+        def run(payload: dict[str, Any]) -> dict[str, list[str]]:
+            return run_pipeline_gates({**payload, "_snapshot_index": index,
+                                       "_snapshot_root": root})
 
-    # 单一来源伪报独立确认无效
-    inflated = _good_payload(fake_hash)
-    inflated["claims"][0]["level_basis"] = {
-        "tier": "media", "domain": "imf.org", "source_count": 1,
-        "independent_count": 9}
-    inflated["claims"][0]["self_level"] = "multi_confirmed"
-    assert run_pipeline_gates({**inflated, "_snapshot_index": index})["G2"], \
-        "独立性自报未被约束"
+        good = _good_payload(digest)
+        good["deck"] = sample_deck_payload()
+        assert is_clean(run(good)), run(good)
+        assert "G5" in run(good)
+        no_deck = _good_payload(digest)
+        no_deck.pop("deck", None)
+        assert run(no_deck)["G5"], "未提供 C7 时不得静默跳过呈现门"
 
-    leaked = _good_payload(fake_hash)
-    leaked["claims"] = [{
-        "claim_id": "clm-x", "statement": "网传消息。", "locator": "",
-        "level_basis": {"tier": "media", "domain": "example-gossip.com",
-                        "source_count": 1, "independent_count": 0},
-        "self_level": "single_source"}]
-    assert run_pipeline_gates(leaked)["G2"], "未过官方校验的信息未被 G2 拦下"
+        # 伪造 archive_hash 必须被 G2 拦下
+        assert run(_good_payload("deadbeef"))["G2"], "伪造快照哈希未被拦截"
 
-    expired = _good_payload(fake_hash)
-    expired["claims"][0]["valid_to"] = "2020-12"
-    assert run_pipeline_gates({**expired, "_snapshot_index": index})["G2"], \
-        "过期证据未被降级拦截"
+        # 锚点未在快照正文命中，说明内容不可回溯，必须拦下
+        assert run(_good_payload(digest, anchor="官方指标下降。"))["G2"], \
+            "锚点未命中未被拦截"
+        missing_anchor = _good_payload(digest)
+        del missing_anchor["claims"][0]["level_basis"]["anchor"]
+        assert run(missing_anchor)["G2"], "缺 anchor 未被拦截"
 
-    no_ref = _good_payload(fake_hash)
-    no_ref["draft"] = {
-        "period": "2026-12", "declared_level": "single_source",
-        "sections": [{"title": "读数",
-                     "sentences": [{"text": "未核实传言。", "refs": []}]}],
-        "decisions": []}
-    assert run_pipeline_gates({**no_ref, "_snapshot_index": index})["G4"], \
-        "无 ref 句子未被 G4 拦下"
+        # 单一来源伪报独立确认无效
+        inflated = _good_payload(digest)
+        inflated["claims"][0]["level_basis"] = {
+            "tier": "media", "domain": "imf.org", "source_count": 1,
+            "independent_count": 9}
+        inflated["claims"][0]["self_level"] = "multi_confirmed"
+        assert run(inflated)["G2"], "独立性自报未被约束"
 
-    no_level = _good_payload(fake_hash)
-    del no_level["draft"]["declared_level"]
-    assert run_pipeline_gates({**no_level, "_snapshot_index": index})["G4"], \
-        "缺失 declared_level 未被拦截"
+        leaked = _good_payload(digest)
+        leaked["claims"] = [{
+            "claim_id": "clm-x", "statement": "网传消息。", "locator": "",
+            "level_basis": {"tier": "media", "domain": "example-gossip.com",
+                            "source_count": 1, "independent_count": 0},
+            "self_level": "single_source"}]
+        assert run(leaked)["G2"], "未过官方校验的信息未被 G2 拦下"
 
-    # G5 呈现门：正常样本全过，越界句子与假名 decision_refs 被拦
-    deck = sample_deck_payload()
-    ok_deck = run_pipeline_gates({**good, "_snapshot_index": index, "deck": deck})
-    assert is_clean(ok_deck), ok_deck
-    assert "G5" in ok_deck
+        expired = _good_payload(digest)
+        expired["claims"][0]["valid_to"] = "2020-12"
+        assert run(expired)["G2"], "过期证据未被降级拦截"
 
-    forged = {"period": "2026-12", "declared_level": "single_source",
-              "source_draft": "C6.v1.json",
-              "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
-                          "sentences": [{"text": "编造的结论。", "refs": ["clm-1"]}]}]}
-    assert run_pipeline_gates({**good, "_snapshot_index": index, "deck": forged})["G5"], \
-        "呈现层越界句子未被拦截"
+        no_ref = _good_payload(digest)
+        no_ref["draft"] = {
+            "period": "2026-12", "declared_level": "single_source",
+            "sections": [{"title": "读数",
+                         "sentences": [{"text": "未核实传言。", "refs": []}]}],
+            "decisions": []}
+        assert run(no_ref)["G4"], "无 ref 句子未被 G4 拦下"
+
+        no_level = _good_payload(digest)
+        del no_level["draft"]["declared_level"]
+        assert run(no_level)["G4"], "缺失 declared_level 未被拦截"
+
+        # G5 呈现门：越界句子与假名 decision_refs 被拦
+        forged = {"period": "2026-12", "declared_level": "single_source",
+                  "source_draft": "C6.v1.json",
+                  "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
+                              "sentences": [{"text": "编造的结论。", "refs": ["clm-1"]}]}]}
+        assert run({**_good_payload(digest), "deck": forged})["G5"],             "呈现层越界句子未被拦截"
     print("[OK] 阶段门自检通过")
     return 0
 

@@ -1,0 +1,60 @@
+{
+  "business_line": "economy/global/macro-outlook",
+  "period": "2026-12",
+  "locator_rule": "段落计数含 dateline 导语段（空行分段）；IMF 快照用「章节标题 / 条目序号」",
+  "sources": [
+    {
+      "source_id": "src-imf-weo-2026-07",
+      "institution": "International Monetary Fund",
+      "domain": "imf.org",
+      "tier": "official",
+      "url": "https://www.imf.org/en/publications/weo/issues/2026/07/08/world-economic-outlook-update-july-2026/index.md",
+      "snapshot_ref": "data/raw/economy/global/macro-outlook/imf-weo-2026-07-update.md",
+      "archive_hash": "d2e4ad05e34f133012a925c9258fff371ec534e18f749dca2b061462a8c44203",
+      "published_at": "2026-07-08",
+      "lang": "en",
+      "credibility": "high"
+    },
+    {
+      "source_id": "src-imf-weo-2026-04",
+      "institution": "International Monetary Fund",
+      "domain": "imf.org",
+      "tier": "official",
+      "url": "https://www.imf.org/en/publications/weo/issues/2026/04/14/world-economic-outlook-april-2026/index.md",
+      "snapshot_ref": "data/raw/economy/global/macro-outlook/imf-weo-2026-04.md",
+      "archive_hash": "bc803720615ef61ea44718149168fb69a4774d32a7aeec667bfc2a2a8bc6285e",
+      "published_at": "2026-04-14",
+      "lang": "en",
+      "credibility": "high"
+    },
+    {
+      "source_id": "src-wb-gep-2026-06",
+      "institution": "World Bank Group",
+      "domain": "worldbank.org",
+      "tier": "official",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/06/11/global-economic-prospects-june-2026-press-release",
+      "snapshot_ref": "data/raw/economy/global/macro-outlook/wb-gep-2026-06-press-release.md",
+      "archive_hash": "380d91f68a45dea9daddfe175679b0dfb76394f902215024032406182d3b3c99",
+      "published_at": "2026-06-11",
+      "lang": "en",
+      "credibility": "high"
+    }
+  ],
+  "independence": [
+    {"a": "src-imf-weo-2026-07", "b": "src-wb-gep-2026-06", "independent": true,
+     "reason": "注册域与机构主体不同（imf.org / worldbank.org），非转载，可构成独立来源"},
+    {"a": "src-imf-weo-2026-04", "b": "src-imf-weo-2026-07", "independent": false,
+     "reason": "同一机构同一序列的前后版本，不构成独立来源"}
+  ],
+  "cross_checks": [
+    {"field": "global_real_gdp_growth_2026", "unit": "%",
+     "values": {"src-imf-weo-2026-07": 3.0, "src-wb-gep-2026-06": 2.5},
+     "verdict": "divergent",
+     "note": "两家全球加总方法与加权口径不同、发布时点相差约一个月；不作平均，作区间参考并保留分歧"}
+  ],
+  "gaps": [
+    "缺第三家独立来源（OECD/UNCTAD/央行汇总）交叉验证增长结论",
+    "缺政策面事实：货币政策与利率路径、财政空间",
+    "缺上行动因量化：AI 对生产率与增长的贡献"
+  ]
+}

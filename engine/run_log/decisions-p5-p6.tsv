@@ -1,0 +1,24 @@
+ts	phase	decision	why	evidence	result
+2026-12-28T22:00:00+08:00	frame	把完成判据定为可证伪谓词：C0–C7 全阶段放行 + G2 拦截负例 + verify 全绿	P2 试跑的价值在于证明硬通道在生产路径成立，不是产出文档	rebuild-blueprint.md §7、§15	判据已写入 todolist
+2026-12-28T22:01:00+08:00	isolate	发现另一会话占用独立 worktree（molly，分支 task/miaoshou-eval-doc-8e7f459b），本次改动另开分支 task/p5-p6-e2e-baseline	避免与并发会话互相踩踏，保证双方数据完整可分别合并	git worktree list	隔离完成，未触碰对方 worktree
+2026-12-28T22:05:00+08:00	collect	采集三份官方快照：IMF WEO 2026-07 更新、IMF WEO 2026-04、世行 GEP 2026-06 新闻稿	底账必须来自官方一手且可回溯，不用推测补齐	data/raw/economy/global/macro-outlook/（3 份 sha256 见 source_registry.json）	3/3 命中快照索引
+2026-12-28T22:20:00+08:00	content	用 swarm 三 arm 并行：两个不同结构起草 + 一个红队口径审计，人工择优合并	多 agent 实践 + 择优，比单次起草更能暴露口径问题	audit/swarm-draft-a.md、swarm-draft-b.md、swarm-redteam.md	红队报 9 条问题（1 高 4 中 4 低）
+2026-12-28T22:25:00+08:00	content	按红队意见回修底账：补回 clm-07 的「最严重扰动在 7 月缓解」前提、统一段落定位口径、标注估计/预测年份	clm-07 原稿把条件预测写成无条件预测，属高危失真	runtime/agent/aaa464c39bff28bb/1/C4.json、source_registry.json::locator_rule	已修正，报告同步改写
+2026-12-28T22:30:00+08:00	content	报告 md 保留【clm-XX】溯源标记，HTML 改由 C6 直接渲染	两份产物句子集合都需与 C6 一致，标记只留在人读版	baseline.md / baseline.html / C6.json	一致性脚本复验 0 缺失
+2026-12-28T22:35:00+08:00	pipeline	C0–C6 一次通过 G1–G4，停在 publish 等 C7	先证明门禁链干净，再补回执	runtime/agent/aaa464c39bff28bb/1/orchestrate 输出	6 阶段 accepted
+2026-12-28T22:40:00+08:00	negtest	构造负例运行（禁用域 + 伪造快照哈希的证据）	验证「未过 G2 不得进入分析」在生产路径成立	run d64703bb7104808b 的 C4.json	state=verify failed，exit 1
+2026-12-28T22:45:00+08:00	verify	修正 engine/tools/ledger.py 中写反的自检断言	原断言要求仓库台账「不存在或损坏」，与「空台账判失败、有产物须台账完好」的设计相反	ledger.py self_test；修正后 python -m engine verify 全绿	verify 全部通过
+2026-12-28T22:50:00+08:00	gap	登记三项证据缺口：缺第三家独立来源、缺政策面事实、缺上行动因量化	两家机构全球加总方法相近，单一来源封顶风险需在铺开前补齐	source_registry.json::gaps	open
+2026-12-28T23:05:00+08:00	review	接受独立评审全部 8 条 flags，逐条回修而非绕开	评审直接指出「G2 只验哈希不验内容」「verify 不校验运行产物」两处底座级缺口	engine/run_log/decisions-p5-p6.tsv 本次追加段	8 条已处理
+2026-12-28T23:06:00+08:00	gates	给官方核验加 anchor 机验：claim 必须附一段可在快照正文逐字命中的原文字样，G2 否则拦截	仅有哈希与自由文本 locator 无法证明内容确出自该快照（评审第 2 条）	engine/tools/snapshots.py::anchor_resolves；gates.g2_evidence	伪造内容的 claim 在负例 v2 被拦
+2026-12-28T23:07:00+08:00	pipeline	重做负例控制 v2：坏证据经 C0→C4 全链路上行，只在 G2 被拦	v1 是主 run 之后复制目录，未走采集链路，不构成生产路径证明（评审第 1 条）	runtime/agent/7ca337a58140ab20/1/C4.json、failures.jsonl	state=verify failed，exit 1
+2026-12-28T23:08:00+08:00	verify	聚合门禁新增 run_products：对已落盘 C0–C7 重放阶段门、核对状态合法与回执指纹	此前 verify 全绿只证明门禁代码自检能过，不证明本次 run 过了门（评审第 3 条）	engine/verify.py::check_run_products	复验 3 个 run 通过
+2026-12-28T23:09:00+08:00	runner	编排器每次调用落 orchestrate.json、失败写 failures.jsonl、状态记 evidence_count/updated_at，并由管线自产台账事件	运行期判定无落盘、台账靠手工录入，审计链断裂（评审第 4、5 条）	engine/scheduler/runner.py::finish/_emit_ledger	台账三条事件均由代码产出
+2026-12-28T23:10:00+08:00	content	新增 engine/tools/report_render，md/html 一律由 C6 生成并自带句子集合一致性校验	此前报告是手工双写，既无生成器也无检查器，铺开必然漂移（评审第 7 条）	engine/tools/report_render.py	渲染 13 句，一致性 0 问题
+2026-12-28T23:11:00+08:00	config	消除重复事实源：业务线只留特有口径，主题级来源域/指标/模板统一回 themes/ 与 engine/templates/	此前 business-config 与 profile.json 都自称单一事实源且模板缺失（评审第 8 条）	content/.../business-config.md、themes/economy/profile.json、engine/templates/baseline.md	引用均可解析
+2026-12-28T23:12:00+08:00	supersede	推翻本表第 8 行：其证据「orchestrate 输出」当时并不存在	评审第 4 条指出该指针无法解析	runtime/agent/aaa464c39bff28bb/1/orchestrate.json	已改为指向真实落盘文件
+2026-12-28T23:13:00+08:00	supersede	推翻本表第 9 行的负例结论口径：v1 不作为生产路径证据，以 v2 为准	评审第 1 条	runtime/agent/7ca337a58140ab20/1/	以 v2 重述
+2026-12-28T23:40:00+08:00	rebase	rebase 到 origin/main：对方已推进蓝图 v3.2（七单元、C0–C8、G5），本次改动按新契约适配	并发会话已交付 presenter 单元与 economy/selftest 演练，必须合而不是覆盖	git log origin/main -6；冲突文件 gates.py/ledger.py/ledger.jsonl	冲突已语义合并
+2026-12-28T23:41:00+08:00	rebase	回执由 C7 改名为 C8，新增 C7 Deck（4 页）并用官方 render_check 渲染呈现件 HTML	v3.2 中 C7 是让位给 presenter 的 Deck 契约	runtime/agent/aaa464c39bff28bb/1/C7.json、reports/baseline-deck.html	render_check 输出 G5 通过 4 页
+2026-12-28T23:42:00+08:00	rebase	台账双方事件取并集去重并重建哈希链，保留对方的 RUN_COMPLETED	两条链各自有效但互不兼容，直接二选一会丢审计记录	engine/run_log/ledger.jsonl（4 条事件，链完整）	缝合后 verify 台账链 OK
+2026-12-28T23:43:00+08:00	verify	rebase 后新增 run_products 复验改为认 C7=Deck、C8=回执，并把 deck 纳入 G5 重放	原检查是按 C0–C7 旧契约写的	engine/verify.py::check_run_products	八阶段全 accepted，聚合门禁全绿

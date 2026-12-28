@@ -75,6 +75,9 @@ def self_test() -> int:
                         encoding="utf-8")
         ok, problems = verify_chain(path)
         assert not ok, "篡改未被发现"
+    missing = Path(tmp) / "absent.jsonl"
+    empty_ok, empty_problems = verify_chain(missing)
+    assert not empty_ok and empty_problems, "缺失台账必须判为无可审计数据"
     # 骨架期台账为空；一旦有真实 run 落账，链必须完整
     if LEDGER_PATH.exists():
         chain_ok, problems = verify_chain(LEDGER_PATH)

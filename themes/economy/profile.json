@@ -9,11 +9,13 @@
     "lead_lang": "en"
   },
   "metrics": [
+    {"id": "gdp_growth_global", "name_zh": "全球实际GDP增速", "unit": "%", "baseline_ref": "reports/baseline.md"},
+    {"id": "gdp_growth_developing", "name_zh": "发展中经济体实际GDP增速", "unit": "%", "baseline_ref": "reports/baseline.md"},
     {"id": "cpi_yoy", "name_zh": "居民消费价格同比", "unit": "%", "baseline_ref": "reports/baseline.md"},
     {"id": "retail_mom", "name_zh": "零售额环比", "unit": "%", "baseline_ref": "reports/baseline.md"}
   ],
   "cadence": ["baseline", "monthly"],
-  "template_ref": "engine/templates/",
+  "template_ref": "engine/templates/baseline.md",
   "decision": {
     "triggers": ["关键指标连续两期越过预注册阈值"],
     "vetoes": ["数据修订未闭环", "关键结论仅依赖单一来源"]

@@ -35,6 +35,28 @@ def resolve_archive(archive_hash: str, root: Path = ROOT) -> tuple[bool, str]:
     return (True, hit) if hit else (False, "未命中任何快照指纹")
 
 
+def snapshot_text(rel_path: str, root: Path = ROOT) -> str:
+    """读取快照正文，供定位锚点做机器校验；缺文件返回空串。"""
+    path = root / rel_path
+    if not path.is_file():
+        return ""
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def normalize_text(text: str) -> str:
+    return " ".join((text or "").split())
+
+
+def anchor_resolves(snapshot_ref: str, anchor: str, root: Path = ROOT) -> bool:
+    """anchor 必须是快照正文中可检索到的原文字样（空白归一后包含）。
+
+    仅有哈希与自由文本 locator 不足以证明「内容确出自该快照」，
+    因此官方核验要求附一段可在快照中逐字命中的锚点。
+    """
+    body = normalize_text(snapshot_text(snapshot_ref, root))
+    return bool(anchor) and normalize_text(anchor) in body
+
+
 def self_test() -> int:
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -42,11 +64,13 @@ def self_test() -> int:
         raw = root / "data" / "raw" / "demo"
         raw.mkdir(parents=True)
         snap = raw / "s.md"
-        snap.write_text("official figure\r\n", encoding="utf-8")
+        snap.write_text("official figure: index up 1.2%.\r\n", encoding="utf-8")
         digest = fingerprint.fingerprint_file(snap)
         ok, rel = resolve_archive(digest, root)
         assert ok and rel.endswith("s.md")
         assert not resolve_archive("deadbeef", root)[0]
+        assert anchor_resolves(rel, "index up 1.2%", root)
+        assert not anchor_resolves(rel, "index up 9.9%", root)
     print("[OK] 快照核验自检通过")
     return 0
 

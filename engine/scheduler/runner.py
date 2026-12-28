@@ -13,6 +13,7 @@ from engine.scheduler import state as S
 from engine.scheduler.phases import PHASES
 from engine.tools import contracts as C
 from engine.tools import gates as G
+from engine.tools import ledger as L
 from engine.tools import policy as P
 from engine.tools import snapshots as SN
 
@@ -104,14 +105,60 @@ def _period_of(run: Path) -> str:
     return brief.get("period", "")
 
 
+def _now() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def _emit_ledger(event_type: str, run_id: str, **fields) -> None:
+    """管线自产台账事件；同一 run 同类事件只写一次（幂等）。"""
+    for rec in L.read_events():
+        ev = rec.get("event", {})
+        if ev.get("type") == event_type and ev.get("run_id") == run_id:
+            return
+    L.append_event({"type": event_type, "run_id": run_id, **fields})
+
+
+def _persist_report(run: Path, report: dict) -> Path:
+    path = run / "orchestrate.json"
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def _append_failure(run: Path, phase: str, problems: list[str]) -> None:
+    with (run / "failures.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"phase": phase, "problems": problems},
+                            ensure_ascii=False) + "\n")
+
+
 def orchestrate(run_id: str, attempt: int = 1) -> dict:
-    """按阶段顺序推进；任一环节异常或未过门都停在原地并置 failed。"""
+    """按阶段顺序推进；任一环节异常或未过门都停在原地并置 failed。
+
+    每次调用都在 run 目录留下 orchestrate.json（判定证据）、failures.jsonl
+    （失败留痕），并通过台账写入管线自产的 RUN_ACCEPTED / RECEIPT / GATE_BLOCKED。
+    """
     run = S.run_dir(run_id, attempt)
     run.mkdir(parents=True, exist_ok=True)
     state = S.load_state(run_id, attempt) or S.RunState(
         run_id=run_id, attempt=attempt, phase="collect", status="running")
     report = {"run_id": run_id, "attempt": attempt, "phases": [], "stopped_at": None}
     period = _period_of(run)
+
+    def finish() -> dict:
+        state.updated_at = _now()
+        claims = _load(run, "C4") or {}
+        state.evidence_count = len(claims.get("claims", []))
+        state.status = "failed" if report["stopped_at"] else "accepted"
+        S.save_state(state)
+        _persist_report(run, report)
+        if report["stopped_at"] is None:
+            _emit_ledger("RUN_ACCEPTED", run_id, period=period)
+            receipt = _load(run, "C8")
+            if receipt:
+                _emit_ledger("RECEIPT", run_id,
+                             receipt_hash=S.contract_hash(receipt),
+                             artifact_count=len(receipt.get("artifact_paths", [])))
+        return report
 
     for phase_id, unit, inputs, output, gate in PHASES:
         try:
@@ -121,7 +168,7 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
                 record["status"] = "awaiting_product"
                 report["phases"].append(record)
                 report["stopped_at"] = phase_id
-                break
+                return finish()
             problems = _gate_problems(gate, run, period) if gate \
                 else _structure_problems(output, run)
             record["problems"] = problems
@@ -129,21 +176,22 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
             report["phases"].append(record)
             if problems:
                 state.phase, state.status = phase_id, "failed"
-                S.save_state(state)
                 report["stopped_at"] = phase_id
-                return report
+                _append_failure(run, phase_id, problems)
+                _emit_ledger("GATE_BLOCKED", run_id, gate=gate or "-",
+                             phase=phase_id, reason="；".join(problems))
+                return finish()
             state.phase = phase_id
             state.contract_hash = S.contract_hash(produced)
             state.status = "accepted"
-            S.save_state(state)
         except Exception as exc:  # noqa: BLE001 - 畸形产物必须落成 failed
             state.phase, state.status = phase_id, "failed"
-            S.save_state(state)
             report["phases"].append({"phase": phase_id, "status": "failed",
                                      "problems": [f"产物结构非法：{type(exc).__name__}: {exc}"]})
             report["stopped_at"] = phase_id
-            return report
-    return report
+            _append_failure(run, phase_id, report["phases"][-1]["problems"])
+            return finish()
+    return finish()
 
 
 def rehearsal(snapshot_root: Path | None = None) -> dict:
@@ -167,7 +215,8 @@ def rehearsal(snapshot_root: Path | None = None) -> dict:
                     "locator": "p.1#para-2",
                     "level_basis": {"tier": "official", "domain": "imf.org",
                                     "source_count": 1, "independent_count": 0,
-                                    "archive_hash": digest, "locator": "p.1#para-2"},
+                                    "archive_hash": digest, "locator": "p.1#para-2",
+                                    "anchor": "官方统计：指标上升 1.2%。"},
                     "self_level": "official_verified"}],
         "units": [{"unit_id": "u-1", "statement": "上升", "confidence": "medium",
                    "counterevidence": ["基数效应"],
@@ -181,6 +230,7 @@ def rehearsal(snapshot_root: Path | None = None) -> dict:
                                  "vetoes": ["口径未核"], "uncertainty": ["季节因素"]}]},
         "deck": G.sample_deck_payload(),
         "_snapshot_index": index,
+        "_snapshot_root": str(root),
     }
     leaked = json.loads(json.dumps(good))
     leaked["claims"][0]["level_basis"]["domain"] = "example-gossip.com"

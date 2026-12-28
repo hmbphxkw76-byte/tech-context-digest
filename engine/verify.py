@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from engine.scheduler import plan as sched_plan
@@ -36,6 +37,64 @@ def check_ledger_condition() -> tuple[str, str]:
     return "SKIP", "尚无已发布产物，台账对账在下一次产出后生效"
 
 
+def run_dirs() -> list[Path]:
+    base = ROOT / "runtime" / "agent"
+    return sorted(p for p in base.glob("*/*") if p.is_dir()) if base.exists() else []
+
+
+def _load_json(path: Path) -> dict | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def check_run_products() -> tuple[str, str]:
+    """对已落盘运行产物做跨契约复验：阶段门重放、状态合法、回执指纹一致。
+
+    runtime 不入库，本检查只在本地提供「本次 run 真的过了门」的证据。
+    """
+    runs = run_dirs()
+    if not runs:
+        return "SKIP", "运行期目录为空（runtime 不入库）"
+    problems: list[str] = []
+    checked = 0
+    for run in runs:
+        rid = f"{run.parent.name}/{run.name}"
+        c0, c1, c2, c3 = (_load_json(run / f"{n}.json") for n in ("C0", "C1", "C2", "C3"))
+        c4, c5, c6 = (_load_json(run / f"{n}.json") for n in ("C4", "C5", "C6"))
+        c7, c8 = _load_json(run / "C7.json"), _load_json(run / "C8.json")
+        st = _load_json(run / "state.json")
+        if not any((c1, c2, c3, c4, c5, c6)):
+            continue
+        checked += 1
+        if c1:
+            problems.extend(f"{rid} C1：{p}" for p in policy.check_items(c1.get("items", [])))
+        if all((c2, c4, c5, c6)):
+            payload = {"period": (c0 or {}).get("period", ""),
+                       "candidates": c2.get("items", []), "claims": c4.get("claims", []),
+                       "units": c5.get("units", []), "draft": c6}
+            if c7:
+                payload["deck"] = c7
+            replay = gates.run_pipeline_gates(payload)
+            for gate_name, items in replay.items():
+                problems.extend(f"{rid} {gate_name}：{p}" for p in items)
+        if st:
+            if st.get("status") not in ("planned", "running", "accepted", "failed", "escalated"):
+                problems.append(f"{rid} state.status 非法：{st.get('status')!r}")
+            if st.get("status") == "failed" and not (run / "failures.jsonl").exists():
+                problems.append(f"{rid} 失败但缺 failures.jsonl 留痕")
+        if c8:
+            actual = fingerprint.fingerprint_paths(c8.get("artifact_paths", []))
+            stale = {k: v for k, v in c8.get("fingerprints", {}).items()
+                     if actual.get(k) != v}
+            if stale:
+                problems.append(f"{rid} C8 指纹与当前产物不一致：{sorted(stale)}")
+    if checked == 0:
+        return "SKIP", "无完整可复验的运行产物"
+    detail = f"复验 {checked} 个 run"
+    if problems:
+        detail += "；" + "；".join(problems[:5])
+    return ("FAIL" if problems else "OK"), detail
+
+
 def check_content_layer() -> tuple[str, str]:
     products = published_products()
     if not products:
@@ -54,6 +113,7 @@ def run_all() -> dict:
         ("ledger_merge", "台账并发缝合", ledger_merge.self_test),
         ("fingerprint", "产物指纹", fingerprint.self_test),
         ("snapshots", "快照登记核验", snapshots.self_test),
+        ("report_render", "报告渲染与一致性", _import_self_test("engine.tools.report_render")),
         ("plan", "执行单与阶段绑定", sched_plan.self_test),
         ("state", "状态机与续跑", sched_state.self_test),
         ("rehearsal", "编排演练（含 G2 拦截）", runner.self_test),
@@ -76,6 +136,7 @@ def run_all() -> dict:
     for name, desc, (status, detail) in [
         ("ledger_condition", "台账对账条件检查", check_ledger_condition()),
         ("content_layer", "内容层存在性", check_content_layer()),
+        ("run_products", "运行产物跨契约复验", check_run_products()),
     ]:
         ok = status != "FAIL"
         passed = passed and ok
