@@ -1,622 +1,825 @@
 {
-  "schema_version": "1.1",
   "business_line": "content/international/international-relations",
   "path_rule": "business-config {{SOURCE_REGISTRY_PATH}} = data/processed/international/international-relations/source_registry.json",
+  "schema_version": "1.1",
+  "sources": [
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "United Nations",
+      "source_id": "S-001",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "United Nations Charter",
+      "updated": "2026-12-28",
+      "url": "https://www.un.org/en/about-us/un-charter",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "United Nations",
+      "source_id": "S-002",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "United Nations Charter (full text)",
+      "updated": "2026-12-28",
+      "url": "https://www.un.org/en/about-us/un-charter/full-text",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "United Nations Treaty Collection",
+      "source_id": "S-003",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "United Nations Treaty Collection",
+      "updated": "2026-12-28",
+      "url": "https://treaties.un.org/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 200；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "United Nations Treaty Collection",
+      "source_id": "S-004",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "UNTC status page III-3 (Vienna Convention on Diplomatic Relations)",
+      "updated": "2026-12-28",
+      "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=III-3&chapter=3&clang=_en",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 200；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "United Nations Treaty Collection",
+      "source_id": "S-005",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "UNTC status page III-4 (Vienna Convention on Consular Relations)",
+      "updated": "2026-12-28",
+      "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=III-4&chapter=3&clang=_en",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "UN DOALOS",
+      "source_id": "S-006",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "UNCLOS overview",
+      "updated": "2026-12-28",
+      "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 200；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "UNODA",
+      "source_id": "S-007",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Treaty on the Non-Proliferation of Nuclear Weapons (NPT)",
+      "updated": "2026-12-28",
+      "url": "https://www.un.org/disarmament/wmd/nuclear/npt/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 200；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "UNFCCC",
+      "source_id": "S-008",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "The Paris Agreement",
+      "updated": "2026-12-28",
+      "url": "https://unfccc.int/process-and-meetings/the-paris-agreement",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 200；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "UNFCCC",
+      "source_id": "S-009",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Paris Agreement status of ratification",
+      "updated": "2026-12-28",
+      "url": "https://unfccc.int/process/the-paris-agreement/status-of-ratification",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：HTTPError: HTTP Error 307: Temporary Redirect",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "ASEAN",
+      "source_id": "S-010",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "ASEAN Charter",
+      "updated": "2026-12-28",
+      "url": "https://asean.org/asean-charter/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "United Nations",
+      "source_id": "S-011",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "BBNJ Agreement",
+      "updated": "2026-12-28",
+      "url": "https://www.un.org/bbnjagreement/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：HTTPError: HTTP Error 403: Forbidden",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "International Court of Justice",
+      "source_id": "S-012",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "International Court of Justice",
+      "updated": "2026-12-28",
+      "url": "https://www.icj-cij.org/en",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 200；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "International Criminal Court",
+      "source_id": "S-013",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "International Criminal Court — About the Court",
+      "updated": "2026-12-28",
+      "url": "https://www.icc-cpi.int/about/the-court",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "International Tribunal for the Law of the Sea",
+      "source_id": "S-014",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "International Tribunal for the Law of the Sea",
+      "updated": "2026-12-28",
+      "url": "https://www.itlos.org/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "World Trade Organization",
+      "source_id": "S-015",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "WTO legal texts",
+      "updated": "2026-12-28",
+      "url": "https://www.wto.org/english/docs_e/legal_e/legal_e.htm",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "ICRC",
+      "source_id": "S-016",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "ICRC official site",
+      "updated": "2026-12-28",
+      "url": "https://www.icrc.org/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：TimeoutError: The read operation timed out",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "African Union",
+      "source_id": "S-017",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "AU Constitutive Act",
+      "updated": "2026-12-28",
+      "url": "https://au.int/en/constitutive-act",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "League of Arab States",
+      "source_id": "S-018",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "League of Arab States",
+      "updated": "2026-12-28",
+      "url": "https://www.leagueofarabstates.net/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 202；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "United Nations",
+      "source_id": "S-019",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "UN Digital Library",
+      "updated": "2026-12-28",
+      "url": "https://digitallibrary.un.org/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "UN News",
+      "source_id": "S-020",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "UN News",
+      "updated": "2026-12-28",
+      "url": "https://news.un.org/en/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "China MFA",
+      "source_id": "S-021",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Ministry of Foreign Affairs of the PRC (English)",
+      "updated": "2026-12-28",
+      "url": "https://www.mfa.gov.cn/eng/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "HTTP 200；返回动态壳层 / 反爬 / 空响应，正文未取",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "US OFAC",
+      "source_id": "S-022",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Office of Foreign Assets Control",
+      "updated": "2026-12-28",
+      "url": "https://ofac.treasury.gov/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：HTTPError: HTTP Error 403: Forbidden",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "US Department of State",
+      "source_id": "S-023",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "US Department of State",
+      "updated": "2026-12-28",
+      "url": "https://www.state.gov/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "UK FCDO",
+      "source_id": "S-024",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Foreign, Commonwealth & Development Office",
+      "updated": "2026-12-28",
+      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：HTTPError: HTTP Error 403: Forbidden",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Japan MOFA",
+      "source_id": "S-025",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Ministry of Foreign Affairs of Japan",
+      "updated": "2026-12-28",
+      "url": "https://www.mofa.go.jp/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "Republic of Korea MOFA",
+      "source_id": "S-026",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "Ministry of Foreign Affairs, Republic of Korea (English)",
+      "updated": "2026-12-28",
+      "url": "https://www.mofa.go.kr/eng/index.do",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "EU EEAS",
+      "source_id": "S-027",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "The Diplomatic Service of the European Union",
+      "updated": "2026-12-28",
+      "url": "https://www.eeas.europa.eu/",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "连接失败：HTTPError: HTTP Error 404: 404",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "UNODC",
+      "source_id": "S-028",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "UNODC cybercrime convention page",
+      "updated": "2026-12-28",
+      "url": "https://www.unodc.org/unodc/en/cybercrime/convention.html",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "unverifiable"
+    },
+    {
+      "document_tier": "official_release",
+      "evidence": {
+        "method": "fetch",
+        "note": "自动抓取正文（UA=tech-context-digest-agent/0.1）；快照 2026-12-28",
+        "snapshot_date": "2026-12-28"
+      },
+      "in_synthesis": false,
+      "lang": "en",
+      "publisher": "ICRC",
+      "source_id": "S-029",
+      "statement_type": "fact",
+      "tier": 1,
+      "title": "The Geneva Conventions (icrc-002-0173)",
+      "updated": "2026-12-28",
+      "url": "https://www.icrc.org/en/doc/assets/files/publications/icrc-002-0173.pdf",
+      "used_in": [
+        "content/international/international-relations/reports/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/2026-12_baseline_report.html",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.md",
+        "content/international/international-relations/reports/en/2026-12_baseline_report.html",
+        "reports/2026-12_baseline_report.md",
+        "reports/2026-12_baseline_report.html",
+        "reports/en/2026-12_baseline_report.md",
+        "reports/en/2026-12_baseline_report.html"
+      ],
+      "verify_status": "verified"
+    }
+  ],
   "tier_legend": {
-    "1": "官方一手（政府 / 央行 / 统计机构 / 多边机构 / 官方发布）",
+    "1": "官方一手（政府 / 多边机构 / 官方发布）",
     "2": "行业机构（研究 / 数据 / 咨询）",
     "3": "挂牌门户（仅作线索）",
     "4": "媒体转述（须标『需核实原文』）"
-  },
-  "sources": [
-    {
-      "source_id": "S-001",
-      "tier": 1,
-      "publisher": "UN Treaty Collection",
-      "title": "UN Treaty Collection",
-      "url": "https://treaties.un.org/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-002",
-      "tier": 1,
-      "publisher": "UN",
-      "title": "联合国宪章",
-      "url": "https://www.un.org/en/about-us/un-charter",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-003",
-      "tier": 1,
-      "publisher": "UNFCCC",
-      "title": "巴黎协定",
-      "url": "https://unfccc.int/process-and-meetings/the-paris-agreement",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-004",
-      "tier": 1,
-      "publisher": "UNODA",
-      "title": "不扩散核武器条约（NPT）",
-      "url": "https://www.un.org/disarmament/wmd/nuclear/npt/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-005",
-      "tier": 1,
-      "publisher": "中国外交部",
-      "title": "中国外交部（英文）",
-      "url": "https://www.mfa.gov.cn/eng/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-006",
-      "tier": 1,
-      "publisher": "U.S. Department of the Treasury",
-      "title": "OFAC",
-      "url": "https://ofac.treasury.gov/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-007",
-      "tier": 1,
-      "publisher": "U.S. Department of State",
-      "title": "U.S. Department of State",
-      "url": "https://www.state.gov/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-008",
-      "tier": 1,
-      "publisher": "UK FCDO",
-      "title": "UK FCDO",
-      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-009",
-      "tier": 1,
-      "publisher": "日本外务省",
-      "title": "日本外务省",
-      "url": "https://www.mofa.go.jp/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-010",
-      "tier": 1,
-      "publisher": "韩国外交部",
-      "title": "韩国外交部（英文）",
-      "url": "https://www.mofa.go.kr/eng/index.do",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-011",
-      "tier": 1,
-      "publisher": "EU EEAS",
-      "title": "EU EEAS",
-      "url": "https://www.eeas.europa.eu/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-012",
-      "tier": 1,
-      "publisher": "UN Digital Library",
-      "title": "UN Digital Library",
-      "url": "https://digitallibrary.un.org/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-013",
-      "tier": 1,
-      "publisher": "ICJ",
-      "title": "国际法院 ICJ",
-      "url": "https://www.icj-cij.org/en",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-014",
-      "tier": 1,
-      "publisher": "ICC",
-      "title": "国际刑事法院 ICC",
-      "url": "https://www.icc-cpi.int/about/the-court",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-015",
-      "tier": 1,
-      "publisher": "WTO",
-      "title": "WTO 法律文本",
-      "url": "https://www.wto.org/english/docs_e/legal_e/legal_e.htm",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-016",
-      "tier": 1,
-      "publisher": "ICRC",
-      "title": "ICRC",
-      "url": "https://www.icrc.org/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-017",
-      "tier": 1,
-      "publisher": "ITLOS",
-      "title": "国际海洋法法庭 ITLOS",
-      "url": "https://www.itlos.org/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-018",
-      "tier": 1,
-      "publisher": "ASEAN",
-      "title": "东盟宪章",
-      "url": "https://asean.org/asean-charter/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-019",
-      "tier": 1,
-      "publisher": "AU",
-      "title": "非盟组织法",
-      "url": "https://au.int/en/constitutive-act",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-020",
-      "tier": 1,
-      "publisher": "League of Arab States",
-      "title": "阿盟",
-      "url": "https://www.leagueofarabstates.net/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-021",
-      "tier": 1,
-      "publisher": "UN",
-      "title": "联合国宪章全文",
-      "url": "https://www.un.org/en/about-us/un-charter/full-text",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-022",
-      "tier": 1,
-      "publisher": "UN",
-      "title": "维也纳外交关系公约（UN 条约页）",
-      "url": "https://www.un.org/zh/documents/treaty/UNCITRAL-1961",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-023",
-      "tier": 1,
-      "publisher": "UN Treaty Collection",
-      "title": "UN Treaty Collection 状态页（外交，III-3）",
-      "url": "https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-3&amp;chapter=3&amp;clang=_en",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-024",
-      "tier": 1,
-      "publisher": "UN",
-      "title": "维也纳领事关系公约（UN 条约页）",
-      "url": "https://www.un.org/zh/node/182171",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-025",
-      "tier": 1,
-      "publisher": "UN Treaty Collection",
-      "title": "UN Treaty Collection 状态页（领事，III-4）",
-      "url": "https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=III-4&amp;chapter=3&amp;clang=_en",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-026",
-      "tier": 1,
-      "publisher": "UN DOALOS",
-      "title": "UNCLOS 概览",
-      "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-027",
-      "tier": 1,
-      "publisher": "UNFCCC",
-      "title": "巴黎协定批准状态",
-      "url": "https://unfccc.int/process/the-paris-agreement/status-of-ratification",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-028",
-      "tier": 1,
-      "publisher": "ICRC",
-      "title": "日内瓦四公约（ICRC 出版物）",
-      "url": "https://www.icrc.org/en/doc/assets/files/publications/icrc-002-0173.pdf",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    },
-    {
-      "source_id": "S-029",
-      "tier": 1,
-      "publisher": "UN News",
-      "title": "UN News",
-      "url": "https://news.un.org/en/",
-      "lang": "en",
-      "verify_status": "verified",
-      "updated": "2026-11-19",
-      "in_synthesis": false,
-      "used_in": [
-        "reports/2026-12_baseline_report.html"
-      ],
-      "document_tier": "official_release",
-      "statement_type": "fact",
-      "evidence": {
-        "method": "manual",
-        "note": "T-01 登记核验回填：登记信息人工核对（未抓取正文，故无 archive_hash）",
-        "snapshot_date": "2026-11-19"
-      }
-    }
-  ]
+  }
 }
