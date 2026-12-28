@@ -6,7 +6,7 @@
 ## 一、业务身份
 
 - **定位**：面向 AI 方向的 AI 网络安全/信息安全从业者，提供迪拜（UAE）就业与落地的英文源决策监测。
-- **基线锚**：`reports/2026-11_baseline_report.html`（v1.0，2026-11-11 完稿；md 源稿存 `sources/`）；正常运行永不重跑。
+- **基线锚**：`reports/2026-12_monthly.html`（v1.0，2026-11-11 完稿；md 源稿存 `sources/`）；正常运行永不重跑。
 - **登记册**：`data/processed/tech/ai-security/dubai/ai_cybersecurity_indicator_registry.md`（md-table，14 项指标，每格附 `[来源, 年份]`）。
 - **报告命名**：`reports/{YYYY-MM}_monthly.html`（纯 HTML 交付，canonical 富样式；md 源稿存 `sources/`）。
 - **工具链**：`engine/tools/`（报告为纯 HTML 交付，canonical 富样式；本线登记册为 md-table，无 `script/` 目录）。

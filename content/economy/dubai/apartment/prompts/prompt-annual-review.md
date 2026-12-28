@@ -42,7 +42,7 @@
 
 ## 三、基线锚定（防止已修正事实回退）
 
-协议见[通用基座第五节](../../../../../engine/templates/prompt-generic-base.md)。更新时必须**读取 `{{PREVIOUS_REPORT_PATH}}`** 与基线报告 `reports/2026-11_baseline_report.html`，继承其结构与全部已核实结论。本清单随每次修正持续追加：
+协议见[通用基座第五节](../../../../../engine/templates/prompt-generic-base.md)。更新时必须**读取 `{{PREVIOUS_REPORT_PATH}}`** 与基线报告 `reports/2026-12_monthly.html`，继承其结构与全部已核实结论。本清单随每次修正持续追加：
 
 ```
 【已修正事实清单 — 首期为空，产生修正后逐条补记，格式如下】

@@ -17,7 +17,7 @@
 {{REGISTRY_PATH}}        = data/processed/economy/dubai/apartment-investment/dubai_apartment_investment_registry.md
 {{REGISTRY_FORMAT}}      = md-table
 {{SOURCE_REGISTRY_PATH}} = data/processed/economy/dubai/apartment-investment/source_registry.json
-{{BASELINE_REPORT_PATH}} = reports/2026-11_baseline_report.html
+{{BASELINE_REPORT_PATH}} = reports/2026-12_baseline_report.html
 {{FRESHNESS_PRIORITY}}   = 最新官方页 > 上期值 > 预测值（本项目时效优先级）
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（严禁中文来源）
 {{REPO_RAW_URL_BASE}}    = https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/economy/dubai/apartment-investment
@@ -27,7 +27,7 @@
 
 | 节拍 | 输出路径 | 定位 | 上期报告 |
 |---|---|---|---|
-| 基线 | `reports/2026-11_baseline_report.html`（md 源稿同目录同名） | 首次覆盖，对比锚，常驻顶层 | 无 |
+| 基线 | `reports/2026-12_baseline_report.html`（md 源稿同目录同名） | 首次覆盖，对比锚，常驻顶层 | 无 |
 | 季度复核 | `reports/{{YYYY-Qn}}_quarterly.html` | 定期复核（事件核验 → 假设复核 → 估值更新 → 结论修订） | 基线 + 最近一期复核 |
 | 年度复核 | `reports/{{YYYY}}_annual.html` | 年度全面复核 + 模型再校准检查 | 基线 + 最近一期复核 |
 | 事件触发专项 | `reports/{{YYYY-MM-DD}}-<slug>.html` | 重大政策 / 市场冲击的结论修订件 | 基线 + 最近一期复核 |
@@ -123,7 +123,7 @@
 
 ## 八、八节结构固化锚
 
-基线报告 `reports/2026-11_baseline_report.html` 八节结构为该业务线固化锚，后续报告逐字继承：
+基线报告 `reports/2026-12_baseline_report.html` 八节结构为该业务线固化锚，后续报告逐字继承：
 
 1. 投资要点（决策摘要）｜2. 标的概况｜3. 行业与市场输入｜4. 财务分析与估值模型｜5. 风险清单｜6. 情景与敏感性｜7. 合规与边界｜8. 参考来源清单
 

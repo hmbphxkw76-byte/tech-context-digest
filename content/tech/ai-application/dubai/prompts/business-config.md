@@ -17,7 +17,7 @@
 {{REGISTRY_PATH}}        = data/processed/tech/ai-application/dubai/ai_application_employment_indicator_registry.md
 {{REGISTRY_FORMAT}}      = md-table
 {{SOURCE_REGISTRY_PATH}} = data/processed/tech/ai-application/dubai/source_registry.json
-{{BASELINE_REPORT_PATH}} = reports/2026-11_baseline_report.html
+{{BASELINE_REPORT_PATH}} = reports/2026-12_monthly.html
 {{FRESHNESS_PRIORITY}}   = 近 12 个月内数据优先；超过 24 个月须标注年份并谨慎使用
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（严禁中文来源）
 {{REPO_RAW_URL_BASE}}    = https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/tech/ai-application/dubai
@@ -27,7 +27,7 @@
 
 | 节拍 | 输出路径 | 定位 | 上期报告 |
 |---|---|---|---|
-| 基线 | `reports/2026-11_baseline_report.html` | 对比锚，常驻顶层 | 无 |
+| 基线 | `reports/2026-12_monthly.html` | 对比锚，常驻顶层 | 无 |
 | 月度 | `reports/{{YYYY-MM}}_monthly.html` | 主更新节拍，九节全模块刷新 | 最近一期月度报告 + 基线 |
 
 **输出格式**：纯 HTML 交付（业务配置声明，走 monitoring-common-spec 第 1 节例外条款）：canonical 富样式自包含 HTML 为主交付物，落盘 `reports/{{周期}}.html`。本任务范围不含 md 源稿；后续如补 md 源稿，存 `sources/` 同名存档，**不参与 `md2html.py` 自动转换**（防止覆盖手工渲染）。
@@ -100,7 +100,7 @@
 
 ## 八、基线九节结构固化锚
 
-基线报告 `reports/2026-11_baseline_report.html` 九节结构为该业务线固化锚，后续报告逐字继承：
+基线报告 `reports/2026-12_monthly.html` 九节结构为该业务线固化锚，后续报告逐字继承：
 
 1. 核心结论（摘要）｜2. 行业与政策发展趋势｜3. 人才供需与薪酬（核心模块）｜4. 企业类型细分｜5. 岗位技能要求｜6. 行业认可的职业资质与证书｜7. 就业落地路径建议（结论章）｜8. 数据可靠性与局限说明｜9. 参考来源清单
 

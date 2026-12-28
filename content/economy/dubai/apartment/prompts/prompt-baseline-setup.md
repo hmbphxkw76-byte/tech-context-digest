@@ -1,7 +1,7 @@
 # 迪拜公寓住宅市场 · 首期基线报告提示词（市场指标监测型）
 
 > **用途**：执行「迪拜公寓住宅市场持续监测机制」的**机制建立**任务，产出首期基线报告与配套指标台账，作为后续所有周期报告（月 / 季 / 年）的对比锚与制度基础。可直接复制，替换顶部变量后提交给 AI 执行。
-> **产出**：中文 HTML《首期基线报告》（本项目为纯图表型简报，只出 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-11_baseline_report.html`）+ 指标台账（`data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_2026-11.xlsx`）。
+> **产出**：中文 HTML《首期基线报告》（本项目为纯图表型简报，只出 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-12_monthly.html`）+ 指标台账（`data/processed/economy/dubai/apartment/dubai_apartment_indicator_registry_2026-11.xlsx`）。
 >
 > **继承声明（四层体系）**：本文件 = [通用基座](../../../../../engine/templates/prompt-generic-base.md) × [监测报告通用规范](../../../../../engine/templates/monitoring-common-spec.md) × [基线报告类型模板](../../../../../engine/templates/market-monitoring/prompt-baseline-setup-template.md) × [业务专属配置](./business-config.md)。质量规则（中文输出、逐点引用、事实与推断分离、口径标注、来源分级框架、基线锚定、更新协议、执行方式、输出要求、质量自检）见通用基座与通用规范；基线建立差异见基线类型模板；业务变量、来源优先级、术语口径、受众定位见业务配置；冲突时以本文件为准。
 
@@ -20,7 +20,7 @@
 | 维护责任 | 项目维护者 |
 | 冲突优先级 | 本文件 ＞ 业务配置 ＞ 类型模板 ＞ 通用基座 ＞ 通用规范 |
 
-> **固化结论**：本报告 10 节结构为强制结构，顺序、编号、层级不得调整。10 节标题与已产出基线报告 `reports/2026-11_baseline_report.html` **逐字一致**，不做任何改写、合并、拆分、重命名或语序调整。结构变更须走第十一节维护规范。
+> **固化结论**：本报告 10 节结构为强制结构，顺序、编号、层级不得调整。10 节标题与已产出基线报告 `reports/2026-12_monthly.html` **逐字一致**，不做任何改写、合并、拆分、重命名或语序调整。结构变更须走第十一节维护规范。
 
 ---
 
@@ -31,7 +31,7 @@
 ```
 {{CURRENT_DATE}}         = 本次执行日期，格式 YYYY-MM-DD
 {{CADENCE}}              = 月 / 季 / 年
-{{OUTPUT_PATH}}          = reports/2026-11_baseline_report.html
+{{OUTPUT_PATH}}          = reports/2026-12_monthly.html
 {{REPORT_VERSION}}       = v1.0（首期基线固定）
 ```
 
@@ -62,7 +62,7 @@
 - ❌ 不得再称"…"——正确结论为…。[Source: URL, 年份]
 ```
 
-- 基线报告产出后，`{{BASELINE_REPORT_PATH}}` 即指向 `reports/2026-11_baseline_report.html`（业务配置第一节已固化）；月 / 季 / 年提示词按各自「基线锚定」章节继承本报告结构与结论，不得回退基线。
+- 基线报告产出后，`{{BASELINE_REPORT_PATH}}` 即指向 `reports/2026-12_monthly.html`（业务配置第一节已固化）；月 / 季 / 年提示词按各自「基线锚定」章节继承本报告结构与结论，不得回退基线。
 
 ---
 
@@ -211,7 +211,7 @@
 
 通用自检见[通用基座第九节](../../../../../engine/templates/prompt-generic-base.md)与[基线类型模板第五节](../../../../../engine/templates/market-monitoring/prompt-baseline-setup-template.md)。本项目额外确认：
 
-- [ ] 10 节标题与 `reports/2026-11_baseline_report.html` 逐字一致
+- [ ] 10 节标题与 `reports/2026-12_monthly.html` 逐字一致
 - [ ] 全篇无中文来源数据；URL 均为英文站
 - [ ] 术语口径未混用（口径清单见业务配置第三节）
 - [ ] 每个关键数字标注来源机构·统计周期·发布日期·核验状态；完整 URL 以来源注内嵌链接承载

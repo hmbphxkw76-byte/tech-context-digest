@@ -17,7 +17,7 @@
 {{REGISTRY_PATH}}        = data/processed/international/immigration/dubai/dubai_visa_ledger.md
 {{REGISTRY_FORMAT}}      = md-table
 {{SOURCE_REGISTRY_PATH}} = data/processed/international/immigration/dubai/source_registry.json
-{{BASELINE_REPORT_PATH}} = sources/2026-11_baseline_report.md
+{{BASELINE_REPORT_PATH}} = reports/2026-12_monthly.html
 {{FRESHNESS_PRIORITY}}   = 近 12 个月内数据优先；超过 24 个月须标注年份并谨慎使用
 {{SOURCE_LANGUAGE_RULE}} = 仅英文（严禁中文来源）
 {{REPO_RAW_URL_BASE}}    = https://github.com/hmbphxkw76-byte/tech-context-digest/blob/main/content/international/immigration/dubai
@@ -27,7 +27,7 @@
 
 | 节拍 | 输出路径 | 定位 | 上期报告 |
 |---|---|---|---|
-| 基线 | `reports/2026-11_baseline_report.html`（md 源稿存 `sources/`） | 对比锚，常驻顶层 | 无 |
+| 基线 | `reports/2026-12_monthly.html`（md 源稿存 `sources/`） | 对比锚，常驻顶层 | 无 |
 | 月度 | `reports/{{YYYY-MM}}_monthly.html`（md 源稿存 `sources/`） | 主更新节拍，九节全模块刷新 | 最近一期月度报告 + 基线 |
 | 事件触发解读 | `reports/{{YYYY-MM-DD}}-<slug>.html`（md 源稿存 `sources/`） | 单条政策变更解读 | 基线 + 相关月度 |
 
@@ -122,7 +122,7 @@
 
 ## 八、基线九节结构固化锚
 
-基线报告 `sources/2026-11_baseline_report.md` 九节结构为该业务线固化锚，后续报告逐字继承：
+基线报告 `reports/2026-12_monthly.html` 九节结构为该业务线固化锚，后续报告逐字继承：
 
 1. 执行摘要｜2. 政策台账与监测机制｜3. 迪拜长期居留框架总览｜4. 重点政策逐条解读｜5. 影响对象矩阵｜6. 合规应对建议（建议章）｜7. 生效时间线｜8. 数据治理与局限｜9. 参考来源清单
 

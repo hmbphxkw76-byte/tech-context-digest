@@ -1,7 +1,7 @@
 # 14 国留学信息与决策 · 首期基线报告提示词（职业就业调研型）
 
 > **用途**：执行「14 国留学信息与决策持续调研机制」的**机制建立**任务：产出首期基线（深度调研）报告与配套指标登记册，作为后续所有周期更新的对比锚与制度基础。可直接复制，替换顶部变量后提交给 AI 执行。
-> **产出**：中文九节调研报告（md 源稿 + 同目录自包含 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-11_baseline_report.html`）+ 指标登记册（`data/processed/education/study-abroad/study_abroad_ledger.md`）。
+> **产出**：中文九节调研报告（md 源稿 + 同目录自包含 HTML），落盘 `{{OUTPUT_PATH}}`（`reports/2026-12_monthly.html`）+ 指标登记册（`data/processed/education/study-abroad/study_abroad_ledger.md`）。
 >
 > **继承声明（四层体系）**：本文件 = [通用基座](../../../../engine/templates/prompt-generic-base.md) × [监测报告通用规范](../../../../engine/templates/monitoring-common-spec.md) × [基线报告类型模板（职业就业调研型）](../../../../engine/templates/employment-research/prompt-baseline-setup-template.md) × [业务专属配置](./business-config.md)。质量规则（中文输出、逐点引用、事实与推断分离、口径标注、来源分级框架、基线锚定、执行方式、质量自检）见通用基座与通用规范；基线差异与九节骨架见基线类型模板；业务变量、来源优先级、受众定位、触发器、已修正事实清单见业务配置；冲突时以本文件为准。
 
@@ -30,7 +30,7 @@
 
 ```
 {{CURRENT_DATE}}         = 本次执行日期，格式 YYYY-MM-DD
-{{OUTPUT_PATH}}          = reports/2026-11_baseline_report.html
+{{OUTPUT_PATH}}          = reports/2026-12_monthly.html
 {{REPORT_VERSION}}       = v1.0（首期基线固定）
 ```
 
