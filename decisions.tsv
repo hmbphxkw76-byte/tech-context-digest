@@ -1,0 +1,9 @@
+2026-12-28T14:22:29Z	frame	把「报告呈现」单列为第七单元 presenter，不并入 author	呈现需要独立关卡，混进写作单元会削弱逐句可追溯纪律	blueprint §4/§6.2	落地，G5 通过
+2026-12-28T14:22:29Z	frame	呈现载体选零依赖固定舞台 HTML，不搬运 ppt-master 的 PPTX 引擎	门禁要能离线逐句校验，二进制 pptx 做不到；上游引擎重依赖	render_check.py, engine/templates/presenter/deck.html	PASS，产物已产出
+2026-12-28T14:22:29Z	frame	呈现句必须逐字命中 C6（只删不造）	防止演示件引入无证据论断	contracts.slide_subset_violations	G5 拦截已验证
+2026-12-28T14:22:29Z	design	只移植 ppt-master 的路由、design_spec 与模板工作区骨架，不搬脚本	复用被验证的方法论，避免重复造轮子与重依赖	engine/skills/presenter/SKILL.md	落地
+2026-12-28T14:22:29Z	harness	先建隔离 worktree 并抓改动前基线	主工作区有并发会话未提交产物，同目录开发必然互相踩踏	git worktree list, verify 基线	隔离成功，基线全绿
+2026-12-28T14:22:29Z	harness	e2e 数据显式标注为合成样本，仍走 official_verified 快照通道	既真过 G2 硬门，又不冒充真实统计	data/raw/economy/selftest/brief_source.md	C0→C8 全 accepted
+2026-12-28T14:22:29Z	gate-fix	修 ledger.self_test 的「台账必为空」前提	e2e 后台账非空，旧断言把正常态误判为失败	engine/tools/ledger.py	verify 全绿
+2026-12-28T14:22:29Z	ops	新增台账缝合工具并写入并发会话协议	并发 append 会断哈希链，git 合并会冲突，需确定性缝合	engine/tools/ledger_merge.py, AGENTS.md	自检与幂等通过
+2026-12-28T14:22:29Z	ops	分三次提交并快进远端 main	每提交独立可验证，不回退或不覆盖他人提交	origin/main 4e5153a..f63d530	已推送
