@@ -329,7 +329,7 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 **禁止擅自改造 CrewAI**：不得对 `engine/agents/`（roles/crew）增改装配、向 Agent/Crew 注入 `llm=`、新增外部/宿主 LLM 提供器或绕过子代理路径。crew 装配仅用于自检与演示；任何「让 crew.kickoff 真正产出报告」的改造均属违规。
 
-**有效性验证（2026-12-29 实测）**：无外部端点时 CrewAI `kickoff` 抛 `MissingAPIKeyError`（OPENAI_API_KEY 未配置）即停，不静默降级；七单元真实执行由 IDE 模型子代理按 skill 顺序完成（run `tech-2026-12` 八阶段全 accepted、门禁全绿）。当前 IDE 模型状态：宿主子代理可用、外部端点无；本报告路径即以该状态跑通。本平台不改造 CrewAI 框架；crew 装配仅作装配/演练，七单元执行以 IDE 子代理为准（与 jp-life-work 同构）。
+**有效性验证（2026-12-29 实测）**：无外部端点时 CrewAI `kickoff` 抛 `MissingAPIKeyError`（OPENAI_API_KEY 未配置）即停，不静默降级；七单元真实执行由 IDE 模型子代理按 skill 顺序完成（run `tech-2026-12` 八阶段全 accepted、门禁全绿）。当前 IDE 模型状态：宿主子代理可用、外部端点无；本报告路径即以该状态跑通。本平台不改造 CrewAI 框架；crew 装配仅作装配/演练，七单元执行以 IDE 子代理为准（与上游同构流程一致）。
 
 ---
 

@@ -4,7 +4,8 @@
     "lang_priority": ["en"],
     "zh_as_lead_only": true,
     "min_tier_for_fact": "official",
-    "exemption_requires_event": true
+    "exemption_requires_event": true,
+    "theme_scope_note": "主题级扩域登记于 themes/<theme>/profile.json#sources.whitelist，并按「申请—裁定—留痕」记录在本仓库 decisions.tsv；全局 allowed_domains 只收跨主题复用的源，不做静默放宽。"
   },
   "allowed_domains": [
     "stat.gov.ae", "imf.org", "worldbank.org", "opec.org", "bis.org",
