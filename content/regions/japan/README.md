@@ -2,7 +2,7 @@
 
 > 日本区域月度报告集：21 个主题方向 × 月度期次，由本平台七单元自产（C0–C8 真实运行 + 门禁）。
 > 命名规范 `YYYY-MM-<主题slug>.html`（发布物仅 HTML）；md 只作 `runtime/agent/<run_id>/<attempt>/rendered-*.md` 证据留档。
-> 每主题对应 `runtime/agent/<run_id>/<attempt>/` 回执并入台账；当前已发布 31 份 HTML。
+> 每主题对应 `runtime/agent/<run_id>/<attempt>/` 回执并入台账；当前已发布 33 份 HTML。
 
 ## 主题清单
 
