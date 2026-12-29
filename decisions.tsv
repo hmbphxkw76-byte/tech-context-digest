@@ -10,3 +10,4 @@
 2026-12-28T14:22:29Z	ops	按独立审查堵四处门禁缺口：聚合门必检 G5、子集改 (text,refs) 二元组、decision_refs 闭合、台账跨分支去重	防止呈现层成为绕过证据纪律的后门	contracts.py:draft_sentences/broken_decision_refs; gates.py:run_pipeline_gates; ledger_merge.py:_stitch	自检通过
 2026-12-28T14:22:29Z	ops	主分支最终快进至 c8cad73；截图黑屏经对照实验判为截图工具捕不到 transform 合成层	正文 DOM 与计算样式均正常，去掉缩放即显示，非产物缺陷	origin/main=c8cad73; screenshot-1798468121978.png	已验证
 2026-12-28T14:22:29Z	ops	加固后 main 推进至 187d842，独立审查四处缺口全部闭合	可绕过路径不堵住，呈现层会成为证据纪律后门	origin/main=187d842	已推送
+2026-12-28T14:22:29Z	ops	留痕补记：主干最终形态为 4b006af（并发会话 economy/global/macro-outlook 端到端试跑收编 presenter 并已推送）	合并由并发会话完成；本 run 四次提交全部进入主干，本地与远端 0/0 同步	origin/main=4b006af; verify 全绿含 run_products 复验 3 个 run	已核验
