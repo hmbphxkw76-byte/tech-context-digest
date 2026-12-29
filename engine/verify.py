@@ -12,6 +12,7 @@ from engine.scheduler import plan as sched_plan
 from engine.scheduler import runner, state as sched_state
 from engine.tools import (checklists, contracts, fingerprint, gates, ledger,
                           ledger_merge, policy, snapshots)
+from engine.tools.report_render import doc_pair_problems
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -167,6 +168,29 @@ def check_content_layer() -> tuple[str, str]:
             (f"；缺失 {missing}" if missing else ""))
 
 
+def check_content_render() -> tuple[str, str]:
+    """内容层双份产物一致性：同名 md/html 必须逐句一致（模板硬约束的门禁化）。
+
+    仅覆盖自产产物（外部参考区豁免）；无配对时 SKIP，不伪造绿灯。
+    """
+    pairs = 0
+    problems: list[str] = []
+    for html_path in published_products():
+        md_path = html_path.with_suffix(".md")
+        if not md_path.exists():
+            continue
+        pairs += 1
+        rel = html_path.relative_to(ROOT).as_posix()
+        for problem in doc_pair_problems(md_path.read_text(encoding="utf-8"),
+                                          html_path.read_text(encoding="utf-8")):
+            problems.append(f"{rel}：{problem}")
+    if pairs == 0:
+        return "SKIP", "无可配对的 md/html 产物"
+    detail = f"配对 {pairs} 组"
+    return ("FAIL" if problems else "OK"), detail + (
+        "；" + "；".join(problems[:3]) if problems else "")
+
+
 def _theme_check() -> tuple[str, str]:
     profiles = sorted(policy.THEMES_DIR.glob("*/profile.json"))
     if not profiles:
@@ -216,6 +240,7 @@ def run_all() -> dict:
         ("ledger_condition", "台账对账条件检查", check_ledger_condition()),
         ("matrix_dimensions", "矩阵维度段合法性", check_matrix_dimensions()),
         ("content_layer", "内容层存在性", check_content_layer()),
+        ("content_render", "内容层双份产物一致性", check_content_render()),
         ("themes", "主题白名单可解析", _theme_check()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),

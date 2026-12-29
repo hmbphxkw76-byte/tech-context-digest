@@ -83,7 +83,8 @@ def _sections_html(c6: dict) -> str:
 def render_html(c6: dict, title: str, footer: list[str] | None = None,
                 template_path: str | None = None) -> str:
     body = _sections_html(c6)
-    footer_items = list(footer or [])
+    # 信息等级声明是产物的一部分（与 md 对齐）；两种版式都必出，防双份漂移
+    footer_items = [f"信息等级声明：{c6['declared_level']}"] + list(footer or [])
     if template_path:
         tpl = Path(template_path).read_text(encoding="utf-8")
         footer_html = "<br>\n".join(H.escape(str(item)) for item in footer_items)
@@ -98,8 +99,8 @@ def render_html(c6: dict, title: str, footer: list[str] | None = None,
            "h1{border-bottom:2px solid #333;padding-bottom:.4rem}h2{margin-top:2rem}"
            ".meta{color:#555;font-size:.9rem}</style>",
            "</head>", "<body>", f"<h1>{H.escape(title)}</h1>", body, "<hr>",
-           f"<p class='meta'>信息等级声明：{H.escape(c6['declared_level'])}"]
-    for item in footer_items:
+           f"<p class='meta'>{H.escape(footer_items[0])}"]
+    for item in footer_items[1:]:
         out.append(f"<br>{H.escape(item)}")
     out.append("</p>")
     out += ["</body>", "</html>", ""]
@@ -123,6 +124,38 @@ def consistency_problems(markdown: str, html_doc: str, c6: dict) -> list[str]:
                 problems.append(f"md 缺失句子：{t[:40]}…")
             if t not in html_text:
                 problems.append(f"html 缺失句子：{t[:40]}…")
+    extra = MARKER.findall(html_doc)
+    if extra:
+        problems.append(f"html 不应出现溯源标记：{sorted(set(extra))[:3]}")
+    return problems
+
+
+def _doc_sentences(markdown: str) -> list[str]:
+    """md 正文行（去溯源标记与结构行），供内容层双份比对。"""
+    out: list[str] = []
+    for line in markdown.splitlines():
+        s = MARKER.sub("", line).strip()
+        if not s or s.startswith(("#", ">", "|", "`")) \
+                or set(s) <= {"-", "*", "_", " "}:
+            continue
+        if s.startswith("- "):
+            s = s[2:].strip()
+        # md 的强调标记（**）在 html 中是纯文本，比对前剥掉
+        s = s.replace("**", "").replace("*", "")
+        if s:
+            out.append(" ".join(s.split()))
+    return out
+
+
+def doc_pair_problems(markdown: str, html_doc: str) -> list[str]:
+    """内容层双份一致性（不依赖 C6）：md 每句必须出现在 html 文本中，且 html 无溯源标记。
+
+    用于发布后的产物防篡改门禁；结构行与列表符号不参与句子比对。
+    """
+    html_flat = "".join(_html_text(html_doc).split())
+    problems = [f"html 缺失 md 句子：{s[:40]}…"
+                for s in _doc_sentences(markdown)
+                if "".join(s.split()) not in html_flat]
     extra = MARKER.findall(html_doc)
     if extra:
         problems.append(f"html 不应出现溯源标记：{sorted(set(extra))[:3]}")
@@ -170,6 +203,14 @@ def self_test() -> int:
         tpl_html = render_html(c6, "样例", ["run_id x"], template_path=str(tpl))
         assert not consistency_problems(tpl_md, tpl_html, c6)
         assert "【clm-1】" in tpl_md and "【clm-1】" not in tpl_html
+    # 内容层双份一致性（发布后防篡改门禁）
+    pair_md = render_markdown(c6, "样例", ["run_id x"])
+    pair_html = render_html(c6, "样例", ["run_id x"])
+    assert not doc_pair_problems(pair_md, pair_html)
+    tampered = pair_html.replace("指标上升。", "指标下降。")
+    assert any("html 缺失 md 句子" in p for p in doc_pair_problems(pair_md, tampered))
+    marked = pair_html.replace("<body>", "<body>【clm-1】")
+    assert any("溯源标记" in p for p in doc_pair_problems(pair_md, marked))
     broken = html_doc.replace("指标上升。", "指标下降。")
     assert consistency_problems(md, broken, c6), "内容漂移未被发现"
     assert "【clm-1】" in md and "【clm-1】" not in html_doc, "标记归属错误"
