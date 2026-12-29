@@ -20,6 +20,8 @@
       {"domain": "soumu.go.jp", "org_name": "総務省", "type": "official", "tier": "official", "lang": "ja", "priority": 6},
       {"domain": "cao.go.jp", "org_name": "内閣府", "type": "official", "tier": "official", "lang": "ja", "priority": 7},
       {"domain": "jpf.go.jp", "org_name": "国際交流基金（JFT-Basic 実施主体）", "type": "organization", "tier": "official", "lang": "ja", "priority": 8},
+      {"domain": "fdma.go.jp", "org_name": "消防庁", "type": "official", "tier": "official", "lang": "ja", "priority": 9},
+      {"domain": "jma.go.jp", "org_name": "気象庁", "type": "official", "tier": "official", "lang": "ja", "priority": 10},
       {"domain": "jta.or.jp", "org_name": "全日本トラック協会", "type": "industry", "tier": "industry", "lang": "ja", "priority": 11},
       {"domain": "unkan.or.jp", "org_name": "運行管理者試験センター", "type": "industry", "tier": "industry", "lang": "ja", "priority": 12},
       {"domain": "yamato-hd.co.jp", "org_name": "ヤマトホールディングス", "type": "enterprise", "tier": "enterprise", "lang": "ja", "priority": 201},
