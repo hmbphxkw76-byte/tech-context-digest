@@ -25,6 +25,7 @@
       {"domain": "jlpt.jp", "org_name": "日本語能力試験 JLPT（国際交流基金・JEES 運営）", "type": "organization", "tier": "official", "lang": "ja", "priority": 13},
       {"domain": "jees-jlpt.jp", "org_name": "日本国際教育支援協会 JLPT 国内実施", "type": "organization", "tier": "official", "lang": "ja", "priority": 14},
       {"domain": "nenkin.go.jp", "org_name": "日本年金機構", "type": "official", "tier": "official", "lang": "ja", "priority": 15},
+      {"domain": "mext.go.jp", "org_name": "文部科学省", "type": "official", "tier": "official", "lang": "ja", "priority": 16},
       {"domain": "jta.or.jp", "org_name": "全日本トラック協会", "type": "industry", "tier": "industry", "lang": "ja", "priority": 11},
       {"domain": "unkan.or.jp", "org_name": "運行管理者試験センター", "type": "industry", "tier": "industry", "lang": "ja", "priority": 12},
       {"domain": "yamato-hd.co.jp", "org_name": "ヤマトホールディングス", "type": "enterprise", "tier": "enterprise", "lang": "ja", "priority": 201},
