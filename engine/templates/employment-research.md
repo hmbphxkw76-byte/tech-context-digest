@@ -17,11 +17,13 @@
 
 ## 硬约束
 
-- 正文必须由 `C6 Draft` 经 `python -m engine.tools.report_render` 生成，不手工另写一份；md 保留【clm-XX】标记，html 只出干净正文，两份产物句子集合必须一致。
+- 发布物只有 **HTML**：正文由 `C6 Draft` 经 `python -m engine.tools.report_render` 渲染（`--html-template engine/templates/report.html`），md 仅作 runtime 证据留档（`runtime/agent/<run_id>/1/rendered-<stem>.md`），不进内容层。
+- 图表走 `C6.charts` 契约（cards/timeline/bar/table），图表数字必须出现在正文句子或 `C4.claims`（`chart_problems` 机检拦截虚构）；不手工另写页面。
 - **页面不生成审计徽章**（蓝图 §12.2）；版本、基准日与指纹信息放行末 footer，不进正文头部。
 - 每句必带 refs；「来源：本报告第 X 节」式自引用禁止，一律改用 refs 指向 `C4.claims`。
 - `declared_level` 不高于所引证据最低秩；转引数值封顶 `single_source` 并在句内或来源节标注「未回溯原件」。
 - 未取得项不写成无 ref 正文句：放入 `decisions[].uncertainty` 或 `pending`（`pending` 必须清空）；被撤下的手册/媒体层条目要在 uncertainty 中列明去向，避免静默丢失。
+- HTML 版式以指标卡、时间线、条形图与对照表呈现已核验数字；视觉描述不进句子语料，句子仍以 C6 为准。
 - 监测边界（不含什么、归属哪个主题）在摘要节声明，不展开。
 
 ## 渲染

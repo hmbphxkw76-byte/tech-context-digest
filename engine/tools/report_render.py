@@ -75,20 +75,90 @@ def _sections_html(c6: dict) -> str:
             refs = " ".join(sent["refs"])
             out.append(f"<p>{H.escape(sent['text'])} "
                        f"<span class='meta'>[{H.escape(refs)}]</span></p>")
-    if c6.get("decisions"):
-        out.append(_decisions_html(c6))
     return "\n".join(out)
+
+
+def _charts_html(c6: dict) -> str:
+    """C6.charts 的结构化图表（纯 CSS/SVG，自包含）：cards / timeline / bar / table。"""
+    out: list[str] = []
+    for ch in c6.get("charts", []):
+        title = H.escape(str(ch.get("title", "")))
+        kind = str(ch.get("type", ""))
+        data = ch.get("data", [])
+        if kind == "cards":
+            items = "".join(
+                f'<div class="metric"><div class="metric-v">{H.escape(str(v["value"]))}</div>'
+                f'<div class="metric-k">{H.escape(str(v["label"]))}</div></div>'
+                for v in data)
+            out.append(f"<h2>{title}</h2><div class=\"cards\">{items}</div>")
+        elif kind == "timeline":
+            items = "".join(
+                f'<li><span class="tl-date">{H.escape(str(e["date"]))}</span>'
+                f'<span class="tl-text">{H.escape(str(e["text"]))}</span></li>'
+                for e in data)
+            out.append(f"<h2>{title}</h2><ul class=\"timeline\">{items}</ul>")
+        elif kind == "bar":
+            vals = [float(b["value"]) for b in data]
+            peak = max(vals) or 1.0
+            rows = "".join(
+                f'<div class="bar-row"><span class="bar-k">{H.escape(str(b["label"]))}</span>'
+                f'<span class="bar-track"><span class="bar-fill" style="width:{v / peak * 100:.1f}%"></span></span>'
+                f'<span class="bar-v">{H.escape(str(b["value"]))}</span></div>'
+                for b, v in zip(data, vals))
+            out.append(f"<h2>{title}</h2><div class=\"bars\">{rows}</div>")
+        elif kind == "table":
+            head = "".join(f"<th>{H.escape(str(h))}</th>" for h in ch.get("columns", []))
+            body = "".join(
+                "<tr>" + "".join(f"<td>{H.escape(str(c))}</td>" for c in row) + "</tr>"
+                for row in data)
+            out.append(f"<h2>{title}</h2><table><thead><tr>{head}</tr></thead>"
+                        f"<tbody>{body}</tbody></table>")
+    return "\n".join(out)
+
+
+_NUM = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+
+
+_ZENKAKU_DIGITS = str.maketrans("０１２３４５６７８９", "0123456789")
+
+
+def _num_values(text: str) -> set[float]:
+    text = text.translate(_ZENKAKU_DIGITS)
+    return {float(m.replace(",", "")) for m in _NUM.findall(text)}
+
+
+def chart_problems(c6: dict, corpus_text: list[str]) -> list[str]:
+    """图表数字必须出现在正文句子或证据陈述中（防虚构数据；按数值比较，容忍写法差异）。"""
+    corpus_nums: set[float] = set()
+    for t in corpus_text:
+        corpus_nums |= _num_values(t)
+    problems: list[str] = []
+    for ch in c6.get("charts", []):
+        blob = json.dumps(ch.get("data", []), ensure_ascii=False) \
+            + " " + str(ch.get("title", ""))
+        for num in sorted(set(_NUM.findall(blob.translate(_ZENKAKU_DIGITS)))):
+            if float(num.replace(",", "")) not in corpus_nums:
+                problems.append(f"图表「{ch.get('title')}」的数字 {num} 未在正文/证据中出现")
+    return problems
 
 
 def render_html(c6: dict, title: str, footer: list[str] | None = None,
                 template_path: str | None = None) -> str:
-    body = _sections_html(c6)
+    parts = [_sections_html(c6)]
+    charts = _charts_html(c6)
+    if charts:
+        parts.append(charts)
+    if c6.get("decisions"):
+        parts.append(_decisions_html(c6))
+    body = "\n".join(parts)
     # 信息等级声明是产物的一部分（与 md 对齐）；两种版式都必出，防双份漂移
     footer_items = [f"信息等级声明：{c6['declared_level']}"] + list(footer or [])
     if template_path:
         tpl = Path(template_path).read_text(encoding="utf-8")
         footer_html = "<br>\n".join(H.escape(str(item)) for item in footer_items)
+        meta = H.escape(f"数据期间：{c6.get('period', '')}")
         return (tpl.replace("{{title}}", H.escape(title))
+                   .replace("{{footer_meta}}", meta)
                    .replace("{{body}}", body)
                    .replace("{{footer}}", footer_html))
     out = ["<!DOCTYPE html>", '<html lang="zh-CN">', "<head>",
@@ -166,16 +236,27 @@ def render_run(run_id: str, reports_dir: Path, title: str,
                footer: list[str] | None = None,
                html_template: str | None = None,
                stem: str = "baseline") -> dict[str, str]:
-    c6 = json.loads((Path("runtime/agent") / run_id / "1" / "C6.json")
-                    .read_text(encoding="utf-8"))
+    run_dir = Path("runtime/agent") / run_id / "1"
+    c6 = json.loads((run_dir / "C6.json").read_text(encoding="utf-8"))
     md = render_markdown(c6, title, footer)
     html_doc = render_html(c6, title, footer, template_path=html_template)
     problems = consistency_problems(md, html_doc, c6)
+    corpus = [sent["text"] for s in c6["sections"] for sent in s["sentences"]]
+    c4_path = run_dir / "C4.json"
+    if c4_path.exists():
+        c4 = json.loads(c4_path.read_text(encoding="utf-8"))
+        for c in c4.get("claims", []):
+            corpus.append(c.get("statement", ""))
+            corpus += [str(c.get(k, "")) for k in ("valid_from", "occurred_on")
+                       if c.get(k)]
+
+    problems += chart_problems(c6, corpus)
     if problems:
         raise SystemExit("一致性校验失败：" + "；".join(problems))
-    (reports_dir / f"{stem}.md").write_text(md, encoding="utf-8")
+    # 发布形态：仅 HTML；md 作为 runtime 证据留档（不入库、不进内容层）
+    (run_dir / f"rendered-{stem}.md").write_text(md, encoding="utf-8")
     (reports_dir / f"{stem}.html").write_text(html_doc, encoding="utf-8")
-    return {"markdown": str(reports_dir / f"{stem}.md"),
+    return {"markdown_evidence": str(run_dir / f"rendered-{stem}.md"),
             "html": str(reports_dir / f"{stem}.html"),
             "sentences": sum(len(s["sentences"]) for s in c6["sections"])}
 
@@ -214,6 +295,28 @@ def self_test() -> int:
     broken = html_doc.replace("指标上升。", "指标下降。")
     assert consistency_problems(md, broken, c6), "内容漂移未被发现"
     assert "【clm-1】" in md and "【clm-1】" not in html_doc, "标记归属错误"
+
+    # 图表契约：渲染存在 + 数字必须在正文/证据中出现（防虚构）
+    mini = {"period": "2026-12", "declared_level": "single_source",
+            "sections": [{"title": "读数", "sentences": [
+                {"text": "上限为4小时（截至2026-12）。", "refs": ["clm-1"]}]}],
+            "decisions": [],
+            "charts": [
+                {"chart_id": "c-1", "type": "cards", "title": "读数卡",
+                 "data": [{"value": "4小时", "label": "连续驾驶上限"}]},
+                {"chart_id": "c-2", "type": "timeline", "title": "时间线",
+                 "data": [{"date": "2026-12", "text": "上限为4小时。"}]}
+            ]}
+    mini_md = render_markdown(mini, "样例", ["run_id x"])
+    mini_html = render_html(mini, "样例", ["run_id x"])
+    assert "metric-v" in mini_html and "timeline" in mini_html
+    assert not consistency_problems(mini_md, mini_html, mini)
+    assert not doc_pair_problems(mini_md, mini_html)
+    assert not chart_problems(mini, ["上限为4小时（截至2026-12）。"])
+    bad = json.loads(json.dumps(mini))
+    bad["charts"][0]["data"][0]["value"] = "9小时"
+    assert any("未在正文/证据" in p for p in chart_problems(bad, ["上限为4小时（截至2026-12）。"])), \
+        "虚构图表数字未被拦下"
     print("[OK] 报告渲染自检通过")
     return 0
 
