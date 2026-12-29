@@ -21,7 +21,8 @@ def build_tasks(run_id: str) -> list[Task]:
     for unit in UNIT_SPECS:
         task = Task(
             description=f"按 engine/skills/{unit}/SKILL.md 产出 {OUTPUTS[unit]}，"
-                        f"写入 runtime/agent/{run_id}/<attempt>/{OUTPUTS[unit]}.json。",
+                        f"并用 save_contract 工具写入 runtime/agent/{run_id}/<attempt>/"
+                        f"{OUTPUTS[unit]}.json（旧版自动归档，不得直接覆写）。",
             expected_output=f"{OUTPUTS[unit]} 契约文件",
             agent=None,
         )

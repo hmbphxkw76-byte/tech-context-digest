@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -30,6 +31,14 @@ def _load(run: Path, name: str) -> dict | None:
     if not isinstance(data, dict):
         raise ValueError(f"{name} 顶层必须是对象，收到 {type(data).__name__}")
     return data
+
+
+def _safe_load(run: Path, name: str) -> dict | None:
+    """元数据读取用：文件损坏或结构非法一律视为缺失，不抛异常。"""
+    try:
+        return _load(run, name)
+    except (OSError, ValueError):
+        return None
 
 
 def _structure_problems(output: str, run: Path, theme: str = "") -> list[str]:
@@ -111,7 +120,7 @@ def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[s
 
 
 def _period_of(run: Path) -> str:
-    brief = _load(run, "C0") or {}
+    brief = _safe_load(run, "C0") or {}
     return brief.get("period", "")
 
 
@@ -128,7 +137,9 @@ def _emit_ledger(event_type: str, run_id: str, **fields) -> None:
     for rec in L.read_events():
         ev = rec.get("event", {})
         if (event_type != "RECEIPT" and ev.get("type") == event_type
-                and ev.get("run_id") == run_id):
+                and ev.get("run_id") == run_id
+                and ev.get("phase") == fields.get("phase")
+                and ev.get("gate") == fields.get("gate")):
             return
         if (event_type == "RECEIPT" and ev.get("type") == event_type
                 and ev.get("run_id") == run_id
@@ -178,12 +189,26 @@ def _append_failure(run: Path, phase: str, problems: list[str]) -> None:
                             ensure_ascii=False) + "\n")
 
 
-def _record_history(history: list[dict], phase: str, digest: str) -> list[dict]:
-    """按阶段登记验收哈希，供续跑判定产物是否变化。"""
+def _record_history(history: list[dict], phase: str, digest: str,
+                    inputs_hash: str) -> list[dict]:
+    """按阶段登记产物哈希与上游输入血缘哈希，供续跑判定是否需要重跑。"""
     order = {entry[0]: index for index, entry in enumerate(PHASES)}
     kept = [item for item in history if item.get("phase") != phase]
-    kept.append({"phase": phase, "contract_hash": digest})
+    kept.append({"phase": phase, "contract_hash": digest,
+                 "inputs_hash": inputs_hash})
     return sorted(kept, key=lambda item: order.get(str(item.get("phase")), 99))
+
+
+def _inputs_hash(run: Path, codes: tuple[str, ...]) -> str:
+    """上游输入契约的联合指纹；任一输入内容变化即变，从而触发下游重跑。"""
+    digest = hashlib.sha256()
+    for code in codes:
+        data = _safe_load(run, code)
+        digest.update(code.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(S.contract_hash(data).encode("utf-8") if data is not None
+                      else b"<missing>")
+    return digest.hexdigest()
 
 
 def orchestrate(run_id: str, attempt: int = 1) -> dict:
@@ -198,18 +223,18 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
         run_id=run_id, attempt=attempt, phase="collect", status="running")
     report = {"run_id": run_id, "attempt": attempt, "phases": [], "stopped_at": None}
     period = _period_of(run)
-    theme = str((_load(run, "C0") or {}).get("theme", ""))
+    theme = str((_safe_load(run, "C0") or {}).get("theme", ""))
 
     def finish() -> dict:
         state.updated_at = _now()
-        claims = _load(run, "C4") or {}
+        claims = _safe_load(run, "C4") or {}
         state.evidence_count = len(claims.get("claims", []))
         state.status = "failed" if report["stopped_at"] else "accepted"
         S.save_state(state)
         _persist_report(run, report)
         if report["stopped_at"] is None:
             _emit_ledger("RUN_ACCEPTED", run_id, period=period)
-            receipt = _load(run, "C8")
+            receipt = _safe_load(run, "C8")
             if receipt:
                 _emit_ledger("RECEIPT", run_id,
                              receipt_hash=S.contract_hash(receipt),
@@ -218,12 +243,16 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
 
     for phase_id, unit, inputs, output, gate in PHASES:
         try:
+            inputs_hash = _inputs_hash(run, inputs)
             produced = _load(run, output)
             synthesized = False
-            if produced is None and phase_id == "publish":
-                produced = _build_receipt(run_id, attempt, theme)
-                _write_json(run / "C8.json", produced)
-                synthesized = True
+            if phase_id == "publish":
+                # 回执只描述当前事实：产物一变就必须刷新，否则指纹失真。
+                expected = _build_receipt(run_id, attempt, theme)
+                if produced is None or S.contract_hash(produced) != S.contract_hash(expected):
+                    produced = expected
+                    _write_json(run / f"{output}.json", produced)
+                    synthesized = True
             record = {"phase": phase_id, "output": output,
                       "present": produced is not None, "synthesized": synthesized}
             if produced is None:
@@ -232,7 +261,7 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
                 report["stopped_at"] = phase_id
                 return finish()
             digest = S.contract_hash(produced)
-            if S.resumed(state, digest, phase_id):
+            if S.resumed(state, digest, phase_id, inputs_hash):
                 record["status"] = "skipped"
                 report["phases"].append(record)
                 continue
@@ -251,7 +280,8 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
             state.phase = phase_id
             state.contract_hash = digest
             state.status = "accepted"
-            state.history = _record_history(state.history, phase_id, digest)
+            state.history = _record_history(state.history, phase_id, digest,
+                                             inputs_hash)
         except Exception as exc:  # noqa: BLE001 - 畸形产物必须落成 failed
             state.phase, state.status = phase_id, "failed"
             report["phases"].append({"phase": phase_id, "status": "failed",
@@ -291,7 +321,7 @@ def rehearsal(snapshot_root: Path | None = None) -> dict:
         "draft": {"period": "2026-12", "declared_level": "single_source",
                   "sections": [{"title": "读数", "sentences": [
                       {"text": "指标上升。", "refs": ["clm-1"]}]}],
-                  "decisions": [{"decision_id": "d-1", "statement": "观察",
+                  "decisions": [{"decision_id": "d-1", "statement": "指标上升。",
                                  "evidence_level": "single_source", "confidence": "low",
                                  "counterevidence": ["样本单月"], "triggers": ["下行"],
                                  "vetoes": ["口径未核"], "uncertainty": ["季节因素"]}]},
@@ -342,18 +372,34 @@ def self_test() -> int:
         assert receipt["manual_checklist_path"], "应定位到 economy 的人工清单"
         assert set(receipt["fingerprints"]) <= set(receipt["artifact_paths"])
 
-        # D4：已验收且哈希一致才可跳过；未验收或哈希变化不得复用
+        # D4/C4：续跑需产物哈希与上游血缘哈希同时未变
         st = S.RunState(run_id="r-demo", attempt=1, phase="publish",
                         status="accepted",
-                        history=[{"phase": "screen", "contract_hash": "h1"},
-                                 {"phase": "verify", "contract_hash": "h2"}])
-        assert S.resumed(st, "h1", "screen")
-        assert not S.resumed(st, "h1", "verify"), "哈希不符不得复用验收"
-        assert not S.resumed(st, "h9", "collect"), "未登记阶段不得跳过"
+                        history=[{"phase": "screen", "contract_hash": "h1",
+                                  "inputs_hash": "in1"}])
+        assert S.resumed(st, "h1", "screen", "in1")
+        assert not S.resumed(st, "h1", "screen"), "缺血缘哈希不得跳过"
+        assert not S.resumed(st, "h1", "screen", "in2"), "上游变更不得复用验收"
         stale = S.RunState(run_id="r-demo", attempt=1, phase="publish",
                            status="failed",
-                           history=[{"phase": "screen", "contract_hash": "h1"}])
-        assert not S.resumed(stale, "h1", "screen"), "非 accepted 不得跳过"
+                           history=[{"phase": "screen", "contract_hash": "h1",
+                                     "inputs_hash": "in1"}])
+        assert not S.resumed(stale, "h1", "screen", "in1"), "非 accepted 不得跳过"
+
+        # C1：元数据读取遇损坏文件不抛异常，归为缺失
+        (run / "C0.json").write_text("{not json", encoding="utf-8")
+        assert _safe_load(run, "C0") is None
+        assert _period_of(run) == ""
+
+        # C4：输入指纹随上游内容变化
+        _write_json(run / "C2.json", {"items": [{"item_id": "i-1"}]})
+        before = _inputs_hash(run, ("C2",))
+        _write_json(run / "C2.json", {"items": [{"item_id": "i-2"}]})
+        assert before != _inputs_hash(run, ("C2",)), "上游变化未反映到指纹"
+
+        # C3：历史登记含血缘指纹
+        hist = _record_history([], "organize", "d1", "in-hash")
+        assert hist[0]["inputs_hash"] == "in-hash"
     print("[OK] 编排演练自检通过")
     return 0
 

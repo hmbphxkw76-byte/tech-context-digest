@@ -85,7 +85,11 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
         if not ok:
             problems.append(f"G2：{claim.claim_id} 来源不合规：{why}")
 
-        if claim.self_level == "official_verified":
+        try:
+            level = claim.level
+        except ValueError:
+            level = ""          # 非法自报词已由 validate() 报告
+        if level == "official_verified":
             digest = basis.get("archive_hash", "")
             hit = index.get(digest)
             if not hit:
@@ -119,7 +123,8 @@ def g3_analysis(units: list[Any], claim_ids: set[str]) -> list[str]:
     return problems
 
 
-def g4_draft(draft: Any, claim_levels: dict[str, str]) -> list[str]:
+def g4_draft(draft: Any, claim_levels: dict[str, str],
+             units_count: int = 0) -> list[str]:
     """评审门：逐句有 ref、引用闭合、声明等级必填且不越界、决策件合法。"""
     draft = _draft(draft)
     problems = list(draft.validate())
@@ -148,6 +153,8 @@ def g4_draft(draft: Any, claim_levels: dict[str, str]) -> list[str]:
         if rank > C.RANK[declared] or (referenced and rank > floor):
             problems.append(
                 f"G4：{decision.decision_id} 决策等级高于全文或所引证据上限")
+    if units_count > 0 and not draft.decisions:
+        problems.append("G4：存在挂证据的分析单元，却没有任何决策件")
     if draft.pending:
         problems.append(f"G4：待核实清单未清空：{draft.pending}")
     return problems
@@ -172,7 +179,9 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
         except ValueError:
             claim_levels[claim.claim_id] = "assumption"
     draft = payload.get("draft")
-    result["G4"] = g4_draft(_draft(draft), claim_levels) if draft else ["G4：无草稿"]
+    result["G4"] = g4_draft(_draft(draft), claim_levels,
+                              units_count=len(payload.get("units") or [])) \
+        if draft else ["G4：无草稿"]
     if "deck" not in payload:
         result["G5"] = ["G5：未提供 C7 Deck"]
     elif not draft:
@@ -187,6 +196,7 @@ def g5_deck(deck: Any, draft: Any, claim_levels: dict[str, str],
             draft_level: str | None = None) -> list[str]:
     """呈现门：句子逐字来自 C6、引用闭合、等级不越界、决策件全部上屏。"""
     problems = list(_deck(deck).validate())
+    problems.extend(C.slide_prose_violations(_deck(deck)))
     source = _draft(draft)
     bad = C.slide_subset_violations(_deck(deck), source)
     if bad:
@@ -205,6 +215,9 @@ def g5_deck(deck: Any, draft: Any, claim_levels: dict[str, str],
     gaps = C.deck_decision_gaps(_deck(deck), source)
     if gaps:
         problems.append(f"G5：决策件未上屏 {gaps}")
+    silent = C.deck_decision_text_gaps(_deck(deck), source)
+    if silent:
+        problems.append(f"G5：决策件正文未出现在任何页面 {silent}")
     if _deck(deck).pending:
         problems.append(f"G5：呈现件待处理清单未清空：{_deck(deck).pending}")
     return problems
@@ -241,7 +254,7 @@ def _good_payload(archive_hash: str, anchor: str = "官方指标上升。") -> d
         "draft": {"period": "2026-12", "declared_level": "single_source",
                   "sections": [{"title": "读数", "sentences": [
                       {"text": "指标上升。", "refs": ["clm-1"]}]}],
-                  "decisions": [{"decision_id": "d-1", "statement": "观察",
+                  "decisions": [{"decision_id": "d-1", "statement": "指标上升。",
                                  "evidence_level": "single_source", "confidence": "low",
                                  "counterevidence": ["样本单月"], "triggers": ["下行"],
                                  "vetoes": ["口径未核"], "uncertainty": ["季节因素"]}]},
@@ -327,6 +340,33 @@ def self_test() -> int:
                   "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
                               "sentences": [{"text": "编造的结论。", "refs": ["clm-1"]}]}]}
         assert run({**_good_payload(digest), "deck": forged})["G5"],             "呈现层越界句子未被拦截"
+        # 别名映射到 official_verified 时，必须与 canonical 词走同一官方核验分支
+        aliased = _good_payload(digest)
+        aliased["claims"][0]["self_level"] = "已核验"
+        aliased["claims"][0]["level_basis"]["archive_hash"] = "deadbeef"
+        assert run(aliased)["G2"], "别名已核验跳过快照核验，伪造哈希未被拦"
+
+        # 呈现层自由文本夹带来源/数字/判断必须拦下
+        leaky_notes = {"period": "2026-12", "declared_level": "single_source",
+                       "source_draft": "C6.v1.json",
+                       "slides": [{"slide_id": "s-1", "kind": "content",
+                                   "title": "读数",
+                                   "sentences": [{"text": "指标上升。",
+                                                "refs": ["clm-1"]}],
+                                   "speaker_notes": "内部群消息：降息 50bp。"}]}
+        assert run({**_good_payload(digest), "deck": leaky_notes})["G5"], \
+            "speaker_notes 夹带数字未被拦截"
+
+        # 决策件正文未出现在任何页面：挂了 id 不等于显示了内容
+        hidden = _good_payload(digest)
+        hidden["draft"]["decisions"][0]["statement"] = "维持中性观察"
+        hidden["deck"] = sample_deck_payload()
+        assert run(hidden)["G5"], "决策句未上屏未被拦截"
+
+        # 有挂证据的分析单元却无任何决策件
+        no_decision = _good_payload(digest)
+        no_decision["draft"]["decisions"] = []
+        assert run(no_decision)["G4"], "有结论无决策件未被拦截"
     print("[OK] 阶段门自检通过")
     return 0
 

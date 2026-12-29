@@ -481,9 +481,68 @@ def deck_decision_gaps(deck: Deck, draft: Draft) -> list[str]:
     return [d.decision_id for d in draft.decisions if d.decision_id not in covered]
 
 
+def _normalize_words(text: str) -> str:
+    return " ".join((text or "").split())
+
+
+def deck_decision_text_gaps(deck: Deck, draft: Draft) -> list[str]:
+    """决策件正文必须真的出现在页面上，而不只是挂个 id。
+
+    仅凭 ``decision_refs`` 命中只能证明「提到了它」，证明不了「显示了它的内容」。
+    """
+    corpus = " ".join([_normalize_words(slide.title) for slide in deck.slides]
+                       + [_normalize_words(sent.text) for slide in deck.slides
+                          for sent in slide.sentences])
+    return [d.decision_id for d in draft.decisions
+            if _normalize_words(d.statement) not in corpus]
+
+
 def no_gain_candidates(candidates: list[Candidate], threshold: float = 0.0) -> list[str]:
     """信息增量为 0 的候选不得进入整理（信息论落点）。"""
     return [c.item_id for c in candidates if c.info_gain <= threshold]
+
+
+_PROSE_DIGITS = re.compile(r"\d")
+_PROSE_LINK = re.compile(
+    r"https?://|www\.|[\w-]+\.(?:com|org|net|gov|edu|io|cn|ai|dev)\b",
+    re.IGNORECASE)
+
+
+def _nested_texts(value) -> list[str]:
+    """把 visual 这类嵌套结构摊平成字符串列表。"""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [t for v in value.values() for t in _nested_texts(v)]
+    if isinstance(value, (list, tuple)):
+        return [t for v in value for t in _nested_texts(v)]
+    return []
+
+
+def slide_prose_violations(deck: Deck) -> list[str]:
+    """呈现层自由文本字段不得夹带来源、数字或判断（蓝图 §6.2）。
+
+    机器可判的部分：``speaker_notes`` 与 ``visual`` 不得含数字、链接或域名；
+    标题含数字时须由同页句子承载。语义化判断留给人工清单。
+    """
+    problems = []
+    for slide in deck.slides:
+        notes = slide.speaker_notes or ""
+        if _PROSE_DIGITS.search(notes):
+            problems.append(f"C7.{slide.slide_id} speaker_notes 含数字，事实须由正文句子承载")
+        if _PROSE_LINK.search(notes):
+            problems.append(f"C7.{slide.slide_id} speaker_notes 含链接或域名，只描述讲述提示")
+        for text in _nested_texts(slide.visual):
+            if _PROSE_DIGITS.search(text):
+                problems.append(f"C7.{slide.slide_id} visual 含数字，只描述版式")
+            if _PROSE_LINK.search(text):
+                problems.append(f"C7.{slide.slide_id} visual 含链接或域名，只描述版式")
+        if _PROSE_DIGITS.search(slide.title or ""):
+            body = "".join(sent.text for sent in slide.sentences)
+            missing = sorted({n for n in _PROSE_DIGITS.findall(slide.title)} - set(body))
+            if missing:
+                problems.append(f"C7.{slide.slide_id} 标题含数字 {missing}，同页句子未承载")
+    return problems
 
 
 # ---------------------------------------------------------------- 自检
@@ -497,7 +556,7 @@ def _sample() -> tuple[Draft, dict[str, str]]:
     draft = Draft(period="2026-12", declared_level="single_source",
                   sections=[Section(title="读数", sentences=[
                       Sentence(text="指标上升。", refs=["clm-1"])])],
-                  decisions=[DecisionItem(decision_id="d-1", statement="观察",
+                  decisions=[DecisionItem(decision_id="d-1", statement="指标上升。",
                                           evidence_level="single_source",
                                           confidence="low", counterevidence=["样本单月"],
                                           triggers=["连续两期下行"], vetoes=["口径未核"],
@@ -536,6 +595,16 @@ def self_test() -> int:
     assert not deck_broken_refs(deck, set(levels))
     assert not deck_level_ceiling_violations(deck, levels, "single_source")
     assert not deck_decision_gaps(deck, draft)
+    assert not deck_decision_text_gaps(deck, draft)
+
+    # 决策句未上屏：挂了 id 不等于显示了内容
+    silent = Deck(period="2026-12", declared_level="single_source",
+                  source_draft="C6.v1.json",
+                  slides=[Slide(slide_id="s-1", kind="content", title="读数",
+                                sentences=[SlideSentence(text="读数。", refs=[])],
+                                decision_refs=["d-1"])])
+    assert deck_decision_gaps(silent, draft) == []
+    assert deck_decision_text_gaps(silent, draft) == ["d-1"], "决策句未上屏未被拦截"
 
     forged = Deck(period="2026-12", declared_level="single_source",
                   source_draft="C6.v1.json",
@@ -569,6 +638,26 @@ def self_test() -> int:
                                   decision_refs=["d-1"])])
     assert deck_level_ceiling_violations(inflated, levels, "single_source"), \
         "高于源草稿未被拦截"
+
+    # 呈现层自由文本夹带：注入来源/数字/判断必须拦下
+    clean_deck = Deck(period="2026-12", declared_level="single_source",
+                     source_draft="C6.v1.json",
+                     slides=[Slide(slide_id="s-1", kind="content", title="读数",
+                                   sentences=[SlideSentence(text="指标上升。", refs=["clm-1"])],
+                                   decision_refs=["d-1"],
+                                   speaker_notes="朗读原文", visual={"palette": "dark"})])
+    assert not slide_prose_violations(clean_deck)
+    injected = Deck(period="2026-12", declared_level="single_source",
+                    source_draft="C6.v1.json",
+                    slides=[Slide(slide_id="s-1", kind="content", title="结论：硬着陆 2027",
+                                  sentences=[SlideSentence(text="指标上升。", refs=["clm-1"])],
+                                  decision_refs=["d-1"],
+                                  speaker_notes="内部群消息：降息 50bp。",
+                                  visual={"source": "匿名群聊", "url": "https://x.com/a"})])
+    prose = slide_prose_violations(injected)
+    assert any("speaker_notes" in p for p in prose), prose
+    assert any("visual" in p for p in prose), prose
+    assert any("标题含数字" in p for p in prose), prose
     print("[OK] 契约自检通过")
     return 0
 

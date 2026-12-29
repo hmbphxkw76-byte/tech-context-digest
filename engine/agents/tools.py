@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from crewai.tools import tool
 
@@ -83,3 +84,17 @@ def check_deck_tool(deck_json: str, draft_json: str, claims_json: str) -> str:
     except (ValueError, TypeError, json.JSONDecodeError, KeyError) as exc:
         return f"ERROR: {exc}"
     return "PASS" if not problems else "FAIL: " + "；".join(problems)
+
+
+@tool("save_contract")
+def save_contract_tool(run_dir: str, code: str, contract_json: str) -> str:
+    """写入契约产物 CN.json；旧版自动归档为 CN.vK.json，不得静默覆盖。"""
+    from engine.scheduler.store import save_contract
+    try:
+        data = json.loads(contract_json)
+    except json.JSONDecodeError as exc:
+        return f"ERROR: {exc}"
+    if not isinstance(data, dict):
+        return "ERROR: 顶层必须是对象"
+    path = save_contract(Path(run_dir), code, data)
+    return f"OK {path.name}"

@@ -59,6 +59,7 @@ TOOL_REGISTRY = {
     "normalize_level": T.normalize_level_tool,
     "fingerprint_file": T.fingerprint_file_tool,
     "check_deck": T.check_deck_tool,
+    "save_contract": T.save_contract_tool,
 }
 
 
@@ -67,7 +68,7 @@ def build_agents() -> list[Agent]:
     for unit, spec in UNIT_SPECS.items():
         agents.append(Agent(
             role=spec["role"], goal=spec["goal"], backstory=spec["backstory"],
-            tools=[TOOL_REGISTRY[name] for name in spec["tools"]],
+            tools=[TOOL_REGISTRY[name] for name in (*spec["tools"], "save_contract")],
             verbose=False, allow_delegation=False))
     return agents
 
@@ -78,6 +79,8 @@ def self_test() -> int:
     assert all(a.goal and a.backstory for a in agents)
     verifier = agents[3]
     assert any("recompute" in t.name for t in verifier.tools)
+    assert any("save_contract" in t.name for a in agents for t in a.tools), \
+        "各单元应持有契约写入入口，旧版才能归档"
     print("[OK] CrewAI agent 装配自检通过")
     return 0
 

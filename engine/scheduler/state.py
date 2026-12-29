@@ -58,22 +58,30 @@ def contract_hash(contract: dict) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 
-def stage_hash(state: RunState, phase: str) -> str | None:
-    """读取该阶段上次验收时登记的契约哈希。"""
+def stage_record(state: RunState, phase: str) -> dict | None:
+    """读取该阶段上次验收时登记的记录（产物哈希＋上游输入血缘哈希）。"""
     for item in state.history:
         if item.get("phase") == phase:
-            return item.get("contract_hash")
+            return item
     return None
 
 
-def resumed(state: RunState | None, current_hash: str, phase: str | None = None) -> bool:
-    """已验收阶段且产物哈希未变才可跳过；产物一变或未验收即失效。"""
+def resumed(state: RunState | None, current_hash: str, phase: str | None = None,
+            inputs_hash: str | None = None) -> bool:
+    """已验收、产物哈希未变、且上游输入血缘未变才可跳过。
+
+    任一条件缺失或不等即失效——宁可重跑，不可错跳。
+    """
     if not (state and state.status == "accepted"):
         return False
     if phase is None:
         return True
-    recorded = stage_hash(state, phase)
-    return recorded is not None and recorded == current_hash
+    recorded = stage_record(state, phase)
+    if not recorded or recorded.get("contract_hash") != current_hash:
+        return False
+    if inputs_hash is None:
+        return False
+    return recorded.get("inputs_hash") == inputs_hash
 
 
 def self_test() -> int:
@@ -88,12 +96,17 @@ def self_test() -> int:
             assert load_state("r1", 1).phase == "screen"
             assert not resumed(load_state("r1", 1), "x")
             state.status = "accepted"
-            state.history = [{"phase": "screen", "contract_hash": "h1"}]
+            state.history = [{"phase": "screen", "contract_hash": "h1",
+                              "inputs_hash": "in1"}]
             save_state(state)
             loaded = load_state("r1", 1)
-            assert resumed(loaded, "h1", "screen")
-            assert not resumed(loaded, "h1", "verify"), "未验收阶段不得跳过"
-            assert not resumed(loaded, "h2", "screen"), "产物变更不得复用验收"
+            assert resumed(loaded, "h1", "screen", "in1")
+            assert not resumed(loaded, "h1", "screen"), "缺血缘哈希不得跳过"
+            assert not resumed(loaded, "h1", "screen", "in2"), "上游变更不得复用验收"
+            assert not resumed(loaded, "h1", "verify", "in1"), "未验收阶段不得跳过"
+            assert not resumed(loaded, "h2", "screen", "in1"), "产物变更不得复用验收"
+            loaded.history = [{"phase": "screen", "contract_hash": "h1"}]
+            assert not resumed(loaded, "h1", "screen", "in1"), "旧格式登记不得复用"
         finally:
             RUNTIME_ROOT = original
     print("[OK] 状态机自检通过")
