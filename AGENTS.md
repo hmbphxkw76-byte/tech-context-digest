@@ -47,6 +47,10 @@ python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 
 不得为一次性任务另写平行 skill 或工具；新能力并入对应单元 skill；跨单元的验证能力统一放 `engine/verification/`（不属七单元）。
 
+## 治理评审（硬性约束，适用于任何 Agent 平台）
+
+**唤醒词「平台治理评审」**（同义：治理评审／方案执行对齐评估／执行治理评审）：评估方案（本文件＋蓝图）与实际执行的符合度。方法唯一事实源见 [platform-governance-review.md](engine/docs/agent-skills/platform-governance-review.md)（五步：取证 → 跑门禁与 e2e → 十维比对 → 四级结论 → 落盘复核）；`.cursor/`、`.claude/`、`.meituan-catpaw/` 下同名技能均为薄指针，不得各维护副本。
+
 ## 报告生成规则（硬性约束，适用于任何 Agent 平台）
 
 1. **触发词「执行xx报告」**：用户说「执行xx报告」（如「执行 AI 安全周报」）时，视为完整下达报告生成指令：①定位并读取对应类型模板与业务提示词（含 business-config 单一事实源）作为规范依据；②内容结构、章节层级、格式排版、数据呈现、术语与输出格式全维度对齐模板；③完成后逐项对照模板交叉校验后才交付。
