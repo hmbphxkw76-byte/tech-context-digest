@@ -12,10 +12,14 @@ from pathlib import Path
 from engine.scheduler import state as S
 from engine.scheduler.phases import PHASES
 from engine.tools import contracts as C
+from engine.tools import fingerprint as FP
 from engine.tools import gates as G
 from engine.tools import ledger as L
 from engine.tools import policy as P
 from engine.tools import snapshots as SN
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTRACT_CODES = ("C1", "C2", "C3", "C4", "C5", "C6", "C7")
 
 
 def _load(run: Path, name: str) -> dict | None:
@@ -28,7 +32,7 @@ def _load(run: Path, name: str) -> dict | None:
     return data
 
 
-def _structure_problems(output: str, run: Path) -> list[str]:
+def _structure_problems(output: str, run: Path, theme: str = "") -> list[str]:
     """无独立门的阶段也要做结构校验（collect / organize）。"""
     if output == "C1":
         data = _load(run, "C1") or {}
@@ -40,12 +44,18 @@ def _structure_problems(output: str, run: Path) -> list[str]:
             if not all(key in item for key in ("item_id", "url", "domain",
                                                "snapshot_ref", "fetched_at")):
                 problems.append(f"C1 条目字段不全：{item!r}")
-        problems.extend(P.check_items(items))
+        problems.extend(P.check_items(items, theme=theme))
         return problems
     if output == "C3":
         data = _load(run, "C3") or {}
+        problems = []
         if not isinstance(data.get("items"), list):
-            return ["C3 缺少 items 列表"]
+            problems.append("C3 缺少 items 列表")
+        if not isinstance(data.get("caliber_map"), dict):
+            problems.append("C3 缺少 caliber_map（口径映射）")
+        if not isinstance(data.get("timeline"), list):
+            problems.append("C3 缺少 timeline（时间轴）")
+        return problems
     return []
 
 
@@ -62,7 +72,7 @@ def _claim_levels(run: Path) -> dict[str, str]:
     return levels
 
 
-def _gate_problems(name: str, run: Path, period: str) -> list[str]:
+def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[str]:
     index = SN.snapshot_index()
     if name == "G1":
         payload = _load(run, "C2")
@@ -76,7 +86,7 @@ def _gate_problems(name: str, run: Path, period: str) -> list[str]:
         if not isinstance(rows, list):
             return ["G2：C4.claims 缺失或类型错误"]
         return G.g2_evidence([C.claim_from_dict(d) for d in rows], period=period,
-                             snapshot_index=index)
+                             snapshot_index=index, theme=theme)
     if name == "G3":
         evidence = _load(run, "C4") or {}
         analysis = _load(run, "C5")
@@ -127,9 +137,38 @@ def _emit_ledger(event_type: str, run_id: str, **fields) -> None:
     L.append_event({"type": event_type, "run_id": run_id, **fields})
 
 
+def _write_json(path: Path, data: dict) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _manual_checklist(theme: str) -> str:
+    """定位主题的人工清单；缺失留空，不阻断发布。"""
+    base = ROOT / "content"
+    if not base.exists():
+        return ""
+    hits = sorted(base.rglob("manual-checklist.md"))
+    for hit in hits:
+        if theme and theme in hit.as_posix():
+            return hit.relative_to(ROOT).as_posix()
+    return hits[0].relative_to(ROOT).as_posix() if hits else ""
+
+
+def _build_receipt(run_id: str, attempt: int, theme: str) -> dict:
+    """C8 由调度器合成：只描述本次 run 的事实，不创作内容。"""
+    rel = (f"runtime/agent/{run_id}/{attempt}/{code}.json" for code in CONTRACT_CODES)
+    paths = [p for p in rel if (ROOT / p).exists()]
+    return {
+        "run_id": run_id,
+        "attempt": attempt,
+        "artifact_paths": paths,
+        "fingerprints": FP.fingerprint_paths(paths),
+        "manual_checklist_path": _manual_checklist(theme),
+    }
+
+
 def _persist_report(run: Path, report: dict) -> Path:
     path = run / "orchestrate.json"
-    path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    _write_json(path, report)
     return path
 
 
@@ -137,6 +176,14 @@ def _append_failure(run: Path, phase: str, problems: list[str]) -> None:
     with (run / "failures.jsonl").open("a", encoding="utf-8") as fh:
         fh.write(json.dumps({"phase": phase, "problems": problems},
                             ensure_ascii=False) + "\n")
+
+
+def _record_history(history: list[dict], phase: str, digest: str) -> list[dict]:
+    """按阶段登记验收哈希，供续跑判定产物是否变化。"""
+    order = {entry[0]: index for index, entry in enumerate(PHASES)}
+    kept = [item for item in history if item.get("phase") != phase]
+    kept.append({"phase": phase, "contract_hash": digest})
+    return sorted(kept, key=lambda item: order.get(str(item.get("phase")), 99))
 
 
 def orchestrate(run_id: str, attempt: int = 1) -> dict:
@@ -151,6 +198,7 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
         run_id=run_id, attempt=attempt, phase="collect", status="running")
     report = {"run_id": run_id, "attempt": attempt, "phases": [], "stopped_at": None}
     period = _period_of(run)
+    theme = str((_load(run, "C0") or {}).get("theme", ""))
 
     def finish() -> dict:
         state.updated_at = _now()
@@ -171,14 +219,25 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
     for phase_id, unit, inputs, output, gate in PHASES:
         try:
             produced = _load(run, output)
-            record = {"phase": phase_id, "output": output, "present": produced is not None}
+            synthesized = False
+            if produced is None and phase_id == "publish":
+                produced = _build_receipt(run_id, attempt, theme)
+                _write_json(run / "C8.json", produced)
+                synthesized = True
+            record = {"phase": phase_id, "output": output,
+                      "present": produced is not None, "synthesized": synthesized}
             if produced is None:
                 record["status"] = "awaiting_product"
                 report["phases"].append(record)
                 report["stopped_at"] = phase_id
                 return finish()
-            problems = _gate_problems(gate, run, period) if gate \
-                else _structure_problems(output, run)
+            digest = S.contract_hash(produced)
+            if S.resumed(state, digest, phase_id):
+                record["status"] = "skipped"
+                report["phases"].append(record)
+                continue
+            problems = _gate_problems(gate, run, period, theme) if gate \
+                else _structure_problems(output, run, theme)
             record["problems"] = problems
             record["status"] = "accepted" if not problems else "failed"
             report["phases"].append(record)
@@ -190,8 +249,9 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
                              phase=phase_id, reason="；".join(problems))
                 return finish()
             state.phase = phase_id
-            state.contract_hash = S.contract_hash(produced)
+            state.contract_hash = digest
             state.status = "accepted"
+            state.history = _record_history(state.history, phase_id, digest)
         except Exception as exc:  # noqa: BLE001 - 畸形产物必须落成 failed
             state.phase, state.status = phase_id, "failed"
             report["phases"].append({"phase": phase_id, "status": "failed",
@@ -211,7 +271,6 @@ def rehearsal(snapshot_root: Path | None = None) -> dict:
     raw.mkdir(parents=True, exist_ok=True)
     snap = raw / "official.md"
     snap.write_text("官方统计：指标上升 1.2%。\r\n", encoding="utf-8")
-    from engine.tools import fingerprint as FP
     digest = FP.fingerprint_file(snap)
     index = SN.snapshot_index(root)
 
@@ -255,6 +314,46 @@ def rehearsal(snapshot_root: Path | None = None) -> dict:
 def self_test() -> int:
     result = rehearsal()
     assert result == {"clean": True, "blocked_at_G2": True}, result
+
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        run = Path(tmp)
+        _write_json(run / "C4.json", {"claims": [{
+            "claim_id": "clm-r", "statement": "Reuters 报道。", "locator": "p.1#para-1",
+            "level_basis": {"tier": "media", "domain": "reuters.com",
+                            "source_count": 1, "independent_count": 0},
+            "self_level": "single_source"}]})
+
+        # D1：主题必须参与 G2 判定，否则白名单内来源被误拦
+        blocked = _gate_problems("G2", run, "2026-12", "")
+        allowed = _gate_problems("G2", run, "2026-12", "economy")
+        assert blocked and "未登记域名" in blocked[0], blocked
+        assert allowed == [], allowed
+
+        # D5：C3 的口径映射与时间轴缺失必须拦下
+        _write_json(run / "C3.json", {"items": []})
+        problems = _structure_problems("C3", run, "economy")
+        assert any("caliber_map" in p for p in problems), problems
+        assert any("timeline" in p for p in problems), problems
+
+        # D2：C8 回执字段齐全，人工清单按主题定位
+        receipt = _build_receipt("r-demo", 1, "economy")
+        assert receipt["run_id"] == "r-demo" and receipt["attempt"] == 1
+        assert receipt["manual_checklist_path"], "应定位到 economy 的人工清单"
+        assert set(receipt["fingerprints"]) <= set(receipt["artifact_paths"])
+
+        # D4：已验收且哈希一致才可跳过；未验收或哈希变化不得复用
+        st = S.RunState(run_id="r-demo", attempt=1, phase="publish",
+                        status="accepted",
+                        history=[{"phase": "screen", "contract_hash": "h1"},
+                                 {"phase": "verify", "contract_hash": "h2"}])
+        assert S.resumed(st, "h1", "screen")
+        assert not S.resumed(st, "h1", "verify"), "哈希不符不得复用验收"
+        assert not S.resumed(st, "h9", "collect"), "未登记阶段不得跳过"
+        stale = S.RunState(run_id="r-demo", attempt=1, phase="publish",
+                           status="failed",
+                           history=[{"phase": "screen", "contract_hash": "h1"}])
+        assert not S.resumed(stale, "h1", "screen"), "非 accepted 不得跳过"
     print("[OK] 编排演练自检通过")
     return 0
 

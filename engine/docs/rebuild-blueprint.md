@@ -421,4 +421,5 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 ## 21. 参考
 
 - 仓库规约：[AGENTS.md](../../AGENTS.md)
+- 设计决策理由：[design-rationale.md](design-rationale.md)
 - 归档备份：`_backup_pre_rebuild_2026-12-28/MANIFEST.md`

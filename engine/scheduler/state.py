@@ -58,11 +58,22 @@ def contract_hash(contract: dict) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 
+def stage_hash(state: RunState, phase: str) -> str | None:
+    """读取该阶段上次验收时登记的契约哈希。"""
+    for item in state.history:
+        if item.get("phase") == phase:
+            return item.get("contract_hash")
+    return None
+
+
 def resumed(state: RunState | None, current_hash: str, phase: str | None = None) -> bool:
-    """已验收且哈希一致、且停在对应阶段才可跳过该阶段。"""
-    if not (state and state.status == "accepted" and state.contract_hash == current_hash):
+    """已验收阶段且产物哈希未变才可跳过；产物一变或未验收即失效。"""
+    if not (state and state.status == "accepted"):
         return False
-    return phase is None or state.phase == phase
+    if phase is None:
+        return True
+    recorded = stage_hash(state, phase)
+    return recorded is not None and recorded == current_hash
 
 
 def self_test() -> int:
@@ -77,9 +88,12 @@ def self_test() -> int:
             assert load_state("r1", 1).phase == "screen"
             assert not resumed(load_state("r1", 1), "x")
             state.status = "accepted"
-            state.contract_hash = "h1"
+            state.history = [{"phase": "screen", "contract_hash": "h1"}]
             save_state(state)
-            assert resumed(load_state("r1", 1), "h1")
+            loaded = load_state("r1", 1)
+            assert resumed(loaded, "h1", "screen")
+            assert not resumed(loaded, "h1", "verify"), "未验收阶段不得跳过"
+            assert not resumed(loaded, "h2", "screen"), "产物变更不得复用验收"
         finally:
             RUNTIME_ROOT = original
     print("[OK] 状态机自检通过")

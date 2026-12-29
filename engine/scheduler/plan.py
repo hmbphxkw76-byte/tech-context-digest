@@ -12,6 +12,11 @@ from pathlib import Path
 from engine.scheduler.phases import PHASES
 
 SKILLS_DIR = Path(__file__).resolve().parents[1] / "skills"
+ROOT = Path(__file__).resolve().parents[2]
+
+# 七能力单元才有 skill；publish 由调度器自身执行，不挂 skill。
+UNIT_SKILLS = ("collector", "screener", "organizer", "verifier",
+               "analyst", "author", "presenter")
 
 
 def build_run_id(brief: dict) -> str:
@@ -26,7 +31,8 @@ def build_phases() -> list[dict]:
         phases.append({
             "phase_id": phase_id,
             "unit": unit,
-            "skill_path": f"engine/skills/{unit}/SKILL.md",
+            "skill_path": (f"engine/skills/{unit}/SKILL.md"
+                           if unit in UNIT_SKILLS else ""),
             "input_contracts": list(inputs),
             "output_contract": output,
             "gate": gate,
@@ -52,6 +58,11 @@ def self_test() -> int:
     assert plan["phases"][6]["gate"] == "G5"
     assert plan["phases"][7]["input_contracts"] == ["C7"]
     assert Path(SKILLS_DIR / plan["phases"][0]["unit"] / "SKILL.md").exists()
+    for phase in plan["phases"]:
+        path = phase["skill_path"]
+        assert not path or (ROOT / path).exists(), \
+            f"执行单指向不存在的 skill：{path or '(空)'}"
+    assert plan["phases"][-1]["skill_path"] == "", "publish 不应挂 skill"
     print("[OK] 执行单自检通过")
     return 0
 
