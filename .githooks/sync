@@ -1,0 +1,87 @@
+#!/bin/sh
+# git sync —— 个人项目并行会话的唯一安全同步入口。
+#
+# 固定动作序列：
+#   fetch → 备份当前分支 → 变基 origin/main → 门禁 → 推送分支 → 集成远端 main（带重试）
+#
+# 用法（在本会话的 worktree 内执行）：
+#   git sync                 同步当前分支并集成 main
+#   SYNC_SKIP_MAIN=1 git sync 只推分支，不集成 main
+#   SYNC_RETRY=5 git sync    集成重试上限（默认 3）
+#   SYNC_VERIFY="..." git sync 覆盖门禁命令（默认 python -m engine verify）
+#
+# 红线：不使用 force / reset --hard；变基前自动备份到 refs/sync-backup/。
+# 细节见 engine/docs/git-collab.md；硬性约束见 AGENTS.md「Git 协作」段。
+set -eu
+
+REMOTE="${SYNC_REMOTE:-origin}"
+MAX_RETRY="${SYNC_RETRY:-3}"
+VERIFY_CMD="${SYNC_VERIFY:-python -m engine verify}"
+
+say() { printf 'sync: %s\n' "$*"; }
+die() { printf 'sync: 错误：%s\n' "$*" >&2; exit 1; }
+
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "不在 git 工作树内"
+
+# 拒绝把同步叠在未完成的状态机上，避免 rebase/merge 互相污染
+gitdir="$(git rev-parse --git-dir)"
+for state in rebase-apply rebase-merge MERGE_HEAD; do
+    if [ -e "$gitdir/$state" ]; then
+        die "检测到未完成的 $state：请先解决并提交（或中止）后再 git sync"
+    fi
+done
+
+BRANCH="$(git symbolic-ref --short -q HEAD || true)"
+[ -n "$BRANCH" ] || die "detached HEAD，请先切回会话分支"
+
+say "fetch $REMOTE"
+git fetch "$REMOTE" || die "fetch 失败，检查网络或远端"
+
+TS="$(date +%Y%m%d-%H%M%S)"
+BACKUP_REF="refs/sync-backup/$BRANCH/$TS"
+git update-ref "$BACKUP_REF" HEAD
+say "已备份当前 HEAD → $BACKUP_REF"
+
+say "变基 $REMOTE/main"
+if ! git rebase --autostash "$REMOTE/main"; then
+    die "变基冲突：请用 zdiff3 手工裁定后 git add + git rebase --continue；
+     若要整体放弃本次同步：git rebase --abort（备份仍在 $BACKUP_REF）"
+fi
+
+say "运行门禁：$VERIFY_CMD"
+sh -c "$VERIFY_CMD" || die "门禁未通过，已停止推送"
+
+say "推送分支 $BRANCH"
+if ! git push "$REMOTE" "$BRANCH"; then
+    say "分支推送被拒（远端可能有新提交），抓取后重放本地提交"
+    git fetch "$REMOTE" "$BRANCH" || true
+    git rebase --autostash "$REMOTE/$BRANCH" \
+        || die "重放本地提交时冲突，请手工处理后重跑 git sync"
+    sh -c "$VERIFY_CMD" || die "重放后门禁未通过"
+    git push "$REMOTE" "$BRANCH" || die "分支推送失败"
+fi
+
+if [ "${SYNC_SKIP_MAIN:-0}" = "1" ]; then
+    say "SYNC_SKIP_MAIN=1，跳过集成 main"
+    say "同步完成（未集成 main）：$BRANCH"
+    exit 0
+fi
+
+attempt=0
+while :; do
+    if git push "$REMOTE" HEAD:main; then
+        say "已集成远端 main"
+        break
+    fi
+    attempt=$((attempt + 1))
+    if [ "$attempt" -gt "$MAX_RETRY" ]; then
+        die "集成 main 重试 $MAX_RETRY 次仍失败；分支已安全推送到远端，可稍后重跑 git sync"
+    fi
+    say "远端 main 已前进，第 $attempt/$MAX_RETRY 次重新变基"
+    git fetch "$REMOTE" main
+    git rebase --autostash "$REMOTE/main" \
+        || die "重试变基冲突，请手工处理后重跑 git sync"
+    sh -c "$VERIFY_CMD" || die "重试门禁未通过"
+done
+
+say "同步完成：$BRANCH → $REMOTE/main"

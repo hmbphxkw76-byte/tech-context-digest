@@ -52,11 +52,11 @@ python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 
 ## Git 协作（个人轻量流程，适用于任何 Agent 平台）
 
-- **直推 `main` 允许**：单人项目，`add → commit → git sync`（= `pull --rebase --autostash` 后 `push`）即可，无需 PR。
-- **冲突自动解决**：`rerere` 已启用——重复冲突按历史解法自动重放并自动暂存；复杂冲突用 zdiff3 标记手工裁定。
-- **数据完整**：服务端仍禁止 force-push 与删除 `main`；大改动 / 批量删除前先打 tag（如 `pre-<说明>-<日期>`）或建备份分支。
-- **提交与推送门禁**：`.githooks/pre-commit` 与 `.githooks/pre-push` 均执行 `python -m engine verify`，非 0 阻断；直推前先 `git pull --rebase --autostash`。
-- **并发会话**：多会话同仓并行时，各自使用独立 git worktree 与分支（`.worktrees/` 不入库），只 `git add` 自己改动的路径，禁用 `git add .`；合并靠 rerere 与手工裁定，禁止覆盖或回退他人提交。共享热点：`engine/run_log/ledger.jsonl` 用 `engine/tools/ledger_merge.py` 缝合；`data/processed/**`、`content/**`、`engine/fact_cards|vocabulary/**` 按主题目录分片，禁止整目录覆写。
+- **唯一同步入口 `git sync`**：`.githooks/sync` 固定「fetch → 备份 → 变基 origin/main → 门禁 → 推分支 → 集成远端 main（带重试）」；操作手册见 [git-collab.md](engine/docs/git-collab.md)。直推 `main` 允许，无需 PR。
+- **并发会话隔离**：每个会话在独立 git worktree 与分支（`.worktrees/` 不入库）工作，主工作区留 `main` 只作集成；只 `git add` 自己改动的路径，禁用 `git add .`。
+- **冲突**：`rerere` 自动重放历史解法并自动暂存；新冲突用 zdiff3 手工裁定，`git rebase --abort` 可全量回退，禁止覆盖或回退他人提交。
+- **数据完整**：变基前自动备份到 `refs/sync-backup/<branch>/<时间戳>`；服务端禁 force-push 与删除 `main`，本地禁用 `--force` / `reset --hard`。共享热点：`engine/run_log/ledger.jsonl` 用 `engine/tools/ledger_merge.py` 缝合；`data/processed/**`、`content/**`、`engine/fact_cards|vocabulary/**` 按主题目录分片，禁止整目录覆写。
+- **门禁**：`.githooks/pre-commit` 与 `.githooks/pre-push` 均执行 `python -m engine verify`，非 0 阻断。
 - **不可逆操作**（删文件、force-push、修改共享状态）执行前必须取得确认（见下方 PCE）。
 
 <!-- BEGIN agent-rules managed -->
