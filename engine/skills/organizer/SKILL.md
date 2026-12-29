@@ -27,7 +27,7 @@ description: 通用信息整理单元。把候选归一化为统一口径与时�
 
 ## 失败处理
 
-口径冲突无法消解时保留双方并标注冲突，不擅自合并；冲突清单进入 `failures.jsonl`。
+口径冲突无法消解时保留双方并标注冲突，不擅自合并；分歧记入 C3 的口径标注与 `data/processed/**/source_registry.json::cross_checks`。run 目录的 `failures.jsonl` 只记门禁失败，不承载口径分歧。
 
 ## 验收
 

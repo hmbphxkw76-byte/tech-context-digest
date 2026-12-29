@@ -11,3 +11,7 @@
 2026-12-28T14:22:29Z	ops	主分支最终快进至 c8cad73；截图黑屏经对照实验判为截图工具捕不到 transform 合成层	正文 DOM 与计算样式均正常，去掉缩放即显示，非产物缺陷	origin/main=c8cad73; screenshot-1798468121978.png	已验证
 2026-12-28T14:22:29Z	ops	加固后 main 推进至 187d842，独立审查四处缺口全部闭合	可绕过路径不堵住，呈现层会成为证据纪律后门	origin/main=187d842	已推送
 2026-12-28T14:22:29Z	ops	留痕补记：主干最终形态为 4b006af（并发会话 economy/global/macro-outlook 端到端试跑收编 presenter 并已推送）	合并由并发会话完成；本 run 四次提交全部进入主干，本地与远端 0/0 同步	origin/main=4b006af; verify 全绿含 run_products 复验 3 个 run	已核验
+2026-12-29T13:40:00+08:00	no-prose	C5 AnalysisUnit 反证改为机检必填	analyst 文档承诺「反证齐备」，而 G3 允许空列表通过	engine/tools/contracts.py::AnalysisUnit.validate	全绿，反向用例已加
+2026-12-29T13:41:00+08:00	no-prose	撤销给 C6 增加 third_party_response 的尝试	蓝图 §9 决策件字段集不含他方反应，§19.1 将其放在 C5	engine/docs/rebuild-blueprint.md §9/§19.1	改为修正 author/SKILL.md 表述
+2026-12-29T13:42:00+08:00	no-prose	screener/collector/organizer 三处表述与实现对齐	prose 声称了代码没有的机制（相关度阈值、连续两轮饱和、冲突入 failures.jsonl）	engine/skills/{screener,collector,organizer}/SKILL.md	改写为可执行口径，删落空承诺
+2026-12-29T13:50:00+08:00	p2	新增 technology 主题并端到端实证新主题零代码接入	蓝图 §5「新增主题不改底座代码」此前只有 economy 一例	data/raw|processed/technology/、themes/technology/、drive_e2e.py theme	八阶段全 accepted；门禁 themes 由 1 个变 2 个

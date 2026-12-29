@@ -47,6 +47,7 @@ python engine/verification/scripts/drive_e2e.py <mode>
 | `resume` | 对同一 run 再跑一轮 | 8 阶段全 `skipped`，`stopped_at=null` |
 | `tamper` | 改 C4 后再跑 | `verify` 与其直接下游 `analyze` 重跑为 `accepted`，其余仍 `skipped` |
 | `lineage` | 改上游 C2 后再跑 | `screen`/`organize` 重跑；C8 回执指纹同步刷新 |
+| `theme <theme> [scope]` | 任选主题造 run（读 profile＋快照） | 八阶段全 `accepted`，验证新主题零代码接入 |
 | `crash` | 把 C4 写成损坏 JSON | 停在 `verify`、`state=failed`，状态与判定证据齐全且不崩溃 |
 | `block` | 造含禁用域／伪造哈希的坏证据 | 停在 `verify`，`state.status=failed`，`failures.jsonl` 留痕 |
 | `cleanup` | 删掉演示 run 目录 | `runtime/agent/verify-e2e/` 清空 |
@@ -77,10 +78,10 @@ python engine/verification/scripts/drive_e2e.py <mode>
 ## Cleanup
 
 ```powershell
-python .meituan-catpaw/5833106238/skills/verify-tech-context-digest/scripts/drive_e2e.py cleanup
+python engine/verification/scripts/drive_e2e.py cleanup
 ```
 
-清理只删 `runtime/agent/verify-e2e/` 下的演示产物，**不动** `data/`、`content/`、`engine/`。证据文件（台账事件）按上文保留。
+清理只删 `runtime/agent/verify-*/` 下的演示产物，**不动** `data/`、`content/`、`engine/`。证据文件（台账事件）按上文保留。
 
 ## Helpers
 

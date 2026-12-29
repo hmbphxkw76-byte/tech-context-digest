@@ -184,6 +184,8 @@ class AnalysisUnit:
             problems.append("C5 结论必须挂证据（evidence_ids 非空）")
         if self.confidence not in ("high", "medium", "low"):
             problems.append(f"C5.confidence 非法：{self.confidence!r}")
+        if not self.counterevidence:
+            problems.append("C5 必须列反证（前景对称）")
         return problems
 
 
@@ -570,6 +572,10 @@ def self_test() -> int:
     assert not unreferenced_sentences(draft)
     assert not broken_refs(draft, set(levels))
     assert not level_ceiling_violations(draft, levels)
+    bare = AnalysisUnit(unit_id="u-0", statement="结论", confidence="medium",
+                        counterevidence=[], third_party_response="",
+                        evidence_ids=["clm-1"])
+    assert any("反证" in p for p in bare.validate()), "空反证未被拦下"
     assert recompute_level({"tier": "official", "source_count": 1,
                             "independent_count": 0, "archive_hash": "x",
                             "locator": "p"}) == "official_verified"

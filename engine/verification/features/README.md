@@ -6,5 +6,6 @@
 | [e2e-release](e2e-release.md) | 这次 run 真的走通到发布了吗 | `happy` |
 | [g2-hard-block](g2-hard-block.md) | 假证据能不能混进分析 | `block` |
 | [incremental-resume](incremental-resume.md) | 中断了怎么续跑、改了产物会怎样 | `resume` / `tamper` |
+| [multi-theme](multi-theme.md) | 新主题接入底座要做什么、怎么验 | `theme <theme> [scope]` |
 
 新增特性时先在此表登记，再写特性文件，最后改 `scripts/drive_e2e.py`——顺序不可颠倒。

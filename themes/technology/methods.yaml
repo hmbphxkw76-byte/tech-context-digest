@@ -1,0 +1,20 @@
+# 科技主题的方法论包。底座按此清单约束 analyst/author 的结构与因果纪律。
+theme_id: technology
+frameworks:
+  - mece
+  - issue_tree
+  - hypothesis_driven
+  - pyramid_principle
+  - scqa
+technology_lenses:
+  - capability_trajectory
+  - governance_instrument
+  - adoption_and_diffusion
+  - risk_supply_chain
+identification:
+  allowed: [did, iv, rdd, natural_experiment]
+  note: 政策或版本更迭类事件可用事件研究思路，但必须写明假设与威胁；否则只能表述为相关。
+source_evaluation: craap
+caliber_notes:
+  - 框架版本（1.0 / 2.0 草案 / 正式版）必须逐处标明，不得混用
+  - 意见征集期与生效期不是一回事，需分别陈述

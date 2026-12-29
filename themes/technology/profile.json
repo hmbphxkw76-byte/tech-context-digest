@@ -1,0 +1,38 @@
+{
+  "theme_id": "technology",
+  "display_name": "科技",
+  "dimensions": ["region", "domain"],
+  "sources": {
+    "min_tier": "official",
+    "lead_lang": "en",
+    "zh_as_lead_only": true,
+    "update_policy": "新增/停用域名须走申请—裁定—留痕，同步写入本文件与 engine/tools/source_policy.json；不静默放宽。禁止新增 .cn 及任何中文站点。",
+    "whitelist": [
+      {"domain": "nist.gov", "org_name": "National Institute of Standards and Technology", "type": "official", "tier": "official", "lang": "en", "priority": 1},
+      {"domain": "airc.nist.gov", "org_name": "NIST AI Resource Center", "type": "official", "tier": "official", "lang": "en", "priority": 2}
+    ]
+  },
+  "metrics": [
+    {"id": "si_rmf_2_draft_comment_deadline", "name_zh": "SI RMF 2.0 草案意见征集截止日", "unit": "date", "baseline_ref": "reports/baseline.md"}
+  ],
+  "cadence": ["baseline"],
+  "template_ref": "engine/templates/baseline.md",
+  "decision": {
+    "triggers": ["官方发布正式版框架或相关立法/行政令落地"],
+    "vetoes": ["仅有二手转述而无一手页面支撑"]
+  },
+  "presentation": {
+    "canvas": "16:9",
+    "stage_px": [1920, 1080],
+    "density_default": "reading-first",
+    "max_slides": 16,
+    "template_ref": "engine/templates/presenter/deck.html",
+    "style_tokens": {
+      "--bg": "#0d1117",
+      "--fg": "#e6edf3",
+      "--accent": "#58a6ff",
+      "--muted": "#8b949e",
+      "--font": "Noto Sans CJK SC, sans-serif"
+    }
+  }
+}

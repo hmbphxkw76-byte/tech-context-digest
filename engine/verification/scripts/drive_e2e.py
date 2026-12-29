@@ -5,8 +5,9 @@
   python drive_e2e.py happy       # 造 C0-C7 合成 run，首轮 orchestrate
   python drive_e2e.py resume      # 再跑一轮，期望全 skipped
   python drive_e2e.py tamper      # 改 C4 后再跑，期望仅 verify 重跑
+  python drive_e2e.py theme <theme> [scope]   # 任选主题造 run，验证零代码接入
   python drive_e2e.py block       # 坏证据应停在 verify 且 state=failed
-  python drive_e2e.py cleanup     # 删除演示 run 产物（只删 runtime/agent/verify-e2e/）
+  python drive_e2e.py cleanup     # 删除演示 run 产物（只删 runtime/agent/verify-*/）
 
 判据（脚本以退出码表达）：
   happy   八阶段全 accepted，publish.synthesized=true，state=accepted
@@ -46,6 +47,81 @@ def write_json(path: Path, data: dict) -> None:
 
 def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _pick_sentence(body: str) -> str:
+    """从快照正文取首个非标题、非元信息行作为可引用的句子。"""
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("#", "-", "|", "*", ">", "_")):
+            continue
+        return stripped
+    raise ValueError("快照正文为空，无法取句")
+
+
+def theme_payloads(theme: str, scope: str, run_id: str) -> tuple[dict[str, dict], Path]:
+    """按主题 profile 与已落盘快照构造一套 C0–C7：任意主题零代码可跑。"""
+    from engine.tools import policy
+
+    entries = policy.theme_whitelist(theme)
+    if not entries:
+        raise SystemExit(f"主题 {theme} 白名单为空，请先配置 themes/{theme}/profile.json")
+    domain = str(entries[0]["domain"])
+    snaps = sorted((ROOT / "data" / "raw" / theme).rglob("*.md"))
+    if not snaps:
+        raise SystemExit(f"{theme} 下无快照，请先采集并保存到 data/raw/{theme}/")
+    snap = snaps[0]
+    sentence = _pick_sentence(snap.read_text(encoding="utf-8"))
+    digest = fingerprint_file(snap)
+    rel = snap.relative_to(ROOT).as_posix()
+    return {
+        "C0": {"scope": scope, "period": "2026-12", "cycle": "baseline",
+               "theme": theme, "run_id": run_id,
+               "allowed_domains": [str(e["domain"]) for e in entries],
+               "metric_ids": []},
+        "C1": {"items": [{"item_id": "i-1", "url": f"https://{domain}/",
+                          "domain": domain, "tier": "official", "lang": "en",
+                          "snapshot_ref": rel,
+                          "fetched_at": "2026-12-29T00:00:00+08:00"}]},
+        "C2": {"items": [{"item_id": "i-1", "dedup_key": domain,
+                          "relevance_score": 0.9, "info_gain": 0.6,
+                          "filter_reason": ""}]},
+        "C3": {"items": [{"item_id": "i-1"}], "caliber_map": {}, "timeline": []},
+        "C4": {"claims": [{
+            "claim_id": "clm-theme-1", "statement": sentence, "locator": "#top",
+            "level_basis": {"tier": "official", "domain": domain,
+                            "source_count": 1, "independent_count": 0,
+                            "archive_hash": digest, "locator": "p.1#para-1",
+                            "anchor": sentence},
+            "self_level": "official_verified",
+            "valid_from": "2026-12-01", "valid_to": "2027-12-01"}]},
+        "C5": {"units": [{"unit_id": "u-1", "statement": sentence,
+                          "confidence": "medium",
+                          "counterevidence": ["仅一家官方来源，未获第二家独立佐证"],
+                          "third_party_response": "其他官方机构尚未发布同口径文件",
+                          "evidence_ids": ["clm-theme-1"]}]},
+        "C6": {"period": "2026-12", "declared_level": "single_source",
+               "sections": [{"title": "读数",
+                             "sentences": [{"text": sentence,
+                                          "refs": ["clm-theme-1"]}]}],
+               "decisions": [{"decision_id": "d-1", "statement": sentence,
+                              "evidence_level": "single_source",
+                              "confidence": "low",
+                              "counterevidence": ["单一来源封顶"],
+                              "triggers": ["出现第二家独立官方来源"],
+                              "vetoes": ["仅有二手转述"],
+                              "uncertainty": ["单一来源，代表性有限"]}],
+               "pending": []},
+        "C7": {"period": "2026-12", "declared_level": "single_source",
+               "source_draft": "C6.json",
+               "slides": [{"slide_id": "s-1", "kind": "content", "title": "读数",
+                           "sentences": [{"text": sentence,
+                                        "refs": ["clm-theme-1"]}],
+                           "decision_refs": ["d-1"],
+                           "speaker_notes": "朗读原文",
+                           "visual": {"palette": "dark"}}],
+               "style": {"palette": "dark"}, "pending": []},
+    }, S.run_dir(run_id, ATTEMPT)
 
 
 def payloads() -> dict[str, dict]:
@@ -219,15 +295,41 @@ def mode_crash() -> int:
     return verdict(ok, "畸形产物落成 failed，状态与判定证据齐全")
 
 
-def mode_cleanup() -> int:
-    target = run_dir()
-    removed = 0
+def mode_theme(theme: str, scope: str) -> int:
+    """任意主题：按 profile 与快照造 run，验证零代码接入。"""
+    run_id = f"verify-{theme}"
+    data, target = theme_payloads(theme, scope or "global/baseline", run_id)
     if target.exists():
         for item in sorted(target.iterdir()):
             if item.is_file():
                 item.unlink()
-                removed += 1
-    print(f"[cleanup] 已删除 {removed} 个演示文件；{target} 无残留")
+    target.mkdir(parents=True, exist_ok=True)
+    for name, payload in data.items():
+        write_json(target / f"{name}.json", payload)
+    print(f"[seed] {target} 已写入 C0–C7（主题 {theme}，合成样本）")
+    result = runner.orchestrate(run_id, ATTEMPT)
+    print(f"=== theme {theme}：应全 accepted ===")
+    for item in result["phases"]:
+        print(f"  {item['phase']:<9} {item['status']:<9} {' '.join(item.get('problems', []))}")
+    st = S.load_state(run_id, ATTEMPT)
+    ok = (result["stopped_at"] is None and st is not None and st.status == "accepted")
+    return verdict(ok, f"主题 {theme} 端到端放行（新主题零代码接入）")
+
+
+def mode_cleanup() -> int:
+    base = ROOT / "runtime" / "agent"
+    removed = 0
+    targets = sorted(base.glob("verify-*")) if base.exists() else []
+    for rid in targets:
+        if not rid.is_dir():
+            continue
+        for attempt in sorted(rid.iterdir()):
+            if attempt.is_dir():
+                for item in sorted(attempt.iterdir()):
+                    if item.is_file():
+                        item.unlink()
+                        removed += 1
+    print(f"[cleanup] 已删除 {removed} 个演示文件（verify-*）")
     return 0
 
 
@@ -249,7 +351,13 @@ MODES = {"doctor": mode_doctor, "happy": mode_happy, "resume": mode_resume,
 
 
 def main() -> int:
-    mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    argv = list(sys.argv[1:])
+    mode = argv[0] if argv else ""
+    if mode == "theme":
+        if len(argv) < 2:
+            print(__doc__)
+            return 2
+        return mode_theme(argv[1], argv[2] if len(argv) > 2 else "")
     if mode not in MODES:
         print(__doc__)
         return 2

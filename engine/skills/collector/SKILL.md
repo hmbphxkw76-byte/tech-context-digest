@@ -22,7 +22,7 @@ description: 通用信息采集单元。按简报与主题来源白名单抓取�
 3. **快照留痕**：每次抓取保存快照到 `data/raw/<theme>/<维度段>/`，记录 URL、域名、档位、语言、抓取时间。缺快照的条目不允许产出。
 4. **官方优先**：`min_tier` 为 `official`，事实型结论必须由 `type=official` 条目支撑；`media`/`industry` 只作线索与交叉核对，引用须标「需核实原文」，不得单独支撑 `official_verified`。
 5. **语言纪律**：`lead_lang=en`，白名单只收英文源；`zh_as_lead_only=true`，任何中文页面只作线索且须标「需核实原文」。禁止新增 `.cn` 或中文站点。
-6. **饱和判据**：连续两轮抓取的新增信息量低于阈值即结束采集，避免无界扩张。
+6. **饱和判据**：以 `info_gain` 度量新增信息量；零增量候选由 G1 机检剔除（`gates.g1_candidates`），采集不得用旧闻充数。
 7. **动态更新**：新增或停用域名走「申请—裁定—留痕」，编辑 `profile.json::sources.whitelist` 并同步 `source_policy.json`，不静默放宽。
 
 ## 输出

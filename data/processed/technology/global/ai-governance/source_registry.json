@@ -1,0 +1,24 @@
+{
+  "business_line": "technology/global/ai-governance",
+  "period": "2026-12",
+  "locator_rule": "标题下的段落计数（空行分段）",
+  "sources": [
+    {
+      "source_id": "src-nist-si-rmf",
+      "institution": "National Institute of Standards and Technology",
+      "domain": "nist.gov",
+      "tier": "official",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "snapshot_ref": "data/raw/technology/global/ai-governance/nist-si-rmf.md",
+      "archive_hash": "04c80d87cfd5f721e133dc40144dd2a98ad1d5c26ca375b6cf25da020f81bef1",
+      "published_at": "2026-12-09",
+      "lang": "en",
+      "credibility": "high"
+    }
+  ],
+  "independence": [],
+  "cross_checks": [],
+  "gaps": [
+    "仅一家官方来源：任何事实型结论受 single_source 封顶，需补第二家独立官方来源才可升级"
+  ]
+}
