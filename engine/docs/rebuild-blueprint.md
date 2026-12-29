@@ -396,6 +396,8 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 - 反证与他方反应写入 `C5 Analysis.units[]` 的必填字段。
 - 前景对称写入 `author/SKILL.md`：任何收益表述必须有对应风险表述。
 
+运行级保障链条（实证／破窗／留痕／形式化／兜底／复盘）与配套技能组合见 [methodology/README.md](methodology/README.md)，本节不复述。
+
 ---
 
 ## 20. 完整闭环九环
