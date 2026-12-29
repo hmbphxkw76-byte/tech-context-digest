@@ -15,3 +15,4 @@
 2026-12-29T13:41:00+08:00	no-prose	撤销给 C6 增加 third_party_response 的尝试	蓝图 §9 决策件字段集不含他方反应，§19.1 将其放在 C5	engine/docs/rebuild-blueprint.md §9/§19.1	改为修正 author/SKILL.md 表述
 2026-12-29T13:42:00+08:00	no-prose	screener/collector/organizer 三处表述与实现对齐	prose 声称了代码没有的机制（相关度阈值、连续两轮饱和、冲突入 failures.jsonl）	engine/skills/{screener,collector,organizer}/SKILL.md	改写为可执行口径，删落空承诺
 2026-12-29T13:50:00+08:00	p2	新增 technology 主题并端到端实证新主题零代码接入	蓝图 §5「新增主题不改底座代码」此前只有 economy 一例	data/raw|processed/technology/、themes/technology/、drive_e2e.py theme	八阶段全 accepted；门禁 themes 由 1 个变 2 个
+2026-12-29T04:58:46Z	toolchain	TLC 工程化：jar 不入 git，放 runtime/vendor + 官方源下载 + SHA-256 锁定；fetch/doctor/selftest 三入口；聚合门禁新增 formal_tlc 严格项（缺 jar 即 FAIL），并与 BFS 穷举交叉对账	防工具链黑箱与「声称有背书实际没有」的破窗；双实现同口径互证，结论不依赖单一实现	engine/verification/tlc.py; ci.yml	正向 distinct=32==BFS states=32，反向注入恒假不变量被拦；聚合门禁待复验

@@ -37,7 +37,7 @@ python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 
 该命令为新体系门禁入口；提交钩子 `.githooks/pre-commit` 调用同一命令。
 
-**运行验证资产**：[engine/verification/SKILL.md](engine/verification/SKILL.md)＋`scripts/drive_e2e.py`（8 个 mode，覆盖放行／拦截／续跑／血缘／畸形）与 `features/` 功能地图；形式化规格见 [Pipeline.tla](engine/docs/Pipeline.tla)，不变量穷举已在门禁内。
+**运行验证资产**：[engine/verification/SKILL.md](engine/verification/SKILL.md)＋`scripts/drive_e2e.py`（8 个 mode，覆盖放行／拦截／续跑／血缘／畸形）与 `features/` 功能地图；形式化规格见 [Pipeline.tla](engine/docs/Pipeline.tla)，不变量穷举与 TLC 背书（`engine/verification/tlc.py`，门禁项 `formal_tlc`）已在门禁内；工程方法论见 [engineering-runbook.md](engine/docs/engineering-runbook.md)。
 
 ## 能力与工具
 

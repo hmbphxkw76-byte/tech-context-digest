@@ -132,6 +132,7 @@ def run_all() -> dict:
         ("state", "状态机与续跑", sched_state.self_test),
         ("rehearsal", "编排演练（含 G2 拦截）", runner.self_test),
         ("model", "编排状态机不变量穷举", _import_self_test("engine.scheduler.model_check")),
+        ("formal_tlc", "TLC 形式化背书（正/反两例）", _import_self_test("engine.verification.tlc")),
         ("agents", "CrewAI 七单元装配", _import_self_test("engine.agents.roles")),
         ("crew", "CrewAI 顺序 crew 装配", _import_self_test("engine.agents.crew")),
     ]

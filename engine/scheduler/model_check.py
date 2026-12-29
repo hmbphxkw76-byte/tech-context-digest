@@ -1,8 +1,8 @@
 """编排状态机的不变量穷举（形式化规格见 docs/Pipeline.tla，v3）。
 
-TLC 工具链在本机不可用（缺 tla2tools.jar 与 mise），故以等价的完全可达性
-穷举实现同一组不变量：BFS 枚举全部可达状态，逐状态校验，出现违例即失败。
-规格与不变量一一对应，改模型必须同步改这里。
+TLC 工具链已工程化：engine/verification/tlc.py 从官方源按需拉取 tla2tools.jar
+正向复核本规格，并以本模块的 BFS 结果交叉对账（可达状态集合必须一致）。
+改模型必须同步三处：Pipeline.tla / 本文件 / tlc.py。
 
 v3 相对 v2：区分「历史验收 accepted」与「本轮过门 round」。
 重跑时一个历史已验收的阶段在本轮失败是合法的（failures.jsonl 记录的就是它），

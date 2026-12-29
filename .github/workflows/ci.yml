@@ -24,11 +24,17 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
       - name: 安装依赖
         run: pip install -r requirements.txt
 
-      - name: 聚合门禁
-        run: python -m engine verify
+      # TLC 形式化背书为门禁必过项（formal_tlc）：jar 不入库，按官方源 + SHA-256 锁定拉取
+      - name: 拉取 tla2tools.jar（官方源 + SHA-256 锁定）
+        run: python -m engine.verification.tlc fetch
 
-      # 形式化规格的 TLC 复核为可选：工具链（tla2tools.jar）不随仓库分发，
-      # 需要时在本地按 docs/Pipeline.tla 自行执行；不变量穷举已在上面这道门内。
+      - name: 聚合门禁（含 TLC 形式化背书）
+        run: python -m engine verify
