@@ -69,6 +69,7 @@ def check_run_products() -> tuple[str, str]:
             problems.extend(f"{rid} C1：{p}" for p in policy.check_items(c1.get("items", [])))
         if all((c2, c4, c5, c6)):
             payload = {"period": (c0 or {}).get("period", ""),
+                       "theme": (c0 or {}).get("theme", ""),
                        "candidates": c2.get("items", []), "claims": c4.get("claims", []),
                        "units": c5.get("units", []), "draft": c6}
             if c7:

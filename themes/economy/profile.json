@@ -3,10 +3,43 @@
   "display_name": "经济",
   "dimensions": ["region", "category"],
   "sources": {
-    "allowed_domains": ["stat.gov.ae", "imf.org", "worldbank.org", "opec.org",
-                        "sec.gov", "federalreserve.gov", "ecb.europa.eu", "ons.gov.uk"],
     "min_tier": "official",
-    "lead_lang": "en"
+    "lead_lang": "en",
+    "zh_as_lead_only": true,
+    "update_policy": "新增/停用域名须走申请—裁定—留痕，同步写入本文件与 engine/tools/source_policy.json；不静默放宽。禁止新增 .cn 及任何中文站点。",
+    "whitelist": [
+      {"domain": "imf.org", "org_name": "International Monetary Fund", "type": "official", "tier": "official", "lang": "en", "priority": 1},
+      {"domain": "worldbank.org", "org_name": "World Bank", "type": "official", "tier": "official", "lang": "en", "priority": 2},
+      {"domain": "oecd.org", "org_name": "OECD", "type": "official", "tier": "official", "lang": "en", "priority": 3},
+      {"domain": "bis.org", "org_name": "Bank for International Settlements", "type": "official", "tier": "official", "lang": "en", "priority": 4},
+      {"domain": "wto.org", "org_name": "World Trade Organization", "type": "official", "tier": "official", "lang": "en", "priority": 5},
+      {"domain": "unctad.org", "org_name": "UNCTAD", "type": "official", "tier": "official", "lang": "en", "priority": 6},
+      {"domain": "opec.org", "org_name": "OPEC", "type": "official", "tier": "official", "lang": "en", "priority": 7},
+      {"domain": "federalreserve.gov", "org_name": "U.S. Federal Reserve", "type": "official", "tier": "official", "lang": "en", "priority": 8},
+      {"domain": "stlouisfed.org", "org_name": "Federal Reserve Bank of St. Louis (FRED)", "type": "official", "tier": "official", "lang": "en", "priority": 9},
+      {"domain": "sec.gov", "org_name": "U.S. Securities and Exchange Commission", "type": "official", "tier": "official", "lang": "en", "priority": 10},
+      {"domain": "ecb.europa.eu", "org_name": "European Central Bank", "type": "official", "tier": "official", "lang": "en", "priority": 11},
+      {"domain": "eurostat.ec.europa.eu", "org_name": "Eurostat", "type": "official", "tier": "official", "lang": "en", "priority": 12},
+      {"domain": "ons.gov.uk", "org_name": "UK Office for National Statistics", "type": "official", "tier": "official", "lang": "en", "priority": 13},
+      {"domain": "bls.gov", "org_name": "U.S. Bureau of Labor Statistics", "type": "official", "tier": "official", "lang": "en", "priority": 14},
+      {"domain": "bea.gov", "org_name": "U.S. Bureau of Economic Analysis", "type": "official", "tier": "official", "lang": "en", "priority": 15},
+      {"domain": "stat.gov.ae", "org_name": "UAE National Bureau of Statistics", "type": "official", "tier": "official", "lang": "en", "priority": 16},
+
+      {"domain": "reuters.com", "org_name": "Reuters", "type": "media", "tier": "media", "lang": "en", "priority": 101},
+      {"domain": "apnews.com", "org_name": "Associated Press", "type": "media", "tier": "media", "lang": "en", "priority": 102},
+      {"domain": "bloomberg.com", "org_name": "Bloomberg", "type": "media", "tier": "media", "lang": "en", "priority": 103},
+      {"domain": "ft.com", "org_name": "Financial Times", "type": "media", "tier": "media", "lang": "en", "priority": 104},
+      {"domain": "wsj.com", "org_name": "The Wall Street Journal", "type": "media", "tier": "media", "lang": "en", "priority": 105},
+      {"domain": "economist.com", "org_name": "The Economist", "type": "media", "tier": "media", "lang": "en", "priority": 106},
+      {"domain": "nytimes.com", "org_name": "The New York Times", "type": "media", "tier": "media", "lang": "en", "priority": 107},
+      {"domain": "washingtonpost.com", "org_name": "The Washington Post", "type": "media", "tier": "media", "lang": "en", "priority": 108},
+      {"domain": "bbc.com", "org_name": "BBC", "type": "media", "tier": "media", "lang": "en", "priority": 109},
+
+      {"domain": "tradingeconomics.com", "org_name": "Trading Economics", "type": "industry", "tier": "industry", "lang": "en", "priority": 201},
+      {"domain": "ourworldindata.org", "org_name": "Our World in Data", "type": "industry", "tier": "industry", "lang": "en", "priority": 202},
+      {"domain": "gapminder.org", "org_name": "Gapminder", "type": "industry", "tier": "industry", "lang": "en", "priority": 203},
+      {"domain": "ceicdata.com", "org_name": "CEIC Data", "type": "industry", "tier": "industry", "lang": "en", "priority": 204}
+    ]
   },
   "metrics": [
     {"id": "gdp_growth_global", "name_zh": "全球实际GDP增速", "unit": "%", "baseline_ref": "reports/baseline.md"},

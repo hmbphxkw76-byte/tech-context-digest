@@ -1,6 +1,6 @@
 ---
 name: collector
-description: 通用信息采集单元。按简报与来源政策抓取官方一手信息并保存快照，任何主题复用。
+description: 通用信息采集单元。按简报与主题来源白名单抓取一手信息并保存快照，任何主题复用。
 ---
 
 # Collector
@@ -11,15 +11,19 @@ description: 通用信息采集单元。按简报与来源政策抓取官方一�
 
 ## 输入
 
-- `C0 Brief`（scope、period、cycle、allowed_domains、metric_ids）
-- `engine/tools/source_policy.json`（允许域、禁用域、最低档位）
+- `C0 Brief`（scope、period、cycle、theme、metric_ids）
+- `themes/<theme>/profile.json::sources.whitelist`：主题**真实来源白名单**，按 `priority` 升序，条目含 `domain / org_name / type / tier / lang / priority`
+- `engine/tools/source_policy.json`：禁用与历史冲突裁定的唯一硬裁决入口
 
 ## 方法
 
-1. 只用白名单域名；命中禁用或未登记域名即停并记录理由。
-2. 每次抓取保存快照到 `data/raw/<theme>/<维度段>/`，记录 URL、域名、档位、语言、抓取时间。
-3. 执行**饱和判据**：连续两轮抓取的新增信息量低于阈值即结束采集，避免无界扩张。
-4. 中文页面只作线索，引用须标「需核实原文」。
+1. **只用白名单**：取源顺序按 `priority` 升序遍历主题白名单——先 `type=official`（1–99），再 `type=media`（100–199），后 `type=industry`（200+）；同档按 `priority` 升序。可用 `policy.theme_whitelist(theme)` 或 `check_source` 工具取得条目与机构名。
+2. **逐条复验**：抓取前用 `policy.check_domain(domain, theme=theme)` 复验；命中禁用或未登记域名即停并记录理由。
+3. **快照留痕**：每次抓取保存快照到 `data/raw/<theme>/<维度段>/`，记录 URL、域名、档位、语言、抓取时间。缺快照的条目不允许产出。
+4. **官方优先**：`min_tier` 为 `official`，事实型结论必须由 `type=official` 条目支撑；`media`/`industry` 只作线索与交叉核对，引用须标「需核实原文」，不得单独支撑 `official_verified`。
+5. **语言纪律**：`lead_lang=en`，白名单只收英文源；`zh_as_lead_only=true`，任何中文页面只作线索且须标「需核实原文」。禁止新增 `.cn` 或中文站点。
+6. **饱和判据**：连续两轮抓取的新增信息量低于阈值即结束采集，避免无界扩张。
+7. **动态更新**：新增或停用域名走「申请—裁定—留痕」，编辑 `profile.json::sources.whitelist` 并同步 `source_policy.json`，不静默放宽。
 
 ## 输出
 
@@ -31,4 +35,4 @@ description: 通用信息采集单元。按简报与来源政策抓取官方一�
 
 ## 验收
 
-字段完整；全部域名通过 `policy.check_domain`；`snapshot_ref` 非空。
+字段完整；全部域名通过 `policy.check_domain(domain, theme)`；白名单内条目的 `priority` 顺序被遵守；`snapshot_ref` 非空。

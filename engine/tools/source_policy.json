@@ -7,10 +7,9 @@
     "exemption_requires_event": true
   },
   "allowed_domains": [
-    "stat.gov.ae", "imf.org", "worldbank.org", "opec.org", "bIS.org",
+    "stat.gov.ae", "imf.org", "worldbank.org", "opec.org", "bis.org",
     "sec.gov", "federalreserve.gov", "ecb.europa.eu", "ons.gov.uk",
-    "stats.gov.cn", "mof.gov.cn", "pbc.gov.cn", "wto.org", "unctad.org",
-    "bls.gov", "bea.gov", "ecb.europa.eu", "eurostat.ec.europa.eu"
+    "wto.org", "unctad.org", "bls.gov", "bea.gov", "eurostat.ec.europa.eu"
   ],
   "blocked_domains": [
     "example-gossip.com", "paidwire.example"

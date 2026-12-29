@@ -13,10 +13,14 @@ from engine.tools.contracts import normalize_level, recompute_level
 
 
 @tool("check_source")
-def check_source(domain: str) -> str:
-    """校验域名是否允许入库。传入域名，返回 ALLOWED 或 BLOCKED 与理由。"""
-    ok, why = policy.check_domain(domain)
-    return f"{'ALLOWED' if ok else 'BLOCKED'}: {why}"
+def check_source(domain: str, theme: str = "") -> str:
+    """校验域名是否允许入库。传入域名（可选主题），返回 ALLOWED/BLOCKED 与来源元数据。"""
+    outcome = policy.resolve_domain(domain, theme=theme)
+    tag = "ALLOWED" if outcome["allowed"] else "BLOCKED"
+    meta = (f"{outcome['org_name']}｜{outcome['type']}｜"
+            f"priority={outcome['priority']}") if outcome["kind"] == "theme" else ""
+    suffix = f"｜{meta}" if meta else ""
+    return f"{tag}: {outcome['reason']}{suffix}"
 
 
 @tool("recompute_level")

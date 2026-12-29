@@ -63,7 +63,7 @@ def g1_candidates(candidates: list[Any], policy: dict | None = None) -> list[str
 
 def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
                 snapshot_index: dict[str, str] | None = None,
-                snapshot_root: Path | None = None) -> list[str]:
+                snapshot_root: Path | None = None, theme: str = "") -> list[str]:
     """核验门：字段完整、定级不高于依据、官方等级必须命中真实快照且锚点可回查、时效有效。"""
     claims = _claims(claims)
     index = S.snapshot_index() if snapshot_index is None else snapshot_index
@@ -81,7 +81,7 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
         problems.extend(claim.validate())
 
         basis = claim.level_basis or {}
-        ok, why = P.check_domain(basis.get("domain", ""), policy)
+        ok, why = P.check_domain(basis.get("domain", ""), policy, theme)
         if not ok:
             problems.append(f"G2：{claim.claim_id} 来源不合规：{why}")
 
@@ -161,7 +161,8 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
         "G1": g1_candidates(payload.get("candidates", [])),
         "G2": g2_evidence(claims, period=period,
                           snapshot_index=payload.get("_snapshot_index"),
-                          snapshot_root=payload.get("_snapshot_root")),
+                          snapshot_root=payload.get("_snapshot_root"),
+                          theme=str(payload.get("theme", ""))),
         "G3": g3_analysis(payload.get("units", []), {c.claim_id for c in claims}),
     }
     claim_levels = {}
@@ -295,6 +296,14 @@ def self_test() -> int:
                             "source_count": 1, "independent_count": 0},
             "self_level": "single_source"}]
         assert run(leaked)["G2"], "未过官方校验的信息未被 G2 拦下"
+
+        # 主题白名单交叉：白名单内媒体源放行，白名单外域名仍拦
+        themed = {**_good_payload(digest), "theme": "economy"}
+        themed["claims"][0]["level_basis"]["domain"] = "reuters.com"
+        assert not run(themed)["G2"], "主题白名单内的媒体源应放行"
+        out_of_theme = {**_good_payload(digest), "theme": "economy"}
+        out_of_theme["claims"][0]["level_basis"]["domain"] = "random-blog.example"
+        assert run(out_of_theme)["G2"], "主题白名单外的域名未被拦下"
 
         expired = _good_payload(digest)
         expired["claims"][0]["valid_to"] = "2020-12"

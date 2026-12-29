@@ -115,9 +115,16 @@ flowchart TB
   "display_name": "经济",
   "dimensions": ["region", "category"],
   "sources": {
-    "allowed_domains": ["stat.gov.ae", "imf.org"],
     "min_tier": "official",
-    "lead_lang": "en"
+    "lead_lang": "en",
+    "zh_as_lead_only": true,
+    "update_policy": "新增/停用域名须走申请—裁定—留痕；不静默放宽",
+    "whitelist": [
+      {"domain": "imf.org", "org_name": "International Monetary Fund",
+       "type": "official", "tier": "official", "lang": "en", "priority": 1},
+      {"domain": "reuters.com", "org_name": "Reuters",
+       "type": "media", "tier": "media", "lang": "en", "priority": 101}
+    ]
   },
   "metrics": [
     {"id": "retail_mom", "name_zh": "零售额环比", "unit": "%",
@@ -279,10 +286,10 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 |---|---|---|
 | 域名政策 | `engine/tools/source_policy.json` | 允许与禁用清单，唯一裁决入口 |
 | 机构分级 | `institution_tiers.json` | 来源档位 |
-| 主题来源域 | `themes/<theme>/profile.json` | 主题级允许域与最低档位 |
+| 主题白名单 | `themes/<theme>/profile.json::sources.whitelist` | 主题级真实来源（机构/类型/档位/优先级）与最低档位 |
 | 采用台账 | `data/processed/**/source_registry.json` | 实际采用情况 |
 
-所有判定复用同一函数。历史冲突域名逐个裁定，结果写入 source_policy 并留痕。新域名走申请、裁定、留痕流程，不静默放宽。
+所有判定复用同一函数。历史冲突域名逐个裁定，结果写入 source_policy 并留痕。新域名走申请、裁定、留痕流程，不静默放宽。采集器按主题白名单 `priority` 升序取源（official → media → industry）；禁止 `.cn` 与中文站点进白名单。
 
 ---
 
