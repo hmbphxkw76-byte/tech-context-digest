@@ -111,10 +111,18 @@ def _now() -> str:
 
 
 def _emit_ledger(event_type: str, run_id: str, **fields) -> None:
-    """管线自产台账事件；同一 run 同类事件只写一次（幂等）。"""
+    """管线自产台账事件；同一 run 的同类事件默认只写一次。
+
+    RECEIPT 例外：回执指纹刷新后哈希会变，属新事实，需留痕可叠加。
+    """
     for rec in L.read_events():
         ev = rec.get("event", {})
-        if ev.get("type") == event_type and ev.get("run_id") == run_id:
+        if (event_type != "RECEIPT" and ev.get("type") == event_type
+                and ev.get("run_id") == run_id):
+            return
+        if (event_type == "RECEIPT" and ev.get("type") == event_type
+                and ev.get("run_id") == run_id
+                and ev.get("receipt_hash") == fields.get("receipt_hash")):
             return
     L.append_event({"type": event_type, "run_id": run_id, **fields})
 

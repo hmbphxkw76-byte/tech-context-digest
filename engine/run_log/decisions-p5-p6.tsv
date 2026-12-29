@@ -22,3 +22,6 @@ ts	phase	decision	why	evidence	result
 2026-12-28T23:41:00+08:00	rebase	回执由 C7 改名为 C8，新增 C7 Deck（4 页）并用官方 render_check 渲染呈现件 HTML	v3.2 中 C7 是让位给 presenter 的 Deck 契约	runtime/agent/aaa464c39bff28bb/1/C7.json、reports/baseline-deck.html	render_check 输出 G5 通过 4 页
 2026-12-28T23:42:00+08:00	rebase	台账双方事件取并集去重并重建哈希链，保留对方的 RUN_COMPLETED	两条链各自有效但互不兼容，直接二选一会丢审计记录	engine/run_log/ledger.jsonl（4 条事件，链完整）	缝合后 verify 台账链 OK
 2026-12-28T23:43:00+08:00	verify	rebase 后新增 run_products 复验改为认 C7=Deck、C8=回执，并把 deck 纳入 G5 重放	原检查是按 C0–C7 旧契约写的	engine/verify.py::check_run_products	八阶段全 accepted，聚合门禁全绿
+2026-12-29T00:15:00+08:00	wording	报告措辞终审：发现回执引用仍写「C6/C7」，改为 v3.2 的「C6/C8」；并复核新增 BIS 句后的全文一致性	用户确认发布前措辞终审；旧表述在契约改名后会误导溯源	baseline.md 页脚、manual-checklist.md 末项	已修订并勾选人工清单
+2026-12-29T00:16:00+08:00	gap	补第三家独立官方来源 BIS《Annual Economic Report 2026》第一章（bis.org），接成 clm-09/clm-10	原缺口：仅 IMF/世行两家且加总口径相近，增长结论有单一来源封顶风险	source_registry.json（sources/independence/cross_checks）、C1–C6	缺口关闭，另部分补上「AI 上行动因」
+2026-12-29T00:17:00+08:00	ledger	回执事件允许按新哈希叠加留痕，其余事件仍幂等	刷新产物指纹后回执哈希变化属新事实，旧事件不应被去重吞掉	engine/scheduler/runner.py::_emit_ledger	台账同时保留新旧两条 RECEIPT，链完整
