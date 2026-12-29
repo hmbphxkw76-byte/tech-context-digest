@@ -112,7 +112,38 @@ def check_items(items: list[dict], policy: dict | None = None,
     return problems
 
 
+def check_themes(themes_dir: Path | None = None) -> list[str]:
+    """遍历全部主题，要求其白名单可被同一套来源政策解析（新增主题即被覆盖）。"""
+    base = Path(themes_dir) if themes_dir else THEMES_DIR
+    problems: list[str] = []
+    for path in sorted(base.glob("*/profile.json")):
+        theme = path.parent.name
+        data = json.loads(path.read_text(encoding="utf-8"))
+        entries = data.get("sources", {}).get("whitelist", [])
+        if not entries:
+            problems.append(f"{theme}: 白名单为空")
+            continue
+        for entry in entries:
+            if not isinstance(entry, dict):
+                problems.append(f"{theme}: 白名单条目不是对象：{entry!r}")
+                continue
+            domain = str(entry.get("domain", "")).strip()
+            if not domain:
+                problems.append(f"{theme}: 存在无域名的白名单条目")
+                continue
+            ok, why = check_domain(domain, theme=theme)
+            if not ok:
+                problems.append(f"{theme}: {domain} 无法解析（{why}）")
+            if _norm(domain).endswith(".cn"):
+                problems.append(f"{theme}: 白名单含 .cn 站点 {domain}")
+            priority = entry.get("priority")
+            if priority is not None and not isinstance(priority, int):
+                problems.append(f"{theme}: priority 非法 {priority!r}")
+    return problems
+
+
 def self_test() -> int:
+    import tempfile
     policy = load_policy()
     assert check_domain("imf.org", policy)[0]
     assert check_domain("data.imf.org", policy)[0], "官方子域应继承白名单"
@@ -142,6 +173,19 @@ def self_test() -> int:
     assert theme_whitelist("no-such-theme") == []
 
     assert check_items([{"item_id": "i-1", "domain": "bea.gov"}], theme="economy") == []
+
+    # 全主题白名单均可被同一套政策解析
+    assert check_themes() == [], check_themes()
+    with tempfile.TemporaryDirectory() as tmp:
+        bad = Path(tmp) / "demo" / "profile.json"
+        bad.parent.mkdir(parents=True)
+        bad.write_text(json.dumps({"sources": {"whitelist": [
+            {"domain": "ok.org", "type": "official", "priority": 1},
+            {"domain": "bad.cn", "type": "media", "priority": "x"}]}}),
+            encoding="utf-8")
+        problems = check_themes(Path(tmp))
+        assert any("bad.cn" in p for p in problems), problems
+        assert any("priority" in p for p in problems), problems
     print("[OK] 来源政策自检通过")
     return 0
 

@@ -1,4 +1,4 @@
-"""编排状态机的不变量穷举（形式化规格见 docs/pipeline-model.tla，v3）。
+"""编排状态机的不变量穷举（形式化规格见 docs/Pipeline.tla，v3）。
 
 TLC 工具链在本机不可用（缺 tla2tools.jar 与 mise），故以等价的完全可达性
 穷举实现同一组不变量：BFS 枚举全部可达状态，逐状态校验，出现违例即失败。

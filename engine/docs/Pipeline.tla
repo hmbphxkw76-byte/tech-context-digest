@@ -76,12 +76,18 @@ Finish ==
     /\ done' = TRUE
     /\ UNCHANGED <<travel, phase, failed>>
 
+\* 终态自环：失败与完成都是合法终止，不应被 NoDeadlock 判为缺陷
+Stay ==
+    /\ done \/ failed
+    /\ UNCHANGED <<travel, phase, done, failed, accepted, gates, round>>
+
 Next ==
     \/ \E i \in 0..Phases-2 : Advance(i)
     \/ \E i \in 0..Phases-2 : Skip(i)
     \/ \E i \in 0..Phases-2 : Fail(i)
     \/ Restart
     \/ Finish
+    \/ Stay
 
 Spec == Init /\ [][Next]_<<travel, phase, done, failed, accepted, gates, round>>
 

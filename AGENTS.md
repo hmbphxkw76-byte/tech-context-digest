@@ -10,7 +10,7 @@
 
 - **`themes/` — 主题适配层**：每主题一份 `profile.json`（来源域、指标字典、节拍、模板、决策规则）与 `methods.yaml`（方法论包）。新增主题零代码。
 - **`content/` — 内容层**：报告与决策件（md/html），路径规范见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §14。
-- **`engine/` — 引擎层**：`skills/`（七能力单元）、`tools/`（契约、门禁、来源政策、指纹与台账）、`templates/`、`docs/`（唯一设计基线）。
+- **`engine/` — 引擎层**：`skills/`（七能力单元）、`tools/`（契约、门禁、来源政策、指纹与台账）、`scheduler/`（编排·状态机·归档·穷举）、`verification/`（运行验证资产）、`templates/`、`docs/`（唯一设计基线）。
 - **`data/` — 资产层**：`raw/`（快照）、`processed/`（证据台账）。
 - **运行期**：`runtime/` 不入库；回执哈希入库 `engine/run_log/`。
 - **核心资产保护**：`content/**`、`data/**`、`engine/fact_cards/**`、`engine/vocabulary/**`、`engine/templates/**` 是仓库产出与参考数据，不得删除。
@@ -37,13 +37,15 @@ python -m engine verify          # 聚合门禁（兼容顶层 --verify）
 
 该命令为新体系门禁入口；提交钩子 `.githooks/pre-commit` 调用同一命令。
 
+**运行验证资产**：[engine/verification/SKILL.md](engine/verification/SKILL.md)＋`scripts/drive_e2e.py`（8 个 mode，覆盖放行／拦截／续跑／血缘／畸形）与 `features/` 功能地图；形式化规格见 [Pipeline.tla](engine/docs/Pipeline.tla)，不变量穷举已在门禁内。
+
 ## 能力与工具
 
 - **能力**：`engine/skills/<unit>/SKILL.md`（可选 `scripts/`），七单元与新增单元都在此扩展。
 - **工具**：`engine/tools/` 下的契约、门禁、来源政策、指纹与台账模块。
 - **主题**：`themes/<theme>/profile.json` 与 `methods.yaml`，不得把主题知识写进能力层。
 
-不得为一次性任务另写平行 skill 或工具；新能力并入对应单元 skill。
+不得为一次性任务另写平行 skill 或工具；新能力并入对应单元 skill；跨单元的验证能力统一放 `engine/verification/`（不属七单元）。
 
 ## 报告生成规则（硬性约束，适用于任何 Agent 平台）
 

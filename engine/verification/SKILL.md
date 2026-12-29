@@ -1,0 +1,88 @@
+---
+name: verify-tech-context-digest
+description: 驱动 tech-context-digest 平台真实流程并证明其行为，适用于「本次 run 真的过了门」「门禁在生产路径成立」「续跑是否真的复用验收」这类需要运行证据的场景。当用户要求验证平台、跑端到端、复现 G2 拦截、或怀疑某次 run 没真正过门时使用。
+---
+
+# verify-tech-context-digest
+
+给 agent 读的验证技能：它冷启动、从未见过本仓库，照着做就能拿到「平台真的做了它声称做的事」的运行证据。
+
+**Surface**：Python CLI（`python -m engine <cmd>`），无 UI。
+**证据落点**：`runtime/agent/<run_id>/<attempt>/`（不入库）＋ `engine/run_log/ledger.jsonl`（入库）。
+
+## Launch
+
+无需启动服务。每次驱动前确认解释器与门禁：
+
+```powershell
+cd "D:\文档\GitHub\tech-context-digest"
+python -m engine verify
+```
+
+`verify` 非 0 就不要往下走——底座不绿时，任何端到端结论都不可信。
+
+## Doctor
+
+驱动前先回答「这个仓库现在值不值得跑」：
+
+```powershell
+python -m engine.tools.gates        # 阶段门负向断言
+git status --short                   # 有未提交改动时先问用户，别把脏状态跑进证据
+```
+
+判定：`gates` 输出 `[OK] 阶段门自检通过` 且工作区干净 → 可跑。
+
+## Drive
+
+用随技能提供的驱动脚本，它负责造合成 run 并调真实 `orchestrate`：
+
+```powershell
+$env:PYTHONPATH = $PWD.Path          # 仅在从脚本目录外调用时需要
+python engine/verification/scripts/drive_e2e.py <mode>
+```
+
+| mode | 动作 | 期望观测 |
+|---|---|---|
+| `happy` | 造 C0–C7 合成 run，首轮 orchestrate | 8 阶段全 `accepted`，`publish.synthesized=true`，终态 `accepted` |
+| `resume` | 对同一 run 再跑一轮 | 8 阶段全 `skipped`，`stopped_at=null` |
+| `tamper` | 改 C4 后再跑 | `verify` 与其直接下游 `analyze` 重跑为 `accepted`，其余仍 `skipped` |
+| `lineage` | 改上游 C2 后再跑 | `screen`/`organize` 重跑；C8 回执指纹同步刷新 |
+| `crash` | 把 C4 写成损坏 JSON | 停在 `verify`、`state=failed`，状态与判定证据齐全且不崩溃 |
+| `block` | 造含禁用域／伪造哈希的坏证据 | 停在 `verify`，`state.status=failed`，`failures.jsonl` 留痕 |
+| `cleanup` | 删掉演示 run 目录 | `runtime/agent/verify-e2e/` 清空 |
+
+每轮跑完读这些文件作为判据（不要只看退出码）：
+
+- `runtime/agent/verify-e2e/1/orchestrate.json`：逐阶段 `status` 与 `problems`
+- `runtime/agent/verify-e2e/1/state.json`：`status` 与 `history`（各阶段验收哈希）
+- `python -m engine verify`：`run_products` 应从 SKIP 变 `OK`（复验 1 个 run）
+
+**关于 `block` 与聚合门禁**：`block` 会把演示 run 留在失败态，此时 `python -m engine verify` 的 `run_products` 会 **FAIL**——这是复验在起作用，不是平台坏了。跑完 `block` 务必 `cleanup`，再跑一次 `verify` 确认恢复全绿。
+
+## Evidence
+
+举证标准（缺一不可）：
+
+1. **走真实用户路径**：用 `runner.orchestrate()`，不要直接断言内部函数返回值来代替。
+2. **录下动作与结果两样**：既存 `orchestrate.json`，也存 `state.json`；只报「跑过了」不算证据。
+3. **验证副作用**：确认 `runtime/agent/verify-e2e/1/` 真的出现了契约文件，而不是只看 stdout。
+4. **反向证据**：至少跑一次 `block`，证明门会拦，而不只是会通过。
+5. **合成本质要标注**：合成的 C0–C7 必须在证据里写明「合成样本」，不得冒充真实统计（沿用 `decisions.tsv:6` 口径）。
+6. **呈现层零夹带**：`speaker_notes`/`visual` 不含数字与链接；标题中的数字由同页句子承载。
+7. **决策句真上屏**：每个决策件的 `statement` 原文出现在某页，而不只是挂了 `decision_refs`。
+8. **契约经入口写入**：产物由 `save_contract` 落盘，旧版归档为 `CN.vK.json`；验证后确认没有非预期归档残留。
+
+台账说明：每次成功 run 会向 `engine/run_log/ledger.jsonl` 追加 `RUN_ACCEPTED` 与 `RECEIPT`。这是 append-only 审计流的**设计行为**，不要删改台账来「保持干净」；用 run_id 前缀 `verify-` 区分验证 run。
+
+## Cleanup
+
+```powershell
+python .meituan-catpaw/5833106238/skills/verify-tech-context-digest/scripts/drive_e2e.py cleanup
+```
+
+清理只删 `runtime/agent/verify-e2e/` 下的演示产物，**不动** `data/`、`content/`、`engine/`。证据文件（台账事件）按上文保留。
+
+## Helpers
+
+- `scripts/drive_e2e.py` — 上述全部 mode 的唯一驱动入口。脚本顶部注释写明每个 mode 的判据，不要另写平行脚本。本目录是技能的**唯一事实源**（随仓库入库）；本地 `.meituan-catpaw/` 下的同名技能只是指回这里的薄壳。
+- `features/` — 功能地图，每个特性一文件，记录「用户视角怎么到达／怎么驱动／坑」。新增特性先改地图再改脚本。

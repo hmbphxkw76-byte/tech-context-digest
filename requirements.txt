@@ -1,0 +1,3 @@
+# tech-context-digest 运行期依赖（CI 与本机共用）。
+# 引擎本体仅用标准库；agents/crew 装配自检需要 CrewAI。
+crewai==1.15.55

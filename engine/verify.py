@@ -10,8 +10,8 @@ from pathlib import Path
 
 from engine.scheduler import plan as sched_plan
 from engine.scheduler import runner, state as sched_state
-from engine.tools import (contracts, fingerprint, gates, ledger, ledger_merge,
-                          policy, snapshots)
+from engine.tools import (checklists, contracts, fingerprint, gates, ledger,
+                          ledger_merge, policy, snapshots)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -105,6 +105,16 @@ def check_content_layer() -> tuple[str, str]:
             (f"；缺失 {missing}" if missing else ""))
 
 
+def _theme_check() -> tuple[str, str]:
+    profiles = sorted(policy.THEMES_DIR.glob("*/profile.json"))
+    if not profiles:
+        return "SKIP", "尚未配置主题"
+    problems = policy.check_themes()
+    detail = f"主题 {len(profiles)} 个"
+    return ("FAIL" if problems else "OK"), (detail + "；" + "；".join(problems[:3])
+                                              if problems else detail)
+
+
 def run_all() -> dict:
     checks: list[tuple[str, str, object]] = [
         ("contracts", "契约 C0–C8 与不变量", contracts.self_test),
@@ -115,6 +125,8 @@ def run_all() -> dict:
         ("fingerprint", "产物指纹", fingerprint.self_test),
         ("snapshots", "快照登记核验", snapshots.self_test),
         ("report_render", "报告渲染与一致性", _import_self_test("engine.tools.report_render")),
+        ("review", "复盘登记与召回", _import_self_test("engine.tools.review")),
+        ("checklists", "人工清单勾选解析", _import_self_test("engine.tools.checklists")),
         ("plan", "执行单与阶段绑定", sched_plan.self_test),
         ("store", "契约版本化归档", _import_self_test("engine.scheduler.store")),
         ("state", "状态机与续跑", sched_state.self_test),
@@ -139,6 +151,8 @@ def run_all() -> dict:
     for name, desc, (status, detail) in [
         ("ledger_condition", "台账对账条件检查", check_ledger_condition()),
         ("content_layer", "内容层存在性", check_content_layer()),
+        ("themes", "主题白名单可解析", _theme_check()),
+        ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),
     ]:
         ok = status != "FAIL"
