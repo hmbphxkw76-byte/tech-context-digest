@@ -50,15 +50,25 @@ def render_markdown(c6: dict, title: str, footer: list[str] | None = None) -> st
     return "\n".join(lines) + "\n"
 
 
-def render_html(c6: dict, title: str, footer: list[str] | None = None) -> str:
-    out = ["<!DOCTYPE html>", '<html lang="zh-CN">', "<head>",
-           '<meta charset="utf-8">',
-           f"<title>{H.escape(title)}</title>",
-           "<style>body{font-family:-apple-system,'Segoe UI',sans-serif;max-width:820px;"
-           "margin:2rem auto;line-height:1.7;padding:0 1rem}"
-           "h1{border-bottom:2px solid #333;padding-bottom:.4rem}h2{margin-top:2rem}"
-           ".meta{color:#555;font-size:.9rem}</style>",
-           "</head>", "<body>", f"<h1>{H.escape(title)}</h1>"]
+def _decisions_html(c6: dict) -> str:
+    out = ["<h2>决策件</h2><ul>"]
+    for d in c6["decisions"]:
+        out.append("<li>")
+        out.append(f"<strong>{H.escape(d['statement'])}</strong> "
+                   f"（证据等级 {H.escape(d['evidence_level'])}，置信 {H.escape(d['confidence'])}）")
+        out.append("<ul>")
+        for key, label in (("counterevidence", "反证"), ("triggers", "触发器"),
+                           ("vetoes", "否决条件"), ("uncertainty", "不确定性")):
+            for item in d.get(key, []):
+                out.append(f"<li>{label}：{H.escape(item)}</li>")
+        out.append("</ul></li>")
+    out.append("</ul>")
+    return "\n".join(out)
+
+
+def _sections_html(c6: dict) -> str:
+    """C6 正文的 HTML 片段；默认版式与模板版共用，避免两条渲染路径漂移。"""
+    out: list[str] = []
     for section in c6["sections"]:
         out.append(f"<h2>{H.escape(section['title'])}</h2>")
         for sent in section["sentences"]:
@@ -66,21 +76,30 @@ def render_html(c6: dict, title: str, footer: list[str] | None = None) -> str:
             out.append(f"<p>{H.escape(sent['text'])} "
                        f"<span class='meta'>[{H.escape(refs)}]</span></p>")
     if c6.get("decisions"):
-        out.append("<h2>决策件</h2><ul>")
-        for d in c6["decisions"]:
-            out.append("<li>")
-            out.append(f"<strong>{H.escape(d['statement'])}</strong> "
-                       f"（证据等级 {H.escape(d['evidence_level'])}，置信 {H.escape(d['confidence'])}）")
-            out.append("<ul>")
-            for key, label in (("counterevidence", "反证"), ("triggers", "触发器"),
-                               ("vetoes", "否决条件"), ("uncertainty", "不确定性")):
-                for item in d.get(key, []):
-                    out.append(f"<li>{label}：{H.escape(item)}</li>")
-            out.append("</ul></li>")
-        out.append("</ul>")
-    out.append("<hr>")
-    out.append(f"<p class='meta'>信息等级声明：{H.escape(c6['declared_level'])}")
-    for item in footer or []:
+        out.append(_decisions_html(c6))
+    return "\n".join(out)
+
+
+def render_html(c6: dict, title: str, footer: list[str] | None = None,
+                template_path: str | None = None) -> str:
+    body = _sections_html(c6)
+    footer_items = list(footer or [])
+    if template_path:
+        tpl = Path(template_path).read_text(encoding="utf-8")
+        footer_html = "<br>\n".join(H.escape(str(item)) for item in footer_items)
+        return (tpl.replace("{{title}}", H.escape(title))
+                   .replace("{{body}}", body)
+                   .replace("{{footer}}", footer_html))
+    out = ["<!DOCTYPE html>", '<html lang="zh-CN">', "<head>",
+           '<meta charset="utf-8">',
+           f"<title>{H.escape(title)}</title>",
+           "<style>body{font-family:-apple-system,'Segoe UI',sans-serif;max-width:820px;"
+           "margin:2rem auto;line-height:1.7;padding:0 1rem}"
+           "h1{border-bottom:2px solid #333;padding-bottom:.4rem}h2{margin-top:2rem}"
+           ".meta{color:#555;font-size:.9rem}</style>",
+           "</head>", "<body>", f"<h1>{H.escape(title)}</h1>", body, "<hr>",
+           f"<p class='meta'>信息等级声明：{H.escape(c6['declared_level'])}"]
+    for item in footer_items:
         out.append(f"<br>{H.escape(item)}")
     out.append("</p>")
     out += ["</body>", "</html>", ""]
@@ -111,18 +130,20 @@ def consistency_problems(markdown: str, html_doc: str, c6: dict) -> list[str]:
 
 
 def render_run(run_id: str, reports_dir: Path, title: str,
-               footer: list[str] | None = None) -> dict[str, str]:
+               footer: list[str] | None = None,
+               html_template: str | None = None,
+               stem: str = "baseline") -> dict[str, str]:
     c6 = json.loads((Path("runtime/agent") / run_id / "1" / "C6.json")
                     .read_text(encoding="utf-8"))
     md = render_markdown(c6, title, footer)
-    html_doc = render_html(c6, title, footer)
+    html_doc = render_html(c6, title, footer, template_path=html_template)
     problems = consistency_problems(md, html_doc, c6)
     if problems:
         raise SystemExit("一致性校验失败：" + "；".join(problems))
-    (reports_dir / "baseline.md").write_text(md, encoding="utf-8")
-    (reports_dir / "baseline.html").write_text(html_doc, encoding="utf-8")
-    return {"markdown": str(reports_dir / "baseline.md"),
-            "html": str(reports_dir / "baseline.html"),
+    (reports_dir / f"{stem}.md").write_text(md, encoding="utf-8")
+    (reports_dir / f"{stem}.html").write_text(html_doc, encoding="utf-8")
+    return {"markdown": str(reports_dir / f"{stem}.md"),
+            "html": str(reports_dir / f"{stem}.html"),
             "sentences": sum(len(s["sentences"]) for s in c6["sections"])}
 
 
@@ -139,6 +160,16 @@ def self_test() -> int:
     md = render_markdown(c6, "样例", ["run_id x"])
     html_doc = render_html(c6, "样例", ["run_id x"])
     assert not consistency_problems(md, html_doc, c6)
+    # 模板注入路径：阅读型版式（themes/japan/profile.json#presentation.template_ref）
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        tpl = Path(tmp) / "t.html"
+        tpl.write_text("<html><body><h1>{{title}}</h1>{{body}}<footer>{{footer}}</footer></body></html>",
+                       encoding="utf-8")
+        tpl_md = render_markdown(c6, "样例", ["run_id x"])
+        tpl_html = render_html(c6, "样例", ["run_id x"], template_path=str(tpl))
+        assert not consistency_problems(tpl_md, tpl_html, c6)
+        assert "【clm-1】" in tpl_md and "【clm-1】" not in tpl_html
     broken = html_doc.replace("指标上升。", "指标下降。")
     assert consistency_problems(md, broken, c6), "内容漂移未被发现"
     assert "【clm-1】" in md and "【clm-1】" not in html_doc, "标记归属错误"
@@ -152,6 +183,10 @@ if __name__ == "__main__":
     parser.add_argument("--reports-dir", required=True)
     parser.add_argument("--title", default="全球经济基线（2026-12）")
     parser.add_argument("--footer", action="append", default=[])
+    parser.add_argument("--html-template", default=None,
+                        help="可选阅读型 HTML 模板（如 engine/templates/report.html）")
+    parser.add_argument("--stem", default="baseline", help="产物文件主名（默认 baseline）")
     args = parser.parse_args()
-    result = render_run(args.run_id, Path(args.reports_dir), args.title, args.footer)
+    result = render_run(args.run_id, Path(args.reports_dir), args.title, args.footer,
+                        html_template=args.html_template, stem=args.stem)
     print(json.dumps(result, ensure_ascii=False, indent=2))

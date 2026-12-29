@@ -1,0 +1,24 @@
+# 日本主题的方法论包。底座按此清单约束 analyst/author 的结构与因果纪律。
+theme_id: japan
+frameworks:
+  - mece
+  - issue_tree
+  - pyramid_principle
+  - scqa
+japan_lenses:
+  - caliber_first          # 同名指标先辨口径（含赏与/不含赏与、AT/MT、日/月/年）
+  - compliance_redline     # 制度数值与红线优先于行情描述
+  - single_source_registry # 官方统计活值单一事实源，本主题只读引用
+  - evidence_chain         # 无快照不可回溯；转引降级并标注
+identification:
+  allowed: []
+  note: 职业调研型以制度与统计描述为主；效果与因果仅可表述为时间相关并显式标注，不得升级为因果。
+source_evaluation: craap
+caliber_notes:
+  - 工资类指标并列呈现，不合并、不取均值
+  - 转引数值（未回溯原件）标「未回溯原件」并封顶 single_source
+  - 建议 / 推断与事实句分层标注；建议章不得出现无 ref 事实句
+report_types:
+  employment-research: engine/templates/employment-research.md
+matrix_render:
+  ref: themes/japan/profile.json#sources

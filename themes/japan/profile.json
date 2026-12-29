@@ -1,0 +1,55 @@
+{
+  "theme_id": "japan",
+  "display_name": "日本",
+  "dimensions": ["region", "topic"],
+  "regions": [
+    {"id": "japan", "name_zh": "日本"}
+  ],
+  "sources": {
+    "min_tier": "official",
+    "lead_lang": "ja",
+    "zh_as_lead_only": true,
+    "update_policy": "新增/停用域名须走申请—裁定—留痕，同步写入本文件与 engine/tools/source_policy.json；不静默放宽。禁止新增 .cn 及任何中文站点。",
+    "independence_note": "职业调研型报告的转引数值（未回溯原件者）一律降级 single_source，不得凭转引声称官方核验。",
+    "whitelist": [
+      {"domain": "mhlw.go.jp", "org_name": "厚生労働省", "type": "official", "tier": "official", "lang": "ja", "priority": 1},
+      {"domain": "mlit.go.jp", "org_name": "国土交通省", "type": "official", "tier": "official", "lang": "ja", "priority": 2},
+      {"domain": "e-stat.go.jp", "org_name": "総務省統計局 e-Stat", "type": "official", "tier": "official", "lang": "ja", "priority": 3},
+      {"domain": "moj.go.jp", "org_name": "出入国在留管理庁", "type": "official", "tier": "official", "lang": "ja", "priority": 4},
+      {"domain": "police.go.jp", "org_name": "警察庁", "type": "official", "tier": "official", "lang": "ja", "priority": 5},
+      {"domain": "jta.or.jp", "org_name": "全日本トラック協会", "type": "industry", "tier": "industry", "lang": "ja", "priority": 11},
+      {"domain": "unkan.or.jp", "org_name": "運行管理者試験センター", "type": "industry", "tier": "industry", "lang": "ja", "priority": 12},
+      {"domain": "yamato-hd.co.jp", "org_name": "ヤマトホールディングス", "type": "enterprise", "tier": "enterprise", "lang": "ja", "priority": 201},
+      {"domain": "asahi.com", "org_name": "朝日新聞", "type": "media", "tier": "media", "lang": "ja", "priority": 301},
+      {"domain": "truck-bank.net", "org_name": "TRUCK-BANK", "type": "industry", "tier": "industry", "lang": "ja", "priority": 302},
+      {"domain": "kurasim.com", "org_name": "くらシム", "type": "industry", "tier": "industry", "lang": "ja", "priority": 303},
+      {"domain": "xn--pckua2a7gp15o89zb.com", "org_name": "求人ボックス", "type": "platform", "tier": "platform", "lang": "ja", "priority": 304},
+      {"domain": "mintoku.work", "org_name": "Mintoku Work", "type": "platform", "tier": "platform", "lang": "ja", "priority": 305}
+    ]
+  },
+  "metrics": [
+    {"id": "transport_monthly_cash_earnings", "name_zh": "運輸業月均现金给与（不含赏与）", "unit": "円", "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"},
+    {"id": "overtime_cap_monthly", "name_zh": "时间外劳动上限（原则）", "unit": "時間/月", "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"},
+    {"id": "job_sample_registry", "name_zh": "求人样本立档数（四元组）", "unit": "件", "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"},
+    {"id": "license_cost_large", "name_zh": "大型驾照取得费用行情", "unit": "円", "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"},
+    {"id": "personal_work_record", "name_zh": "个人工作条件记录最新周期", "unit": "—", "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"}
+  ],
+  "cadence": ["monthly"],
+  "template_ref": "engine/templates/employment-research.md",
+  "decision": {
+    "triggers": ["官方统计或制度数值更新", "特定技能雇主池重大变动"],
+    "vetoes": ["关键数值仅转引而未回溯原件"]
+  },
+  "presentation": {
+    "canvas": "document",
+    "density_default": "reading-first",
+    "template_ref": "engine/templates/report.html",
+    "style_tokens": {
+      "--bg": "#f6f8fb",
+      "--fg": "#1a2433",
+      "--accent": "#2f5597",
+      "--muted": "#5b6b7f",
+      "--font": "Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+    }
+  }
+}

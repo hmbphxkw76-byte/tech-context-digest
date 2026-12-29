@@ -1,7 +1,8 @@
-"""把 jp-life-work 各主题月度报告同步进本仓库参考区 content/regions/japan/reports/。
+"""把上游归档报告同步进本仓库参考区 content/regions/japan/reports/。
 
-管线：源文件 → 原样复制 → 去交叉引用（与 cleanup_xrefs 同一套规则，保证两项目独立）。
-逐份校验哈希，幂等；上游新增月份/主题只需重跑本脚本，已一致文件不动。
+上游归档须先由维护者放入项目内目录 data/raw/japan/archive/（本工具不访问任何外部 repo）。
+管线：源文件 → 原样复制 → 去交叉引用（与 cleanup_xrefs 同一套规则，保证归档独立）。
+逐份校验哈希，幂等；归档新增月份/主题只需重跑本脚本，已一致文件不动。
 同名不同源且内容不一致时拒绝搬运并告警（防静默覆盖丢内容）。
 
 用法：
@@ -19,7 +20,7 @@ from pathlib import Path
 from engine.tools.cleanup_xrefs import strip_cross_refs
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE = ROOT.parent / "jp-life-work"
+DEFAULT_SOURCE = ROOT / "data" / "raw" / "japan" / "archive"
 DEFAULT_DEST = ROOT / "content" / "regions" / "japan" / "reports"
 
 
