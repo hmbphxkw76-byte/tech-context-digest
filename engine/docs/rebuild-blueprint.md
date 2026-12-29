@@ -323,6 +323,14 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 每单元设 token 与时间上限；并发以主题为单位，主题内单元串行。
 
+### 13.5 LLM 通道（硬性约束）
+
+七单元的模型执行一律使用 **IDE 模型**（宿主 IDE 内的子代理/Task，如妙手 general-purpose），各单元在 IDE 会话内按 skill 产出契约；**不启用外部 `CREWAI_LLM_*` 端点**。端点不可用不构成降级理由：IDE 模型不可用即停，不静默替换。CrewAI 仅作编排框架承载角色与工具，本身不构成独立 LLM 通道。
+
+**禁止擅自改造 CrewAI**：不得对 `engine/agents/`（roles/crew）增改装配、向 Agent/Crew 注入 `llm=`、新增外部/宿主 LLM 提供器或绕过子代理路径。crew 装配仅用于自检与演示；任何「让 crew.kickoff 真正产出报告」的改造均属违规。
+
+**有效性验证（2026-12-29 实测）**：无外部端点时 CrewAI `kickoff` 抛 `MissingAPIKeyError`（OPENAI_API_KEY 未配置）即停，不静默降级；七单元真实执行由 IDE 模型子代理按 skill 顺序完成（run `tech-2026-12` 八阶段全 accepted、门禁全绿）。当前 IDE 模型状态：宿主子代理可用、外部端点无；本报告路径即以该状态跑通。本平台不改造 CrewAI 框架；crew 装配仅作装配/演练，七单元执行以 IDE 子代理为准（与 jp-life-work 同构）。
+
 ---
 
 ## 14. 存储布局
@@ -334,8 +342,8 @@ engine/tools/                    # 契约、门禁、来源政策、指纹与台
 engine/run_log/                  # 回执哈希与关键留痕（入库）
 themes/<theme>/profile.json
 data/raw|processed/<theme>/...
-content/<theme>/<维度段>/prompts/business-config.md
-content/<theme>/<维度段>/reports/[<lang>/]<file>.{md,html}
+content/regions/<region_slug>/reports/[<lang>/]<file>.{md,html}   # 区域视图（外部汇聚区带 EXTERNAL_REFERENCE.md 标记）
+content/industries/<slug>/reports/[<lang>/]<file>.{md,html}          # 行业视图（经济沿 content/industries/economy/global/macro-outlook/）
 runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 ```
 
@@ -360,7 +368,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 
 1. **技能格式兼容**：Agent Skills 格式在妙手与 Cursor 均可用，但脚本执行环境需固定解释器路径。
 2. **重审工作量**：模板与主题配置数量多，先用最小集单主题跑通，再铺开。
-3. **IDE 单点**：执行质量依赖 IDE 模型；外部端点仅显式兜底。
+3. **IDE 单点**：执行质量依赖 IDE 模型；七单元只用 IDE 模型（子代理），外部端点不用；不可用即停。
 4. **证据欠账**：历史证据无快照哈希，迁移期会整体降级，属修正而非回退。
 5. **决策边界**：结构化决策件可能诱导过度自信，需在模板中强制列反证与不确定性。
 

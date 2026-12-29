@@ -15,6 +15,23 @@ from engine.tools import (checklists, contracts, fingerprint, gates, ledger,
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# 外部参考区标记文件：含此文件的目录（任意深度）视为外部项目汇聚的参考素材，
+# 非本流水线自产产出，不计入「已发布产物」与台账对账。
+EXTERNAL_REFERENCE_MARKER = "EXTERNAL_REFERENCE.md"
+
+
+def external_reference_dirs() -> list[str]:
+    """含标记的目录，相对 content/ 的路径（任意深度，如 regions/japan）。"""
+    base = ROOT / "content"
+    if not base.exists():
+        return []
+    return sorted({p.parent.relative_to(base).as_posix()
+                   for p in base.rglob(EXTERNAL_REFERENCE_MARKER)})
+
+
+def _in_external(rel: str, roots: set[str]) -> bool:
+    return any(rel == r or rel.startswith(r + "/") for r in roots)
+
 
 def _import_self_test(module_path: str):
     def run() -> int:
@@ -25,7 +42,16 @@ def _import_self_test(module_path: str):
 
 def published_products() -> list[Path]:
     base = ROOT / "content"
-    return sorted(base.rglob("*.html")) if base.exists() else []
+    if not base.exists():
+        return []
+    excluded = set(external_reference_dirs())
+    out = []
+    for p in base.rglob("*.html"):
+        rel = p.relative_to(base).as_posix()
+        if _in_external(rel, excluded):
+            continue
+        out.append(p)
+    return sorted(out)
 
 
 def check_ledger_condition() -> tuple[str, str]:
@@ -66,7 +92,8 @@ def check_run_products() -> tuple[str, str]:
             continue
         checked += 1
         if c1:
-            problems.extend(f"{rid} C1：{p}" for p in policy.check_items(c1.get("items", [])))
+            problems.extend(f"{rid} C1：{p}" for p in policy.check_items(
+                c1.get("items", []), theme=str((c0 or {}).get("theme", ""))))
         if all((c2, c4, c5, c6)):
             payload = {"period": (c0 or {}).get("period", ""),
                        "theme": (c0 or {}).get("theme", ""),
@@ -96,12 +123,47 @@ def check_run_products() -> tuple[str, str]:
     return ("FAIL" if problems else "OK"), detail
 
 
+def _registered_dimension_ids() -> set[str]:
+    """主题 id ∪ 各 profile 的 regions/industries 取值，作为矩阵白名单。"""
+    ids: set[str] = set()
+    for p in sorted(policy.THEMES_DIR.glob("*/profile.json")):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if data.get("theme_id"):
+            ids.add(str(data["theme_id"]))
+        for key in ("regions", "industries"):
+            for item in data.get(key) or []:
+                if isinstance(item, dict) and item.get("id"):
+                    ids.add(str(item["id"]))
+                elif isinstance(item, str):
+                    ids.add(item)
+    return ids
+
+
+def check_matrix_dimensions() -> tuple[str, str]:
+    """content/ 一级目录须为已注册区域/行业/主题，或为外部参考区标记目录。"""
+    base = ROOT / "content"
+    if not base.exists():
+        return "SKIP", "内容层尚未产出"
+    dirs = [d.name for d in sorted(base.iterdir()) if d.is_dir()]
+    problems = gates.matrix_dimension_segments(
+        dirs, _registered_dimension_ids() | {"regions", "industries"},
+        set(external_reference_dirs()))
+    detail = f"一级维度段 {len(dirs)} 个"
+    return ("FAIL" if problems else "OK"), detail + (
+        "；" + "；".join(problems[:5]) if problems else "")
+
+
 def check_content_layer() -> tuple[str, str]:
     products = published_products()
     if not products:
         return "SKIP", "内容层尚未产出"
     missing = [str(p.relative_to(ROOT)) for p in products if not p.exists()]
-    return ("FAIL" if missing else "OK", f"产物 {len(products)} 份" +
+    ext_total = len(list((ROOT / "content").rglob("*.html"))) if (ROOT / "content").exists() else 0
+    ext_n = ext_total - len(products)
+    detail = f"产物 {len(products)} 份"
+    if ext_n > 0:
+        detail += f"（另有外部参考区 {ext_n} 份，不计入自产产物）"
+    return ("FAIL" if missing else "OK", detail +
             (f"；缺失 {missing}" if missing else ""))
 
 
@@ -133,6 +195,7 @@ def run_all() -> dict:
         ("rehearsal", "编排演练（含 G2 拦截）", runner.self_test),
         ("model", "编排状态机不变量穷举", _import_self_test("engine.scheduler.model_check")),
         ("formal_tlc", "TLC 形式化背书（正/反两例）", _import_self_test("engine.verification.tlc")),
+        ("aggregation", "行业聚合编排", _import_self_test("engine.tools.aggregate_industry")),
         ("agents", "CrewAI 七单元装配", _import_self_test("engine.agents.roles")),
         ("crew", "CrewAI 顺序 crew 装配", _import_self_test("engine.agents.crew")),
     ]
@@ -151,6 +214,7 @@ def run_all() -> dict:
 
     for name, desc, (status, detail) in [
         ("ledger_condition", "台账对账条件检查", check_ledger_condition()),
+        ("matrix_dimensions", "矩阵维度段合法性", check_matrix_dimensions()),
         ("content_layer", "内容层存在性", check_content_layer()),
         ("themes", "主题白名单可解析", _theme_check()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),

@@ -1,6 +1,8 @@
 """七能力单元的角色定义。每个 agent 绑定对应 skill 与工具子集。
 
 skill 是 IDE 模型执行时的方法包；CrewAI agent 只承载角色、目标与工具。
+注：CrewAI Agent 默认绑定的外部 provider LiteLLM 通道在本平台禁用
+（blueprint §13.5）；七单元执行一律走 IDE 模型子代理，端点缺失即停。
 """
 from __future__ import annotations
 

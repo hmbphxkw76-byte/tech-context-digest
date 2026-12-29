@@ -2,6 +2,21 @@
   "theme_id": "economy",
   "display_name": "经济",
   "dimensions": ["region", "category"],
+  "matrix_registry": {
+    "note": "区域×行业矩阵注册中心（见 engine/docs/region-industry-matrix.md）：本主题承担全球经济聚合的官方源供给层",
+    "regions": [
+      {"id": "china", "name_zh": "中国"}, {"id": "usa", "name_zh": "美国"},
+      {"id": "germany", "name_zh": "德国"}, {"id": "france", "name_zh": "法国"},
+      {"id": "australia", "name_zh": "澳大利亚"}, {"id": "new-zealand", "name_zh": "新西兰"},
+      {"id": "finland", "name_zh": "芬兰"}, {"id": "netherlands", "name_zh": "荷兰"},
+      {"id": "ireland", "name_zh": "爱尔兰"}, {"id": "malaysia", "name_zh": "马来西亚"},
+      {"id": "japan", "name_zh": "日本"}, {"id": "korea", "name_zh": "韩国"}
+    ],
+    "default_industries": ["*"],
+    "aggregations": {
+      "economy": {"name_zh": "全球经济", "content": "content/industries/economy/global/macro-outlook/"}
+    }
+  },
   "sources": {
     "min_tier": "official",
     "lead_lang": "en",

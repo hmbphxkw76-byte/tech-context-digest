@@ -18,3 +18,10 @@ source_evaluation: craap
 caliber_notes:
   - 框架版本（1.0 / 2.0 草案 / 正式版）必须逐处标明，不得混用
   - 意见征集期与生效期不是一回事，需分别陈述
+
+# 区域 × 行业矩阵渲染约定（themes/technology）：
+# ai / ai-safety 不单列独立报告，作为《科技报告》的重要章节，置于显著位置。
+# 机器可读规则单一事实源在 themes/technology/profile.json 的 industries
+# （render / display / prominent_sections），本文件不重复承载。
+matrix_render:
+  ref: themes/technology/profile.json#industries

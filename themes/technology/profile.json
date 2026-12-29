@@ -2,6 +2,16 @@
   "theme_id": "technology",
   "display_name": "科技",
   "dimensions": ["region", "domain"],
+  "industries": [
+    {"id": "logistics", "name_zh": "物流"},
+    {"id": "technology", "name_zh": "科技",
+     "prominent_sections": ["artificial-intelligence", "ai-safety"]},
+    {"id": "ai", "name_zh": "人工智能", "parent": "technology", "render": "section"},
+    {"id": "ai-safety", "name_zh": "AI 安全", "parent": "technology",
+     "render": "section", "display": "prominent"},
+    {"id": "real-estate", "name_zh": "房地产"},
+    {"id": "economy", "name_zh": "经济", "official_layer": true}
+  ],
   "sources": {
     "min_tier": "official",
     "lead_lang": "en",

@@ -223,6 +223,31 @@ def g5_deck(deck: Any, draft: Any, claim_levels: dict[str, str],
     return problems
 
 
+# ---- 区域 × 行业矩阵（region × industry）检查 ----
+
+def matrix_dimension_segments(content_dirs: list[str], registered: set[str],
+                              external: set[str]) -> list[str]:
+    """content/ 一级维度段须为已注册的区域/行业；外部参考区（EXTERNAL_REFERENCE.md）豁免。"""
+    problems = []
+    for d in sorted(set(content_dirs)):
+        if d in external:
+            continue
+        if d not in registered:
+            problems.append(f"维度段未注册为区域/行业：{d}")
+    return problems
+
+
+def matrix_derived_from(draft: Any) -> list[str]:
+    """聚合 Draft 的 derived_from 须为非空字符串数组（派生血缘）；缺省表示非聚合件。"""
+    if not isinstance(draft, dict) or "derived_from" not in draft:
+        return []
+    df = draft["derived_from"]
+    if not isinstance(df, list) or not df or \
+            not all(isinstance(x, str) and x.strip() for x in df):
+        return ["derived_from 须为非空字符串数组（聚合件的派生血缘）"]
+    return []
+
+
 def is_clean(result: dict[str, list[str]]) -> bool:
     return all(not problems for problems in result.values())
 
@@ -367,6 +392,22 @@ def self_test() -> int:
         no_decision = _good_payload(digest)
         no_decision["draft"]["decisions"] = []
         assert run(no_decision)["G4"], "有结论无决策件未被拦截"
+
+        # 矩阵维度合法性：外部参考区豁免；未注册段拦下
+        assert not matrix_dimension_segments(["japan", "economy"], {"economy"}, {"japan"})
+        assert matrix_dimension_segments(["nowhere"], {"economy"}, set()), \
+            "未注册维度段未被拦"
+        # 聚合血缘：缺省放行；字符串与空数组拒；合法数组放行
+        assert not matrix_derived_from(_good_payload(digest)["draft"])
+        bad_df = _good_payload(digest)
+        bad_df["draft"]["derived_from"] = "content/regions/japan/reports/x.md"
+        assert matrix_derived_from(bad_df["draft"]), "derived_from 字符串未被拦"
+        empty_df = _good_payload(digest)
+        empty_df["draft"]["derived_from"] = []
+        assert matrix_derived_from(empty_df["draft"]), "空 derived_from 未被拦"
+        ok_df = _good_payload(digest)
+        ok_df["draft"]["derived_from"] = ["content/regions/japan/reports/x.md"]
+        assert not matrix_derived_from(ok_df["draft"])
     print("[OK] 阶段门自检通过")
     return 0
 

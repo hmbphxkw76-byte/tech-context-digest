@@ -8,7 +8,7 @@
       --claims runtime/agent/<run>/1/C4.json \
       --deck  runtime/agent/<run>/1/C7.json \
       --style themes/economy/profile.json \
-      --emit  content/economy/<维度段>/reports/<lang>/<name>.html
+      --emit  content/industries/economy/<维度段>/reports/<lang>/<name>.html
 """
 from __future__ import annotations
 
