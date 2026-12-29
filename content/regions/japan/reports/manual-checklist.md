@@ -1,4 +1,4 @@
-# 人工清单：日本区自产报告（累计 19 个 run）
+# 人工清单：日本区自产报告（累计 23 个 run）
 
 - [x] 结构规范：按 `engine/templates/employment-research.md` 类型模板组织；各节按证据门槛裁剪，未虚构填充
 - [x] 发布形态：仅 HTML 单份（指标卡/时间线/对照表）；md 仅作 runtime 证据留档
@@ -7,5 +7,6 @@
 - [x] 证据可回溯：各 run claims 全部挂快照 archive 哈希且 anchor 命中（多数快照为来源语言原文摘录）；图表数字经 `chart_problems` 机检
 - [x] 版式：阅读型长文＋卡片化图表（`engine/templates/report.html`），无占位符残留
 
-覆盖主题：career-driver、ssw-driver、visa-immigration、safety-disaster、politics-law、industry-logistics、education-qualification、language-japanese、industry-autonomous、economy-finance、exit-transition-return、migration-compliance（各 2026-11／2026-12，career-driver 为 2026-11）。
+覆盖主题：career-driver、ssw-driver、visa-immigration、safety-disaster、politics-law、industry-logistics、education-qualification、language-japanese、industry-autonomous、economy-finance、exit-transition-return、migration-compliance、health-wellbeing、family-parenting、regional-info、life-operations（各 2026-11／2026-12，career-driver 为 2026-11）。
+本批（wave7）新增：regional-info（厚労省全国一覧＋サイトTop 种类说明）、life-operations（デジタル庁暮らし入口・保険証切换告知）；两主题的 2026-11 期由 2026-12 期契约克隆并替换期次标记后重跑门禁。
 产物与回执：`content/regions/japan/reports/*.html`；`runtime/agent/<run_id>/1/`（台账 RUN_ACCEPTED／RECEIPT）；冻结档案 `data/raw/japan/archive/reference/`
