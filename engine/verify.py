@@ -244,6 +244,7 @@ def run_all() -> dict:
         ("themes", "主题白名单可解析", _theme_check()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),
+        ("evidence_audit", "证据强度对抗审计", check_evidence_audit()),
     ]:
         ok = status != "FAIL"
         passed = passed and ok
@@ -254,6 +255,33 @@ def run_all() -> dict:
         print(f"[{status:<4}] {name:<18} {desc}")
     print(f"== {'全部通过' if passed else '存在失败'} ==")
     return {"passed": passed, "results": results}
+
+
+def check_evidence_audit() -> tuple[str, str]:
+    """证据强度对抗审计：数字/日期在快照中无据（W7/W5）即 FAIL；其余只计数。"""
+    from engine.tools import evidence_audit as ea
+
+    hard: list[str] = []
+    soft = {"W6换算未标注": 0, "W2锚点过短": 0, "W6纪年换算": 0,
+            "W4非官方类型": 0, "W3单源官方": 0}
+    total_findings = 0
+    for base in sorted(ea.RUNS_DIR.glob("jp-*")):
+        if not (base / "1" / "C4.json").exists():
+            continue
+        rep = ea.audit_run(base.name)
+        for f in rep["findings"]:
+            total_findings += 1
+            for w in f["why"]:
+                key = w.split(":")[0].split("(")[0]
+                if key in ("W7无据", "W5日期无据"):
+                    hard.append(f"{rep['run_id']}/{f['claim_id']}:{w}")
+                elif key in soft:
+                    soft[key] += 1
+    if hard:
+        return "FAIL", (f"真无据 {len(hard)} 条（" + "；".join(hard[:4])
+                        + ("…" if len(hard) > 4 else "") + "）")
+    detail = "；".join(f"{k} {v}" for k, v in soft.items() if v)
+    return "OK", f"薄弱项合计 {total_findings}（{detail}）；真无据 0"
 
 
 def self_test() -> int:

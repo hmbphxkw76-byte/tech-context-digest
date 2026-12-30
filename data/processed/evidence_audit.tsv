@@ -1,0 +1,43 @@
+weak	run	items
+7	jp-ssw-2026-12	clm-s-001-a:W6换算未标注:12,15,2026+W3单源官方; clm-s-001-b:W6换算未标注:6,12,2026+W3单源官方; clm-s-001-c:W6换算未标注:10,2026+W3单源官方; clm-s-002-a:W6换算未标注:4,9+W3单源官方; clm-s-002-b:W6换
+7	jp-career-2026-12	clm-j-001-1:W6换算未标注:2024+W3单源官方; clm-j-001-2:W6换算未标注:36,100,310+W3单源官方; clm-j-001-3:W3单源官方; clm-j-001-4:W3单源官方; clm-j-004-1:W6换算未标注:1,3,11+W2锚点过短(7字)+W3单源官方; cl
+7	jp-career-2026-11	clm-j-001-1:W6换算未标注:2024+W3单源官方; clm-j-001-2:W6换算未标注:36,100,310+W3单源官方; clm-j-001-3:W3单源官方; clm-j-001-4:W3单源官方; clm-j-004-1:W6换算未标注:1,3,11+W2锚点过短(7字)+W3单源官方; cl
+6	jp-visa-2026-12	clm-v-001-a:W3单源官方; clm-v-001-b:W3单源官方; clm-v-001-c:W3单源官方; clm-v-001-d:W6换算未标注:7+W3单源官方; clm-v-002-a:W6换算未标注:4,9+W3单源官方; clm-v-003-a:W6换算未标注:1,3,11+W2锚点过短(7字)+
+6	jp-visa-2026-11	clm-v-001-a:W3单源官方; clm-v-001-b:W3单源官方; clm-v-001-c:W3单源官方; clm-v-001-d:W6换算未标注:7+W3单源官方; clm-v-002-a:W6换算未标注:4,9+W3单源官方; clm-v-003-a:W6换算未标注:1,3,11+W2锚点过短(7字)+
+6	jp-overseas-china-2026-12	clm-oc-001-a:W3单源官方; clm-oc-001-b:W3单源官方; clm-oc-001-c:W3单源官方; clm-oc-001-d:W3单源官方; clm-oc-001-e:W3单源官方; clm-oc-001-f:W6换算未标注:1,6+W3单源官方
+6	jp-overseas-china-2026-11	clm-oc-001-a:W3单源官方; clm-oc-001-b:W3单源官方; clm-oc-001-c:W3单源官方; clm-oc-001-d:W3单源官方; clm-oc-001-e:W3单源官方; clm-oc-001-f:W6换算未标注:1,6+W3单源官方
+5	jp-ssw-2026-11	clm-n-001-a:W6换算未标注:2024+W3单源官方; clm-n-002-a:W6换算未标注:1,3,11+W2锚点过短(7字)+W3单源官方; clm-n-002-b:W6换算未标注:2.2,4+W3单源官方; clm-n-003-a:W6换算未标注:4,9+W3单源官方; clm-n-003-b:W6换
+5	jp-safety-2026-12	clm-f-001-a:W6换算未标注:1,5+W3单源官方; clm-f-001-b:W6换算未标注:2026+W3单源官方; clm-f-001-c:W3单源官方; clm-f-001-d:W6换算未标注:30+W2锚点过短(16字)+W3单源官方; clm-f-002-a:W6换算未标注:4,18,21+W3单源
+5	jp-logi-2026-12	clm-gy-001-a:W6换算未标注:1+W3单源官方; clm-gy-001-b:W6换算未标注:1+W3单源官方; clm-gy-001-c:W3单源官方; clm-gy-001-d:W6换算未标注:1,23,2026+W3单源官方; clm-gy-002-a:W6换算未标注:2024+W3单源官方
+5	jp-logi-2026-11	clm-gy-001-a:W6换算未标注:1+W3单源官方; clm-gy-001-b:W6换算未标注:1+W3单源官方; clm-gy-001-c:W3单源官方; clm-gy-001-d:W6换算未标注:1,23,2026+W3单源官方; clm-gy-002-a:W6换算未标注:2024+W3单源官方
+4	jp-safety-2026-11	clm-g-001-a:W6换算未标注:1,5+W3单源官方; clm-g-001-b:W6换算未标注:2026+W3单源官方; clm-g-001-c:W3单源官方; clm-g-001-d:W6换算未标注:30+W2锚点过短(16字)+W3单源官方
+4	jp-mig-2026-12	clm-mg-001-a:W6换算未标注:26,401,3705+W3单源官方; clm-mg-001-b:W6换算未标注:10,408682,693750+W2锚点过短(18字)+W3单源官方; clm-mg-001-c:W6换算未标注:1,2,457509+W2锚点过短(20字)+W3单源官方; clm-mg-00
+4	jp-mig-2026-11	clm-mg-001-a:W6换算未标注:26,401,3705+W3单源官方; clm-mg-001-b:W6换算未标注:10,408682,693750+W2锚点过短(18字)+W3单源官方; clm-mg-001-c:W6换算未标注:1,2,457509+W2锚点过短(20字)+W3单源官方; clm-mg-00
+4	jp-law-2026-12	clm-l-001-a:W6换算未标注:10,50+W2锚点过短(18字)+W3单源官方; clm-l-001-b:W3单源官方; clm-l-002-a:W6换算未标注:2,3,198+W3单源官方; clm-l-002-b:W3单源官方
+4	jp-law-2026-11	clm-l-001-a:W6换算未标注:10,50+W2锚点过短(18字)+W3单源官方; clm-l-001-b:W3单源官方; clm-l-002-a:W6换算未标注:2,3,198+W3单源官方; clm-l-002-b:W3单源官方
+4	jp-lang-2026-12	clm-lj-001-a:W3单源官方+W4非官方类型(organization); clm-lj-001-b:W3单源官方+W4非官方类型(organization); clm-lj-002-a:W3单源官方+W4非官方类型(organization); clm-lj-003-a:W6换算未标注:4,9+W3单源官方
+4	jp-lang-2026-11	clm-lj-001-a:W3单源官方+W4非官方类型(organization); clm-lj-001-b:W3单源官方+W4非官方类型(organization); clm-lj-002-a:W3单源官方+W4非官方类型(organization); clm-lj-003-a:W6换算未标注:4,9+W3单源官方
+4	jp-edu-2026-12	clm-e-001-a:W3单源官方+W4非官方类型(organization); clm-e-002-a:W6换算未标注:4,9+W3单源官方; clm-e-002-b:W3单源官方; clm-e-003-a:W6换算未标注:2.2,4+W3单源官方
+4	jp-edu-2026-11	clm-e-001-a:W3单源官方+W4非官方类型(organization); clm-e-002-a:W6换算未标注:4,9+W3单源官方; clm-e-002-b:W3单源官方; clm-e-003-a:W6换算未标注:2.2,4+W3单源官方
+4	jp-culture-life-2026-12	clm-cl-001-a:W3单源官方; clm-cl-001-b:W3单源官方; clm-cl-001-c:W3单源官方; clm-cl-001-d:W3单源官方
+4	jp-culture-life-2026-11	clm-cl-001-a:W3单源官方; clm-cl-001-b:W3单源官方; clm-cl-001-c:W3单源官方; clm-cl-001-d:W3单源官方
+4	jp-career-mgmt-2026-12	clm-cm-001-a:W3单源官方+W4非官方类型(industry); clm-cm-001-b:W3单源官方+W4非官方类型(industry); clm-cm-001-c:W3单源官方+W4非官方类型(industry); clm-cm-001-d:W3单源官方+W4非官方类型(industry)
+4	jp-career-mgmt-2026-11	clm-cm-001-a:W3单源官方+W4非官方类型(industry); clm-cm-001-b:W3单源官方+W4非官方类型(industry); clm-cm-001-c:W3单源官方+W4非官方类型(industry); clm-cm-001-d:W3单源官方+W4非官方类型(industry)
+4	jp-auto-2026-12	clm-a-001-a:W3单源官方; clm-a-001-b:W6换算未标注:4+W3单源官方; clm-a-001-c:W6换算未标注:4+W2锚点过短(13字)+W3单源官方; clm-a-001-d:W3单源官方
+4	jp-auto-2026-11	clm-a-001-a:W3单源官方; clm-a-001-b:W6换算未标注:4+W3单源官方; clm-a-001-c:W6换算未标注:4+W2锚点过短(13字)+W3单源官方; clm-a-001-d:W3单源官方
+3	jp-regional-2026-12	clm-rg-001-a:W6换算未标注:8+W3单源官方; clm-rg-001-b:W6换算未标注:15,1086+W2锚点过短(11字)+W3单源官方; clm-rg-001-c:W3单源官方
+3	jp-regional-2026-11	clm-rg-001-a:W6换算未标注:8+W3单源官方; clm-rg-001-b:W6换算未标注:15,1086+W2锚点过短(11字)+W3单源官方; clm-rg-001-c:W3单源官方
+3	jp-lifeops-2026-12	clm-lo-001-a:W3单源官方; clm-lo-001-b:W3单源官方; clm-lo-001-c:W3单源官方
+3	jp-lifeops-2026-11	clm-lo-001-a:W3单源官方; clm-lo-001-b:W3单源官方; clm-lo-001-c:W3单源官方
+3	jp-health-2026-12	clm-hw-001-a:W2锚点过短(21字)+W3单源官方; clm-hw-001-b:W2锚点过短(22字)+W3单源官方; clm-hw-001-c:W2锚点过短(23字)+W3单源官方
+3	jp-health-2026-11	clm-hw-001-a:W2锚点过短(21字)+W3单源官方; clm-hw-001-b:W2锚点过短(22字)+W3单源官方; clm-hw-001-c:W2锚点过短(23字)+W3单源官方
+3	jp-family-2026-12	clm-fp-001-a:W2锚点过短(14字)+W3单源官方; clm-fp-001-b:W2锚点过短(10字)+W3单源官方; clm-fp-001-c:W3单源官方
+3	jp-family-2026-11	clm-fp-001-a:W2锚点过短(14字)+W3单源官方; clm-fp-001-b:W2锚点过短(10字)+W3单源官方; clm-fp-001-c:W3单源官方
+3	jp-exit-2026-12	clm-x-001-a:W3单源官方; clm-x-001-b:W6换算未标注:1,2,3+W3单源官方; clm-x-001-c:W6换算未标注:1,4,6+W2锚点过短(22字)+W3单源官方
+3	jp-exit-2026-11	clm-x-001-a:W3单源官方; clm-x-001-b:W6换算未标注:1,2,3+W3单源官方; clm-x-001-c:W6换算未标注:1,4,6+W2锚点过短(22字)+W3单源官方
+2	jp-econ-2026-12	clm-ec-001-a:W3单源官方; clm-ec-001-b:W6换算未标注:3,1226,2025+W2锚点过短(24字)+W3单源官方
+2	jp-econ-2026-11	clm-ec-001-a:W3单源官方; clm-ec-001-b:W6换算未标注:3,1226,2025+W2锚点过短(24字)+W3单源官方
+2	jp-decision-hub-2026-12	clm-dh-001-a:W6换算未标注:8,10+W6纪年换算:令和8年10月1日; clm-dh-001-c:W4非官方类型(industry)
+2	jp-decision-hub-2026-11	clm-dh-001-a:W6换算未标注:8,10+W6纪年换算:令和8年10月1日; clm-dh-001-c:W4非官方类型(industry)
+1	jp-industry-tech-2026-12	clm-it-001-c:W4非官方类型(organization)
+1	jp-industry-tech-2026-11	clm-it-001-c:W4非官方类型(organization)

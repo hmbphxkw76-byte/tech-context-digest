@@ -1,0 +1,180 @@
+"""证据强度审计（对抗审查的机械前置）。
+
+目的：在人工/子代理对抗之前，先用可复算的规则把 42 个 run 的薄弱证据条目清出来。
+规则只做「可被运行证明」的检查，不做文风判断：
+  W1 数字越界：声明句中的数值在 anchor 文本里找不到（含全角数字、去逗号归一）
+  W2 锚点过短：anchor 长度 < 24 字符，难以支撑长句断言
+  W3 单源官方：self_level=official_verified 且 source_count<=1 且 independent_count==0
+  W4 非官方类型：来源域在主题白名单中 type 非 official（organization/platform/industry/paper）
+  W5 日期越界：声明句中的和历/年月日 token 未出现在 anchor
+输出：按 run 汇总的 TSV 与逐条问题清单；退出码 0（只报告，不阻断）。
+用法：python -m engine.tools.evidence_audit [--runs 'jp-*'] [--tsv out.tsv]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from engine.tools import policy as P  # noqa: E402
+from engine.tools import snapshots as S  # noqa: E402
+
+RUNS_DIR = ROOT / "runtime" / "agent"
+THEME = "japan"
+
+_ZEN = str.maketrans("０１２３４５６７８９．，", "0123456789.,")
+_NUM = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+_DATE = re.compile(r"(?:令和\s*\d+\s*年(?:\s*\d+\s*月(?:\s*\d+\s*日)?)?|\d{4}\s*年\s*\d+\s*月\s*\d+\s*日|\d+\s*月\s*\d+\s*日)")
+
+
+def _nums(text: str) -> set[float]:
+    out = set()
+    for m in _NUM.finditer(text.translate(_ZEN)):
+        raw = m.group(0).replace(",", "")
+        try:
+            out.add(float(raw))
+        except ValueError:
+            continue
+    return out
+
+
+def _dates(text: str) -> set[str]:
+    norm = lambda t: re.sub(r"\s+", "", t.translate(_ZEN))  # noqa: E731
+    return {norm(m.group(0)) for m in _DATE.finditer(text.translate(_ZEN))}
+
+
+ANN = re.compile(r"[（(〈《]\s*\d{4}\s*[-.]\s*\d{1,2}[^）)〉》]*[）)〉》]")
+
+
+def _strip_annot(text: str) -> str:
+    """把「令和 9 年 4 月 1 日（2027-04-01）」这类括注换算从待检文本中剔除，避免把显式标注误判为无据。"""
+    return ANN.sub("", text)
+
+
+def _notation_class(value: float, body: str) -> str:
+    """数值相对快照的记数法关系：anchor 命中 / 换算可得(W6) / 无据(W7)。"""
+    digits = str(int(value)) if float(value).is_integer() else str(value)
+    cands = {digits, digits.replace(".", "")}
+    cands.add(f"{int(value):,}" if float(value).is_integer() else f"{value:,}")
+    if float(value).is_integer():
+        n = int(value)
+        cands |= {f"{n // 10000}万{n % 10000:,}", f"{n / 10000:.1f}万", f"{n / 10000:.2f}万"}
+        cands |= {f"{n // 100000000}億{n % 100000000:,}"}
+    flat = re.sub(r"[\s,]", "", body.translate(_ZEN))
+    return "W6换算" if any(c and re.sub(r"[\s,]", "", c) in flat for c in cands) else "W7无据"
+
+
+def _date_class(date_token: str, body: str) -> str:
+    norm = lambda t: re.sub(r"\s+", "", t.translate(_ZEN))  # noqa: E731
+    flat = norm(body)
+    if norm(date_token) in flat:
+        return "OK"
+    m = re.search(r"(?:令和\s*(\d+)|(\d{4}))\s*年", date_token)
+    if not m:
+        return "W7无据"
+    if m.group(1):
+        era = int(m.group(1))
+        return "W6换算" if ("令和" in body and str(era) in body) else "W7无据"
+    year = int(m.group(2))
+    era = year - 2018
+    return "W6换算" if (f"令和{era}" in body or f"令和{era}" in body.translate(_ZEN)) else "W7无据"
+
+
+def _domain_types() -> dict[str, dict]:
+    types: dict[str, dict] = {}
+    for entry in P.theme_whitelist(THEME):
+        types[entry["domain"]] = entry
+    return types
+
+
+def audit_run(run_id: str) -> dict:
+    base = RUNS_DIR / run_id / "1"
+    c4 = json.loads((base / "C4.json").read_text(encoding="utf-8"))
+    types = _domain_types()
+    findings: list[dict] = []
+    for claim in c4.get("claims", []):
+        cid = claim.get("claim_id", "?")
+        stmt = str(claim.get("statement", ""))
+        basis = claim.get("level_basis", {}) or {}
+        anchor = str(basis.get("anchor", ""))
+        why: list[str] = []
+        stmt_chk = _strip_annot(stmt)
+
+        body_txt = ""
+        ok_body, body_path = S.resolve_archive(basis.get("archive_hash", ""))
+        if ok_body:
+            body_txt = Path(body_path).read_text(encoding="utf-8")
+        missing_nums = sorted(_nums(stmt_chk) - _nums(anchor))
+        w6 = [n for n in missing_nums if _notation_class(n, body_txt) == "W6换算"]
+        w7 = [n for n in missing_nums if _notation_class(n, body_txt) == "W7无据"]
+        if w6:
+            why.append("W6换算未标注:" + ",".join(str(int(n)) if float(n).is_integer() else str(n)
+                                                for n in w6[:3]))
+        if w7:
+            why.append("W7数字无据:" + ",".join(str(int(n)) if float(n).is_integer() else str(n)
+                                             for n in w7[:3]))
+        if len(re.sub(r"\s+", "", anchor)) < 24:
+            why.append(f"W2锚点过短({len(re.sub(r' ', '', anchor))}字)")
+        if (str(claim.get("self_level", "")) == "official_verified"
+                and int(basis.get("source_count", 0) or 0) <= 1
+                and int(basis.get("independent_count", 0) or 0) == 0):
+            why.append("W3单源官方")
+        dom = str(basis.get("domain", ""))
+        meta = types.get(dom)
+        if meta and meta.get("type") != "official":
+            why.append(f"W4非官方类型({meta.get('type')})")
+        missing_dates = _dates(stmt) - _dates(anchor)
+        if missing_dates:
+            d6 = [d for d in missing_dates if _date_class(d, body_txt) == "W6换算"]
+            d7 = [d for d in missing_dates if _date_class(d, body_txt) == "W7无据"]
+            missing_dates = d6 + d7
+            if d6:
+                why.append("W6纪年换算:" + "/".join(sorted(d6)[:2]))
+            if d7:
+                why.append("W5日期无据:" + "/".join(sorted(d7)[:2]))
+        if why:
+            findings.append({"claim_id": cid, "why": why, "domain": dom,
+                             "self_level": claim.get("self_level", ""),
+                             "stmt": stmt[:90]})
+    return {"run_id": run_id, "claims": len(c4.get("claims", [])),
+            "findings": findings}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="evidence_audit")
+    ap.add_argument("--runs", default="jp-*")
+    ap.add_argument("--tsv", default=None)
+    args = ap.parse_args()
+
+    rows: list[tuple[int, str, str]] = []
+    details: list[dict] = []
+    for base in sorted(RUNS_DIR.glob(args.runs)):
+        if not (base / "1" / "C4.json").exists():
+            continue
+        rep = audit_run(base.name)
+        details.append(rep)
+        rows.append((len(rep["findings"]), rep["run_id"],
+                     "; ".join(f"{f['claim_id']}:{'+'.join(f['why'])}"
+                               for f in rep["findings"])[:160]))
+    rows.sort(reverse=True)
+    lines = ["weak\trun\titems"]
+    lines += [f"{n}\t{rid}\t{txt}" for n, rid, txt in rows if n]
+    text = "\n".join(lines) + "\n"
+    if args.tsv:
+        Path(args.tsv).write_text(text, encoding="utf-8")
+    print(text, end="")
+    print(f"# 合计 {sum(n for n, _, _ in rows)} 条薄弱项，覆盖 "
+          f"{sum(1 for n, _, _ in rows if n)}/{len(rows)} 个 run", file=sys.stderr)
+    (ROOT / "data" / "processed").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "processed" / "evidence_audit.json").write_text(
+        json.dumps(details, ensure_ascii=False, indent=2), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
