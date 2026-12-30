@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from engine.scheduler import plan as sched_plan
@@ -19,6 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # 外部参考区标记文件：含此文件的目录（任意深度）视为外部项目汇聚的参考素材，
 # 非本流水线自产产出，不计入「已发布产物」与台账对账。
 EXTERNAL_REFERENCE_MARKER = "EXTERNAL_REFERENCE.md"
+
+# 报告命名与唯一性：日期前缀 YYYY-MM-DD；reports/ 下的清单类 md 不属报告。
+REPORT_FILE_RE = re.compile(r"^(?P<day>\d{4}-\d{2}-\d{2})-(?P<slug>.+?)(?P<ext>\.(?:md|html))$")
+NON_REPORT_NAMES = {"manual-checklist.md"}
 
 
 def external_reference_dirs() -> list[str]:
@@ -191,6 +196,40 @@ def check_content_render() -> tuple[str, str]:
         "；" + "；".join(problems[:3]) if problems else "")
 
 
+def check_report_uniqueness(base: Path | None = None) -> tuple[str, str]:
+    """报告唯一性与命名：regions 报告须 `YYYY-MM-DD-<slug>`；同目录同主题仅一份。
+
+    行业视图（industries）暂不强制日期前缀（基线件形态豁免），但同主题多日期版本并存同样拦截；
+    无日期前缀文件不参与唯一性分组（md/html 配对不算重复）。
+    """
+    content = (base / "content") if base is not None else ROOT / "content"
+    if not content.exists():
+        return "SKIP", "内容层尚未产出"
+    dated: dict[tuple[str, str], list[str]] = {}
+    naming: list[str] = []
+    files = 0
+    for path in sorted(p for p in content.rglob("*") if p.is_file()):
+        rel_parts = path.relative_to(content).parts
+        if "reports" not in rel_parts or path.suffix not in (".md", ".html"):
+            continue
+        if path.name in NON_REPORT_NAMES:
+            continue
+        rel = path.relative_to(content).as_posix()
+        scope = "regions" if "regions" in rel_parts else "industries"
+        match = REPORT_FILE_RE.match(path.name)
+        if match is None:
+            if scope == "regions":
+                naming.append(rel)
+            continue
+        dated.setdefault((rel_parts[0], match.group("slug")), []).append(rel)
+        files += 1
+    duplicates = [f"{key[0]}/{key[1]}：{sorted(names)}"
+                  for key, names in sorted(dated.items()) if len(names) > 1]
+    problems = [f"命名不符 {n}" for n in naming[:5]] + [f"多版本并存 {d}" for d in duplicates[:5]]
+    detail = f"报告 {files} 份／主题 {len(dated)}"
+    return ("FAIL" if problems else "OK"), detail + ("；" + "；".join(problems) if problems else "")
+
+
 def _theme_check() -> tuple[str, str]:
     profiles = sorted(policy.THEMES_DIR.glob("*/profile.json"))
     if not profiles:
@@ -241,6 +280,7 @@ def run_all() -> dict:
     for name, desc, (status, detail) in [
         ("ledger_condition", "台账对账条件检查", check_ledger_condition()),
         ("matrix_dimensions", "矩阵维度段合法性", check_matrix_dimensions()),
+        ("report_uniqueness", "报告唯一性与命名", check_report_uniqueness()),
         ("content_layer", "内容层存在性", check_content_layer()),
         ("content_render", "内容层双份产物一致性", check_content_render()),
         ("themes", "主题白名单可解析", _theme_check()),

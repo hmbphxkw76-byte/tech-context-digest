@@ -297,7 +297,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-契约 schema；引用闭合；无 ref 句子为 0；呈现句逐字命中草稿；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法。
+契约 schema；引用闭合；无 ref 句子为 0；呈现句逐字命中草稿；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名。
 
 ### 12.2 人工清单
 
@@ -346,6 +346,8 @@ content/regions/<region_slug>/reports/[<lang>/]<file>.{md,html}   # 区域视图
 content/industries/<slug>/reports/[<lang>/]<file>.{md,html}          # 行业视图（经济沿 content/industries/economy/global/macro-outlook/）
 runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 ```
+
+**报告文件单份制**：`reports/` 下报告统一命名 `YYYY-MM-DD-<slug>.{md,html}`（日期＝更新当日）；每主题只保留一份，更新即整体重命名、不留历史期次；由门禁 `report_uniqueness` 强制。
 
 `runtime/` 不入库；回执哈希入库 `engine/run_log/`。
 
