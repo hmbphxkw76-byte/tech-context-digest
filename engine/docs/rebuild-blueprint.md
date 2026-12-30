@@ -102,6 +102,13 @@ flowchart TB
 
 **agent 与 skill 的关系**：`engine/agents/roles.py` 用 CrewAI Agent 承载角色、目标与工具；skill 是 IDE 模型执行时的���法包。两者一一对应，同一单元既可被 CrewAI 编排调用，也可被 IDE 模型按 skill 直接驱动。
 
+### 4.2 项目级技能层（`.planning/skills/`）
+
+- 位置：入库目录 `.planning/skills/<name>/SKILL.md`，跨 IDE 通用；不建 `.claude/`、`.cursor/`、`.meituan-catpaw/` 等专属副本。
+- 边界：**只做路由、装配与入口指针**；能力层仍是 `engine/skills/<unit>/`，主题知识仍是 `themes/<theme>/`。
+- 已登记：`tcd-dispatch`（任务总路由）、`tcd-engineering`（工程装配）、`platform-governance`（评审）、`verify-tech-context-digest`（验证入口）、`git-closeout`（同步收口）。
+- 治理唤醒词：「必治」（闭环）与「必清」（同步收口）为两个**并列独立**流程，见 `AGENTS.md`「治理评审与闭环」表。
+
 ---
 
 ## 5. 主题声明式接入
@@ -297,7 +304,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-契约 schema；引用闭合；无 ref 句子为 0；呈现句逐字命中草稿；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名。
+契约 schema；引用闭合；无 ref 句子为 0；呈现句逐字命中草稿；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；TLC 形式化背书（正/反例）。
 
 ### 12.2 人工清单
 
@@ -313,7 +320,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 13.2 状态机与阶段门
 
-planned → running → accepted／failed；failed 携上游契约重试，超过上限升级人工。每次转移同时校验对应的阶段门（G1–G4）。
+planned → running → accepted／failed；failed 携上游契约重试，超过上限升级人工。每次转移同时校验对应的阶段门（G1–G5）。
 
 ### 13.3 传递
 

@@ -44,12 +44,12 @@ description: tech-context-digest 任务总路由。接到「执行报告／跑�
 | 序 | 阶段 | 装配 | 产出 |
 |---|---|---|---|
 | 1 | 审计 | `.planning/skills/platform-governance/` | `engine/docs/governance-review-<YYYY-MM-DD>.md`（差距清单带证据分级） |
-| 2 | 优化 | `.planning/skills/tcd-engineering/` | 按清单实施；**动 `engine/`、`content/**`、`data/**` 前先展示变更清单取确认** |
+| 2 | 优化 | `.planning/skills/tcd-engineering/` | 按差距清单**自动修复到完成**；仅在 PCE 强制点暂停 |
 | 3 | 举证 | `.planning/skills/verify-tech-context-digest/` | 运行证据（`orchestrate.json` / `state.json` / 台账） |
 | 4 | 收尾 | `python -m engine verify` | 回执：差距清单＋变更清单＋证据落点 |
 | 5 | 关闭判定 | 核对提交/推送状态与工作区残留 | **本会话可否安全关闭的确切结论** |
 
-- 第 2 步是不可逆/共享状态的**强制确认点**（PCE）；其余阶段自动推进。
+- 第 2 步默认**自动实施修复**：以预注册优先级与质量门槛（`AGENTS.md` 硬约束、`rebuild-blueprint.md` 基线、`python -m engine verify`）自动决策、择优执行，直到任务全部完成。仅 **PCE 强制触发点**（删文件、force-push、改 main、发外部消息等不可逆/共享状态动作）才暂停取确认。
 - 提交、推送另需确认；收口走并列的 **必清**（`.planning/skills/git-closeout/`），不在本链内。
 - 收尾必须给出确切答复（三条全满足才可判「可安全关闭」）：① 本会话改动已全部提交并推送到远端；② 工作区无任何本会话的未提交/未暂存残留；③ 并发会话的改动与数据完整未受影响。任一不满足即答「不可关闭」并说明缺哪一条。
 

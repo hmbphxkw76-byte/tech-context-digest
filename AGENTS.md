@@ -33,7 +33,7 @@ python -m engine verify
 | 唤醒词 | 同义 | 作用 | 入口 |
 |---|---|---|---|
 | 平台治理评审 | 治理评审／方案执行对齐评估／执行治理评审 | 只跑审计段 | [platform-governance-review.md](engine/docs/agent-skills/platform-governance-review.md) |
-| 必治 | 平台治理闭环／治理闭环／审计优化闭环／架构治理闭环／治理评审闭环 | 一次触发：审计 → 优化 → 举证（`platform-governance` → `tcd-engineering` → `verify-tech-context-digest`），收尾 `python -m engine verify` | `.planning/skills/tcd-dispatch/` |
+| 必治 | 平台治理闭环／治理闭环／审计优化闭环／架构治理闭环／治理评审闭环 | 一次触发：审计 → **自动修复到完成** → 举证（`platform-governance` → `tcd-engineering` → `verify-tech-context-digest`），收尾 `python -m engine verify`；仅 PCE 强制点暂停 | `.planning/skills/tcd-dispatch/` |
 | 必清 | — | 保障数据完整、不影响并发会话，完成提交／合并／推送；收尾给本会话可否安全关闭的确切结论 | `.planning/skills/git-closeout/` |
 
 - 新增唤醒词只在上表加一行：一词一义、彼此并行，不互相触发、不混用。

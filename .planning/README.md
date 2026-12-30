@@ -23,8 +23,9 @@ IDE 专属目录（`.claude/`、`.cursor/`、`.meituan-catpaw/`）不建、不�
 ## 两个并列唤醒词
 
 - **必治**（同义：平台治理闭环／治理闭环／审计优化闭环／架构治理闭环／治理评审闭环）：
-  由 `tcd-dispatch` 一次触发，串行 **审计 → 优化 → 举证**（`platform-governance` → `tcd-engineering` →
-  `verify-tech-context-digest`）。改动与提交仍按 PCE 取确认。
+  由 `tcd-dispatch` 一次触发，串行 **审计 → 自动修复到完成 → 举证**（`platform-governance` →
+  `tcd-engineering` → `verify-tech-context-digest`），对齐最佳实践与高质量信息决策标准自动择优执行；
+  仅在 PCE 强制点（不可逆/共享状态）暂停。提交与推送归 **必清**。
 - **必清**（`skills/git-closeout/`）：保障数据完整、不影响并发会话，完成提交/合并/推送，
   并给出本会话可否安全关闭的确切结论。
 
