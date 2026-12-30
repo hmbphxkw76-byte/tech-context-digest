@@ -13,4 +13,5 @@
 上批（wave7）新增：regional-info（厚労省全国一覧＋サイトTop 种类说明）、life-operations（デジタル庁暮らし入口・保険証切换告知）；两主题的 2026-11 期由 2026-12 期契约克隆并替换期次标记后重跑门禁。
 产物与回执：`content/regions/japan/reports/*.html`；`runtime/agent/<run_id>/1/`（台账 RUN_ACCEPTED／RECEIPT）；冻结档案 `data/raw/japan/archive/reference/`
 
-对齐试产（report-align-jp-2026-12）：industry-logistics 按 `themes/japan/report_structures.yaml`「行业深度研究型・标准骨架」重跑（run `jp-logi-align-2026-12`，13 节 44 句 / 13 条官方证据 / G1–G5 全 accepted），产物原位覆盖 `2026-12-30-industry-logistics.html`；补采信快照 29–38（mlit.go.jp），复用 11/14。
+对齐试产（report-align-jp-2026-12）：industry-logistics 按 `themes/japan/report_structures.yaml`「行业深度研究型・标准骨架」重跑（run `jp-logi-align-2026-12`，13 节 / 13 条官方证据 / G1–G5 全 accepted），产物原位覆盖 `2026-12-30-industry-logistics.html`；补采信快照 29–38（mlit.go.jp），复用 11/14。
+去基线占位整改（2026-12-30 晚）：删除全部「待基线确立／归后续补证／缺位／未取得项」类推迟与占位表述（C5/C6 同步修订，44 句 → 38 句）；两处清空节以可回溯事实句与口径使用注意收束；该主题此后按**单份滚动更新**维护（更新即整体重命名，不另立基线版）。
