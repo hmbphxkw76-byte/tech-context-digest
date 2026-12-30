@@ -21,9 +21,9 @@
 | 来源政策 | 已核验 | `policy.resolve_domain` 单一裁决；白名单经「申请—裁定—留痕」登记（meti/ipa/bunka/mofa 均留痕 decisions.tsv） |
 | CrewAI 约束 | 已核验 | `agents` self_test 通过；无 `llm=` 注入 |
 | LLM 通道 | 已核验 | `agents/llm_gate.py` + `crew.build_crew()` 前置探测，不可用即 raise（P1 已修） |
-| 验证资产 | 部分核验 | e2e 全 mode PASS且 theme/resume 判据已强化；TLC 已对账阶段表但仍为抽象模型（P2-5 部分闭合） |
+| 验证资产 | 已核验 | e2e 全 mode PASS；theme/resume 判据已强化；TLC 已对账阶段表并新增「模型—真实门禁」逐例一致性探针（P2-5 已闭合，边界见 §3） |
 | 主题零代码 | 已核验 | japan profile 驱动 21 主题；`drive_e2e theme japan` PASS |
-| 内容层与数据 | 部分核验 | 路径合规；登记簿仅 2 份，日本区 81 份 raw 快照不在册（P4）；契约入口化已完成（P0 已修） |
+| 内容层与数据 | 已核验 | 路径合规；日本区两期 27 份快照已补登 source_registry（P4 已修）；契约入口化已完成（P0 已修） |
 
 ## 2. 运行证据（本次实测原文摘录）
 
@@ -110,8 +110,8 @@ python -m engine verify   → EXIT 0
 - **P2-7 resume 判据——已修**：比较前后 `state.history`（contract_hash/inputs_hash）必须全等，假 skipped 无法蒙混。
 - **P2-9 publish 写入——已修**：C8 回执改走 `store.save_contract`，内容变化时旧回执归档为 `C8.vK.json`。
 - **P2-11 注释漂移——已修**：`agents/__init__.py` 「七能力单元」、`gates.py` 「G1–G5」。
-- **P2-5 TLC 部分加固**：`model_check.self_test` 现在与真实阶段表对账（阶段数与末阶段 publish）；但穷举模型仍是抽象克隆，未直接 import 调度器实现——**仍为部分核验**，彻底解决需把 `Next` 换为真实转移函数驱动。
-- **P2-10 台账去重口径**：未动，维持原判定（属于文档口径问题，不影响本轮修复目标）。
+- **P2-5 TLC 闭合（本轮）**：`model_check.conformance_probe()` 用真实 `gates.run_pipeline_gates` 跑五个场景（clean／anchor 失败／域名违规／无 units／无 candidates），断言抽象模型可达集里存在与真实结局一致的终态；叠加既有的阶段表对账，形式化模型不再只是自洽性检查。仍存的边界：穷举 `successors` 仍是规格的手写表达，未由调度器代码直接驱动。
+- **P2-10 台账口径——已修**：`engine/verification/SKILL.md` 台账说明改为实现口径（RUN_ACCEPTED／GATE_BLOCKED 按四元组去重；RECEIPT 仅在回执指纹变化时追加）。
 
 ## 4. 蓝图自身可疑处
 

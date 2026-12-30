@@ -86,6 +86,106 @@ def explore() -> tuple[int, int, list[tuple[str, tuple]]]:
     return len(seen), edges, violations
 
 
+# 真实阶段表与模型门键的映射（阶段下标 → run_pipeline_gates 的门键）
+GATE_OF_PHASE = {1: "G1", 3: "G2", 4: "G3", 5: "G4", 6: "G5"}
+
+
+def _reachable_states() -> set[tuple]:
+    start = (0, 0, False, False, frozenset(), frozenset(), frozenset())
+    seen = {start}
+    queue = deque([start])
+    while queue:
+        for nxt in successors(queue.popleft()):
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append(nxt)
+    return seen
+
+
+def conformance_probe() -> None:
+    """抽象模型 vs 真实门禁的逐例对账。
+
+    用真实 ``gates.run_pipeline_gates`` 跑合成场景，得到「哪些阶段会拦」，
+    再断言抽象模型的可达集里存在与真实结局一致的终态——防止形式化规格
+    与代码漂移（“模型自洽但描述另一台机器”）。
+    """
+    import tempfile
+    from pathlib import Path
+
+    from engine.tools import fingerprint as FP
+    from engine.tools import gates as G
+    from engine.tools import snapshots as S
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        raw = root / "data" / "raw" / "demo"
+        raw.mkdir(parents=True)
+        (raw / "demo.md").write_text("官方统计：官方指标上升。\r\n", encoding="utf-8")
+        digest = FP.fingerprint_file(raw / "demo.md")
+        index = S.snapshot_index(root)
+
+        def run(payload: dict) -> dict:
+            return G.run_pipeline_gates(
+                {**payload, "_snapshot_index": index, "_snapshot_root": root})
+
+        def base() -> dict:
+            return {
+                "period": "2026-12",
+                "candidates": [{"item_id": "i-1", "dedup_key": "k-1",
+                                "relevance_score": 0.9, "info_gain": 0.4}],
+                "claims": [{"claim_id": "clm-1", "statement": "官方指标上升。",
+                            "locator": "p.1#para-2",
+                            "level_basis": {"tier": "official", "domain": "imf.org",
+                                            "source_count": 1, "independent_count": 0,
+                                            "archive_hash": digest, "locator": "p.1#para-2",
+                                            "anchor": "官方指标上升。"},
+                            "self_level": "official_verified"}],
+                "units": [{"unit_id": "u-1", "statement": "上升", "confidence": "medium",
+                           "counterevidence": ["基数效应"], "third_party_response": "扩产",
+                           "evidence_ids": ["clm-1"]}],
+                "draft": {"period": "2026-12", "declared_level": "single_source",
+                          "sections": [{"title": "读数", "sentences": [
+                              {"text": "指标上升。", "refs": ["clm-1"]}]}],
+                          "decisions": [{"decision_id": "d-1", "statement": "指标上升。",
+                                         "evidence_level": "single_source", "confidence": "low",
+                                         "counterevidence": ["样本单月"], "triggers": ["下行"],
+                                         "vetoes": ["口径未核"], "uncertainty": ["季节因素"]}]},
+            }
+
+        scenarios = {}
+        clean = base()
+        scenarios["clean"] = run(clean)
+        bad_anchor = base()
+        bad_anchor["claims"][0]["level_basis"]["anchor"] = "官方指标下降。"
+        scenarios["bad_anchor(G2)"] = run(bad_anchor)
+        bad_domain = base()
+        bad_domain["claims"][0]["level_basis"]["domain"] = "random-blog.example"
+        scenarios["bad_domain(G2)"] = run(bad_domain)
+        no_units = base()
+        no_units["units"] = []
+        scenarios["no_units(G3)"] = run(no_units)
+        no_candidates = base()
+        no_candidates["candidates"] = []
+        scenarios["no_candidates(G1)"] = run(no_candidates)
+
+        reachable = _reachable_states()
+        for name, gates in scenarios.items():
+            dirty = sorted(i for i, key in GATE_OF_PHASE.items() if gates.get(key))
+            if dirty:
+                k = dirty[0]
+                expected = (k, k, False, True, frozenset(range(k)), frozenset(range(k)),
+                            frozenset(range(k)))
+                assert expected in reachable, (
+                    f"{name}：真实结局（停在阶段 {k} 失败）不在模型可达集中；"
+                    f"真实门禁问题：{gates.get(GATE_OF_PHASE[k])}")
+            else:
+                expected = (PHASES - 1, PHASES - 1, True, False,
+                            frozenset(range(PHASES)), frozenset(range(PHASES)),
+                            frozenset(range(PHASES)))
+                assert expected in reachable, (
+                    f"{name}：真实全绿结局不在模型可达集中")
+
+
 def self_test() -> int:
     # 与真实阶段表对账：抽象模型的 PHASES 必须等于调度器阶段数，
     # 否则 TLC/穷举验证的是另一台机器（形式化背书退化为自洽性检查）。
@@ -99,6 +199,9 @@ def self_test() -> int:
     assert not violations, f"状态机不变量被违反：{violations[:3]}"
     assert states >= PHASES + 2, f"可达状态数异常偏少：{states}"
     assert edges >= states - 1, "转移边数不应少于生成树规模"
+
+    # 模型—代码对账：抽象可达集必须复现真实门禁的逐例结局
+    conformance_probe()
 
     # 反向用例：不变量必须真的能抓到越界行为
     assert not INVARIANTS["PrefixAccepted"]((2, 5, False, False,

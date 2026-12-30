@@ -73,7 +73,7 @@ python engine/verification/scripts/drive_e2e.py <mode>
 7. **决策句真上屏**：每个决策件的 `statement` 原文出现在某页，而不只是挂了 `decision_refs`。
 8. **契约经入口写入**：产物由 `save_contract` 落盘，旧版归档为 `CN.vK.json`；验证后确认没有非预期归档残留。
 
-台账说明：每次成功 run 会向 `engine/run_log/ledger.jsonl` 追加 `RUN_ACCEPTED` 与 `RECEIPT`。这是 append-only 审计流的**设计行为**，不要删改台账来「保持干净」；用 run_id 前缀 `verify-` 区分验证 run。
+台账说明：run 成功结束时写 `RUN_ACCEPTED`，发布回执写 `RECEIPT`。`RUN_ACCEPTED`／`GATE_BLOCKED` 按 `(type, run_id, phase, gate)` 去重；`RECEIPT` 只在**回执指纹变化**时追加（哈希变了就是新事实，可叠加）。因此同一 run 简单重跑不会重复落账。这是 append-only 审计流的**设计行为**，不要删改台账来「保持干净」；用 run_id 前缀 `verify-` 区分验证 run。
 
 ## Cleanup
 
