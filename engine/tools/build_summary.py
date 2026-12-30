@@ -55,13 +55,13 @@ COUNTRY_CONTINENTS = {
     "japan": "亚洲", "china": "亚洲", "korea": "亚洲", "singapore": "亚洲",
     "india": "亚洲", "vietnam": "亚洲", "malaysia": "亚洲",
     "uae": "中东", "saudi-arabia": "中东", "oman": "中东", "qatar": "中东",
-    "usa": "美洲", "canada": "美洲",
+    "usa": "北美洲", "canada": "北美洲",
     "finland": "欧洲", "france": "欧洲", "germany": "欧洲",
     "ireland": "欧洲", "netherlands": "欧洲", "sweden": "欧洲", "uk": "欧洲",
     "australia": "大洋洲", "new-zealand": "大洋洲",
     "brazil": "南美洲",
 }
-CONTINENT_ORDER = ["亚洲", "中东", "美洲", "欧洲", "南美洲", "大洋洲"]
+CONTINENT_ORDER = ["亚洲", "中东", "北美洲", "欧洲", "南美洲", "大洋洲"]
 # 区域卡片展示序：日本恒居首；亚洲末位为印度；其余按上述洲序自然排开
 COUNTRY_DISPLAY_ORDER = [
     "japan", "china",
