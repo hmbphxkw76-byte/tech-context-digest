@@ -32,6 +32,7 @@ COUNTRY_NAMES = {
     "uae": "阿联酋", "saudi-arabia": "沙特", "ireland": "爱尔兰",
     "finland": "芬兰", "netherlands": "荷兰", "canada": "加拿大",
     "australia": "澳大利亚", "uk": "英国", "singapore": "新加坡",
+    "brazil": "巴西",
     "korea": "韩国", "germany": "德国", "france": "法国",
     "sweden": "瑞典", "malaysia": "马来西亚", "vietnam": "越南",
     "india": "印度", "oman": "阿曼", "qatar": "卡塔尔",
@@ -58,8 +59,9 @@ COUNTRY_CONTINENTS = {
     "finland": "欧洲", "france": "欧洲", "germany": "欧洲",
     "ireland": "欧洲", "netherlands": "欧洲", "sweden": "欧洲", "uk": "欧洲",
     "australia": "大洋洲", "new-zealand": "大洋洲",
+    "brazil": "南美洲",
 }
-CONTINENT_ORDER = ["亚洲", "中东", "美洲", "欧洲", "大洋洲"]
+CONTINENT_ORDER = ["亚洲", "中东", "美洲", "欧洲", "南美洲", "大洋洲"]
 # 区域卡片展示序：日本恒居首；亚洲末位为印度；其余按上述洲序自然排开
 COUNTRY_DISPLAY_ORDER = [
     "japan", "china",
@@ -67,6 +69,7 @@ COUNTRY_DISPLAY_ORDER = [
     "uae", "saudi-arabia", "oman", "qatar",
     "usa", "canada",
     "uk", "france", "germany", "netherlands", "ireland", "finland", "sweden",
+    "brazil",
     "australia", "new-zealand",
 ]
 INDUSTRY_ORDER = ["economy", "technology"]
