@@ -29,6 +29,14 @@ OUT_PATH = CONTENT_DIR / "index.html"
 # 展示名映射；未收录的 slug 回退为 slug 原样（新增国家时补一行即可）
 COUNTRY_NAMES = {"japan": "日本", "new-zealand": "新西兰"}
 INDUSTRY_NAMES = {"economy": "经济·金融", "technology": "技术与数字化"}
+# 受管行业细分白名单（key = 父行业slug/细分slug）；仅表中列出的二级目录按细分渲染，
+# 未列出的行业目录内部结构（如 economy/global/macro-outlook）整组归父行业，避免误拆。
+CHILD_INDUSTRY_NAMES = {
+    "technology/ai": "人工智能",
+    "technology/ai-safety": "人工智能安全",
+    "technology/cybersecurity": "网络安全",
+    "technology/cloud-computing": "云计算",
+}
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.DOTALL | re.IGNORECASE)
 DATE_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}(?:-\d{2})?)-")
@@ -55,32 +63,64 @@ def scan_report(path: Path) -> dict:
     }
 
 
+def _sort_reports(paths) -> list[dict]:
+    return sorted(
+        (scan_report(p) for p in paths),
+        key=lambda r: (r["date"] != "", r["date"], r["title"]),
+        reverse=True,
+    )
+
+
+def _group(slug: str, name: str, reports: list[dict]) -> dict:
+    return {
+        "slug": slug,
+        "name": name,
+        "count": len(reports),
+        "latest": next((r["date"] for r in reports if r["date"]), ""),
+        "reports": reports,
+    }
+
+
 def scan_group(root: Path, mapping: dict[str, str]) -> list[dict]:
-    """扫描 root 下每个子目录为一组（国家/行业），报告按日期倒序、无日期殿后。"""
-    groups = []
-    for child in sorted(p for p in root.iterdir() if p.is_dir()):
-        reports = sorted(
-            (scan_report(p) for p in child.rglob("*.html")),
-            key=lambda r: (r["date"] != "", r["date"], r["title"]),
-            reverse=True,
-        )
-        latest = next((r["date"] for r in reports if r["date"]), "")
-        groups.append({
-            "slug": child.name,
-            "name": display_name(child.name, mapping),
-            "count": len(reports),
-            "latest": latest,
-            "reports": reports,
-        })
-    return groups
+    """扫描 root 下每个子目录为一组（国家），报告按日期倒序、无日期殿后。"""
+    return [_group(child.name, display_name(child.name, mapping),
+                   _sort_reports(child.rglob("*.html")))
+            for child in sorted(p for p in root.iterdir() if p.is_dir())]
+
+
+def scan_industries(root: Path) -> list[dict]:
+    """行业树：一级行业；若其下存在受管细分（CHILD_INDUSTRY_NAMES），
+    父级只收 reports/ 直属报告，细分各自成组，其余子目录整组归父行业。"""
+    out = []
+    for parent in sorted(p for p in root.iterdir() if p.is_dir()):
+        children = []
+        for child in sorted(p for p in parent.iterdir() if p.is_dir()):
+            key = f"{parent.name}/{child.name}"
+            if key in CHILD_INDUSTRY_NAMES:
+                children.append(dict(_group(child.name, CHILD_INDUSTRY_NAMES[key],
+                                         _sort_reports(child.rglob("*.html"))),
+                                     key=key))
+        order = list(CHILD_INDUSTRY_NAMES)
+        children.sort(key=lambda c: order.index(c["key"]))
+        if children:
+            direct_dir = parent / "reports"
+            direct = (direct_dir.glob("*.html") if direct_dir.is_dir() else [])
+            out.append(dict(_group(parent.name, display_name(parent.name, INDUSTRY_NAMES),
+                                 _sort_reports(direct)), children=children))
+        else:
+            g = _group(parent.name, display_name(parent.name, INDUSTRY_NAMES),
+                       _sort_reports(parent.rglob("*.html")))
+            out.append(g)
+    return out
 
 
 def build_data() -> dict:
     regions = scan_group(REGIONS_DIR, COUNTRY_NAMES) if REGIONS_DIR.is_dir() else []
-    industries = (
-        scan_group(INDUSTRIES_DIR, INDUSTRY_NAMES) if INDUSTRIES_DIR.is_dir() else []
+    industries = scan_industries(INDUSTRIES_DIR) if INDUSTRIES_DIR.is_dir() else []
+    total_reports = (
+        sum(g["count"] for g in regions)
+        + len(list(INDUSTRIES_DIR.rglob("*.html"))) if INDUSTRIES_DIR.is_dir() else 0
     )
-    total_reports = sum(g["count"] for g in regions) + sum(g["count"] for g in industries)
     return {
         "regions": regions,
         "industries": industries,
@@ -156,6 +196,8 @@ a:hover{text-decoration:underline}
 .ccard .name{font-size:17px;font-weight:700;color:var(--navy)}
 .ccard .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
 .ccard .go{font-size:12px;color:var(--navy2);margin-top:10px;display:inline-block}
+.ccard .badge{align-self:flex-start;font-size:11px;border-radius:3px;padding:1px 7px;
+  background:var(--blue-l);color:var(--navy2);font-weight:600}
 
 /* ── 面包屑 ── */
 .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
@@ -227,7 +269,7 @@ a:hover{text-decoration:underline}
 </main>
 
 <footer class="footer">
-  本页由 <code>engine/tools/build_summary.py</code> 扫描 <code>content/</code> 目录生成；新增国家或行业只需新增目录并重跑脚本。
+  本页由 <code>engine/tools/build_summary.py</code> 扫描 <code>content/</code> 目录生成；新增国家、行业或行业细分只需新增目录（细分限受管清单内）并重跑脚本。
 </footer>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -295,27 +337,49 @@ a:hover{text-decoration:underline}
     $("count").textContent = "当前范围：" + g.name + " · " + rows.length + "/" + g.count + " 份";
   }
 
+  function industryCard(key, name, count, latest, badge){
+    return '<button class="ccard" data-key="' + esc(key) + '">'
+      + (badge ? '<span class="badge">' + esc(badge) + '</span>' : '')
+      + '<div class="name">' + esc(name) + '</div>'
+      + '<div class="meta">' + count + ' 份报告'
+      + (latest ? ' · 最近更新 ' + esc(latest) : '') + '</div>'
+      + '<span class="go">查看该行业全部报告 →</span></button>';
+  }
+
+  function findIndustry(key){
+    var parts = key.split("/");
+    var g = DATA.industries.filter(function(x){ return x.slug === parts[0]; })[0];
+    if (!g) return null;
+    if (parts.length === 1) return g;
+    return (g.children || []).filter(function(c){ return c.key === key; })[0] || null;
+  }
+
   function renderIndustry(){
     var grid = $("industry-grid"), detail = $("industry-detail");
     if (!state.industry) {
       grid.hidden = false; detail.hidden = true;
-      var cards = DATA.industries.map(function(g){
-        return '<button class="ccard" data-slug="' + esc(g.slug) + '">'
-          + '<div class="name">' + esc(g.name) + '</div>'
-          + '<div class="meta">' + g.count + ' 份报告'
-          + (g.latest ? ' · 最近更新 ' + esc(g.latest) : '') + '</div>'
-          + '<span class="go">查看该行业全部报告 →</span></div>';
+      var cards = [];
+      DATA.industries.forEach(function(g){
+        if (g.children && g.children.length) {
+          if (g.count > 0) cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
+          g.children.forEach(function(c){
+            cards.push(industryCard(c.key, c.name, c.count, c.latest, g.name));
+          });
+        } else {
+          cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
+        }
       });
       grid.innerHTML = cards.length
         ? cards.join("")
         : '<div class="empty-note">暂无行业报告</div>';
       Array.prototype.forEach.call(grid.querySelectorAll(".ccard"), function(btn){
-        btn.addEventListener("click", function(){ state.industry = btn.dataset.slug; render(); });
+        btn.addEventListener("click", function(){ state.industry = btn.dataset.key; render(); });
       });
       $("count").textContent = "全部 · " + DATA.industries.length + " 个行业";
       return;
     }
-    var g = DATA.industries.filter(function(x){ return x.slug === state.industry; })[0];
+    var g = findIndustry(state.industry);
+    if (!g) { state.industry = null; renderIndustry(); return; }
     grid.hidden = true; detail.hidden = false;
     $("cur-industry").textContent = g.name + " · " + g.count + " 份报告";
     var rows = g.reports.filter(function(r){ return matches(r.title); });

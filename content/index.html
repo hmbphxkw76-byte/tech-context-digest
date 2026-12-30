@@ -57,6 +57,8 @@ a:hover{text-decoration:underline}
 .ccard .name{font-size:17px;font-weight:700;color:var(--navy)}
 .ccard .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
 .ccard .go{font-size:12px;color:var(--navy2);margin-top:10px;display:inline-block}
+.ccard .badge{align-self:flex-start;font-size:11px;border-radius:3px;padding:1px 7px;
+  background:var(--blue-l);color:var(--navy2);font-weight:600}
 
 /* ── 面包屑 ── */
 .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
@@ -128,10 +130,10 @@ a:hover{text-decoration:underline}
 </main>
 
 <footer class="footer">
-  本页由 <code>engine/tools/build_summary.py</code> 扫描 <code>content/</code> 目录生成；新增国家或行业只需新增目录并重跑脚本。
+  本页由 <code>engine/tools/build_summary.py</code> 扫描 <code>content/</code> 目录生成；新增国家、行业或行业细分只需新增目录（细分限受管清单内）并重跑脚本。
 </footer>
 
-<script id="data" type="application/json">{"regions":[{"slug":"japan","name":"日本","count":21,"latest":"2026-12-30","reports":[{"title":"日本退出·移住管理 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-exit-transition-return.html"},{"title":"日本语言·考试 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-language-japanese.html"},{"title":"日本育儿·家庭 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-family-parenting.html"},{"title":"日本经济·收入环境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-economy-finance.html"},{"title":"日本管理岗过渡 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-management.html"},{"title":"日本签证·出入境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-visa-immigration.html"},{"title":"日本移住·合规 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-migration-compliance.html"},{"title":"日本特定技能司机 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-ssw-driver.html"},{"title":"日本物流产业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-logistics.html"},{"title":"日本文化生活 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-culture-life.html"},{"title":"日本教育·资格 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-education-qualification.html"},{"title":"日本安全·灾害 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-safety-disaster.html"},{"title":"日本地域信息 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-regional-info.html"},{"title":"日本司机职业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-driver.html"},{"title":"日本华侨华人动态 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-overseas-china.html"},{"title":"日本制度·法令 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-politics-law.html"},{"title":"日本决策枢纽 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-decision-hub.html"},{"title":"日本健康·福祉 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-health-wellbeing.html"},{"title":"日本产业技术 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-technology.html"},{"title":"日本产业·自动驾驶 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-autonomous.html"},{"title":"在日生活实务与行政手续 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-life-operations.html"}]}],"industries":[{"slug":"economy","name":"经济·金融","count":3,"latest":"","reports":[{"title":"全球经济基线（2026-12）","date":"","path":"industries/economy/global/macro-outlook/reports/baseline.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/global/macro-outlook/reports/baseline-deck.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/selftest/reports/zh/economy_2026-12.html"}]},{"slug":"technology","name":"技术与数字化","count":1,"latest":"","reports":[{"title":"日本技术与数字化 · 2026-12 月度报告","date":"","path":"industries/technology/reports/baseline.html"}]}],"stats":{"countries":1,"industries":2,"reports":25}}</script>
+<script id="data" type="application/json">{"regions":[{"slug":"japan","name":"日本","count":21,"latest":"2026-12-30","reports":[{"title":"日本退出·移住管理 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-exit-transition-return.html"},{"title":"日本语言·考试 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-language-japanese.html"},{"title":"日本育儿·家庭 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-family-parenting.html"},{"title":"日本经济·收入环境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-economy-finance.html"},{"title":"日本管理岗过渡 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-management.html"},{"title":"日本签证·出入境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-visa-immigration.html"},{"title":"日本移住·合规 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-migration-compliance.html"},{"title":"日本特定技能司机 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-ssw-driver.html"},{"title":"日本物流产业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-logistics.html"},{"title":"日本文化生活 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-culture-life.html"},{"title":"日本教育·资格 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-education-qualification.html"},{"title":"日本安全·灾害 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-safety-disaster.html"},{"title":"日本地域信息 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-regional-info.html"},{"title":"日本司机职业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-driver.html"},{"title":"日本华侨华人动态 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-overseas-china.html"},{"title":"日本制度·法令 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-politics-law.html"},{"title":"日本决策枢纽 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-decision-hub.html"},{"title":"日本健康·福祉 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-health-wellbeing.html"},{"title":"日本产业技术 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-technology.html"},{"title":"日本产业·自动驾驶 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-autonomous.html"},{"title":"在日生活实务与行政手续 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-life-operations.html"}]}],"industries":[{"slug":"economy","name":"经济·金融","count":3,"latest":"","reports":[{"title":"全球经济基线（2026-12）","date":"","path":"industries/economy/global/macro-outlook/reports/baseline.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/global/macro-outlook/reports/baseline-deck.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/selftest/reports/zh/economy_2026-12.html"}]},{"slug":"technology","name":"技术与数字化","count":1,"latest":"","reports":[{"title":"日本技术与数字化 · 2026-12 月度报告","date":"","path":"industries/technology/reports/baseline.html"}],"children":[{"slug":"ai","name":"人工智能","count":0,"latest":"","reports":[],"key":"technology/ai"},{"slug":"ai-safety","name":"人工智能安全","count":0,"latest":"","reports":[],"key":"technology/ai-safety"},{"slug":"cybersecurity","name":"网络安全","count":0,"latest":"","reports":[],"key":"technology/cybersecurity"},{"slug":"cloud-computing","name":"云计算","count":0,"latest":"","reports":[],"key":"technology/cloud-computing"}]}],"stats":{"countries":1,"industries":2,"reports":25}}</script>
 <script>
 (function(){
   "use strict";
@@ -196,27 +198,49 @@ a:hover{text-decoration:underline}
     $("count").textContent = "当前范围：" + g.name + " · " + rows.length + "/" + g.count + " 份";
   }
 
+  function industryCard(key, name, count, latest, badge){
+    return '<button class="ccard" data-key="' + esc(key) + '">'
+      + (badge ? '<span class="badge">' + esc(badge) + '</span>' : '')
+      + '<div class="name">' + esc(name) + '</div>'
+      + '<div class="meta">' + count + ' 份报告'
+      + (latest ? ' · 最近更新 ' + esc(latest) : '') + '</div>'
+      + '<span class="go">查看该行业全部报告 →</span></button>';
+  }
+
+  function findIndustry(key){
+    var parts = key.split("/");
+    var g = DATA.industries.filter(function(x){ return x.slug === parts[0]; })[0];
+    if (!g) return null;
+    if (parts.length === 1) return g;
+    return (g.children || []).filter(function(c){ return c.key === key; })[0] || null;
+  }
+
   function renderIndustry(){
     var grid = $("industry-grid"), detail = $("industry-detail");
     if (!state.industry) {
       grid.hidden = false; detail.hidden = true;
-      var cards = DATA.industries.map(function(g){
-        return '<button class="ccard" data-slug="' + esc(g.slug) + '">'
-          + '<div class="name">' + esc(g.name) + '</div>'
-          + '<div class="meta">' + g.count + ' 份报告'
-          + (g.latest ? ' · 最近更新 ' + esc(g.latest) : '') + '</div>'
-          + '<span class="go">查看该行业全部报告 →</span></div>';
+      var cards = [];
+      DATA.industries.forEach(function(g){
+        if (g.children && g.children.length) {
+          if (g.count > 0) cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
+          g.children.forEach(function(c){
+            cards.push(industryCard(c.key, c.name, c.count, c.latest, g.name));
+          });
+        } else {
+          cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
+        }
       });
       grid.innerHTML = cards.length
         ? cards.join("")
         : '<div class="empty-note">暂无行业报告</div>';
       Array.prototype.forEach.call(grid.querySelectorAll(".ccard"), function(btn){
-        btn.addEventListener("click", function(){ state.industry = btn.dataset.slug; render(); });
+        btn.addEventListener("click", function(){ state.industry = btn.dataset.key; render(); });
       });
       $("count").textContent = "全部 · " + DATA.industries.length + " 个行业";
       return;
     }
-    var g = DATA.industries.filter(function(x){ return x.slug === state.industry; })[0];
+    var g = findIndustry(state.industry);
+    if (!g) { state.industry = null; renderIndustry(); return; }
     grid.hidden = true; detail.hidden = false;
     $("cur-industry").textContent = g.name + " · " + g.count + " 份报告";
     var rows = g.reports.filter(function(r){ return matches(r.title); });
