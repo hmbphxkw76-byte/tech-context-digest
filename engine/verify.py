@@ -265,7 +265,9 @@ def check_evidence_audit() -> tuple[str, str]:
     soft = {"W6换算未标注": 0, "W2锚点过短": 0, "W6纪年换算": 0,
             "W4非官方类型": 0, "W3单源官方": 0}
     total_findings = 0
-    for base in sorted(ea.RUNS_DIR.glob("jp-*")):
+    for base in sorted(ea.RUNS_DIR.iterdir()):
+        if base.name.startswith("verify-"):
+            continue
         if not (base / "1" / "C4.json").exists():
             continue
         rep = ea.audit_run(base.name)

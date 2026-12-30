@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from engine.tools import contracts as C
+from engine.tools import evidence_audit as EA
 from engine.tools import policy as P
 from engine.tools import snapshots as S
 
@@ -106,6 +107,27 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
 
         if _expired(claim.valid_to, period):
             problems.append(f"G2：{claim.claim_id} 证据已过有效期（{claim.valid_to} < {period}）")
+
+        # 证据强度（对抗审查前置）：声明里的数字/日期必须在快照正文中有可复核依据，
+        # 换算写法（和历↔西历、万/億分组）允许，但须能在快照中找回原值。
+        digest = basis.get("archive_hash", "")
+        hit = index.get(digest) if digest else None
+        if hit:
+            body = S.snapshot_text(hit, root)
+            anchor_txt = str(basis.get("anchor", ""))
+            stmt_chk = EA._strip_annot(claim.statement)
+            bad_nums = [n for n in sorted(EA._nums(stmt_chk) - EA._nums(anchor_txt))
+                        if EA._notation_class(n, body) == "W7无据"]
+            bad_dates = [d for d in sorted(EA._dates(stmt_chk) - EA._dates(anchor_txt))
+                         if EA._date_class(d, body) == "W7无据"]
+            if bad_nums:
+                shown = ",".join(str(int(n)) if float(n).is_integer() else str(n)
+                                for n in bad_nums[:4])
+                problems.append(
+                    f"G2：{claim.claim_id} 数字无快照依据（{shown}），不可回溯则不得入报告")
+            if bad_dates:
+                problems.append(
+                    f"G2：{claim.claim_id} 日期无快照依据（{'/'.join(bad_dates[:3])}）")
     return problems
 
 
@@ -318,6 +340,15 @@ def self_test() -> int:
         missing_anchor = _good_payload(digest)
         del missing_anchor["claims"][0]["level_basis"]["anchor"]
         assert run(missing_anchor)["G2"], "缺 anchor 未被拦截"
+
+        # 证据强度：声明含快照中找不到的数字 → 拦下（对抗审查前置）
+        unsupported = _good_payload(digest)
+        unsupported["claims"][0]["statement"] = "官方指标上升，增幅 12%。"
+        assert run(unsupported)["G2"], "无据数字未被 G2 拦下"
+        converted = _good_payload(digest, anchor="令和９年４月１日")
+        converted["claims"][0]["statement"] = "自令和 9 年 4 月 1 日（2027-04-01）起施行。"
+        assert not [p for p in run(converted)["G2"] if "无快照依据" in p], \
+            "显式括注换算不应被判为无据"
 
         # 单一来源伪报独立确认无效
         inflated = _good_payload(digest)
