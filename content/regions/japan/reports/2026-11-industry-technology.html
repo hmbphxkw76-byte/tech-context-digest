@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本产业技术 · 2026-11 月度报告</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
+  --accent:#2f5597; --accent2:#16324f; --line:#e3eaf3;
+  --ok:#1c7444; --warn:#956612;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);line-height:1.78;font-size:15px}
+header.hero{background:linear-gradient(120deg,#0f2338 0%,#16324f 55%,#2f5597 100%);color:#fff;padding:34px 24px 26px;border-radius:0 0 16px 16px}
+header.hero .inner{max-width:1040px;margin:0 auto}
+header.hero h1{font-size:26px;font-weight:700;line-height:1.35}
+header.hero .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1040px;margin:0 auto;padding:10px 24px 60px}
+h2{font-size:20px;color:var(--accent2);margin:34px 0 10px;padding-left:12px;border-left:4px solid var(--accent);font-weight:700}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.78em}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.metric-v{font-size:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric-k{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:14px 0 18px;position:relative}
+.timeline li{position:relative;padding:0 0 16px 88px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-date{position:absolute;left:-82px;width:74px;text-align:right;font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tl-text{font-size:14.5px}
+
+/* 条形图（纯 CSS） */
+.bars{margin:12px 0 18px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-k{flex:0 0 140px;color:var(--muted)}
+.bar-track{flex:1;background:#e9eef6;border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2f5597,#5a86c9);border-radius:6px}
+.bar-v{flex:0 0 84px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;margin:12px 0 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+th{background:var(--accent2);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+
+/* 决策件 */
+h2+.x, ul li strong{color:var(--fg)}
+ul li{margin-bottom:10px}
+footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner"><h1>日本产业技术 · 2026-11 月度报告</h1><div class="sub">数据期间：2026-11</div></div></header>
+<main>
+<h2>一、核心结论（摘要）</h2>
+<p>本期（2026-11）仅收录経営産業省・IPA 官方直读条目，全文等级 official_verified。 <span class='meta'>[clm-it-001-a]</span></p>
+<p>监测边界：行业 AI 落地项目与民间培训机构课程不作正文断言，线索转入不确定性并指向冻结档案。 <span class='meta'>[clm-it-001-b]</span></p>
+<p>デジタルスキル標準（DSS）由経産省与IPA于令和 4 年 12 月策定，其后于令和 5 年 8 月改訂「DXリテラシー標準」（ver1.1）、令和 6 年 7 月改訂「DX推進スキル標準」（ver1.2）。 <span class='meta'>[clm-it-001-a]</span></p>
+<h2>二、人材基础设施（技能标准・試験）</h2>
+<p>情報処理技術者試験为依据「情報処理の促進に関する法律」的国家考试；ITパスポート試験每月实施，其他试验为每年 2 回（春期・秋期）或每月。 <span class='meta'>[clm-it-001-b]</span></p>
+<p>未踏事業累计育成超过 2000 人，其中 300 人已创业或实现事业化。 <span class='meta'>[clm-it-001-d]</span></p>
+<p>IPA「DX動向2025」显示 85.1% 的日本企业存在推进 DX 的人材不足，显著高于美国与德国。 <span class='meta'>[clm-it-001-c]</span></p>
+<h2>三、落地建议</h2>
+<p>建议：以デジタルスキル標準为能力清单，把车队调度／装载优化类岗位的缺口先归入「DXリテラシー」自评（建议层）。 <span class='meta'>[clm-it-001-a]</span></p>
+<p>建议：考试规划按实施频度区分——ITパスポート每月可报，其他试验为每年 2 回（春期・秋期）窗口（建议层）。 <span class='meta'>[clm-it-001-b]</span></p>
+<h2>四、可靠性与局限</h2>
+<p>核验状态：4 条证据全部官方直读、anchor 命中；企业 AI 导入案例与 WEF 转引预测子页未存档。 <span class='meta'>[clm-it-001-a clm-it-001-c]</span></p>
+<h2>人才基础设施要点</h2><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>デジタルスキル標準</td><td>令和4年12月策定／令和5年8月 ver1.1／令和6年7月 ver1.2</td></tr><tr><td>国家試験</td><td>情報処理技術者試験（IPA 実施）</td></tr><tr><td>実施頻度</td><td>毎月／年2回</td></tr><tr><td>DX人材不足</td><td>85.1%</td></tr><tr><td>未踏事業</td><td>延べ2000人超</td></tr></tbody></table>
+<h2>决策件</h2><ul>
+<li>
+<strong>デジタルスキル標準（DSS）由経産省与IPA于令和 4 年 12 月策定，其后于令和 5 年 8 月改訂「DXリテラシー標準」（ver1.1）、令和 6 年 7 月改訂「DX推進スキル標準」（ver1.2）。</strong> （证据等级 official_verified，置信 high）
+<ul>
+<li>反证：改訂内容的企业采用度未测</li>
+<li>触发器：次の改訂公表</li>
+<li>否决条件：凭旧版 ver1.0 做能力盘点</li>
+<li>不确定性：IPA 技能标准页细节未存档</li>
+</ul></li>
+<li>
+<strong>情報処理技術者試験为依据「情報処理の促進に関する法律」的国家考试；ITパスポート試験每月实施，其他试验为每年 2 回（春期・秋期）或每月。</strong> （证据等级 official_verified，置信 high）
+<ul>
+<li>反证：試験区分の見直し过渡期</li>
+<li>触发器：令和8年度試験情报警示</li>
+<li>否决条件：以民间资格替代国家試験规划</li>
+<li>不确定性：各試験の申込締切は未存档</li>
+</ul></li>
+<li>
+<strong>核验状态：4 条证据全部官方直读、anchor 命中；企业 AI 导入案例与 WEF 转引预测子页未存档。</strong> （证据等级 inference，置信 medium）
+<ul>
+<li>反证：子页可另行复核</li>
+<li>触发器：DX動向2026 公开后复抓</li>
+<li>否决条件：凭转引解读 WEF 预测</li>
+<li>不确定性：WEF 预测原文见 data/raw/japan/archive/reference/2026-12-industry-technology.md 之外转引</li>
+</ul></li>
+</ul>
+</main>
+<footer>
+信息等级声明：official_verified<br>
+运行回执：runtime/agent/jp-industry-tech-2026-11/1（台账 RUN_ACCEPTED）
+</footer>
+</body>
+</html>
