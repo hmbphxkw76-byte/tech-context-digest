@@ -26,7 +26,7 @@ a:hover{text-decoration:underline}
 .hero{background:linear-gradient(128deg,#0f2338 0%,#16324f 52%,#2f5597 100%);
   color:#fff;padding:22px 40px 20px;text-align:center}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero .stats{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
 .hero .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
   border-radius:8px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.85)}
 .hero .stat b{font-size:13px;display:block;color:#fff;line-height:1.25}
@@ -49,10 +49,11 @@ a:hover{text-decoration:underline}
 .main{max-width:1160px;margin:0 auto;padding:14px 24px 50px}
 
 /* ── 国家卡片 ── */
-.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.country-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:18px;cursor:pointer;font-family:inherit;text-align:left;
-  box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+  box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s;
+  width:280px;max-width:100%}
 .ccard:hover{border-color:#c9d6e6;box-shadow:0 4px 14px rgba(20,40,70,.09)}
 .ccard .name{font-size:17px;font-weight:700;color:var(--navy)}
 .ccard .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
@@ -84,7 +85,8 @@ a:hover{text-decoration:underline}
   border-top:1px solid var(--line)}
 @media (max-width: 960px){
   .filterbar,.main{padding-left:14px;padding-right:14px}
-  .country-grid{grid-template-columns:1fr}
+  .hero{padding:18px 14px 16px}
+  .ccard{width:100%}
 }
 </style>
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
@@ -133,7 +135,7 @@ a:hover{text-decoration:underline}
   本页由 <code>engine/tools/build_summary.py</code> 扫描 <code>content/</code> 目录生成；新增国家、行业或行业细分只需新增目录（细分限受管清单内）并重跑脚本。
 </footer>
 
-<script id="data" type="application/json">{"regions":[{"slug":"japan","name":"日本","count":21,"latest":"2026-12-30","reports":[{"title":"日本退出·移住管理 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-exit-transition-return.html"},{"title":"日本语言·考试 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-language-japanese.html"},{"title":"日本育儿·家庭 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-family-parenting.html"},{"title":"日本经济·收入环境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-economy-finance.html"},{"title":"日本管理岗过渡 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-management.html"},{"title":"日本签证·出入境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-visa-immigration.html"},{"title":"日本移住·合规 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-migration-compliance.html"},{"title":"日本特定技能司机 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-ssw-driver.html"},{"title":"日本物流产业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-logistics.html"},{"title":"日本文化生活 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-culture-life.html"},{"title":"日本教育·资格 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-education-qualification.html"},{"title":"日本安全·灾害 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-safety-disaster.html"},{"title":"日本地域信息 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-regional-info.html"},{"title":"日本司机职业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-driver.html"},{"title":"日本华侨华人动态 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-overseas-china.html"},{"title":"日本制度·法令 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-politics-law.html"},{"title":"日本决策枢纽 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-decision-hub.html"},{"title":"日本健康·福祉 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-health-wellbeing.html"},{"title":"日本产业技术 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-technology.html"},{"title":"日本产业·自动驾驶 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-autonomous.html"},{"title":"在日生活实务与行政手续 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-life-operations.html"}]}],"industries":[{"slug":"economy","name":"经济·金融","count":3,"latest":"","reports":[{"title":"全球经济基线（2026-12）","date":"","path":"industries/economy/global/macro-outlook/reports/baseline.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/global/macro-outlook/reports/baseline-deck.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/selftest/reports/zh/economy_2026-12.html"}]},{"slug":"technology","name":"技术与数字化","count":1,"latest":"","reports":[{"title":"日本技术与数字化 · 2026-12 月度报告","date":"","path":"industries/technology/reports/baseline.html"}],"children":[{"slug":"ai","name":"人工智能","count":0,"latest":"","reports":[],"key":"technology/ai"},{"slug":"ai-safety","name":"人工智能安全","count":0,"latest":"","reports":[],"key":"technology/ai-safety"},{"slug":"cybersecurity","name":"网络安全","count":0,"latest":"","reports":[],"key":"technology/cybersecurity"},{"slug":"cloud-computing","name":"云计算","count":0,"latest":"","reports":[],"key":"technology/cloud-computing"}]}],"stats":{"countries":1,"industries":2,"reports":25}}</script>
+<script id="data" type="application/json">{"regions":[{"slug":"australia","name":"澳大利亚","count":0,"latest":"","reports":[]},{"slug":"canada","name":"加拿大","count":0,"latest":"","reports":[]},{"slug":"finland","name":"芬兰","count":0,"latest":"","reports":[]},{"slug":"france","name":"法国","count":0,"latest":"","reports":[]},{"slug":"germany","name":"德国","count":0,"latest":"","reports":[]},{"slug":"india","name":"印度","count":0,"latest":"","reports":[]},{"slug":"ireland","name":"爱尔兰","count":0,"latest":"","reports":[]},{"slug":"japan","name":"日本","count":21,"latest":"2026-12-30","reports":[{"title":"日本退出·移住管理 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-exit-transition-return.html"},{"title":"日本语言·考试 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-language-japanese.html"},{"title":"日本育儿·家庭 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-family-parenting.html"},{"title":"日本经济·收入环境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-economy-finance.html"},{"title":"日本管理岗过渡 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-management.html"},{"title":"日本签证·出入境 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-visa-immigration.html"},{"title":"日本移住·合规 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-migration-compliance.html"},{"title":"日本特定技能司机 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-ssw-driver.html"},{"title":"日本物流产业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-logistics.html"},{"title":"日本文化生活 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-culture-life.html"},{"title":"日本教育·资格 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-education-qualification.html"},{"title":"日本安全·灾害 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-safety-disaster.html"},{"title":"日本地域信息 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-regional-info.html"},{"title":"日本司机职业 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-career-driver.html"},{"title":"日本华侨华人动态 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-overseas-china.html"},{"title":"日本制度·法令 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-politics-law.html"},{"title":"日本决策枢纽 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-decision-hub.html"},{"title":"日本健康·福祉 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-health-wellbeing.html"},{"title":"日本产业技术 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-technology.html"},{"title":"日本产业·自动驾驶 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-industry-autonomous.html"},{"title":"在日生活实务与行政手续 · 2026-12 月度报告","date":"2026-12-30","path":"regions/japan/reports/2026-12-30-life-operations.html"}]},{"slug":"korea","name":"韩国","count":0,"latest":"","reports":[]},{"slug":"malaysia","name":"马来西亚","count":0,"latest":"","reports":[]},{"slug":"netherlands","name":"荷兰","count":0,"latest":"","reports":[]},{"slug":"new-zealand","name":"新西兰","count":0,"latest":"","reports":[]},{"slug":"oman","name":"阿曼","count":0,"latest":"","reports":[]},{"slug":"qatar","name":"卡塔尔","count":0,"latest":"","reports":[]},{"slug":"saudi-arabia","name":"沙特","count":0,"latest":"","reports":[]},{"slug":"singapore","name":"新加坡","count":0,"latest":"","reports":[]},{"slug":"sweden","name":"瑞典","count":0,"latest":"","reports":[]},{"slug":"uae","name":"阿联酋","count":0,"latest":"","reports":[],"children":[{"slug":"abu-dhabi","name":"阿布扎比","count":0,"latest":"","reports":[],"key":"uae/abu-dhabi"},{"slug":"dubai","name":"迪拜","count":0,"latest":"","reports":[],"key":"uae/dubai"}]},{"slug":"uk","name":"英国","count":0,"latest":"","reports":[]},{"slug":"usa","name":"美国","count":0,"latest":"","reports":[]},{"slug":"vietnam","name":"越南","count":0,"latest":"","reports":[]}],"industries":[{"slug":"economy","name":"经济·金融","count":3,"latest":"","reports":[{"title":"全球经济基线（2026-12）","date":"","path":"industries/economy/global/macro-outlook/reports/baseline.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/global/macro-outlook/reports/baseline-deck.html"},{"title":"2026-12 呈现件","date":"","path":"industries/economy/selftest/reports/zh/economy_2026-12.html"}]},{"slug":"technology","name":"技术与数字化","count":1,"latest":"","reports":[{"title":"日本技术与数字化 · 2026-12 月度报告","date":"","path":"industries/technology/reports/baseline.html"}],"children":[{"slug":"ai","name":"人工智能","count":0,"latest":"","reports":[],"key":"technology/ai"},{"slug":"ai-safety","name":"人工智能安全","count":0,"latest":"","reports":[],"key":"technology/ai-safety"},{"slug":"cybersecurity","name":"网络安全","count":0,"latest":"","reports":[],"key":"technology/cybersecurity"},{"slug":"cloud-computing","name":"云计算","count":0,"latest":"","reports":[],"key":"technology/cloud-computing"}]}],"stats":{"countries":21,"industries":2,"reports":25}}</script>
 <script>
 (function(){
   "use strict";
@@ -168,83 +170,68 @@ a:hover{text-decoration:underline}
       + '<span class="stat"><b>' + s.reports + '</b>报告</span>';
   }
 
-  function renderRegion(){
-    var grid = $("country-grid"), detail = $("region-detail");
-    if (!state.country) {
-      grid.hidden = false; detail.hidden = true;
-      var cards = DATA.regions.map(function(g){
-        return '<button class="ccard" data-slug="' + esc(g.slug) + '">'
-          + '<div class="name">' + esc(g.name) + '</div>'
-          + '<div class="meta">' + g.count + ' 份报告'
-          + (g.latest ? ' · 最近更新 ' + esc(g.latest) : '') + '</div>'
-          + '<span class="go">查看该国全部报告 →</span></div>';
-      });
-      grid.innerHTML = cards.length
-        ? cards.join("")
-        : '<div class="empty-note">暂无区域报告</div>';
-      Array.prototype.forEach.call(grid.querySelectorAll(".ccard"), function(btn){
-        btn.addEventListener("click", function(){ state.country = btn.dataset.slug; render(); });
-      });
-      $("count").textContent = "全部 · " + DATA.regions.length + " 个国家/地区";
-      return;
-    }
-    var g = DATA.regions.filter(function(x){ return x.slug === state.country; })[0];
-    grid.hidden = true; detail.hidden = false;
-    $("cur-country").textContent = g.name + " · " + g.count + " 份报告";
-    var rows = g.reports.filter(function(r){ return matches(r.title); });
-    $("region-reports").innerHTML = rows.length
-      ? rows.map(reportRow).join("")
-      : '<div class="empty-note">无匹配报告</div>';
-    $("count").textContent = "当前范围：" + g.name + " · " + rows.length + "/" + g.count + " 份";
-  }
-
-  function industryCard(key, name, count, latest, badge){
+  function groupCard(key, name, count, latest, badge, goLabel){
     return '<button class="ccard" data-key="' + esc(key) + '">'
       + (badge ? '<span class="badge">' + esc(badge) + '</span>' : '')
       + '<div class="name">' + esc(name) + '</div>'
       + '<div class="meta">' + count + ' 份报告'
       + (latest ? ' · 最近更新 ' + esc(latest) : '') + '</div>'
-      + '<span class="go">查看该行业全部报告 →</span></button>';
+      + '<span class="go">' + esc(goLabel) + ' →</span></button>';
   }
 
-  function findIndustry(key){
+  function findGroup(list, key){
     var parts = key.split("/");
-    var g = DATA.industries.filter(function(x){ return x.slug === parts[0]; })[0];
+    var g = list.filter(function(x){ return x.slug === parts[0]; })[0];
     if (!g) return null;
     if (parts.length === 1) return g;
     return (g.children || []).filter(function(c){ return c.key === key; })[0] || null;
   }
 
-  function renderIndustry(){
-    var grid = $("industry-grid"), detail = $("industry-detail");
-    if (!state.industry) {
+  // 受管子级（如阿联酋/城市、科技/细分）：只渲染子级卡片，父级不再重复出卡
+  function cardEntries(list, goLabel){
+    var cards = [];
+    list.forEach(function(g){
+      if (g.children && g.children.length) {
+        g.children.forEach(function(c){
+          cards.push(groupCard(c.key, c.name, c.count, c.latest, g.name, goLabel));
+        });
+      } else {
+        cards.push(groupCard(g.slug, g.name, g.count, g.latest, "", goLabel));
+      }
+    });
+    return cards;
+  }
+
+  // kind: "region" | "industry"
+  function renderGrid(kind){
+    var conf = kind === "region"
+      ? { list: DATA.regions, active: state.country, grid: "country-grid",
+          detail: "region-detail", cur: "cur-country", listEl: "region-reports",
+          empty: "暂无区域报告", all: "全部 · " + DATA.regions.length + " 个国家/地区",
+          goLabel: "查看该国全部报告", set: function(v){ state.country = v; } }
+      : { list: DATA.industries, active: state.industry, grid: "industry-grid",
+          detail: "industry-detail", cur: "cur-industry", listEl: "industry-reports",
+          empty: "暂无行业报告", all: "全部 · " + DATA.industries.length + " 个行业",
+          goLabel: "查看该行业全部报告", set: function(v){ state.industry = v; } };
+    var grid = $(conf.grid), detail = $(conf.detail);
+    if (!conf.active) {
       grid.hidden = false; detail.hidden = true;
-      var cards = [];
-      DATA.industries.forEach(function(g){
-        if (g.children && g.children.length) {
-          if (g.count > 0) cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
-          g.children.forEach(function(c){
-            cards.push(industryCard(c.key, c.name, c.count, c.latest, g.name));
-          });
-        } else {
-          cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
-        }
-      });
+      var cards = cardEntries(conf.list, conf.goLabel);
       grid.innerHTML = cards.length
         ? cards.join("")
-        : '<div class="empty-note">暂无行业报告</div>';
+        : '<div class="empty-note">' + conf.empty + '</div>';
       Array.prototype.forEach.call(grid.querySelectorAll(".ccard"), function(btn){
-        btn.addEventListener("click", function(){ state.industry = btn.dataset.key; render(); });
+        btn.addEventListener("click", function(){ conf.set(btn.dataset.key); render(); });
       });
-      $("count").textContent = "全部 · " + DATA.industries.length + " 个行业";
+      $("count").textContent = conf.all;
       return;
     }
-    var g = findIndustry(state.industry);
-    if (!g) { state.industry = null; renderIndustry(); return; }
+    var g = findGroup(conf.list, conf.active);
+    if (!g) { conf.set(null); renderGrid(kind); return; }
     grid.hidden = true; detail.hidden = false;
-    $("cur-industry").textContent = g.name + " · " + g.count + " 份报告";
+    $(conf.cur).textContent = g.name + " · " + g.count + " 份报告";
     var rows = g.reports.filter(function(r){ return matches(r.title); });
-    $("industry-reports").innerHTML = rows.length
+    $(conf.listEl).innerHTML = rows.length
       ? rows.map(reportRow).join("")
       : '<div class="empty-note">无匹配报告</div>';
     $("count").textContent = "当前范围：" + g.name + " · " + rows.length + "/" + g.count + " 份";
@@ -257,7 +244,7 @@ a:hover{text-decoration:underline}
     $("tab-industry").classList.toggle("on", state.tab === "industry");
     $("tab-region").setAttribute("aria-selected", state.tab === "region");
     $("tab-industry").setAttribute("aria-selected", state.tab === "industry");
-    if (state.tab === "region") { renderRegion(); } else { renderIndustry(); }
+    if (state.tab === "region") { renderGrid("region"); } else { renderGrid("industry"); }
   }
 
   $("tab-region").addEventListener("click", function(){ state.tab = "region"; render(); });

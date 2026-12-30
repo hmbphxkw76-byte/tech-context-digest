@@ -27,15 +27,27 @@ INDUSTRIES_DIR = CONTENT_DIR / "industries"
 OUT_PATH = CONTENT_DIR / "index.html"
 
 # 展示名映射；未收录的 slug 回退为 slug 原样（新增国家时补一行即可）
-COUNTRY_NAMES = {"japan": "日本", "new-zealand": "新西兰"}
+COUNTRY_NAMES = {
+    "japan": "日本", "new-zealand": "新西兰", "usa": "美国",
+    "uae": "阿联酋", "saudi-arabia": "沙特", "ireland": "爱尔兰",
+    "finland": "芬兰", "netherlands": "荷兰", "canada": "加拿大",
+    "australia": "澳大利亚", "uk": "英国", "singapore": "新加坡",
+    "korea": "韩国", "germany": "德国", "france": "法国",
+    "sweden": "瑞典", "malaysia": "马来西亚", "vietnam": "越南",
+    "india": "印度", "oman": "阿曼", "qatar": "卡塔尔",
+}
 INDUSTRY_NAMES = {"economy": "经济·金融", "technology": "技术与数字化"}
-# 受管行业细分白名单（key = 父行业slug/细分slug）；仅表中列出的二级目录按细分渲染，
-# 未列出的行业目录内部结构（如 economy/global/macro-outlook）整组归父行业，避免误拆。
+# 受管子级白名单（key = 父slug/子slug）；仅表中列出的二级目录按子级渲染并带父级徽标，
+# 未列出的目录内部结构整组归父级（如 economy/global/macro-outlook 不拆）。
 CHILD_INDUSTRY_NAMES = {
     "technology/ai": "人工智能",
     "technology/ai-safety": "人工智能安全",
     "technology/cybersecurity": "网络安全",
     "technology/cloud-computing": "云计算",
+}
+CHILD_COUNTRY_NAMES = {
+    "uae/abu-dhabi": "阿布扎比",
+    "uae/dubai": "迪拜",
 }
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.DOTALL | re.IGNORECASE)
@@ -81,45 +93,44 @@ def _group(slug: str, name: str, reports: list[dict]) -> dict:
     }
 
 
-def scan_group(root: Path, mapping: dict[str, str]) -> list[dict]:
-    """扫描 root 下每个子目录为一组（国家），报告按日期倒序、无日期殿后。"""
-    return [_group(child.name, display_name(child.name, mapping),
-                   _sort_reports(child.rglob("*.html")))
-            for child in sorted(p for p in root.iterdir() if p.is_dir())]
-
-
-def scan_industries(root: Path) -> list[dict]:
-    """行业树：一级行业；若其下存在受管细分（CHILD_INDUSTRY_NAMES），
-    父级只收 reports/ 直属报告，细分各自成组，其余子目录整组归父行业。"""
+def scan_tree(root: Path, names: dict[str, str],
+              child_names: dict[str, str]) -> list[dict]:
+    """通用两级树：一级组；若其下存在受管子级（child_names），
+    父级只收 reports/ 直属报告、子级各自成组（带父级名做徽标），否则整组归父级。"""
     out = []
+    order = list(child_names)
     for parent in sorted(p for p in root.iterdir() if p.is_dir()):
         children = []
         for child in sorted(p for p in parent.iterdir() if p.is_dir()):
             key = f"{parent.name}/{child.name}"
-            if key in CHILD_INDUSTRY_NAMES:
-                children.append(dict(_group(child.name, CHILD_INDUSTRY_NAMES[key],
+            if key in child_names:
+                children.append(dict(_group(child.name, child_names[key],
                                          _sort_reports(child.rglob("*.html"))),
                                      key=key))
-        order = list(CHILD_INDUSTRY_NAMES)
         children.sort(key=lambda c: order.index(c["key"]))
         if children:
             direct_dir = parent / "reports"
             direct = (direct_dir.glob("*.html") if direct_dir.is_dir() else [])
-            out.append(dict(_group(parent.name, display_name(parent.name, INDUSTRY_NAMES),
+            out.append(dict(_group(parent.name, display_name(parent.name, names),
                                  _sort_reports(direct)), children=children))
         else:
-            g = _group(parent.name, display_name(parent.name, INDUSTRY_NAMES),
-                       _sort_reports(parent.rglob("*.html")))
-            out.append(g)
+            out.append(_group(parent.name, display_name(parent.name, names),
+                              _sort_reports(parent.rglob("*.html"))))
     return out
 
 
 def build_data() -> dict:
-    regions = scan_group(REGIONS_DIR, COUNTRY_NAMES) if REGIONS_DIR.is_dir() else []
-    industries = scan_industries(INDUSTRIES_DIR) if INDUSTRIES_DIR.is_dir() else []
+    regions = (
+        scan_tree(REGIONS_DIR, COUNTRY_NAMES, CHILD_COUNTRY_NAMES)
+        if REGIONS_DIR.is_dir() else []
+    )
+    industries = (
+        scan_tree(INDUSTRIES_DIR, INDUSTRY_NAMES, CHILD_INDUSTRY_NAMES)
+        if INDUSTRIES_DIR.is_dir() else []
+    )
     total_reports = (
-        sum(g["count"] for g in regions)
-        + len(list(INDUSTRIES_DIR.rglob("*.html"))) if INDUSTRIES_DIR.is_dir() else 0
+        (len(list(REGIONS_DIR.rglob("*.html"))) if REGIONS_DIR.is_dir() else 0)
+        + (len(list(INDUSTRIES_DIR.rglob("*.html"))) if INDUSTRIES_DIR.is_dir() else 0)
     )
     return {
         "regions": regions,
@@ -165,7 +176,7 @@ a:hover{text-decoration:underline}
 .hero{background:linear-gradient(128deg,#0f2338 0%,#16324f 52%,#2f5597 100%);
   color:#fff;padding:22px 40px 20px;text-align:center}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero .stats{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
 .hero .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
   border-radius:8px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.85)}
 .hero .stat b{font-size:13px;display:block;color:#fff;line-height:1.25}
@@ -188,10 +199,11 @@ a:hover{text-decoration:underline}
 .main{max-width:1160px;margin:0 auto;padding:14px 24px 50px}
 
 /* ── 国家卡片 ── */
-.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.country-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:18px;cursor:pointer;font-family:inherit;text-align:left;
-  box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+  box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s;
+  width:280px;max-width:100%}
 .ccard:hover{border-color:#c9d6e6;box-shadow:0 4px 14px rgba(20,40,70,.09)}
 .ccard .name{font-size:17px;font-weight:700;color:var(--navy)}
 .ccard .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
@@ -223,7 +235,8 @@ a:hover{text-decoration:underline}
   border-top:1px solid var(--line)}
 @media (max-width: 960px){
   .filterbar,.main{padding-left:14px;padding-right:14px}
-  .country-grid{grid-template-columns:1fr}
+  .hero{padding:18px 14px 16px}
+  .ccard{width:100%}
 }
 </style>
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
@@ -307,83 +320,68 @@ a:hover{text-decoration:underline}
       + '<span class="stat"><b>' + s.reports + '</b>报告</span>';
   }
 
-  function renderRegion(){
-    var grid = $("country-grid"), detail = $("region-detail");
-    if (!state.country) {
-      grid.hidden = false; detail.hidden = true;
-      var cards = DATA.regions.map(function(g){
-        return '<button class="ccard" data-slug="' + esc(g.slug) + '">'
-          + '<div class="name">' + esc(g.name) + '</div>'
-          + '<div class="meta">' + g.count + ' 份报告'
-          + (g.latest ? ' · 最近更新 ' + esc(g.latest) : '') + '</div>'
-          + '<span class="go">查看该国全部报告 →</span></div>';
-      });
-      grid.innerHTML = cards.length
-        ? cards.join("")
-        : '<div class="empty-note">暂无区域报告</div>';
-      Array.prototype.forEach.call(grid.querySelectorAll(".ccard"), function(btn){
-        btn.addEventListener("click", function(){ state.country = btn.dataset.slug; render(); });
-      });
-      $("count").textContent = "全部 · " + DATA.regions.length + " 个国家/地区";
-      return;
-    }
-    var g = DATA.regions.filter(function(x){ return x.slug === state.country; })[0];
-    grid.hidden = true; detail.hidden = false;
-    $("cur-country").textContent = g.name + " · " + g.count + " 份报告";
-    var rows = g.reports.filter(function(r){ return matches(r.title); });
-    $("region-reports").innerHTML = rows.length
-      ? rows.map(reportRow).join("")
-      : '<div class="empty-note">无匹配报告</div>';
-    $("count").textContent = "当前范围：" + g.name + " · " + rows.length + "/" + g.count + " 份";
-  }
-
-  function industryCard(key, name, count, latest, badge){
+  function groupCard(key, name, count, latest, badge, goLabel){
     return '<button class="ccard" data-key="' + esc(key) + '">'
       + (badge ? '<span class="badge">' + esc(badge) + '</span>' : '')
       + '<div class="name">' + esc(name) + '</div>'
       + '<div class="meta">' + count + ' 份报告'
       + (latest ? ' · 最近更新 ' + esc(latest) : '') + '</div>'
-      + '<span class="go">查看该行业全部报告 →</span></button>';
+      + '<span class="go">' + esc(goLabel) + ' →</span></button>';
   }
 
-  function findIndustry(key){
+  function findGroup(list, key){
     var parts = key.split("/");
-    var g = DATA.industries.filter(function(x){ return x.slug === parts[0]; })[0];
+    var g = list.filter(function(x){ return x.slug === parts[0]; })[0];
     if (!g) return null;
     if (parts.length === 1) return g;
     return (g.children || []).filter(function(c){ return c.key === key; })[0] || null;
   }
 
-  function renderIndustry(){
-    var grid = $("industry-grid"), detail = $("industry-detail");
-    if (!state.industry) {
+  // 受管子级（如阿联酋/城市、科技/细分）：只渲染子级卡片，父级不再重复出卡
+  function cardEntries(list, goLabel){
+    var cards = [];
+    list.forEach(function(g){
+      if (g.children && g.children.length) {
+        g.children.forEach(function(c){
+          cards.push(groupCard(c.key, c.name, c.count, c.latest, g.name, goLabel));
+        });
+      } else {
+        cards.push(groupCard(g.slug, g.name, g.count, g.latest, "", goLabel));
+      }
+    });
+    return cards;
+  }
+
+  // kind: "region" | "industry"
+  function renderGrid(kind){
+    var conf = kind === "region"
+      ? { list: DATA.regions, active: state.country, grid: "country-grid",
+          detail: "region-detail", cur: "cur-country", listEl: "region-reports",
+          empty: "暂无区域报告", all: "全部 · " + DATA.regions.length + " 个国家/地区",
+          goLabel: "查看该国全部报告", set: function(v){ state.country = v; } }
+      : { list: DATA.industries, active: state.industry, grid: "industry-grid",
+          detail: "industry-detail", cur: "cur-industry", listEl: "industry-reports",
+          empty: "暂无行业报告", all: "全部 · " + DATA.industries.length + " 个行业",
+          goLabel: "查看该行业全部报告", set: function(v){ state.industry = v; } };
+    var grid = $(conf.grid), detail = $(conf.detail);
+    if (!conf.active) {
       grid.hidden = false; detail.hidden = true;
-      var cards = [];
-      DATA.industries.forEach(function(g){
-        if (g.children && g.children.length) {
-          if (g.count > 0) cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
-          g.children.forEach(function(c){
-            cards.push(industryCard(c.key, c.name, c.count, c.latest, g.name));
-          });
-        } else {
-          cards.push(industryCard(g.slug, g.name, g.count, g.latest, ""));
-        }
-      });
+      var cards = cardEntries(conf.list, conf.goLabel);
       grid.innerHTML = cards.length
         ? cards.join("")
-        : '<div class="empty-note">暂无行业报告</div>';
+        : '<div class="empty-note">' + conf.empty + '</div>';
       Array.prototype.forEach.call(grid.querySelectorAll(".ccard"), function(btn){
-        btn.addEventListener("click", function(){ state.industry = btn.dataset.key; render(); });
+        btn.addEventListener("click", function(){ conf.set(btn.dataset.key); render(); });
       });
-      $("count").textContent = "全部 · " + DATA.industries.length + " 个行业";
+      $("count").textContent = conf.all;
       return;
     }
-    var g = findIndustry(state.industry);
-    if (!g) { state.industry = null; renderIndustry(); return; }
+    var g = findGroup(conf.list, conf.active);
+    if (!g) { conf.set(null); renderGrid(kind); return; }
     grid.hidden = true; detail.hidden = false;
-    $("cur-industry").textContent = g.name + " · " + g.count + " 份报告";
+    $(conf.cur).textContent = g.name + " · " + g.count + " 份报告";
     var rows = g.reports.filter(function(r){ return matches(r.title); });
-    $("industry-reports").innerHTML = rows.length
+    $(conf.listEl).innerHTML = rows.length
       ? rows.map(reportRow).join("")
       : '<div class="empty-note">无匹配报告</div>';
     $("count").textContent = "当前范围：" + g.name + " · " + rows.length + "/" + g.count + " 份";
@@ -396,7 +394,7 @@ a:hover{text-decoration:underline}
     $("tab-industry").classList.toggle("on", state.tab === "industry");
     $("tab-region").setAttribute("aria-selected", state.tab === "region");
     $("tab-industry").setAttribute("aria-selected", state.tab === "industry");
-    if (state.tab === "region") { renderRegion(); } else { renderIndustry(); }
+    if (state.tab === "region") { renderGrid("region"); } else { renderGrid("industry"); }
   }
 
   $("tab-region").addEventListener("click", function(){ state.tab = "region"; render(); });
