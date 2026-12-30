@@ -28,7 +28,7 @@ OUT_PATH = CONTENT_DIR / "index.html"
 
 # 展示名映射；未收录的 slug 回退为 slug 原样（新增国家时补一行即可）
 COUNTRY_NAMES = {
-    "japan": "日本", "new-zealand": "新西兰", "usa": "美国",
+    "japan": "日本", "china": "中国", "new-zealand": "新西兰", "usa": "美国",
     "uae": "阿联酋", "saudi-arabia": "沙特", "ireland": "爱尔兰",
     "finland": "芬兰", "netherlands": "荷兰", "canada": "加拿大",
     "australia": "澳大利亚", "uk": "英国", "singapore": "新加坡",
@@ -51,7 +51,7 @@ CHILD_COUNTRY_NAMES = {
 }
 # 大洲归属与排序（未收录归“其他”殿后）；洲作为卡片微标与分组排序依据
 COUNTRY_CONTINENTS = {
-    "japan": "亚洲", "korea": "亚洲", "singapore": "亚洲",
+    "japan": "亚洲", "china": "亚洲", "korea": "亚洲", "singapore": "亚洲",
     "india": "亚洲", "vietnam": "亚洲", "malaysia": "亚洲",
     "uae": "中东", "saudi-arabia": "中东", "oman": "中东", "qatar": "中东",
     "usa": "美洲", "canada": "美洲",
@@ -62,7 +62,7 @@ COUNTRY_CONTINENTS = {
 CONTINENT_ORDER = ["亚洲", "中东", "美洲", "欧洲", "大洋洲"]
 # 区域卡片展示序：日本恒居首；亚洲末位为印度；其余按上述洲序自然排开
 COUNTRY_DISPLAY_ORDER = [
-    "japan",
+    "japan", "china",
     "korea", "singapore", "malaysia", "vietnam", "india",
     "uae", "saudi-arabia", "oman", "qatar",
     "usa", "canada",
