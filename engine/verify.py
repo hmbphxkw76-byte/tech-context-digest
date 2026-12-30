@@ -14,6 +14,7 @@ from engine.scheduler import runner, state as sched_state
 from engine.tools import (checklists, contracts, fingerprint, gates, ledger,
                           ledger_merge, policy, snapshots)
 from engine.tools.report_render import doc_pair_problems
+from engine.tools.independence import report_problems
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -221,6 +222,15 @@ def check_content_render() -> tuple[str, str]:
         "；" + "；".join(problems[:3]) if problems else "")
 
 
+def check_independence(base: Path | None = None) -> tuple[str, str]:
+    """发布物外部独立性（蓝图 §1.2）：不得残留外部 repo 链接／名称／编号与未登记域名。"""
+    root = (base / "content") if base is not None else ROOT / "content"
+    problems, scanned = report_problems(root)
+    detail = f"扫描 {scanned} 份"
+    return ("FAIL" if problems else "OK"), detail + (
+        "；" + "；".join(problems[:4]) + ("…" if len(problems) > 4 else "") if problems else "")
+
+
 def check_report_uniqueness(base: Path | None = None) -> tuple[str, str]:
     """报告唯一性与命名：regions 报告须 `YYYY-MM-DD-<slug>`；同目录同主题仅一份。
 
@@ -289,6 +299,7 @@ def run_all() -> dict:
         ("llm_gate", "LLM 通道硬门禁", _import_self_test("engine.agents.llm_gate")),
         ("agents", "CrewAI 七单元装配", _import_self_test("engine.agents.roles")),
         ("crew", "CrewAI 顺序 crew 装配", _import_self_test("engine.agents.crew")),
+        ("independence", "发布物外部独立性自检", _import_self_test("engine.tools.independence")),
     ]
     results = []
     passed = True
@@ -314,6 +325,7 @@ def run_all() -> dict:
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),
         ("evidence_audit", "证据强度对抗审计", check_evidence_audit()),
+        ("independence", "发布物外部独立性", check_independence()),
     ]:
         ok = status != "FAIL"
         passed = passed and ok

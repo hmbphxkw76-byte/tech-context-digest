@@ -17,7 +17,7 @@
 
 ## 生产方式（唯一）
 
-- 七单元串行 `collector → screener → organizer → verifier → analyst → author → presenter`，各自 `engine/skills/<unit>/SKILL.md`；机器评审为调度器内建步骤，**作者不得自审签发**。CrewAI（`engine/agents/`）仅作装配与自检。
+- 七单元串行 `collector → screener → organizer → verifier → analyst → author → presenter`，各自 `engine/skills/<unit>/SKILL.md`；机器评审为调度器内建步骤，**作者不得自审签发**。CrewAI（`engine/agents/`）仅作装配与自检。内容层发布物一律七单元自产，**不依赖、不汇聚任何外部 repo**（含历史档案）；报告骨架按 `engine/docs/rebuild-blueprint.md` §5.3 的类型模板固化。
 - 契约 C0–C8、阶段门 G1–G5 的字段与判定：[rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §6/§7/§12 ＋ `engine/tools/{contracts,gates}.py`；任一未过即停，**G2 为硬通道**。定级由 `level_basis` 经 `contracts.recompute_level` 重算并受上限约束。
 - 续跑/重试走 `state.json`，重试写新 attempt，不覆盖已验收契约。
 - **LLM 通道**：一律 IDE 模型（子代理/Task），不用外部 `CREWAI_LLM_*`，不可用即停不降级。**禁止改造 CrewAI**：不改 `engine/agents/` 装配、不注入 `llm=`、不加提供器绕过子代理。

@@ -20,5 +20,10 @@ caliber_notes:
   - 建议 / 推断与事实句分层标注；建议章不得出现无 ref 事实句
 report_types:
   employment-research: engine/templates/employment-research.md
+  industry-research: engine/templates/industry-research.md
+  policy-analysis: engine/templates/policy-analysis.md
+  market-monitoring: engine/templates/market-monitoring.md
+  decision-hub: engine/templates/decision-hub.md
+# 逐主题骨架锚（节序固化）：themes/japan/report_structures.yaml
 matrix_render:
   ref: themes/japan/profile.json#sources

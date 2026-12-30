@@ -26,6 +26,7 @@
 - 不替代领域专家判断；平台输出的是可审计的判断依据。
 - 来源以官方一手为主，非官方来源只作线索，引用须标「需核实原文」。
 - 信息未通过官方校验时，不允许进入分析与报告阶段。
+- **内容独立**：内容层发布物一律本仓库七单元自产；不依赖、不汇聚任何外部 repo，发布物不得残留外部仓库链接、编号或内容体系（含历史导入档案）。骨架与结构按类型模板固化（§5.3）。
 
 ---
 
@@ -154,6 +155,20 @@ flowchart TB
 
 新增主题不改任何底座代码。接不通的主题不许进入生产列表。
 
+### 5.3 报告类型骨架与必选节（2026-12-30 增补）
+
+内容层骨架按**主题类型**固化，不按作者自由发挥；逐主题锚点登记于 `themes/<theme>/report_structures.yaml`，类型模板落于 `engine/templates/`：
+
+| 类型 | 模板 | 适用 |
+|---|---|---|
+| employment-research 职业就业调研型 | `employment-research.md` | 单一职业方向调研（含医疗／育儿／中介／退出转型／华侨等变体） |
+| industry-research 行业深度研究型 | `industry-research.md` | 行业／赛道中观研究 |
+| policy-analysis 政策合规分析型 | `policy-analysis.md` | 制度·法令·签证出入境 |
+| market-monitoring 市场指标监测型 | `market-monitoring.md` | 指标监测（月度骨架／首期基线骨架） |
+| decision-hub 决策枢纽型 | `decision-hub.md` | 多主题汇总的个人决策结论 |
+
+跨主题必选节：**置信度标注 / 信息差与未核验清单 / 自动验证结果**（顺序随类型骨架固定，见各模板与 `report_structures.yaml`）。骨架只约束节序与最小集合，子模块措辞按主题重命名；不得增删节或调整顺序。改模板 ＝ 改内容形态，属架构变更，须留痕并全量复验。
+
 ---
 
 ## 6. 契约链 C0–C8
@@ -184,6 +199,7 @@ flowchart TB
 - 来源标注：md 证据稿使用 `【clm-XX】`，HTML 使用紧凑角标 `[clm-XX]`；不得省略或改写 refs。md 出现过的每个 clm id 都必须出现在 HTML 角标中，缺失即拦。
 - 来源对照：发布产物 footer 附 `claim_id｜来源域名｜定位` 对照表（由 `render_run` 从 `C4.claims` 生成）；历史产物若 C4 未留存则无从补，登记为遗留，不臆造。
 - `C4.claims[].locator` 指向快照段落或表格位置；缺失则该 claim 最高 `single_source`。
+- 章节骨架由 `themes/<theme>/report_structures.yaml` 指定的类型模板固化（§5.3）；`C6.sections` 的节序与必选节须与之逐字一致。
 
 ### 6.2 呈现件与草稿
 
@@ -341,7 +357,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）。
+核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）。
 
 > 本节为摘要；**全量门禁项与判定以 `python -m engine verify` 的实际输出为准**（实测 OK 行 30+），二者不一致时以实测为准并回写本节。
 
@@ -390,7 +406,7 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 ```
 engine/skills/<unit>/SKILL.md (+ scripts/)
-engine/templates/                # 类型模板（含 presenter/deck.html 固定舞台）
+engine/templates/                # 类型模板（五类骨架：employment-research / industry-research / policy-analysis / market-monitoring / decision-hub；含 presenter/deck.html 固定舞台）
 engine/tools/                    # 契约、门禁、来源政策、指纹与台账
 engine/run_log/                  # 回执哈希与关键留痕（入库）
 themes/<theme>/profile.json
