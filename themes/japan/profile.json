@@ -15,7 +15,7 @@
     "min_tier": "official",
     "lead_lang": "ja",
     "zh_as_lead_only": true,
-    "update_policy": "新增/停用域名须走申请—裁定—留痕，同步写入本文件与 engine/tools/source_policy.json；不静默放宽（2026-12-30 依授权扩域：meti.go.jp／ipa.go.jp／bunka.go.jp，见 decisions.tsv japan-wave9／japan-wave10）。禁止新增 .cn 及任何中文站点。",
+    "update_policy": "新增/停用域名须走申请—裁定—留痕，同步写入本文件与 engine/tools/source_policy.json；不静默放宽（2026-12-30 依授权扩域：meti.go.jp／ipa.go.jp／bunka.go.jp／mofa.go.jp，见 decisions.tsv japan-wave9–wave13）。禁止新增 .cn 及任何中文站点。",
     "independence_note": "职业调研型报告的转引数值（未回溯原件者）一律降级 single_source，不得凭转引声称官方核验。",
     "whitelist": [
       {
@@ -225,6 +225,14 @@
         "tier": "official",
         "lang": "ja",
         "priority": 20
+      },
+      {
+        "domain": "mofa.go.jp",
+        "org_name": "外務省",
+        "type": "official",
+        "tier": "official",
+        "lang": "ja",
+        "priority": 21
       }
     ]
   },
