@@ -149,3 +149,20 @@ stopped_at=verify state=failed
 ---
 
 *本报告只新建治理文档；未改数据层与内容层、未 force-push。*
+
+## 10. 遗留闭环（2026-12-30 同日·必清延伸）
+
+对 §3/§4/§6 逐项处置，原则：**以当前 main 数据为准，除非能提升信息决策质量**；证据分级标注。
+
+| 项 | 处置 | 证据 | 状态 |
+|---|---|---|---|
+| P2 冲突无机器持久化 | C4 增 `conflicts[]`；新增 `contracts.conflict_declaration_problems` 校验声明与实算一致（规则版本／赢家／输家／未解决标记）；G2 接入 | `contracts.py`、`gates.py`；e2e block 实测含正确声明＋篡改拦截断言 | **已核验关闭** |
+| §4-1／§4-2 写入主体不明、缺持久化契约 | 蓝图 §6/§8.3/§19.1 明确 `C4.conflicts` 为唯一机器载体；`source_registry.json::cross_checks` 降为汇总视图 | blueprint §6/§8.3/§13.6 | **已核验关闭** |
+| §4-5 门禁清单口径 | §12.1 注明全量以 `python -m engine verify` 输出为准 | blueprint §12.1 | **已核验关闭** |
+| P3 HTML 角标无机构映射 | `render_run` 从 `C4.claims` 生成 `claim_id｜来源域名｜定位` footer，两版式同步 | `report_render.py:source_legend` | **部分核验**：新产物生效；economy baseline 因 C4 未留存无从补，登记接受边界 |
+| 角标债务（旧 HTML 格式） | `doc_pair_problems` 强制「md 的每个 clm id 须以 `[clm-XX]` 出现在 html」；technology baseline 用留存 run 重渲染，economy baseline 等价机械修正（15 处 span，正文零改动） | `content_render` 由 FAIL 转 OK（配对 2 组） | **已核验关闭** |
+| AGENTS.md 两处改动归属 | 本会话产生并已单独提交（`c604805`），非外部改动 | git 历史 | **已核验关闭** |
+| 生产生成器直写契约 | 未定位到新证据；蓝图新增 §13.6 例外条款，承认既成形态并约束幂等／全量／复验 | blueprint §13.6 | **推断关闭**（无新证据即无债务） |
+| design-rationale 三项待办 | 五级枚举 derivation、`inference`/`single_source` 判据边界已补；门完备性以 `Pipeline.tla` 违规路径穷举背书 | design-rationale §4.1–§4.3 | **已核验关闭** |
+
+**仍开放（显式接受边界，非欠账）**：提示词层不可离线断言（人工清单验收）；语义等价冲突不做自动判定；未留存 C4 的历史产物图例不臆造补齐。三者已在 `engine/verification/SKILL.md`「接受边界」节登记。

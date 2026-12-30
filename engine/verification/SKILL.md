@@ -97,6 +97,15 @@ python engine/verification/scripts/drive_e2e.py cleanup
 执行顺序：`source_match.plan_collection` 取工单 → 逐条 `match` → 抓取留快照 → 
 `gates.run_pipeline_gates` → `evidence_audit` 复核。任何一步失败即停并写 `failures.jsonl`。
 
+## 接受边界（已知且显式接受）
+
+以下项**当前不做机器判定**，属显式接受的边界，不是漏项；若要收敛需先立判定标准，不得静默默认通过：
+
+1. **提示词层能力**（七单元 XML 上下文分隔、反幻觉纪律、统一语调）：无法离线自动断言，靠人工清单＋模板对齐验收（对应蓝图 §12.2）。
+2. **未持久化的冲突声明**：C4 未写 `conflicts[]` 时 G2 仍以 `resolve_conflicts` 实算为准，不把「未持久化」放大成阻断；已声明则必须与实算一致。
+3. **历史产物的来源对照**：C4 未留存的旧产物无从补 `claim_id｜域名｜定位` 图例，不臆造补齐（已在 content-render-parity 登记）。
+4. **语义等价冲突**：同义改写、跨语言表述差异不在确定性比较范围内；仅做数值/写法归一化（`contracts.CONFLICT_RULE_VERSION` 约束），语义建模需单独立项。
+
 ## Helpers
 
 - `scripts/drive_e2e.py` — 上述全部 mode 的唯一驱动入口。脚本顶部注释写明每个 mode 的判据，不要另写平行脚本。本目录是技能的**唯一事实源**（随仓库入库）；`.planning/skills/verify-tech-context-digest/` 只是指回这里的入口。
