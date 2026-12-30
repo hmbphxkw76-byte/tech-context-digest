@@ -240,32 +240,27 @@
     {
       "id": "transport_monthly_cash_earnings",
       "name_zh": "運輸業月均现金给与（不含赏与）",
-      "unit": "円",
-      "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"
+      "unit": "円"
     },
     {
       "id": "overtime_cap_monthly",
       "name_zh": "时间外劳动上限（原则）",
-      "unit": "時間/月",
-      "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"
+      "unit": "時間/月"
     },
     {
       "id": "job_sample_registry",
       "name_zh": "求人样本立档数（四元组）",
-      "unit": "件",
-      "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"
+      "unit": "件"
     },
     {
       "id": "license_cost_large",
       "name_zh": "大型驾照取得费用行情",
-      "unit": "円",
-      "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"
+      "unit": "円"
     },
     {
       "id": "personal_work_record",
       "name_zh": "个人工作条件记录最新周期",
-      "unit": "—",
-      "baseline_ref": "content/industries/logistics/reports/2026-11-career-driver.md"
+      "unit": "—"
     }
   ],
   "cadence": [
