@@ -181,7 +181,8 @@ flowchart TB
 ```
 
 - 句子 refs 必须能在 `C4.claims` 解析，无 ref 句子数必须为 0。
-- 来源标注：md 证据稿使用 `【clm-XX】`，HTML 使用紧凑角标 `[clm-XX]`；不得省略或改写 refs。
+- 来源标注：md 证据稿使用 `【clm-XX】`，HTML 使用紧凑角标 `[clm-XX]`；不得省略或改写 refs。md 出现过的每个 clm id 都必须出现在 HTML 角标中，缺失即拦。
+- 来源对照：发布产物 footer 附 `claim_id｜来源域名｜定位` 对照表（由 `render_run` 从 `C4.claims` 生成）；历史产物若 C4 未留存则无从补，登记为遗留，不臆造。
 - `C4.claims[].locator` 指向快照段落或表格位置；缺失则该 claim 最高 `single_source`。
 
 ### 6.2 呈现件与草稿

@@ -223,7 +223,7 @@ def _doc_sentences(markdown: str) -> list[str]:
 
 
 def doc_pair_problems(markdown: str, html_doc: str) -> list[str]:
-    """内容层双份一致性（不依赖 C6）：md 每句必须出现在 html 文本中，且 html 无溯源标记。
+    """内容层双份一致性（不依赖 C6）：md 每句必须出现在 html 文本中，且 html 无全角溯源标记、保留半角角标。
 
     用于发布后的产物防篡改门禁；结构行与列表符号不参与句子比对。
     """
@@ -233,8 +233,28 @@ def doc_pair_problems(markdown: str, html_doc: str) -> list[str]:
                 if "".join(s.split()) not in html_flat]
     extra = MARKER.findall(html_doc)
     if extra:
-        problems.append(f"html 不应出现溯源标记：{sorted(set(extra))[:3]}")
+        problems.append(f"html 不应出现全角溯源标记：{sorted(set(extra))[:3]}")
+    ids = sorted({m.strip("【】") for m in MARKER.findall(markdown)})
+    missing = [cid for cid in ids if f"[{cid}]" not in html_doc]
+    if missing:
+        problems.append(f"html 缺失来源角标：{', '.join(missing[:3])}")
     return problems
+
+
+def source_legend(claims: list[dict]) -> list[str]:
+    """来源对照表：claim_id｜来源域名｜定位。角标只有 id 时，读者可在 footer 查来源。"""
+    rows: list[str] = []
+    seen: set[str] = set()
+    for claim in claims or []:
+        cid = str(claim.get("claim_id", "")).strip()
+        if not cid or cid in seen:
+            continue
+        seen.add(cid)
+        basis = claim.get("level_basis") or {}
+        org = str(basis.get("domain", "")).strip() or "（未登记来源）"
+        loc = str(claim.get("locator") or basis.get("locator") or "").strip()
+        rows.append(f"{cid}｜{org}" + (f"｜{loc}" if loc else ""))
+    return ["来源对照（claim_id｜来源域名｜定位）："] + rows if rows else []
 
 
 def render_run(run_id: str, reports_dir: Path, title: str,
@@ -244,17 +264,21 @@ def render_run(run_id: str, reports_dir: Path, title: str,
     # attempt 必须可指定：多轮重试后 attempt>1 的 C6 才是最新产物
     run_dir = Path("runtime/agent") / run_id / str(attempt)
     c6 = json.loads((run_dir / "C6.json").read_text(encoding="utf-8"))
-    md = render_markdown(c6, title, footer)
-    html_doc = render_html(c6, title, footer, template_path=html_template)
-    problems = consistency_problems(md, html_doc, c6)
-    corpus = [sent["text"] for s in c6["sections"] for sent in s["sentences"]]
+    claims: list[dict] = []
     c4_path = run_dir / "C4.json"
     if c4_path.exists():
         c4 = json.loads(c4_path.read_text(encoding="utf-8"))
-        for c in c4.get("claims", []):
-            corpus.append(c.get("statement", ""))
-            corpus += [str(c.get(k, "")) for k in ("valid_from", "occurred_on")
-                       if c.get(k)]
+        claims = list(c4.get("claims", []))
+    # 来源对照随产物落盘，两种版式都带，避免「角标无出处」
+    footer_items = list(footer or []) + source_legend(claims)
+    md = render_markdown(c6, title, footer_items)
+    html_doc = render_html(c6, title, footer_items, template_path=html_template)
+    problems = consistency_problems(md, html_doc, c6)
+    corpus = [sent["text"] for s in c6["sections"] for sent in s["sentences"]]
+    for c in claims:
+        corpus.append(c.get("statement", ""))
+        corpus += [str(c.get(k, "")) for k in ("valid_from", "occurred_on")
+                   if c.get(k)]
 
     problems += chart_problems(c6, corpus)
     if problems:
@@ -297,6 +321,8 @@ def self_test() -> int:
     assert not doc_pair_problems(pair_md, pair_html)
     tampered = pair_html.replace("指标上升。", "指标下降。")
     assert any("html 缺失 md 句子" in p for p in doc_pair_problems(pair_md, tampered))
+    no_marker = pair_html.replace("[clm-1]", "")
+    assert any("缺失来源角标" in p for p in doc_pair_problems(pair_md, no_marker))
     marked = pair_html.replace("<body>", "<body>【clm-1】")
     assert any("溯源标记" in p for p in doc_pair_problems(pair_md, marked))
     broken = html_doc.replace("指标上升。", "指标下降。")

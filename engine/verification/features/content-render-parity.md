@@ -11,7 +11,8 @@ C6/C7 在 runtime 里有 G4/G5 逐句把关，但**发布之后的 md/html 不�
 `engine/tools/report_render.py::doc_pair_problems(markdown, html_doc)`：
 
 - md 每个非结构行（去掉 `【clm-XX】` 标记后）必须原样出现在 html 正文文本中；
-- html 保留紧凑来源角标 `[clm-XX]`（不得省略、改写 refs）；全宽 `【…】` 仅用于 md 证据稿，不进入 html；
+- html 保留紧凑来源角标 `[clm-XX]`（不得省略、改写 refs）；**md 出现过的每个 clm id 都必须在 html 中以 `[clm-XX]` 形式出现，缺失即报**；全宽 `【…】` 仅用于 md 证据稿，不进入 html；
+- 来源对照：`render_run` 从 `C4.claims` 生成 `claim_id｜来源域名｜定位` 表并写入 footer，两种版式同步携带（无 C4 的历史产物无从补图例，登记为遗留）；
 - 结构行（标题 `#`/`>`、表格 `|`、分隔线 `---`、空行）不参与句子比对；
 - 决策件与 footer 的 `- ` 列表行取正文参与比对。
 
