@@ -20,7 +20,8 @@ caliber_notes:
   - 意见征集期与生效期不是一回事，需分别陈述
 
 # 区域 × 行业矩阵渲染约定（themes/technology）：
-# ai / ai-safety 不单列独立报告，作为《科技报告》的重要章节，置于显著位置。
+# ai / ai-safety / cybersecurity 不单列独立报告，作为《科技报告》的章节；
+# 其中 ai-safety 置于显著位置。
 # 机器可读规则单一事实源在 themes/technology/profile.json 的 industries
 # （render / display / prominent_sections），本文件不重复承载。
 matrix_render:

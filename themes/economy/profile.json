@@ -10,7 +10,8 @@
       {"id": "australia", "name_zh": "澳大利亚"}, {"id": "new-zealand", "name_zh": "新西兰"},
       {"id": "finland", "name_zh": "芬兰"}, {"id": "netherlands", "name_zh": "荷兰"},
       {"id": "ireland", "name_zh": "爱尔兰"}, {"id": "malaysia", "name_zh": "马来西亚"},
-      {"id": "japan", "name_zh": "日本"}, {"id": "korea", "name_zh": "韩国"}
+      {"id": "japan", "name_zh": "日本"}, {"id": "korea", "name_zh": "韩国"},
+      {"id": "dubai", "name_zh": "迪拜"}
     ],
     "default_industries": ["*"],
     "aggregations": {
@@ -53,7 +54,35 @@
       {"domain": "tradingeconomics.com", "org_name": "Trading Economics", "type": "industry", "tier": "industry", "lang": "en", "priority": 201},
       {"domain": "ourworldindata.org", "org_name": "Our World in Data", "type": "industry", "tier": "industry", "lang": "en", "priority": 202},
       {"domain": "gapminder.org", "org_name": "Gapminder", "type": "industry", "tier": "industry", "lang": "en", "priority": 203},
-      {"domain": "ceicdata.com", "org_name": "CEIC Data", "type": "industry", "tier": "industry", "lang": "en", "priority": 204}
+      {"domain": "ceicdata.com", "org_name": "CEIC Data", "type": "industry", "tier": "industry", "lang": "en", "priority": 204},
+
+      {"domain": "bankofengland.co.uk", "org_name": "Bank of England", "type": "official", "tier": "official", "lang": "en", "priority": 17},
+      {"domain": "bankofcanada.ca", "org_name": "Bank of Canada", "type": "official", "tier": "official", "lang": "en", "priority": 18},
+      {"domain": "boj.or.jp", "org_name": "Bank of Japan", "type": "official", "tier": "official", "lang": "en", "priority": 19},
+      {"domain": "bundesbank.de", "org_name": "Deutsche Bundesbank", "type": "official", "tier": "official", "lang": "en", "priority": 20},
+      {"domain": "banque-france.fr", "org_name": "Banque de France", "type": "official", "tier": "official", "lang": "en", "priority": 21},
+      {"domain": "rba.gov.au", "org_name": "Reserve Bank of Australia", "type": "official", "tier": "official", "lang": "en", "priority": 22},
+      {"domain": "rbnz.govt.nz", "org_name": "Reserve Bank of New Zealand", "type": "official", "tier": "official", "lang": "en", "priority": 23},
+      {"domain": "sverigesriksbank.se", "org_name": "Sveriges Riksbank", "type": "official", "tier": "official", "lang": "en", "priority": 24},
+      {"domain": "norges-bank.no", "org_name": "Norges Bank", "type": "official", "tier": "official", "lang": "en", "priority": 25},
+      {"domain": "snb.ch", "org_name": "Swiss National Bank", "type": "official", "tier": "official", "lang": "en", "priority": 26},
+      {"domain": "mas.gov.sg", "org_name": "Monetary Authority of Singapore", "type": "official", "tier": "official", "lang": "en", "priority": 27},
+      {"domain": "hkma.gov.hk", "org_name": "Hong Kong Monetary Authority", "type": "official", "tier": "official", "lang": "en", "priority": 28},
+      {"domain": "bnm.gov.my", "org_name": "Bank Negara Malaysia", "type": "official", "tier": "official", "lang": "en", "priority": 29},
+      {"domain": "bok.or.kr", "org_name": "Bank of Korea", "type": "official", "tier": "official", "lang": "en", "priority": 30},
+      {"domain": "rbi.org.in", "org_name": "Reserve Bank of India", "type": "official", "tier": "official", "lang": "en", "priority": 31},
+      {"domain": "centralbank.ae", "org_name": "Central Bank of the UAE", "type": "official", "tier": "official", "lang": "en", "priority": 32},
+
+      {"domain": "dubailand.gov.ae", "org_name": "Dubai Land Department（DLD/RERA）", "type": "official", "tier": "official", "lang": "en", "priority": 33},
+      {"domain": "wam.ae", "org_name": "Emirates News Agency WAM", "type": "official", "tier": "official", "lang": "en", "priority": 34},
+      {"domain": "khaleejtimes.com", "org_name": "Khaleej Times", "type": "media", "tier": "media", "lang": "en", "priority": 110},
+      {"domain": "gulfnews.com", "org_name": "Gulf News", "type": "media", "tier": "media", "lang": "en", "priority": 111},
+      {"domain": "dfm.ae", "org_name": "Dubai Financial Market", "type": "industry", "tier": "industry", "lang": "en", "priority": 205},
+      {"domain": "nasdaqdubai.com", "org_name": "Nasdaq Dubai", "type": "industry", "tier": "industry", "lang": "en", "priority": 206},
+      {"domain": "jll.com", "org_name": "JLL（仲量联行）", "type": "industry", "tier": "industry", "lang": "en", "priority": 207},
+      {"domain": "knightfrank.com", "org_name": "Knight Frank（莱坊）", "type": "industry", "tier": "industry", "lang": "en", "priority": 208},
+      {"domain": "propertyfinder.ae", "org_name": "Property Finder", "type": "platform", "tier": "platform", "lang": "en", "priority": 301},
+      {"domain": "bayut.com", "org_name": "Bayut", "type": "platform", "tier": "platform", "lang": "en", "priority": 302}
     ]
   },
   "metrics": [

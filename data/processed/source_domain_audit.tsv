@@ -1,0 +1,56 @@
+domain	theme	type	priority	status	channel	final_url_or_title	ownership	english_page	notes
+oecd.ai	technology	official	3	verified	browser	https://oecd.ai/en/ : OECD Artificial Intelligence Policy Observatory	consistent	yes	web_fetch 无内容，浏览器确认
+gov.uk	technology	official	4	verified	web_fetch	GOV.UK	consistent	yes	域极宽，实际取用需锁定 AI Safety Institute 路径
+iso.org	technology	organization	5	blocked	web_fetch+browser	Cloudflare 人机验证页	by_hostname_only	n-a	正文不可读，归属仅主机名级
+iec.ch	technology	organization	6	verified	web_fetch	IEC homepage	consistent	yes
+ieee.org	technology	organization	7	verified	web_fetch	IEEE	consistent	yes
+csrc.nist.gov	technology	official	8	verified	web_fetch	NIST CSRC	consistent	yes
+unesco.org	technology	official	9	verified	web_fetch	UNESCO	consistent	yes
+cisa.gov	technology	official	10	verified	web_fetch	Home Page CISA	consistent	yes
+enisa.europa.eu	technology	official	11	verified	web_fetch	Home ENISA	consistent	yes
+ncsc.gov.uk	technology	official	12	verified	web_fetch	National Cyber Security Centre	consistent	yes
+www.cyber.gov.au	technology	official	13	verified	browser	https://www.cyber.gov.au/ : Home | cyber.gov.au	consistent	yes	原登记 acsc.gov.au 跳转至此；已按裁定替换并复核
+cse-cst.gc.ca	technology	official	14	verified	web_fetch	CSE 英法双语入口	consistent	yes
+bsi.bund.de	technology	official	15	verified	browser	https://www.bsi.bund.de/DE/Home/home_node.html : BSI	consistent	yes	web_fetch 403，浏览器确认
+anssi.gouv.fr	technology	official	16	no_content	web_fetch+browser	两通道均无返回	unknown	n-a	法国 ANSSI，域名常识成立，待通道恢复复验
+nvd.nist.gov	technology	official	17	verified	web_fetch	NVD - Home（NIST）	consistent	yes
+cve.org	technology	organization	18	verified	web_fetch	CVE 官网（页脚 MITRE 运营）	consistent	yes
+mitre.org	technology	organization	19	blocked	web_fetch+browser	Akamai Access Denied	unknown	n-a	正文不可读
+kb.cert.org	technology	organization	20	verified	web_fetch	CERT/CC 知识库（CMU SEI）	consistent	yes
+safe.ai	technology	organization	21	verified	web_fetch	Center for AI Safety	consistent	yes
+metr.org	technology	organization	22	verified	web_fetch	METR	consistent	yes
+partnershiponai.org	technology	organization	23	verified	web_fetch	Partnership on AI	consistent	yes
+ainowinstitute.org	technology	organization	24	verified	web_fetch	AI Now Institute	consistent	yes
+caidp.org	technology	organization	25	verified	web_fetch	Center for AI and Digital Policy	consistent	yes
+technologyreview.com	technology	media	301	verified	web_fetch	MIT Technology Review	consistent	yes
+krebsonsecurity.com	technology	media	302	verified	web_fetch	KrebsOnSecurity	consistent	yes
+darkreading.com	technology	media	303	verified	web_fetch	Dark Reading	consistent	yes
+theregister.com	technology	media	304	blocked	web_fetch+browser	Are we human? 人机验证	by_hostname_only	n-a	正文不可读
+portswigger.net	technology	enterprise	305	verified	web_fetch	PortSwigger	consistent	yes
+msrc.microsoft.com	technology	enterprise	306	verified	web_fetch	Microsoft Security Response Center	consistent	yes
+bankofengland.co.uk	economy	official	17	verified	web_fetch	Bank of England	consistent	yes
+bankofcanada.ca	economy	official	18	verified	web_fetch	Bank of Canada	consistent	yes
+boj.or.jp	economy	official	19	verified	web_fetch	Bank of Japan	consistent	yes	日文站，/en/ 英文
+bundesbank.de	economy	official	20	verified	web_fetch	Deutsche Bundesbank	consistent	yes
+banque-france.fr	economy	official	21	verified	web_fetch	Banque de France	consistent	yes	默认法文，/en/ 英文
+rba.gov.au	economy	official	22	verified	web_fetch	Reserve Bank of Australia	consistent	yes
+rbnz.govt.nz	economy	official	23	verified	web_fetch	Reserve Bank of New Zealand	consistent	yes
+sverigesriksbank.se	economy	official	24	no_content	web_fetch+browser	两通道均无返回	unknown	n-a	待通道恢复复验
+norges-bank.no	economy	official	25	verified	web_fetch	Norges Bank	consistent	yes	默认挪威文，/en/ 英文
+snb.ch	economy	official	26	verified	web_fetch	Swiss National Bank	consistent	yes	多语含英文
+mas.gov.sg	economy	official	27	verified	web_fetch	Monetary Authority of Singapore	consistent	yes
+hkma.gov.hk	economy	official	28	verified	web_fetch	Hong Kong Monetary Authority	consistent	yes	/eng/ 英文入口
+bnm.gov.my	economy	official	29	verified	web_fetch	Bank Negara Malaysia	consistent	yes	EN/BM 切换
+bok.or.kr	economy	official	30	verified	web_fetch	Bank of Korea	consistent	yes	/eng/ 英文站
+rbi.org.in	economy	official	31	blocked	web_fetch	The request is blocked	unknown	n-a	印度储备银行，正文不可读
+centralbank.ae	economy	official	32	verified	web_fetch	Central Bank of the UAE	consistent	yes	默认阿拉伯文，/en/ 英文
+dubailand.gov.ae	economy	official	33	verified	web_fetch	Dubai Land Department	consistent	yes	默认阿文，/en/ 英文
+wam.ae	economy	official	34	no_content	web_fetch+browser	两通道均无返回	unknown	n-a	阿联酋通讯社，待通道恢复复验
+khaleejtimes.com	economy	media	110	blocked	web_fetch	Cloudflare 人机验证（品牌名可见）	consistent	yes	正文不可读
+gulfnews.com	economy	media	111	blocked	web_fetch	Cloudflare 人机验证（品牌名可见）	consistent	yes	正文不可读
+dfm.ae	economy	industry	205	verified	web_fetch	Dubai Financial Market	consistent	yes	英文站含阿文切换
+nasdaqdubai.com	economy	industry	206	verified	web_fetch	Nasdaq Dubai	consistent	yes	裸域无内容，www 可达
+jll.com	economy	industry	207	verified	web_fetch	JLL	consistent	yes	默认中文站，另有英文入口
+knightfrank.com	economy	industry	208	verified	web_fetch	Knight Frank	consistent	yes
+propertyfinder.ae	economy	platform	301	verified	web_fetch	Property Finder	consistent	yes
+bayut.com	economy	platform	302	no_content	web_fetch+browser	两通道均无返回	unknown	n-a	待通道恢复复验
