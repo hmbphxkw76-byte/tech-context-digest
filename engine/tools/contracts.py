@@ -528,6 +528,47 @@ def conflict_problems(claims: list[EvidenceClaim], period: str = "") -> list[str
             for r in resolve_conflicts(claims, period) if r["unresolved"]]
 
 
+def conflict_declaration_problems(claims: list[EvidenceClaim], declared: Any,
+                                  period: str = "") -> list[str]:
+    """校验 C4.conflicts 声明与唯一函数实算一致——冲突记录的机器持久化入口。
+
+    只校验已声明的条目；未声明的条目不在此报错，G2 一律以实算结果为准，
+    避免「未持久化」被放大成整链路阻断。
+    """
+    if declared is None:
+        return []
+    if not isinstance(declared, list):
+        return ["C4.conflicts 必须是列表"]
+    actual = {(r["metric_id"], r["caliber_key"], r["period"]): r
+              for r in resolve_conflicts(claims, period)}
+    problems: list[str] = []
+    seen: set[tuple[str, str, str]] = set()
+    for item in declared:
+        if not isinstance(item, dict):
+            problems.append("C4.conflicts 条目必须是对象")
+            continue
+        key = (str(item.get("metric_id", "")), str(item.get("caliber_key", "")),
+               str(item.get("period", "")))
+        if key in seen:
+            problems.append(f"C4.conflicts 重复声明：{key[0]}[{key[1]}]")
+        seen.add(key)
+        if key not in actual:
+            problems.append(f"C4.conflicts 声明了实算不存在的分组：{key[0]}[{key[1]}]")
+            continue
+        ref = actual[key]
+        if str(item.get("rule_version", "")) != CONFLICT_RULE_VERSION:
+            problems.append(
+                f"C4.conflicts 规则版本过期：{key[0]}[{key[1]}] 声明 "
+                f"{item.get('rule_version')!r}，当前 {CONFLICT_RULE_VERSION}")
+        if bool(item.get("unresolved")) != bool(ref["unresolved"]):
+            problems.append(f"C4.conflicts 未解决标记与实算不符：{key[0]}[{key[1]}]")
+        if str(item.get("winner_claim_id") or "") != str(ref["winner_claim_id"] or ""):
+            problems.append(f"C4.conflicts 赢家与实算不符：{key[0]}[{key[1]}]")
+        if {str(c) for c in item.get("loser_claim_ids", [])} != set(ref["loser_claim_ids"]):
+            problems.append(f"C4.conflicts 输家集合与实算不符：{key[0]}[{key[1]}]")
+    return problems
+
+
 # ---------------------------------------------------------------- 跨契约检查
 
 
@@ -759,6 +800,18 @@ def self_test() -> int:
     record = resolve_conflicts(stale)[0]
     assert record["resolved"] and record["winner_claim_id"] == "c-new", record
     assert "时效" in record["reason"], record
+
+    # C4.conflicts 持久化声明：与实算一致则不报，篡改或过期即报；未声明不拦
+    declared = [dict(resolve_conflicts(tie)[0])]
+    assert not conflict_declaration_problems(tie, declared), "正确声明被误报"
+    assert conflict_declaration_problems(tie, None) == [], "未持久化不应被放大成阻断"
+    assert any("版本" in p for p in conflict_declaration_problems(
+        tie, [{**declared[0], "rule_version": "2000-01-01.1"}]))
+    assert any("赢家" in p for p in conflict_declaration_problems(
+        tie, [{**declared[0], "winner_claim_id": "c-low-a"}]))
+    assert any("实算不存在" in p for p in conflict_declaration_problems(
+        tie, [{"metric_id": "m-x", "caliber_key": "y"}]))
+    assert conflict_declaration_problems(tie, {"metric_id": "m-1"})
     try:
         normalize_level("verified")
         raise AssertionError("verified 未被拒绝")

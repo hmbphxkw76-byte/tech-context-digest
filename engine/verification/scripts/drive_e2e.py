@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from engine.scheduler import runner            # noqa: E402
 from engine.scheduler import state as S        # noqa: E402
+from engine.tools import contracts as C        # noqa: E402
 from engine.tools.fingerprint import fingerprint_file  # noqa: E402
 
 RUN_ID = "verify-e2e"
@@ -267,6 +268,13 @@ def mode_block() -> int:
         "self_level": "single_source",
         "metric_id": "weo_gdp_growth", "caliber_key": "yoy",
         "valid_from": "2026-04-14", "valid_to": "2027-04-14"})
+    # 正确持久化：声明必须与唯一函数实算一致；篡改声明应被校验拦下。
+    parsed = [C.claim_from_dict(d) for d in c4["claims"]]
+    declared = C.resolve_conflicts(parsed, str(c4.get("period", "")))
+    assert not C.conflict_declaration_problems(parsed, declared), "一致声明被误报"
+    tampered = [dict(r, winner_claim_id="clm-imf-1") for r in declared if r["unresolved"]]
+    assert C.conflict_declaration_problems(parsed, tampered), "篡改声明未被拦下"
+    c4["conflicts"] = declared
     write_json(path, c4)
     result, st = report("block：坏证据应停在 verify")
     ok = (result["stopped_at"] == "verify" and st is not None and st.status == "failed"

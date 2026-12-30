@@ -164,7 +164,7 @@ flowchart TB
 | `C1 RawItems` | Collector | url、domain、tier、lang、snapshot_ref、fetched_at |
 | `C2 Candidates` | Screener | item_id、dedup_key、relevance_score、filter_reason |
 | `C3 Intake` | Organizer | items[]、caliber_map、timeline |
-| `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level、metric_id（可选）、caliber_key（可选） |
+| `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level、metric_id（可选）、caliber_key（可选）；conflicts[]（可选）：跨来源冲突裁决记录（含 rule_version） |
 | `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、evidence_ids |
 | `C6 Draft` | Author | sections[]：title、sentences[]：text、refs[]；decisions[] |
 | `C7 Deck` | Presenter | slides[]：slide_id、kind、title、sentences[]：text、refs[]、decision_refs；style |
@@ -207,7 +207,7 @@ flowchart TB
 | 门 | 位置 | 通过条件 |
 |---|---|---|
 | G1 筛选门 | Screener 后 | 候选集非空；无禁用源命中；去重键唯一 |
-| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决的跨来源冲突（同指标/口径/周期平级不可分即拦） |
+| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决的跨来源冲突（同指标/口径/周期平级不可分即拦）；C4.conflicts 的声明须与唯一函数实算一致（规则版本、赢家、输家、未解决标记） |
 | G3 分析门 | Analyst 后 | 结论均挂证据；等级上限通过；反证已记录 |
 | G4 评审门 | Author 后 | 语义插件全过；指纹一致；人工清单留痕完成 |
 | G5 呈现门 | Presenter 后 | 呈现句逐字命中 C6；断裂引用 0；等级不高于源草稿与所引证据；决策件全部上屏 |
@@ -232,7 +232,7 @@ G2 是用户要求的硬通道：未通过官方校验的信息不得以任何�
 
 两个来源独立，当且仅当注册域不同、机构主体不同、非转载。任一不满足，最高 `single_source`。`cross_check` 记录 compared_fields、各自取值、一致性判定。
 
-冲突裁决复用唯一函数 `contracts.resolve_conflicts`，规则版本写入 `source_registry.cross_checks`。只有同时声明 `metric_id` 与 `caliber_key` 的条目才参与自动比较；未声明的条目不追溯强判，避免把不同事实误判为冲突。比较基于归一化陈述文本，语义同义/近义不在自动范围。规则顺序：
+冲突裁决复用唯一函数 `contracts.resolve_conflicts`，结果记入 `C4.conflicts`（唯一机器载体；`data/processed/**/source_registry.json::cross_checks` 仅为汇总视图，不再是唯一凭据），由 `contracts.conflict_declaration_problems` 校验声明与实算一致。口径差异（非冲突）留在 `C3.caliber_map`。只有同时声明 `metric_id` 与 `caliber_key` 的条目才参与自动比较；未声明的条目不追溯强判，避免把不同事实误判为冲突。比较基于归一化陈述文本，语义同义/近义不在自动范围。规则顺序：
 
 1. 先归一口径：口径不同则并列，不判冲突；
 2. 同口径同周期：信息等级高者胜；
@@ -421,7 +421,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 - 信息增量判据写入 `screener/SKILL.md`，字段 `info_gain`，低于阈值的候选剔除。
 - 饱和判据写入 `collector/SKILL.md`，连续两轮信息增量低于阈值即结束采集。
 - 反证与他方反应写入 `C5 Analysis.units[]` 的必填字段。
-- 跨来源冲突调用 `contracts.resolve_conflicts`，结果记入 `source_registry.cross_checks`；平级不可分不得强行合成。
+- 跨来源冲突调用 `contracts.resolve_conflicts`，结果记入 `C4.conflicts`；平级不可分不得强行合成，且必须标记未解决。
 - 前景对称写入 `author/SKILL.md`：任何收益表述必须有对应风险表述。
 
 运行级保障链条（实证／破窗／留痕／形式化／兜底／复盘）与配套技能组合见 [methodology/README.md](methodology/README.md)，本节不复述。

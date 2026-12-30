@@ -7,6 +7,7 @@
 - `anchor` 未在快照正文命中即拦截（内容不可回溯）。
 - 独立性自报约束：`independent_count` 被夹到 `source_count`，虚报拿不到更高等级。
 - 跨来源冲突：同指标且同口径的平级相反陈述由 `contracts.resolve_conflicts` 裁决；不可分时保留双方并标记未解决，G2 直接拦下转人工。
+- 冲突持久化：裁决记录写入 `C4.conflicts`；已声明条目由 `contracts.conflict_declaration_problems` 校验（规则版本、赢家、输家集合、未解决标记须与实算一致），篡改/过期即报；未声明不放大成阻断。
 
 ## How to get to it (user POV)
 

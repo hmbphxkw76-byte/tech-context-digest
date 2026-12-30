@@ -64,7 +64,8 @@ def g1_candidates(candidates: list[Any], policy: dict | None = None) -> list[str
 
 def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
                 snapshot_index: dict[str, str] | None = None,
-                snapshot_root: Path | None = None, theme: str = "") -> list[str]:
+                snapshot_root: Path | None = None, theme: str = "",
+                conflicts: Any = None) -> list[str]:
     """核验门：字段完整、定级不高于依据、官方等级必须命中真实快照且锚点可回查、时效有效。"""
     claims = _claims(claims)
     index = S.snapshot_index() if snapshot_index is None else snapshot_index
@@ -128,8 +129,9 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
             if bad_dates:
                 problems.append(
                     f"G2：{claim.claim_id} 日期无快照依据（{'/'.join(bad_dates[:3])}）")
-    # 跨来源冲突：只拦未解决冲突；已裁决的赢家/输家由 contracts.resolve_conflicts 留痕。
+    # 跨来源冲突：只拦未解决冲突；C4.conflicts 的持久化声明须与唯一函数实算一致。
     problems.extend(C.conflict_problems(claims, period))
+    problems.extend(C.conflict_declaration_problems(claims, conflicts, period))
     return problems
 
 
@@ -193,7 +195,8 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
         "G2": g2_evidence(claims, period=period,
                           snapshot_index=payload.get("_snapshot_index"),
                           snapshot_root=payload.get("_snapshot_root"),
-                          theme=str(payload.get("theme", ""))),
+                          theme=str(payload.get("theme", "")),
+                          conflicts=payload.get("conflicts")),
         "G3": g3_analysis(payload.get("units", []), {c.claim_id for c in claims}),
     }
     claim_levels = {}
