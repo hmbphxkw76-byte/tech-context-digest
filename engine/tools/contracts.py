@@ -235,6 +235,7 @@ class Draft:
     declared_level: str
     sections: list[Section]
     decisions: list[DecisionItem]
+    charts: list[dict] = field(default_factory=list)
     pending: list[str] = field(default_factory=list)
 
     @property
@@ -243,10 +244,47 @@ class Draft:
             raise ValueError("declared_level 缺失：报告必须声明信息等级")
         return normalize_level(self.declared_level)
 
+    CHART_TYPES = {"cards", "timeline", "bar", "table"}
+    CHART_KEYS = {"cards": ("value", "label"), "timeline": ("date", "text"),
+                 "bar": ("label", "value"), "table": ()}
+
     def validate(self) -> list[str]:
         problems = []
         if not self.sections:
             problems.append("C6 至少要有一个 section")
+        for i, ch in enumerate(self.charts):
+            kind = str(ch.get("type", ""))
+            if kind not in self.CHART_TYPES:
+                problems.append(
+                    f"C6.charts[{i}] type 非法：{kind!r}（可选 {sorted(self.CHART_TYPES)}）")
+                continue
+            data = ch.get("data", [])
+            if not isinstance(data, list) or not data:
+                problems.append(f"C6.charts[{i}]（{kind}）data 必须为非空数组")
+                continue
+            if kind == "table":
+                # table 的行是数组，列数由 columns 决定
+                for j, row in enumerate(data):
+                    if not isinstance(row, list) or not row:
+                        problems.append(
+                            f"C6.charts[{i}].data[{j}]（table）必须为非空数组行")
+                continue
+            for j, row in enumerate(data):
+                if not isinstance(row, dict):
+                    problems.append(f"C6.charts[{i}].data[{j}]（{kind}）必须是对象")
+                    continue
+                miss = [k for k in self.CHART_KEYS[kind] if k not in row]
+                if miss:
+                    problems.append(
+                        f"C6.charts[{i}].data[{j}]（{kind}）缺字段 {miss}")
+                if kind == "bar":
+                    try:
+                        float(row.get("value"))
+                    except (TypeError, ValueError):
+                        problems.append(
+                            f"C6.charts[{i}].data[{j}]（bar）value 非数值：{row.get('value')!r}")
+            if kind == "table" and not ch.get("columns"):
+                problems.append(f"C6.charts[{i}]（table）缺 columns")
         return problems
 
 
@@ -371,6 +409,7 @@ def draft_from_dict(data: dict) -> Draft:
     return Draft(period=data.get("period", ""),
                  declared_level=data.get("declared_level", ""),
                  sections=sections, decisions=decisions,
+                 charts=[dict(c) for c in data.get("charts", [])],
                  pending=list(data.get("pending", [])))
 
 

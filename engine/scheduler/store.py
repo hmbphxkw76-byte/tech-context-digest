@@ -25,18 +25,27 @@ def versions(run: Path, code: str) -> list[int]:
 
 
 def _dump(data: dict) -> str:
-    return json.dumps(data, ensure_ascii=False, indent=2)
+    # 尾部换行与仓库契约文件既有字节一致，避免指纹因排版差异漂移
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def _same_content(target: Path, data: dict) -> bool:
+    """语义等价即视为未变：仅格式差异不触发归档，避免为排版噪音留历史。"""
+    try:
+        return json.loads(target.read_text(encoding="utf-8")) == data
+    except (OSError, ValueError):
+        return False
 
 
 def save_contract(run: Path, code: str, data: dict) -> Path:
     """写入 ``CN.json``；若磁盘上的旧版内容不同，先归档为 ``CN.vK.json``。
 
-    内容相同则不产生新归档（幂等重写不制造噪音）。
+    内容相同（含仅格式差异）则不产生新归档（幂等重写不制造噪音）。
     """
     run.mkdir(parents=True, exist_ok=True)
     target = run / f"{code}.json"
     payload = _dump(data)
-    if target.exists() and target.read_text(encoding="utf-8") != payload:
+    if target.exists() and not _same_content(target, data):
         nxt = (versions(run, code) or [0])[-1] + 1
         (run / f"{code}.v{nxt}.json").write_text(
             target.read_text(encoding="utf-8"), encoding="utf-8")
@@ -69,5 +78,63 @@ def self_test() -> int:
     return 0
 
 
+CONTRACT_CODES = ("C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7")
+
+
+def import_handwritten(run: Path, codes: tuple[str, ...] = CONTRACT_CODES) -> list[Path]:
+    """把已存在于盘面的手写契约经唯一入口重新落盘（幂等）。
+
+    用途：生成器直写的 run 与 CrewAI 工具链共用同一入口后补登记，
+    使「契约经入口写入」在生产路径上成立；内容语义未变时不产生归档。
+    """
+    written: list[Path] = []
+    for code in codes:
+        source = run / f"{code}.json"
+        if not source.exists():
+            continue
+        data = json.loads(source.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError(f"{source} 不是对象契约")
+        written.append(save_contract(run, code, data))
+    return written
+
+
+def main(argv: list[str]) -> int:
+    import argparse
+    parser = argparse.ArgumentParser(prog="store")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    imp = sub.add_parser("import-handwritten", help="把手写契约经唯一入口重新落盘")
+    imp.add_argument("run_id")
+    imp.add_argument("--attempt", default="1")
+    imp.add_argument("--all", action="store_true", help="扫描 runtime/agent 下全部 run")
+    args = parser.parse_args(argv)
+    root = Path(__file__).resolve().parents[2]
+    runs_dir = root / "runtime" / "agent"
+    def _attempt_dirs(base: Path) -> list[Path]:
+        """run 目录下含契约的 attempt 子目录；契约直接落在根目录时返回自身。"""
+        direct = base if (base / "C0.json").exists() else None
+        subs = [p for p in sorted(base.iterdir())
+                if p.is_dir() and (p / "C0.json").exists()]
+        return [direct] if direct else subs
+
+    bases = ([p for p in sorted(runs_dir.iterdir())
+              if p.is_dir() and not p.name.startswith("verify-")]
+             if args.all else [runs_dir / args.run_id / args.attempt])
+    total = 0
+    for base in bases:
+        if not base.is_dir():
+            print(f"跳过（不存在）：{base}")
+            continue
+        for run in _attempt_dirs(base):
+            paths = import_handwritten(run)
+            total += len(paths)
+            print(f"[OK] {base.name}/{run.name}: 经入口写入 {len(paths)} 份契约")
+    print(f"合计 {total} 份")
+    return 0
+
+
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1:
+        raise SystemExit(main(sys.argv[1:]))
     raise SystemExit(self_test())

@@ -113,6 +113,11 @@ def _charts_html(c6: dict) -> str:
                 for row in data)
             out.append(f"<h2>{title}</h2><table><thead><tr>{head}</tr></thead>"
                         f"<tbody>{body}</tbody></table>")
+        else:
+            # 未知图表类型不得静默丢弃：契约层会拦，这里兜底报错
+            raise ValueError(
+                f"未知图表 type={kind!r}（可选 cards/timeline/bar/table），"
+                f"标题={title!r}")
     return "\n".join(out)
 
 
