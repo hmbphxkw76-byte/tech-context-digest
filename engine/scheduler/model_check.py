@@ -14,6 +14,9 @@ from collections import deque
 
 PHASES = 8
 
+# 真实阶段表中的门阶段（与 GATE_OF_PHASE 一致）
+GATE_PHASES = (1, 3, 4, 5, 6)
+
 INVARIANTS = {
     "TypeOK": lambda s: (0 <= s[0] <= s[1] < PHASES          # travel <= phase
                          and isinstance(s[2], bool) and isinstance(s[3], bool)
@@ -33,6 +36,9 @@ INVARIANTS = {
     "NoFailAfterRoundPass": lambda s: (not s[3]) or (s[0] not in s[6]),
     # 失败是终态之一：不再走向 done
     "FailIsTerminal": lambda s: (not s[3]) or (not s[2]),
+    # 发布（done）必须已登记全部阶段门——短路可以放宽升级条件，但绕不过任何一道门
+    "PublishRequiresAllGates": lambda s: (not s[2]) or
+                                        all(g in s[5] for g in GATE_PHASES),
 }
 
 
@@ -65,8 +71,9 @@ def _key(state: tuple) -> tuple:
             frozenset(state[4]), frozenset(state[5]), frozenset(state[6]))
 
 
-def explore() -> tuple[int, int, list[tuple[str, tuple]]]:
-    """返回（可达状态数, 转移边数, 违例清单）。"""
+def explore(successors_fn=None) -> tuple[int, int, list[tuple[str, tuple]]]:
+    """返回（可达状态数, 转移边数, 违例清单）。可注入被污染的转移关系做反向探针。"""
+    step = successors if successors_fn is None else successors_fn
     start = (0, 0, False, False, frozenset(), frozenset(), frozenset())
     seen = {_key(start)}
     queue = deque([(start, ())])
@@ -77,13 +84,43 @@ def explore() -> tuple[int, int, list[tuple[str, tuple]]]:
         for name, check in INVARIANTS.items():
             if not check(state):
                 violations.append((name, state))
-        for nxt in successors(state):
+        for nxt in step(state):
             edges += 1
             key = _key(nxt)
             if key not in seen:
                 seen.add(key)
                 queue.append((nxt, path + (state,)))
     return len(seen), edges, violations
+
+
+def successors_bypassed(state: tuple) -> list[tuple]:
+    """被污染的转移关系（反例注入）：过门却不登记 gate，模拟「未过 G2 仍推进下游」。"""
+    travel, phase, done, failed, accepted, gates, round_ = state
+    if failed:
+        return []
+    if done:
+        return [(0, phase, False, False, accepted, gates, frozenset())]
+    out = []
+    for i in range(PHASES - 1):
+        if i != travel:
+            continue
+        if i == phase:
+            # 注入点：gates' 不含 i（漏登记），其余与 Advance 相同
+            out.append((i + 1, i + 1, False, False,
+                        accepted | {i}, gates, round_ | {i}))
+        elif i in accepted and i in gates:
+            out.append((i + 1, phase, False, False, accepted, gates, round_))
+        out.append((travel, phase, False, True, accepted, gates, round_))
+    if travel == PHASES - 1 and phase == PHASES - 1:
+        out.append((travel, phase, True, False,
+                    accepted | {PHASES - 1}, gates, round_ | {PHASES - 1}))
+    return out
+
+
+def bypass_probe() -> list[tuple[str, tuple]]:
+    """反向探针：注入违规转移后必须出现不变量违例；返回违例清单（空即门禁形同虚设）。"""
+    _, _, violations = explore(successors_bypassed)
+    return violations
 
 
 # 真实阶段表与模型门键的映射（阶段下标 → run_pipeline_gates 的门键）
@@ -217,6 +254,12 @@ def self_test() -> int:
                                                    frozenset({2}), frozenset({2}),
                                                    frozenset({2}))), \
         "本轮已过门却记失败未被识别"
+    # 反向探针：注入「过门不登记 gate」的污染转移，必须被不变量抓住
+    violations = bypass_probe()
+    caught = {name for name, _ in violations}
+    assert caught & {"GateBeforeAccept", "PublishRequiresAllGates"}, \
+        f"绕过 G2 的污染转移未被任何不变量识别：{caught}"
+    print(f"[OK] 绕过注入被拒（违例 {len(violations)} 条，命中 {sorted(caught)}）")
     print(f"[OK] 状态机不变量穷举通过（可达状态 {states}，转移边 {edges}）")
     return 0
 

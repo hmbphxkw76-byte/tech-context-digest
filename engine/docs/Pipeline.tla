@@ -6,6 +6,10 @@
 \* v2 -> v3：区分「历史验收 accepted」与「本轮过门 round」。
 \* 重跑时一个历史已验收的阶段在本轮失败是合法的（failures.jsonl 记录的就是这件事），
 \* v2 的 NoAcceptAfterFail 混用两者而产生伪违规；v3 用 round 把它们分开。
+\*
+\* v4（2026-12-30）：新增 PublishRequiresAllGates——发布必须已登记全部阶段门，
+\* 形式化原待办「不存在绕过 G2 的路径」；反向用例见 engine/scheduler/model_check.py::bypass_probe
+\* （注入「过门不登记 gate」的污染转移，不变量必须拒绝）。
 
 EXTENDS Naturals
 
@@ -118,4 +122,7 @@ NoFailAfterRoundPass == failed => travel \notin round
 
 \* 失败是终态之一：不再走向 done
 FailIsTerminal == failed => done = FALSE
+
+\* 发布（done）必须已登记全部阶段门（1=G1、3=G2、4=G3、5=G4、6=G5）——短路只放宽升级条件，绕不过任何一道门
+PublishRequiresAllGates == done => {1,3,4,5,6} \subseteq gates
 ====

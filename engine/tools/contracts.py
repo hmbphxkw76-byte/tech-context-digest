@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -21,7 +22,9 @@ LEVELS = ("assumption", "inference", "single_source", "multi_confirmed", "offici
 RANK = {name: rank for rank, name in enumerate(LEVELS)}
 
 # 跨来源冲突裁决规则版本。规则改动必须递增版本，便于重算与审计。
-CONFLICT_RULE_VERSION = "2026-12-30.1"
+# .2：比较前对数值写法做确定性归一（全角→半角、千分位、去尾零），只做写法层，不做语义等价。
+CONFLICT_RULE_VERSION = "2026-12-30.2"
+_CONFLICT_NUM = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?")
 CONFLICT_RULES = (
     "同口径同周期：信息等级高者胜",
     "同等级：独立来源数多者胜",
@@ -447,8 +450,15 @@ def deck_from_dict(data: dict) -> Deck:
 # ---------------------------------------------------------------- 跨来源冲突裁决
 
 
+def _norm_num(match: re.Match) -> str:
+    number = float(match.group(0).replace(",", ""))
+    return str(int(number)) if number.is_integer() else repr(number)
+
+
 def _conflict_text(value: str) -> str:
-    return " ".join((value or "").split())
+    """归一化用于比较：全角转半角、数值写法统一（千分位/尾零）。不做语义等价。"""
+    text = unicodedata.normalize("NFKC", value or "")
+    return " ".join(_CONFLICT_NUM.sub(_norm_num, text).split())
 
 
 def _freshness(claim: EvidenceClaim) -> str:
@@ -800,6 +810,20 @@ def self_test() -> int:
     record = resolve_conflicts(stale)[0]
     assert record["resolved"] and record["winner_claim_id"] == "c-new", record
     assert "时效" in record["reason"], record
+
+    # 数值写法归一：1% / 1.0% / １％ 视为同一陈述，不误判为冲突
+    wrote_same = [EvidenceClaim(claim_id="c-w-a", statement="增长 1%。", locator="p1",
+                                level_basis={"source_count": 1, "independent_count": 1},
+                                self_level="single_source", metric_id="m-2",
+                                caliber_key="headline"),
+                  EvidenceClaim(claim_id="c-w-b", statement="增长 １．０％。", locator="p2",
+                                level_basis={"source_count": 1, "independent_count": 1},
+                                self_level="single_source", metric_id="m-2",
+                                caliber_key="headline")]
+    rec = resolve_conflicts(wrote_same)[0]
+    assert rec["resolved"] and not rec["unresolved"], rec
+    assert not conflict_problems(wrote_same), "等价数值被误判为冲突"
+    assert not conflict_declaration_problems(wrote_same, [dict(rec)])
 
     # C4.conflicts 持久化声明：与实算一致则不报，篡改或过期即报；未声明不拦
     declared = [dict(resolve_conflicts(tie)[0])]
