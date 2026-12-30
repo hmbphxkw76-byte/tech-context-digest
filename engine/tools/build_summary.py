@@ -127,8 +127,8 @@ a:hover{text-decoration:underline}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .hero .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-  border-radius:10px;padding:8px 16px;font-size:12px;color:rgba(255,255,255,.85)}
-.hero .stat b{font-size:20px;display:block;color:#fff;line-height:1.3}
+  border-radius:8px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.85)}
+.hero .stat b{font-size:13px;display:block;color:#fff;line-height:1.25}
 
 /* ── 吸顶操作栏 ── */
 .filterbar{position:sticky;top:0;z-index:40;
@@ -260,9 +260,9 @@ a:hover{text-decoration:underline}
   function renderStats(){
     var s = DATA.stats;
     $("stats").innerHTML =
-      '<span class="stat"><b>' + s.countries + '</b>国家/地区</span>'
+      '<span class="stat"><b>' + s.countries + '</b>区域</span>'
       + '<span class="stat"><b>' + s.industries + '</b>行业</span>'
-      + '<span class="stat"><b>' + s.reports + '</b>报告总数</span>';
+      + '<span class="stat"><b>' + s.reports + '</b>报告</span>';
   }
 
   function renderRegion(){
