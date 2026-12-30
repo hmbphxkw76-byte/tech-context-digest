@@ -6,14 +6,14 @@
   python drive_e2e.py resume      # 再跑一轮，期望全 skipped
   python drive_e2e.py tamper      # 改 C4 后再跑，期望仅 verify 重跑
   python drive_e2e.py theme <theme> [scope]   # 任选主题造 run，验证零代码接入
-  python drive_e2e.py block       # 坏证据应停在 verify 且 state=failed
+  python drive_e2e.py block       # 禁用域／伪造哈希／平级冲突应停在 verify 且 state=failed
   python drive_e2e.py cleanup     # 删除演示 run 产物（只删 runtime/agent/verify-*/）
 
 判据（脚本以退出码表达）：
   happy   八阶段全 accepted，publish.synthesized=true，state=accepted
   resume  八阶段全 skipped，stopped_at=None
   tamper  verify=accepted，其余 skipped
-  block   stopped_at=verify，state=failed，failures.jsonl 存在
+  block   stopped_at=verify，state=failed，failures.jsonl 存在（含未解决跨来源冲突）
 
 注意：happy/block 会向 engine/run_log/ledger.jsonl 追加审计事件（append-only，设计行为）。
 """
@@ -249,10 +249,24 @@ def mode_block() -> int:
     seed()
     path = run_dir() / "C4.json"
     c4 = read_json(path)
+    original_digest = c4["claims"][0]["level_basis"]["archive_hash"]
     basis = c4["claims"][0]["level_basis"]
     basis["domain"] = "random-blog.example"
     basis["archive_hash"] = "deadbeef"
     c4["claims"][0]["self_level"] = "single_source"
+    c4["claims"][0]["metric_id"] = "weo_gdp_growth"
+    c4["claims"][0]["caliber_key"] = "yoy"
+    # 同指标、同口径、同秩同级平级相反陈述：G2 必须按未解决冲突拦下。
+    c4["claims"].append({
+        "claim_id": "clm-imf-conflict", "statement": "IMF 认为全球增长仍然稳健。",
+        "locator": ANCHOR,
+        "level_basis": {"tier": "official", "domain": "imf.org",
+                        "source_count": 1, "independent_count": 0,
+                        "archive_hash": original_digest, "locator": "p.1#para-1",
+                        "anchor": ANCHOR},
+        "self_level": "single_source",
+        "metric_id": "weo_gdp_growth", "caliber_key": "yoy",
+        "valid_from": "2026-04-14", "valid_to": "2027-04-14"})
     write_json(path, c4)
     result, st = report("block：坏证据应停在 verify")
     ok = (result["stopped_at"] == "verify" and st is not None and st.status == "failed"

@@ -6,6 +6,7 @@
 - 伪造 `archive_hash` 拦截（必须命中真实快照指纹）。
 - `anchor` 未在快照正文命中即拦截（内容不可回溯）。
 - 独立性自报约束：`independent_count` 被夹到 `source_count`，虚报拿不到更高等级。
+- 跨来源冲突：同指标且同口径的平级相反陈述由 `contracts.resolve_conflicts` 裁决；不可分时保留双方并标记未解决，G2 直接拦下转人工。
 
 ## How to get to it (user POV)
 

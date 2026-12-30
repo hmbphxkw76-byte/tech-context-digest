@@ -10,8 +10,8 @@ C6/C7 在 runtime 里有 G4/G5 逐句把关，但**发布之后的 md/html 不�
 
 `engine/tools/report_render.py::doc_pair_problems(markdown, html_doc)`：
 
-- md 每个非结构行（去掉【clm-XX】标记后）必须原样出现在 html 正文文本中；
-- html 不得出现溯源标记；
+- md 每个非结构行（去掉 `【clm-XX】` 标记后）必须原样出现在 html 正文文本中；
+- html 保留紧凑来源角标 `[clm-XX]`（不得省略、改写 refs）；全宽 `【…】` 仅用于 md 证据稿，不进入 html；
 - 结构行（标题 `#`/`>`、表格 `|`、分隔线 `---`、空行）不参与句子比对；
 - 决策件与 footer 的 `- ` 列表行取正文参与比对。
 

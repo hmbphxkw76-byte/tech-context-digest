@@ -49,7 +49,7 @@ python engine/verification/scripts/drive_e2e.py <mode>
 | `lineage` | 改上游 C2 后再跑 | `screen`/`organize` 重跑；C8 回执指纹同步刷新 |
 | `theme <theme> [scope]` | 任选主题造 run（读 profile＋快照） | 八阶段全 `accepted`，验证新主题零代码接入 |
 | `crash` | 把 C4 写成损坏 JSON | 停在 `verify`、`state=failed`，状态与判定证据齐全且不崩溃 |
-| `block` | 造含禁用域／伪造哈希的坏证据 | 停在 `verify`，`state.status=failed`，`failures.jsonl` 留痕 |
+| `block` | 造含禁用域／伪造哈希／平级未解决冲突的坏证据 | 停在 `verify`，`state.status=failed`，`failures.jsonl` 留痕 |
 | `cleanup` | 删掉演示 run 目录 | `runtime/agent/verify-e2e/` 清空 |
 
 每轮跑完读这些文件作为判据（不要只看退出码）：

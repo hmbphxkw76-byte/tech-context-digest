@@ -128,6 +128,8 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
             if bad_dates:
                 problems.append(
                     f"G2：{claim.claim_id} 日期无快照依据（{'/'.join(bad_dates[:3])}）")
+    # 跨来源冲突：只拦未解决冲突；已裁决的赢家/输家由 contracts.resolve_conflicts 留痕。
+    problems.extend(C.conflict_problems(claims, period))
     return problems
 
 

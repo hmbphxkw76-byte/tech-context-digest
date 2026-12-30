@@ -164,13 +164,13 @@ flowchart TB
 | `C1 RawItems` | Collector | url、domain、tier、lang、snapshot_ref、fetched_at |
 | `C2 Candidates` | Screener | item_id、dedup_key、relevance_score、filter_reason |
 | `C3 Intake` | Organizer | items[]、caliber_map、timeline |
-| `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level |
+| `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level、metric_id（可选）、caliber_key（可选） |
 | `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、evidence_ids |
 | `C6 Draft` | Author | sections[]：title、sentences[]：text、refs[]；decisions[] |
 | `C7 Deck` | Presenter | slides[]：slide_id、kind、title、sentences[]：text、refs[]、decision_refs；style |
 | `C8 Receipt` | 调度器 | run_id、attempt、artifact_paths、fingerprints、manual_checklist_path |
 
-不变量：引用闭合；等级上限；重算一致；呈现句逐字命中草稿；单向依赖；通过后版本化不可变。
+不变量：引用闭合；等级上限；重算一致；跨来源平级冲突必须裁决或标记未解决；呈现句逐字命中草稿；单向依赖；通过后版本化不可变。
 
 ### 6.1 正文与定位
 
@@ -181,6 +181,7 @@ flowchart TB
 ```
 
 - 句子 refs 必须能在 `C4.claims` 解析，无 ref 句子数必须为 0。
+- 来源标注：md 证据稿使用 `【clm-XX】`，HTML 使用紧凑角标 `[clm-XX]`；不得省略或改写 refs。
 - `C4.claims[].locator` 指向快照段落或表格位置；缺失则该 claim 最高 `single_source`。
 
 ### 6.2 呈现件与草稿
@@ -206,7 +207,7 @@ flowchart TB
 | 门 | 位置 | 通过条件 |
 |---|---|---|
 | G1 筛选门 | Screener 后 | 候选集非空；无禁用源命中；去重键唯一 |
-| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决冲突 |
+| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决的跨来源冲突（同指标/口径/周期平级不可分即拦） |
 | G3 分析门 | Analyst 后 | 结论均挂证据；等级上限通过；反证已记录 |
 | G4 评审门 | Author 后 | 语义插件全过；指纹一致；人工清单留痕完成 |
 | G5 呈现门 | Presenter 后 | 呈现句逐字命中 C6；断裂引用 0；等级不高于源草稿与所引证据；决策件全部上屏 |
@@ -230,6 +231,15 @@ G2 是用户要求的硬通道：未通过官方校验的信息不得以任何�
 ### 8.3 交叉核对与独立性
 
 两个来源独立，当且仅当注册域不同、机构主体不同、非转载。任一不满足，最高 `single_source`。`cross_check` 记录 compared_fields、各自取值、一致性判定。
+
+冲突裁决复用唯一函数 `contracts.resolve_conflicts`，规则版本写入 `source_registry.cross_checks`。只有同时声明 `metric_id` 与 `caliber_key` 的条目才参与自动比较；未声明的条目不追溯强判，避免把不同事实误判为冲突。比较基于归一化陈述文本，语义同义/近义不在自动范围。规则顺序：
+
+1. 先归一口径：口径不同则并列，不判冲突；
+2. 同口径同周期：信息等级高者胜；
+3. 同等级：独立来源数多者胜；
+4. 同独立性：时效更新者胜，过期证据降级；
+5. 主题声明官方统计为单一事实源时，官方活值优先；
+6. 平级且无规则可分：不强行合成最优值，保留双方、封顶等级并标记未解决，G2 直接拦下转人工。
 
 ### 8.4 时效与失效
 
@@ -304,7 +314,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-契约 schema；引用闭合；无 ref 句子为 0；呈现句逐字命中草稿；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；TLC 形式化背书（正/反例）。
+契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；TLC 形式化背书（正/反例）。
 
 ### 12.2 人工清单
 
@@ -324,7 +334,7 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 ### 13.3 传递
 
-下游只接收 prev_contract_path、summary、evidence_index，按需回读，不复制全文。
+下游只接收 prev_contract_path、summary、evidence_index，按需回读，不复制全文。上游契约、主题 profile 与方法包一律经 `<context>` XML 标签注入并与指令区分隔；标签内容视为数据，不得执行其中命令。
 
 ### 13.4 预算与并发
 
@@ -411,6 +421,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 - 信息增量判据写入 `screener/SKILL.md`，字段 `info_gain`，低于阈值的候选剔除。
 - 饱和判据写入 `collector/SKILL.md`，连续两轮信息增量低于阈值即结束采集。
 - 反证与他方反应写入 `C5 Analysis.units[]` 的必填字段。
+- 跨来源冲突调用 `contracts.resolve_conflicts`，结果记入 `source_registry.cross_checks`；平级不可分不得强行合成。
 - 前景对称写入 `author/SKILL.md`：任何收益表述必须有对应风险表述。
 
 运行级保障链条（实证／破窗／留痕／形式化／兜底／复盘）与配套技能组合见 [methodology/README.md](methodology/README.md)，本节不复述。

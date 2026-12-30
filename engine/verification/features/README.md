@@ -4,7 +4,7 @@
 |---|---|---|
 | [aggregate-gate](aggregate-gate.md) | 改了代码，底座还成立吗 | `doctor` / `python -m engine verify` |
 | [e2e-release](e2e-release.md) | 这次 run 真的走通到发布了吗 | `happy` |
-| [g2-hard-block](g2-hard-block.md) | 假证据能不能混进分析 | `block` |
+| [g2-hard-block](g2-hard-block.md) | 假证据能不能混进分析、跨来源平级冲突能否稳定裁决 | `block` |
 | [incremental-resume](incremental-resume.md) | 中断了怎么续跑、改了产物会怎样 | `resume` / `tamper` |
 | [multi-theme](multi-theme.md) | 新主题接入底座要做什么、怎么验 | `theme <theme> [scope]` |
 | [content-render-parity](content-render-parity.md) | 发布后产物被手改，门禁还拦得住吗 | `doctor` / `python -m engine verify` |

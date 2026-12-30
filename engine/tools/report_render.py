@@ -1,7 +1,6 @@
 """报告渲染与一致性校验：C6 → md/html，双向句子集合核对。
 
-依据 engine/docs/rebuild-blueprint.md §6.1 与 §14。md 保留【clm-XX】溯源标记
-供人读，html 只出干净正文；两份产物的句子集合必须与 C6 完全一致，避免手工双写漂移。
+依据 engine/docs/rebuild-blueprint.md §6.1 与 §14。md 使用 `【clm-XX】`、HTML 使用紧凑角标 `[clm-XX]` 标注来源；两份产物的句子集合必须与 C6 完全一致，避免手工双写漂移。
 
 用法：
     python -m engine.tools.report_render --run-id <id> --reports-dir <dir>
@@ -72,9 +71,9 @@ def _sections_html(c6: dict) -> str:
     for section in c6["sections"]:
         out.append(f"<h2>{H.escape(section['title'])}</h2>")
         for sent in section["sentences"]:
-            refs = " ".join(sent["refs"])
-            out.append(f"<p>{H.escape(sent['text'])} "
-                       f"<span class='meta'>[{H.escape(refs)}]</span></p>")
+            refs = " ".join(f"[{H.escape(r)}]" for r in sent["refs"])
+            suffix = f" <span class='source'>{refs}</span>" if refs else ""
+            out.append(f"<p>{H.escape(sent['text'])}{suffix}</p>")
     return "\n".join(out)
 
 
@@ -172,7 +171,8 @@ def render_html(c6: dict, title: str, footer: list[str] | None = None,
            "<style>body{font-family:-apple-system,'Segoe UI',sans-serif;max-width:820px;"
            "margin:2rem auto;line-height:1.7;padding:0 1rem}"
            "h1{border-bottom:2px solid #333;padding-bottom:.4rem}h2{margin-top:2rem}"
-           ".meta{color:#555;font-size:.9rem}</style>",
+           ".meta{color:#555;font-size:.9rem}"
+           ".source{color:#7a8798;font-size:.85rem;white-space:nowrap}</style>",
            "</head>", "<body>", f"<h1>{H.escape(title)}</h1>", body, "<hr>",
            f"<p class='meta'>{H.escape(footer_items[0])}"]
     for item in footer_items[1:]:
@@ -290,6 +290,7 @@ def self_test() -> int:
         tpl_html = render_html(c6, "样例", ["run_id x"], template_path=str(tpl))
         assert not consistency_problems(tpl_md, tpl_html, c6)
         assert "【clm-1】" in tpl_md and "【clm-1】" not in tpl_html
+        assert "[clm-1]" in tpl_html, "HTML 未保留来源角标"
     # 内容层双份一致性（发布后防篡改门禁）
     pair_md = render_markdown(c6, "样例", ["run_id x"])
     pair_html = render_html(c6, "样例", ["run_id x"])

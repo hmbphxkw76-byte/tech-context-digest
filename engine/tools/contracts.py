@@ -20,6 +20,16 @@ SCHEMA_VERSION = "3.2"
 LEVELS = ("assumption", "inference", "single_source", "multi_confirmed", "official_verified")
 RANK = {name: rank for rank, name in enumerate(LEVELS)}
 
+# 跨来源冲突裁决规则版本。规则改动必须递增版本，便于重算与审计。
+CONFLICT_RULE_VERSION = "2026-12-30.1"
+CONFLICT_RULES = (
+    "同口径同周期：信息等级高者胜",
+    "同等级：独立来源数多者胜",
+    "同独立性：时效更新者胜（valid_from/valid_to）",
+    "主题单一事实源：官方源优先",
+    "平级不可分：不强行合成，保留双方并标记未解决",
+)
+
 # verified 不直接映射，必须由 level_basis 重算。
 ALIASES = {
     "media_unverified": "single_source",
@@ -140,6 +150,8 @@ class EvidenceClaim:
     self_level: str
     valid_from: str = ""
     valid_to: str = ""
+    metric_id: str = ""
+    caliber_key: str = ""
 
     @property
     def level(self) -> str:
@@ -388,7 +400,8 @@ def claim_from_dict(data: dict) -> EvidenceClaim:
     return EvidenceClaim(**{k: v for k, v in data.items()
                             if k in {"claim_id", "statement", "locator",
                                      "level_basis", "self_level",
-                                     "valid_from", "valid_to"}})
+                                     "valid_from", "valid_to",
+                                     "metric_id", "caliber_key"}})
 
 
 def unit_from_dict(data: dict) -> AnalysisUnit:
@@ -429,6 +442,90 @@ def deck_from_dict(data: dict) -> Deck:
                 source_draft=data.get("source_draft", ""),
                 slides=slides, style=dict(data.get("style", {})),
                 pending=list(data.get("pending", [])))
+
+
+# ---------------------------------------------------------------- 跨来源冲突裁决
+
+
+def _conflict_text(value: str) -> str:
+    return " ".join((value or "").split())
+
+
+def _freshness(claim: EvidenceClaim) -> str:
+    """时效键：优先 valid_from，缺失时退回 valid_to；空值排最后。"""
+    return str(claim.valid_from or claim.valid_to or "").strip()
+
+
+def _conflict_score(claim: EvidenceClaim) -> tuple[int, int, str, bool]:
+    """裁决分数：等级、独立性、时效、官方单一事实源。"""
+    try:
+        level = RANK[normalize_level(claim.self_level)]
+    except ValueError:
+        level = RANK["assumption"]
+    basis = claim.level_basis or {}
+    independent = int(basis.get("independent_count", 0) or 0)
+    return (level, independent, _freshness(claim),
+            str(basis.get("tier", "")) == "official")
+
+
+def resolve_conflicts(claims: list[EvidenceClaim], period: str = "") -> list[dict[str, Any]]:
+    """按唯一规则裁决同指标、同口径、同周期的冲突陈述。
+
+    返回记录含 winner_claim_id / loser_claim_ids / unresolved / reason /
+    rule_version。平级不可分时不选赢家，保留双方并标记未解决。
+    """
+    groups: dict[tuple[str, str, str], list[EvidenceClaim]] = {}
+    for claim in claims:
+        # 必须同时声明同指标与同口径才做冲突比较；历史裸 metric_id 不追溯强判。
+        if not (str(claim.metric_id or "").strip()
+                and str(claim.caliber_key or "").strip()):
+            continue
+        key = (str(claim.metric_id or "").strip(),
+               str(claim.caliber_key or "").strip(), period)
+        groups.setdefault(key, []).append(claim)
+
+    records: list[dict[str, Any]] = []
+    for (metric_id, caliber_key, group_period), items in sorted(groups.items()):
+        distinct = {_conflict_text(item.statement) for item in items}
+        base = {"rule_version": CONFLICT_RULE_VERSION,
+                 "metric_id": metric_id, "caliber_key": caliber_key,
+                 "period": group_period, "claim_ids": [i.claim_id for i in items],
+                 "compared_fields": ["statement"]}
+        if len(distinct) <= 1:
+            records.append({**base, "resolved": True, "unresolved": False,
+                            "winner_claim_id": items[0].claim_id,
+                            "loser_claim_ids": [],
+                            "reason": "同组陈述一致，无冲突"})
+            continue
+
+        ranked = sorted(items, key=_conflict_score, reverse=True)
+        winner = ranked[0]
+        winner_score = _conflict_score(winner)
+        tied = [c for c in ranked[1:] if _conflict_score(c) == winner_score]
+        if tied:
+            records.append({**base, "resolved": False, "unresolved": True,
+                            "winner_claim_id": None,
+                            "loser_claim_ids": [c.claim_id for c in tied],
+                            "reason": CONFLICT_RULES[-1]
+                                       + "：保留双方，封顶等级并转人工"})
+            continue
+
+        labels = list(CONFLICT_RULES[:4])
+        loser_scores = [_conflict_score(c) for c in ranked[1:]]
+        applied = [label for idx, label in enumerate(labels)
+                   if any(winner_score[idx] > score[idx] for score in loser_scores)]
+        records.append({**base, "resolved": True, "unresolved": False,
+                        "winner_claim_id": winner.claim_id,
+                        "loser_claim_ids": [c.claim_id for c in ranked[1:]],
+                        "reason": "；".join(applied) if applied else "排序键唯一可分"})
+    return records
+
+
+def conflict_problems(claims: list[EvidenceClaim], period: str = "") -> list[str]:
+    """G2 用：存在未解决冲突即拦下；已裁决冲突不重复报问题。"""
+    return [f"{r['metric_id'] or '(未命名指标)'}[{r['caliber_key'] or '默认口径'}] "
+            f"平级不可分：{', '.join(r['claim_ids'])} 保留双方，转人工"
+            for r in resolve_conflicts(claims, period) if r["unresolved"]]
 
 
 # ---------------------------------------------------------------- 跨契约检查
@@ -625,6 +722,43 @@ def self_test() -> int:
     assert recompute_level({"tier": "media", "source_count": 1,
                             "independent_count": 9}) == "single_source"
     assert normalize_level("已核验") == "official_verified"
+
+    # 冲突裁决：同口径平级不可分；等级更高者胜出
+    tie = [EvidenceClaim(claim_id="c-low-a", statement="上升 1%。", locator="p1",
+                         level_basis={"source_count": 1, "independent_count": 1},
+                         self_level="single_source", metric_id="m-1",
+                         caliber_key="headline"),
+           EvidenceClaim(claim_id="c-low-b", statement="下降 1%。", locator="p2",
+                         level_basis={"source_count": 1, "independent_count": 1},
+                         self_level="single_source", metric_id="m-1",
+                         caliber_key="headline")]
+    record = resolve_conflicts(tie)[0]
+    assert record["unresolved"] and record["winner_claim_id"] is None, record
+    assert conflict_problems(tie), "平级冲突未被 G2 拦下"
+    ranked = [EvidenceClaim(claim_id="c-off", statement="上升 1%。", locator="p1",
+                            level_basis={"tier": "official", "source_count": 1,
+                                            "independent_count": 0,
+                                            "archive_hash": "x", "anchor": "a"},
+                            self_level="official_verified", metric_id="m-1",
+                            caliber_key="headline"),
+              tie[1]]
+    record = resolve_conflicts(ranked)[0]
+    assert record["resolved"] and record["winner_claim_id"] == "c-off", record
+    assert record["loser_claim_ids"] == ["c-low-b"], record
+    assert not conflict_problems(ranked), "已裁决冲突不应被当成未解决"
+
+    # 同级同独立性时，时效更新者胜
+    stale = [EvidenceClaim(claim_id="c-old", statement="上升 1%。", locator="p1",
+                           level_basis={"source_count": 1, "independent_count": 1},
+                           self_level="single_source", metric_id="m-1",
+                           caliber_key="headline", valid_from="2020-01"),
+             EvidenceClaim(claim_id="c-new", statement="下降 1%。", locator="p2",
+                           level_basis={"source_count": 1, "independent_count": 1},
+                           self_level="single_source", metric_id="m-1",
+                           caliber_key="headline", valid_from="2026-01")]
+    record = resolve_conflicts(stale)[0]
+    assert record["resolved"] and record["winner_claim_id"] == "c-new", record
+    assert "时效" in record["reason"], record
     try:
         normalize_level("verified")
         raise AssertionError("verified 未被拒绝")
