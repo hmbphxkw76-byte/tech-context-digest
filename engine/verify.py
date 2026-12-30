@@ -205,6 +205,7 @@ def run_all() -> dict:
     checks: list[tuple[str, str, object]] = [
         ("contracts", "契约 C0–C8 与不变量", contracts.self_test),
         ("policy", "来源政策唯一裁决", policy.self_test),
+        ("source_match", "采集路由与核验动作", _import_self_test("engine.tools.source_match")),
         ("gates", "阶段门 G1–G5", gates.self_test),
         ("ledger", "台账哈希链", ledger.self_test),
         ("ledger_merge", "台账并发缝合", ledger_merge.self_test),

@@ -17,7 +17,7 @@ description: 通用信息整理单元。把候选归一化为统一口径与时�
 ## 方法
 
 1. 数值字段统一单位与精度；缺失值显式标注，不插补。
-2. 同名指标建立 `caliber_map`，记录口径差异（统计范围、季调方式、发布机构）。
+2. 同名指标建立 `caliber_map`，记录口径差异（统计范围、季调方式、发布机构）；冲突写入 `data/processed/**/source_registry.json::cross_checks`。
 3. 按 `period` 对齐时间轴，跨期数据标注基线版本。
 4. 为每条整理结果分配稳定 id，供 `C4.claims` 引用。
 

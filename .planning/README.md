@@ -1,0 +1,26 @@
+# .planning
+
+项目级、IDE 无关的技能与规划资产唯一存放处。
+
+本目录**入库**，随仓库分发，不依赖任何客户端（妙手 / Cursor / Claude Code）的专属机制。
+IDE 专属目录（`.claude/`、`.cursor/`、`.meituan-catpaw/`）不建、不维护副本。
+
+## 技能索引
+
+| 技能 | 作用 | 入口 |
+|---|---|---|
+| `skills/tcd-dispatch/` | 任务总路由：自动装配单元技能、脚本与阶段门 | 任意任务型请求 |
+| `skills/platform-governance/` | 平台治理评审（唤醒词：平台治理评审 等） | 读 `engine/docs/agent-skills/platform-governance-review.md` |
+| `skills/verify-tech-context-digest/` | 驱动平台真实流程并举证 | 读 `engine/verification/SKILL.md` |
+| `skills/tcd-engineering/` | 工程治理装配：架构→实施→评审→验证 | 架构/改码/评审类请求 |
+
+## 使用
+
+技能是**提示词包**：由 agent 按需读取并遵循，不是常驻服务。
+接到任务时先读 `skills/tcd-dispatch/SKILL.md`，由它决定装配哪条链路。
+
+## 边界
+
+- 能力层唯一事实源仍是 `engine/skills/<unit>/SKILL.md`；本目录只做路由、装配与入口指针。
+- 主题知识只在 `themes/`，不写入本目录。
+- 改动引擎代码、`content/**`、`data/**`、`engine/templates/**` 前须取得确认。

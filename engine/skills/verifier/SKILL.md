@@ -32,6 +32,12 @@ description: 通用信息核验单元。官方源校验、交叉核对、真实�
 - `official_verified` 必须有快照哈希与 locator。
 - 单条来源封顶 `single_source`。
 
+## 自动质量检查（每次核验先跑）
+
+- `source_match.match(domain, theme).ceiling` 给出该源可支撑上限，自报等级不得越界；
+- `evidence_audit` 的 W 规则：**W7 数字无据 / W5 日期无据为硬失败**；W2 锚点过短、W3 单源官方、W4 非官方类型为薄弱项计数；
+- `self_level` 必须等于 `contracts.recompute_level(level_basis)`；`official_verified` 需 `archive_hash` + `anchor` + `locator` 三件套。
+
 ## 验收
 
 对应阶段门 G2：全部条目来源合规、定级可重算、无未解决冲突。未通过则流程停在核验。

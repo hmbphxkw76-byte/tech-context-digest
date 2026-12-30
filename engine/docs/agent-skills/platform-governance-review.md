@@ -90,6 +90,6 @@ python engine/verification/scripts/drive_e2e.py cleanup
 ## 已知坑（实证）
 
 - `drive_e2e.py` 的 `theme` mode 只断言终态 accepted，不逐阶段校验——判据偏弱，不要当成八阶段的完整证明。
-- `.meituan-catpaw/` 在 `.gitignore` 内：想让技能跨 IDE 且随仓库分发，主体必须放在入库路径（如 `engine/docs/agent-skills/`），各 IDE 技能目录只放薄指针。
+- 技能统一放 `.planning/skills/`（入库、跨 IDE）：主体放入库路径（如 `engine/docs/agent-skills/`），`.planning/skills/<name>/` 只放入口指针；不建 `.claude/`、`.cursor/`、`.meituan-catpaw/` 等 IDE 专属目录。
 - `report_render.render_run` 硬编码读取 `attempt=1` 的 C6（`engine/tools/report_render.py:169`），多 attempt 场景会取错版本。
 - 台账是 append-only 哈希链，演示 run 的事件不要留在库内。

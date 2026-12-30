@@ -37,7 +37,7 @@ python -m engine verify
 
 ## 治理评审（硬性约束）
 
-**唤醒词「平台治理评审」**（同义：治理评审／方案执行对齐评估／执行治理评审）：评估方案与实际执行的符合度，方法见 [platform-governance-review.md](engine/docs/agent-skills/platform-governance-review.md)；各 IDE 同名技能为薄指针，不得各维护副本。
+**唤醒词「平台治理评审」**（同义：治理评审／方案执行对齐评估／执行治理评审）：评估方案与实际执行的符合度，方法见 [platform-governance-review.md](engine/docs/agent-skills/platform-governance-review.md)；项目级技能统一放 `.planning/skills/`（入库、跨 IDE），不建 IDE 专属目录、不维护副本。
 
 ## 报告生成规则（硬性约束）
 

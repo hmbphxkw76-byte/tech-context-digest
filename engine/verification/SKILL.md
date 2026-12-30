@@ -83,7 +83,21 @@ python engine/verification/scripts/drive_e2e.py cleanup
 
 清理只删 `runtime/agent/verify-*/` 下的演示产物，**不动** `data/`、`content/`、`engine/`。证据文件（台账事件）按上文保留。
 
+## 证据质量协议（自动装配）
+
+采集与核验阶段按同一份机器清单执行，不靠人工记忆：
+
+| 阶段 | 入口 | 硬判据 |
+|---|---|---|
+| 采集路由 | `engine/tools/source_match.py` | 禁用/未登记域 `blocked`；动作与上限随域返回 |
+| 核验 | `engine/tools/evidence_audit.py` | W7 数字无据 / W5 日期无据 → FAIL；W2/W3/W4 计数 |
+| 定级 | `engine/tools/contracts.recompute_level` | `self_level` 必须等于重算值 |
+| 门禁 | `engine/tools/gates.g2_evidence` | 官方等级须命中快照索引且 anchor 可回查 |
+
+执行顺序：`source_match.plan_collection` 取工单 → 逐条 `match` → 抓取留快照 → 
+`gates.run_pipeline_gates` → `evidence_audit` 复核。任何一步失败即停并写 `failures.jsonl`。
+
 ## Helpers
 
-- `scripts/drive_e2e.py` — 上述全部 mode 的唯一驱动入口。脚本顶部注释写明每个 mode 的判据，不要另写平行脚本。本目录是技能的**唯一事实源**（随仓库入库）；本地 `.meituan-catpaw/` 下的同名技能只是指回这里的薄壳。
+- `scripts/drive_e2e.py` — 上述全部 mode 的唯一驱动入口。脚本顶部注释写明每个 mode 的判据，不要另写平行脚本。本目录是技能的**唯一事实源**（随仓库入库）；`.planning/skills/verify-tech-context-digest/` 只是指回这里的入口。
 - `features/` — 功能地图，每个特性一文件，记录「用户视角怎么到达／怎么驱动／坑」。新增特性先改地图再改脚本。

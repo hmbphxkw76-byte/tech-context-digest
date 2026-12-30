@@ -18,7 +18,7 @@ description: 通用信息筛选单元。去重、相关度排序、过滤低质�
 
 1. **去重**：按内容哈希与规范化 URL 计算 `dedup_key`，重复即合并并保留最强来源。
 2. **相关度**：计算条目与指标字典的共现强度作为 `relevance_score`，供排序参考，不设硬阈值。机器门禁只对 `info_gain <= 0` 的候选判违规（`contracts.no_gain_candidates`，由 G1 执行）。
-3. **信息增量**：相对基线材料计算 `info_gain`；零增量的条目不进候选（避免用旧闻充数）。
+3. **信息增量**：相对基线材料计算 `info_gain`；零增量的条目不进候选（避免用旧闻充数）。机器判据为 `contracts.no_gain_candidates(threshold=0)`，由 `gates.g1_candidates` 强制执行。
 4. **过滤**：广告、通稿转载、无出处数字直接剔除，写明 `filter_reason`。
 
 ## 输出
