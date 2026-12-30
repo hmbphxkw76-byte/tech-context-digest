@@ -13,17 +13,22 @@ IDE 专属目录（`.claude/`、`.cursor/`、`.meituan-catpaw/`）不建、不�
 | `skills/platform-governance/` | 平台治理评审（唤醒词：平台治理评审 等） | 读 `engine/docs/agent-skills/platform-governance-review.md` |
 | `skills/verify-tech-context-digest/` | 驱动平台真实流程并举证 | 读 `engine/verification/SKILL.md` |
 | `skills/tcd-engineering/` | 工程治理装配：架构→实施→评审→验证 | 架构/改码/评审类请求 |
+| `skills/git-closeout/` | 必清：提交/合并/推送 + 会话关闭判定 | 同步/收口类请求 |
 
 ## 使用
 
 技能是**提示词包**：由 agent 按需读取并遵循，不是常驻服务。
 接到任务时先读 `skills/tcd-dispatch/SKILL.md`，由它决定装配哪条链路。
 
-## 一次唤醒的治理闭环
+## 两个并列唤醒词
 
-说 **平台治理闭环**（同义：治理闭环／审计优化闭环／架构治理闭环／治理评审闭环／比治／必清），
-由 `tcd-dispatch` 串行跑完 **审计 → 优化 → 举证**（`platform-governance` → `tcd-engineering` →
-`verify-tech-context-digest`），收尾给出「本会话可否安全关闭」的确切结论。改动与提交仍按 PCE 取确认。
+- **必治**（同义：平台治理闭环／治理闭环／审计优化闭环／架构治理闭环／治理评审闭环）：
+  由 `tcd-dispatch` 一次触发，串行 **审计 → 优化 → 举证**（`platform-governance` → `tcd-engineering` →
+  `verify-tech-context-digest`）。改动与提交仍按 PCE 取确认。
+- **必清**（`skills/git-closeout/`）：保障数据完整、不影响并发会话，完成提交/合并/推送，
+  并给出本会话可否安全关闭的确切结论。
+
+两者**完全并行**：说必治不做同步，说必清不进审计；不互相触发、不混用。
 
 ## 边界
 

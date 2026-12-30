@@ -30,8 +30,14 @@ python -m engine verify
 
 ## 治理评审与闭环（硬性约束）
 
-- **评审唤醒词「平台治理评审」**（同义：治理评审／方案执行对齐评估／执行治理评审）：方法见 [platform-governance-review.md](engine/docs/agent-skills/platform-governance-review.md)。
-- **闭环唤醒词「平台治理闭环」**（同义：治理闭环／审计优化闭环／架构治理闭环／治理评审闭环／比治／必清）：**一次触发，串行 审计 → 优化 → 举证**（`platform-governance` → `tcd-engineering` → `verify-tech-context-digest`），收尾 `python -m engine verify`；路由见 `.planning/skills/tcd-dispatch/`。动 `engine/`、`content/**`、`data/**` 前先展示变更清单取确认。收尾须给出本会话可否安全关闭的确切结论（提交已推送、无未提交残留、并发会话零影响）。
+| 唤醒词 | 同义 | 作用 | 入口 |
+|---|---|---|---|
+| 平台治理评审 | 治理评审／方案执行对齐评估／执行治理评审 | 只跑审计段 | [platform-governance-review.md](engine/docs/agent-skills/platform-governance-review.md) |
+| 必治 | 平台治理闭环／治理闭环／审计优化闭环／架构治理闭环／治理评审闭环 | 一次触发：审计 → 优化 → 举证（`platform-governance` → `tcd-engineering` → `verify-tech-context-digest`），收尾 `python -m engine verify` | `.planning/skills/tcd-dispatch/` |
+| 必清 | — | 保障数据完整、不影响并发会话，完成提交／合并／推送；收尾给本会话可否安全关闭的确切结论 | `.planning/skills/git-closeout/` |
+
+- 新增唤醒词只在上表加一行：一词一义、彼此并行，不互相触发、不混用。
+- 动 `engine/`、`content/**`、`data/**` 前先展示变更清单取确认。
 - 项目级技能统一放 `.planning/skills/`（入库、跨 IDE），不建 IDE 专属目录、不维护副本。
 
 ## 报告生成规则（硬性约束）
