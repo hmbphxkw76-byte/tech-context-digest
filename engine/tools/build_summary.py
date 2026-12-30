@@ -229,12 +229,11 @@ a:hover{text-decoration:underline}
   color:#fff;padding:22px 40px 20px;text-align:center}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .stats{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
-.hero .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-  border-radius:8px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.85)}
-.hero .stat b{font-size:13px;display:block;color:#fff;line-height:1.25}
-
 /* ── Hero 统计卡（视图切换器） ── */
-.hero .stat{cursor:pointer;transition:background .15s,border-color .15s}
+.hero .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;padding:6px 10px;font-size:16px;font-weight:700;color:#fff;
+  min-width:74px;height:52px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .15s,border-color .15s}
 .hero .stat:hover{background:rgba(255,255,255,.18)}
 .hero .stat.on{background:rgba(255,255,255,.24);border-color:#fff}
 
@@ -350,11 +349,9 @@ a:hover{text-decoration:underline}
   }
 
   function renderStats(){
-    var s = DATA.stats;
     $("stats").innerHTML =
-      '<span class="stat on" data-kind="region" role="button" tabindex="0"><b>' + s.countries + '</b>区域</span>'
-      + '<span class="stat" data-kind="industry" role="button" tabindex="0"><b>' + s.industries + '</b>行业</span>'
-      + '<span class="stat"><b>' + s.reports + '</b>报告</span>';
+      '<span class="stat on" data-kind="region" role="button" tabindex="0">区域</span>'
+      + '<span class="stat" data-kind="industry" role="button" tabindex="0">行业</span>';
   }
 
   function groupCard(key, name, count, latest, badge, goLabel){
