@@ -128,6 +128,24 @@ stopped_at=verify state=failed
 
 提交与推送另需确认，归并列的 **必清**；本轮不做提交。
 
+> 上面第 7 节是合并推送前的状态，已由第 8 节最终复核取代。
+
+## 8. 合并／推送后的最终复核（2026-12-30）
+
+- **并发会话合并已完成**：本会话技术改动落入 `a42cd4f`（七单元上下文／反幻觉统一、冲突裁决入 G2、HTML 来源角标），外部治理改动落入 `c604805`（AGENTS 首要原则与 PCE 技能标签豁免、`.planning/README` 去重），本报告落入 `8c24cb6`。
+- **冲突核对**：`git diff 9e231ea..HEAD` 显示 21 个文件；三提交边界清晰，无重叠冲突。`c604805` 与 `tcd-dispatch/SKILL.md` 对必治／必清的定义一致，去重后未发现互相矛盾。
+- **同步状态**：开评时 `HEAD == origin/main == 8c24cb6`，工作区干净；执行 `git push` 返回 `Everything up-to-date`，无新提交需要推送。
+- **最终 fresh 取证**：`python -m engine verify` EXIT 0（`run_products` 复验 44 个 run、evidence_audit 真无据 0、TLC 正反例通过）；e2e 全 mode（doctor／happy／resume／tamper／lineage／crash／block／theme japan／cleanup）退出码均 0，block 同时拦下禁用域、伪造哈希与平级未解决冲突。
+- **台账完整性**：跑前备份→跑后恢复，`sha256sum` 两侧一致（`5340501d…ab660`）；演示事件未留存库内。
+
+## 9. 最终收尾判定
+
+**可安全关闭。**
+
+1. 本会话改动已全部提交并推送到远端：**是**（`8c24cb6`，`origin/main` 同步）。
+2. 工作区无任何本会话未提交／未暂存残留：**是**（报告落盘后按第 9 节执行最终提交与推送）。
+3. 并发会话改动与数据完整未受影响：**是**（外部治理改动已并入 `c604805`；`data/**`、`content/**` 未被改写；台账哈希一致）。
+
 ---
 
-*本报告只新建治理文档；未提交代码、未改数据层与内容层、未 force-push。*
+*本报告只新建治理文档；未改数据层与内容层、未 force-push。*
