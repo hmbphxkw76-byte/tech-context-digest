@@ -36,7 +36,7 @@ COUNTRY_NAMES = {
     "sweden": "瑞典", "malaysia": "马来西亚", "vietnam": "越南",
     "india": "印度", "oman": "阿曼", "qatar": "卡塔尔",
 }
-INDUSTRY_NAMES = {"economy": "经济·金融", "technology": "技术与数字化"}
+INDUSTRY_NAMES = {"economy": "经济·金融", "technology": "科技"}
 # 受管子级白名单（key = 父slug/子slug）；仅表中列出的二级目录按子级渲染并带父级徽标，
 # 未列出的目录内部结构整组归父级（如 economy/global/macro-outlook 不拆）。
 CHILD_INDUSTRY_NAMES = {
@@ -49,6 +49,27 @@ CHILD_COUNTRY_NAMES = {
     "uae/abu-dhabi": "阿布扎比",
     "uae/dubai": "迪拜",
 }
+# 大洲归属与排序（未收录归“其他”殿后）；洲作为卡片微标与分组排序依据
+COUNTRY_CONTINENTS = {
+    "japan": "亚洲", "korea": "亚洲", "singapore": "亚洲",
+    "india": "亚洲", "vietnam": "亚洲", "malaysia": "亚洲",
+    "uae": "中东", "saudi-arabia": "中东", "oman": "中东", "qatar": "中东",
+    "usa": "美洲", "canada": "美洲",
+    "finland": "欧洲", "france": "欧洲", "germany": "欧洲",
+    "ireland": "欧洲", "netherlands": "欧洲", "sweden": "欧洲", "uk": "欧洲",
+    "australia": "大洋洲", "new-zealand": "大洋洲",
+}
+CONTINENT_ORDER = ["亚洲", "中东", "美洲", "欧洲", "大洋洲"]
+# 区域卡片展示序：日本恒居首；亚洲末位为印度；其余按上述洲序自然排开
+COUNTRY_DISPLAY_ORDER = [
+    "japan",
+    "korea", "singapore", "malaysia", "vietnam", "india",
+    "uae", "saudi-arabia", "oman", "qatar",
+    "usa", "canada",
+    "uk", "france", "germany", "netherlands", "ireland", "finland", "sweden",
+    "australia", "new-zealand",
+]
+INDUSTRY_ORDER = ["economy", "technology"]
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.DOTALL | re.IGNORECASE)
 DATE_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}(?:-\d{2})?)-")
@@ -94,9 +115,11 @@ def _group(slug: str, name: str, reports: list[dict]) -> dict:
 
 
 def scan_tree(root: Path, names: dict[str, str],
-              child_names: dict[str, str]) -> list[dict]:
+              child_names: dict[str, str],
+              continents: dict[str, str] | None = None) -> list[dict]:
     """通用两级树：一级组；若其下存在受管子级（child_names），
     父级只收 reports/ 直属报告、子级各自成组（带父级名做徽标），否则整组归父级。"""
+    continents = continents or {}
     out = []
     order = list(child_names)
     for parent in sorted(p for p in root.iterdir() if p.is_dir()):
@@ -116,18 +139,44 @@ def scan_tree(root: Path, names: dict[str, str],
         else:
             out.append(_group(parent.name, display_name(parent.name, names),
                               _sort_reports(parent.rglob("*.html"))))
+        out[-1]["continent"] = continents.get(parent.name, "")
     return out
+
+
+def _group_order(list_: list[dict], name_order: list[str]) -> list[dict]:
+    rank = {s: i for i, s in enumerate(name_order)}
+    return sorted(list_, key=lambda g: (rank.get(g["slug"], len(rank)), g["slug"]))
 
 
 def build_data() -> dict:
     regions = (
-        scan_tree(REGIONS_DIR, COUNTRY_NAMES, CHILD_COUNTRY_NAMES)
+        scan_tree(REGIONS_DIR, COUNTRY_NAMES, CHILD_COUNTRY_NAMES,
+                  COUNTRY_CONTINENTS)
         if REGIONS_DIR.is_dir() else []
     )
     industries = (
         scan_tree(INDUSTRIES_DIR, INDUSTRY_NAMES, CHILD_INDUSTRY_NAMES)
         if INDUSTRIES_DIR.is_dir() else []
     )
+    # 排序键：已收录国按展示序；未收录国按所属洲插入该洲已收录块末尾之后
+    # （亚洲统一插到印度之前，保证印度恒居亚洲末位），再按 slug 稳定排列
+    region_rank = {s: i for i, s in enumerate(COUNTRY_DISPLAY_ORDER)}
+    _anchor = region_rank["india"]
+
+    def _country_bucket(g: dict) -> tuple:
+        slug = g["slug"]
+        if slug in region_rank:
+            return (float(region_rank[slug]), 0, "")
+        c = g.get("continent") or ""
+        idxs = {s: i for s, i in region_rank.items()
+                if COUNTRY_CONTINENTS.get(s, "") == c}
+        end = max(idxs.values()) if idxs else len(COUNTRY_DISPLAY_ORDER) - 1
+        if c == "亚洲":
+            end = _anchor - 1  # 未收录亚洲国接在印度之前，保印度亚洲末位
+        return (float(end), 1, slug)
+
+    regions.sort(key=_country_bucket)
+    industries = _group_order(industries, INDUSTRY_ORDER)
     total_reports = (
         (len(list(REGIONS_DIR.rglob("*.html"))) if REGIONS_DIR.is_dir() else 0)
         + (len(list(INDUSTRIES_DIR.rglob("*.html"))) if INDUSTRIES_DIR.is_dir() else 0)
@@ -199,11 +248,11 @@ a:hover{text-decoration:underline}
 .main{max-width:1160px;margin:0 auto;padding:14px 24px 50px}
 
 /* ── 国家卡片 ── */
-.country-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.country-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;justify-content:center}
 .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:18px;cursor:pointer;font-family:inherit;text-align:left;
   box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s;
-  width:280px;max-width:100%}
+  width:100%;max-width:none}
 .ccard:hover{border-color:#c9d6e6;box-shadow:0 4px 14px rgba(20,40,70,.09)}
 .ccard .name{font-size:17px;font-weight:700;color:var(--navy)}
 .ccard .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
@@ -233,11 +282,14 @@ a:hover{text-decoration:underline}
 
 .footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:24px 20px 36px;
   border-top:1px solid var(--line)}
-@media (max-width: 960px){
-  .filterbar,.main{padding-left:14px;padding-right:14px}
+@media (max-width: 1100px){.country-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width: 960px){.filterbar,.main{padding-left:14px;padding-right:14px}}
+@media (max-width: 820px){
   .hero{padding:18px 14px 16px}
   .ccard{width:100%}
+  .country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-width: 520px){.country-grid{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
@@ -338,7 +390,8 @@ a:hover{text-decoration:underline}
   }
 
   // 受管子级（如阿联酋/城市、科技/细分）：只渲染子级卡片，父级不再重复出卡
-  function cardEntries(list, goLabel){
+  // mode="region" 时叶卡微标为大洲；子卡微标一律为父级名
+  function cardEntries(list, goLabel, mode){
     var cards = [];
     list.forEach(function(g){
       if (g.children && g.children.length) {
@@ -346,7 +399,8 @@ a:hover{text-decoration:underline}
           cards.push(groupCard(c.key, c.name, c.count, c.latest, g.name, goLabel));
         });
       } else {
-        cards.push(groupCard(g.slug, g.name, g.count, g.latest, "", goLabel));
+        cards.push(groupCard(g.slug, g.name, g.count, g.latest,
+                             mode === "region" ? (g.continent || "") : "", goLabel));
       }
     });
     return cards;
@@ -366,7 +420,7 @@ a:hover{text-decoration:underline}
     var grid = $(conf.grid), detail = $(conf.detail);
     if (!conf.active) {
       grid.hidden = false; detail.hidden = true;
-      var cards = cardEntries(conf.list, conf.goLabel);
+      var cards = cardEntries(conf.list, conf.goLabel, kind);
       grid.innerHTML = cards.length
         ? cards.join("")
         : '<div class="empty-note">' + conf.empty + '</div>';
