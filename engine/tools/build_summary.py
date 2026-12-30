@@ -1,0 +1,381 @@
+"""汇总页生成器：扫描 content/regions 与 content/industries，产出 content/index.html。
+
+数据驱动：国家、行业、报告清单一律由目录扫描得到，页面不硬编码任何清单；
+新增国家（如新西兰）或行业只需新增目录并重跑本脚本，零代码改动，
+从机制上保证「点击某国只显示该国报告，绝不跨区泄漏」。
+
+页面为单文件原生 HTML/CSS/JS：顶部主 Tab（区域/行业，默认区域），
+区域视图先列国家卡片，点击国家后仅渲染该国 reports 下的报告；
+搜索框只在当前所选范围内过滤。
+
+用法：
+    python -m engine.tools.build_summary            # 写入 content/index.html
+    python -m engine.tools.build_summary --check    # 只比对产物，不写盘（差异即非 0）
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTENT_DIR = ROOT / "content"
+REGIONS_DIR = CONTENT_DIR / "regions"
+INDUSTRIES_DIR = CONTENT_DIR / "industries"
+OUT_PATH = CONTENT_DIR / "index.html"
+
+# 展示名映射；未收录的 slug 回退为 slug 原样（新增国家时补一行即可）
+COUNTRY_NAMES = {"japan": "日本", "new-zealand": "新西兰"}
+INDUSTRY_NAMES = {"economy": "经济·金融", "technology": "技术与数字化"}
+
+TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.DOTALL | re.IGNORECASE)
+DATE_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}(?:-\d{2})?)-")
+
+
+def display_name(slug: str, mapping: dict[str, str]) -> str:
+    return mapping.get(slug, slug)
+
+
+def scan_report(path: Path) -> dict:
+    """单份报告元数据：标题取 <title>，日期取文件名前缀，路径相对 content/。"""
+    try:
+        head = path.read_text(encoding="utf-8")[:8192]
+    except (UnicodeDecodeError, OSError):
+        head = ""
+    match = TITLE_RE.search(head)
+    title = match.group(1).strip() if match else path.stem
+    date_match = DATE_PREFIX_RE.match(path.stem)
+    date = date_match.group(1) if date_match else ""
+    return {
+        "title": title,
+        "date": date,
+        "path": path.relative_to(CONTENT_DIR).as_posix(),
+    }
+
+
+def scan_group(root: Path, mapping: dict[str, str]) -> list[dict]:
+    """扫描 root 下每个子目录为一组（国家/行业），报告按日期倒序、无日期殿后。"""
+    groups = []
+    for child in sorted(p for p in root.iterdir() if p.is_dir()):
+        reports = sorted(
+            (scan_report(p) for p in child.rglob("*.html")),
+            key=lambda r: (r["date"] != "", r["date"], r["title"]),
+            reverse=True,
+        )
+        latest = next((r["date"] for r in reports if r["date"]), "")
+        groups.append({
+            "slug": child.name,
+            "name": display_name(child.name, mapping),
+            "count": len(reports),
+            "latest": latest,
+            "reports": reports,
+        })
+    return groups
+
+
+def build_data() -> dict:
+    regions = scan_group(REGIONS_DIR, COUNTRY_NAMES) if REGIONS_DIR.is_dir() else []
+    industries = (
+        scan_group(INDUSTRIES_DIR, INDUSTRY_NAMES) if INDUSTRIES_DIR.is_dir() else []
+    )
+    total_reports = sum(g["count"] for g in regions) + sum(g["count"] for g in industries)
+    return {
+        "regions": regions,
+        "industries": industries,
+        "stats": {
+            "countries": len(regions),
+            "industries": len(industries),
+            "reports": total_reports,
+        },
+    }
+
+
+def render_html(data: dict) -> str:
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return HTML_TEMPLATE.replace("__DATA__", blob)
+
+
+HTML_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="tech-context-digest 报告总览：按区域（国家）与行业汇总全部已发布报告。">
+<title>tech-context-digest · 报告总览</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#15202b; --ink2:#465667; --ink3:#6d7c8c;
+  --line:#e1e7ee;
+  --navy:#16324f; --navy2:#2f5597; --blue-l:#eaf1fa;
+  --green:#1c7444; --green-l:#eaf5ef;
+  --radius:12px; --shadow:0 1px 3px rgba(20,40,70,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;font-size:14.5px}
+a{color:var(--navy2);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(128deg,#0f2338 0%,#16324f 52%,#2f5597 100%);
+  color:#fff;padding:46px 40px 40px;text-align:center}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:.4px;margin:0 0 6px}
+.hero .sub{font-size:13px;color:rgba(255,255,255,.75)}
+.hero .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.hero .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;padding:8px 16px;font-size:12px;color:rgba(255,255,255,.85)}
+.hero .stat b{font-size:20px;display:block;color:#fff;line-height:1.3}
+
+/* ── 吸顶操作栏 ── */
+.filterbar{position:sticky;top:0;z-index:40;
+  background:rgba(244,246,249,.95);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);padding:12px 24px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.tab{border:0;background:#fff;color:var(--ink2);padding:6px 18px;font-size:13.5px;
+  cursor:pointer;font-family:inherit}
+.tab.on{background:var(--navy);color:#fff}
+.filterbar>input{flex:1;min-width:200px;max-width:380px;padding:8px 14px;
+  border:1px solid var(--line);border-radius:18px;font-size:13.5px;background:#fff;
+  outline:none;font-family:inherit;color:var(--ink)}
+.filterbar>input:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(47,85,151,.12)}
+.filterbar .count{font-size:12px;color:var(--ink3);margin-left:auto;white-space:nowrap}
+
+.main{max-width:1160px;margin:0 auto;padding:14px 24px 50px}
+
+/* ── 国家卡片 ── */
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;font-family:inherit;text-align:left;
+  box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.ccard:hover{border-color:#c9d6e6;box-shadow:0 4px 14px rgba(20,40,70,.09)}
+.ccard .name{font-size:17px;font-weight:700;color:var(--navy)}
+.ccard .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
+.ccard .go{font-size:12px;color:var(--navy2);margin-top:10px;display:inline-block}
+
+/* ── 面包屑 / 分组头 ── */
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.crumb .back{display:inline-block;font-size:12.5px;border-radius:7px;padding:5px 12px;
+  border:1px solid var(--line);background:#fff;color:var(--navy2);cursor:pointer;font-family:inherit}
+.crumb .back:hover{border-color:var(--navy2)}
+.crumb .cur{font-size:15px;font-weight:700;color:var(--navy)}
+.group-head{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;
+  border-bottom:2px solid var(--line);padding-bottom:6px}
+.group-head h2{font-size:18px;color:var(--navy)}
+.group-head .gc{font-size:12px;color:var(--ink3)}
+
+/* ── 报告行 ── */
+.report-list{margin:6px 0 10px}
+.report-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 16px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;margin:8px 0;box-shadow:var(--shadow)}
+.report-row:hover{border-color:#c9d6e6}
+.report-row .rdate{font-size:12px;color:var(--ink3);white-space:nowrap;
+  font-variant-numeric:tabular-nums;min-width:88px}
+.report-row .rt{font-size:14px;font-weight:700;color:var(--navy);flex:1;min-width:220px;line-height:1.5}
+.empty-note{border:1px dashed var(--line);border-radius:var(--radius);
+  background:#fbfcfe;color:var(--ink3);font-size:13px;padding:26px;
+  text-align:center;margin:14px 0}
+
+.footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:24px 20px 36px;
+  border-top:1px solid var(--line)}
+@media (max-width: 960px){
+  .hero{padding:32px 22px 28px}
+  .filterbar,.main{padding-left:14px;padding-right:14px}
+  .country-grid{grid-template-columns:1fr}
+}
+</style>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="hero">
+  <h1>报告总览</h1>
+  <div class="sub">按区域（国家）与行业汇总全部已发布报告，数据由目录扫描生成</div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="filterbar">
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tab-region" role="tab" aria-selected="true">区域</button>
+    <button class="tab" id="tab-industry" role="tab" aria-selected="false">行业</button>
+  </div>
+  <input id="q" type="search" placeholder="在当前范围内搜索标题…" aria-label="搜索报告标题">
+  <span class="count" id="count"></span>
+</div>
+
+<main class="main">
+  <!-- 区域视图：未选国家时显示国家卡片，选中后仅渲染该国报告 -->
+  <section id="view-region" aria-label="区域视图">
+    <div class="country-grid" id="country-grid"></div>
+    <div id="region-detail" hidden>
+      <div class="crumb">
+        <button class="back" id="back-country">← 全部国家</button>
+        <span class="cur" id="cur-country"></span>
+      </div>
+      <div class="report-list" id="region-reports"></div>
+    </div>
+  </section>
+  <!-- 行业视图 -->
+  <section id="view-industry" aria-label="行业视图" hidden>
+    <div id="industry-body"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  本页由 <code>engine/tools/build_summary.py</code> 扫描 <code>content/</code> 目录生成；新增国家或行业只需新增目录并重跑脚本。
+</footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var state = { tab: "region", country: null };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtDate(d){ return d || "—"; }
+
+  function reportRow(r){
+    return '<div class="report-row">'
+      + '<span class="rdate">' + esc(fmtDate(r.date)) + '</span>'
+      + '<a class="rt" href="' + esc(r.path) + '">' + esc(r.title) + '</a>'
+      + '</div>';
+  }
+
+  function currentReports(){
+    if (state.tab === "region") {
+      var g = DATA.regions.filter(function(x){ return x.slug === state.country; })[0];
+      return g ? g.reports : [];
+    }
+    var out = [];
+    DATA.industries.forEach(function(g){ out = out.concat(g.reports); });
+    return out;
+  }
+
+  function matches(text){
+    var q = $("q").value.trim().toLowerCase();
+    return !q || text.toLowerCase().indexOf(q) !== -1;
+  }
+
+  function renderStats(){
+    var s = DATA.stats;
+    $("stats").innerHTML =
+      '<span class="stat"><b>' + s.countries + '</b>国家/地区</span>'
+      + '<span class="stat"><b>' + s.industries + '</b>行业</span>'
+      + '<span class="stat"><b>' + s.reports + '</b>报告总数</span>';
+  }
+
+  function renderRegion(){
+    var grid = $("country-grid"), detail = $("region-detail");
+    if (!state.country) {
+      grid.hidden = false; detail.hidden = true;
+      var cards = DATA.regions.map(function(g){
+        return '<button class="ccard" data-slug="' + esc(g.slug) + '">'
+          + '<div class="name">' + esc(g.name) + '</div>'
+          + '<div class="meta">' + g.count + ' 份报告'
+          + (g.latest ? ' · 最近更新 ' + esc(g.latest) : '') + '</div>'
+          + '<span class="go">查看该国全部报告 →</span></div>';
+      });
+      grid.innerHTML = cards.length
+        ? cards.join("")
+        : '<div class="empty-note">暂无区域报告</div>';
+      Array.prototype.forEach.call(grid.querySelectorAll(".ccard"), function(btn){
+        btn.addEventListener("click", function(){ state.country = btn.dataset.slug; render(); });
+      });
+      $("count").textContent = "全部 · " + DATA.regions.length + " 个国家/地区";
+      return;
+    }
+    var g = DATA.regions.filter(function(x){ return x.slug === state.country; })[0];
+    grid.hidden = true; detail.hidden = false;
+    $("cur-country").textContent = g.name + " · " + g.count + " 份报告";
+    var rows = g.reports.filter(function(r){ return matches(r.title); });
+    $("region-reports").innerHTML = rows.length
+      ? rows.map(reportRow).join("")
+      : '<div class="empty-note">无匹配报告</div>';
+    $("count").textContent = "当前范围：" + g.name + " · " + rows.length + "/" + g.count + " 份";
+  }
+
+  function renderIndustry(){
+    var body = $("industry-body");
+    var groups = DATA.industries.map(function(g){
+      var rows = g.reports.filter(function(r){ return matches(r.title); });
+      return '<div class="group" data-slug="' + esc(g.slug) + '">'
+        + '<div class="group-head"><h2>' + esc(g.name) + '</h2>'
+        + '<span class="gc">' + g.slug + ' · ' + g.count + ' 份</span></div>'
+        + '<div class="report-list">'
+        + (rows.length ? rows.map(reportRow).join("") : '<div class="empty-note">无匹配报告</div>')
+        + '</div></div>';
+    });
+    body.innerHTML = groups.length ? groups.join("") : '<div class="empty-note">暂无行业报告</div>';
+    var shown = 0;
+    DATA.industries.forEach(function(g){
+      shown += g.reports.filter(function(r){ return matches(r.title); }).length;
+    });
+    var total = DATA.industries.reduce(function(a, g){ return a + g.count; }, 0);
+    $("count").textContent = "行业 · " + shown + "/" + total + " 份";
+  }
+
+  function render(){
+    $("view-region").hidden = state.tab !== "region";
+    $("view-industry").hidden = state.tab !== "industry";
+    $("tab-region").classList.toggle("on", state.tab === "region");
+    $("tab-industry").classList.toggle("on", state.tab === "industry");
+    $("tab-region").setAttribute("aria-selected", state.tab === "region");
+    $("tab-industry").setAttribute("aria-selected", state.tab === "industry");
+    if (state.tab === "region") { renderRegion(); } else { renderIndustry(); }
+  }
+
+  $("tab-region").addEventListener("click", function(){ state.tab = "region"; render(); });
+  $("tab-industry").addEventListener("click", function(){ state.tab = "industry"; render(); });
+  $("back-country").addEventListener("click", function(){ state.country = null; render(); });
+  $("q").addEventListener("input", render);
+
+  renderStats();
+  render();
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="生成 content/index.html 报告汇总页")
+    parser.add_argument("--check", action="store_true",
+                        help="只比对现有产物与扫描结果，不写盘；不一致即退出码 1")
+    args = parser.parse_args()
+
+    data = build_data()
+    stats = data["stats"]
+    html = render_html(data)
+
+    if args.check:
+        current = OUT_PATH.read_text(encoding="utf-8") if OUT_PATH.exists() else ""
+        if current != html:
+            print(f"check 失败：{OUT_PATH} 与扫描结果不一致（或不存在），请重跑本脚本", file=sys.stderr)
+            return 1
+        print(f"check 通过：{OUT_PATH} 已是最新"
+              f"（{stats['countries']} 国家 / {stats['industries']} 行业 / {stats['reports']} 报告）")
+        return 0
+
+    OUT_PATH.write_text(html, encoding="utf-8")
+    for g in data["regions"]:
+        print(f"区域 {g['name']}({g['slug']}): {g['count']} 份，最新 {g['latest'] or '—'}")
+    for g in data["industries"]:
+        print(f"行业 {g['name']}({g['slug']}): {g['count']} 份")
+    print(f"已写出 {OUT_PATH}（共 {stats['reports']} 份报告）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
