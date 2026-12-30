@@ -1,4 +1,4 @@
-"""Agent 编排层：以 CrewAI 为框架，承载六能力单元与工具装配。
+"""Agent 编排层：以 CrewAI 为框架，承载七能力单元与工具装配。
 
 分工（依据 engine/docs/rebuild-blueprint.md §3、§13）：
 - CrewAI 负责 agent 定义、顺序编排、任务装配与回退语义；

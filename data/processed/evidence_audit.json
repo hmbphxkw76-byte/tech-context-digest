@@ -1860,5 +1860,148 @@
         "stmt": "自动车运输业分野 1 号的拟接收名额上限为 22,100 人（至令和 11 年 3 月末〈2029-03〉）；受入机关须为国土交通省特定技能协议会成员且货物自动车运送业者具备安全性"
       }
     ]
+  },
+  {
+    "run_id": "tech-2026-12",
+    "claims": 29,
+    "findings": [
+      {
+        "claim_id": "clm-f-001-1",
+        "why": [
+          "W6换算未标注:12,2023"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "NIST 于 2026-12-09 发布 SI RMF 2.0 草案，为 2023 年 AI RMF 的首次更新。"
+      },
+      {
+        "claim_id": "clm-f-001-2",
+        "why": [
+          "W6换算未标注:2"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "SI RMF 2.0 草案意见征集截止日为 2027-02-08。"
+      },
+      {
+        "claim_id": "clm-f-001-3",
+        "why": [
+          "W6换算未标注:2,7"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "SI RMF 2.0 草案回应白宫 2025 年 7 月 AI 行动计划并吸收社区反馈。"
+      },
+      {
+        "claim_id": "clm-f-001-5",
+        "why": [
+          "W6换算未标注:2,12"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "NIST 于 2026-12-15 就新发布的 SI RMF 2.0 草案举办网络研讨会。"
+      },
+      {
+        "claim_id": "clm-f-002-1",
+        "why": [
+          "W6换算未标注:12,2023"
+        ],
+        "domain": "airc.nist.gov",
+        "self_level": "official_verified",
+        "stmt": "NIST 于 2026-12-09 发布 SI RMF 2.0 草案（2023 AI RMF 的首次更新）。"
+      },
+      {
+        "claim_id": "clm-f-002-2",
+        "why": [
+          "W6换算未标注:2"
+        ],
+        "domain": "airc.nist.gov",
+        "self_level": "official_verified",
+        "stmt": "公众意见须在 2027-02-08 前提交至 SIframework@nist.gov，主题行为 Public Comment on SI RMF 2.0 IPD。"
+      },
+      {
+        "claim_id": "clm-f-003-1",
+        "why": [
+          "W6换算未标注:1",
+          "W2锚点过短(23字)"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "AI RMF 1.0 发布于 2023-01-26。"
+      },
+      {
+        "claim_id": "clm-f-003-5",
+        "why": [
+          "W6换算未标注:1"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "AI RMF 1.0 定位为自愿、权利保护、跨行业、用例无关的框架。"
+      },
+      {
+        "claim_id": "clm-f-004-1",
+        "why": [
+          "W2锚点过短(20字)"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "生成式 AI Profile 发布于 July 26, 2024（2024-07-26）。"
+      },
+      {
+        "claim_id": "clm-f-004-3",
+        "why": [
+          "W2锚点过短(17字)"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "GAI Profile 报告号为 600-1。"
+      },
+      {
+        "claim_id": "clm-f-004-5",
+        "why": [
+          "W6换算未标注:4",
+          "W2锚点过短(18字)"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "该发布页于 2026-04-08 更新。"
+      },
+      {
+        "claim_id": "clm-f-005-1",
+        "why": [
+          "W6换算未标注:2,12"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "NIST 于 2026-12-09 发布 AI RMF 首次更新的初始公开草案 SI RMF 2.0。"
+      },
+      {
+        "claim_id": "clm-f-005-2",
+        "why": [
+          "W6换算未标注:2"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "SI RMF 2.0 草案意见征集截至 2027-02-08。"
+      },
+      {
+        "claim_id": "clm-f-005-6",
+        "why": [
+          "W6换算未标注:3,7,12"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "AI RMF 开发历程：2021-07-29 RFI 回复摘要；2021-12-13 概念文件；2022-03-29~31 首次草案与研讨会；October 18-19, 2022"
+      },
+      {
+        "claim_id": "clm-f-005-7",
+        "why": [
+          "W6换算未标注:7,12"
+        ],
+        "domain": "nist.gov",
+        "self_level": "official_verified",
+        "stmt": "开发页创建于 2021-07-28，更新于 2026-12-09。"
+      }
+    ]
   }
 ]

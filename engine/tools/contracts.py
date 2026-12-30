@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-SCHEMA_VERSION = "3.1"
+SCHEMA_VERSION = "3.2"
 
 # 秩越大越可信：assumption < inference < single_source < multi_confirmed < official_verified
 LEVELS = ("assumption", "inference", "single_source", "multi_confirmed", "official_verified")
@@ -154,9 +154,11 @@ class EvidenceClaim:
         except (TypeError, ValueError) as exc:
             problems.append(f"C4.level_basis 无法解析：{exc}")
             return problems
-        if RANK[expected] < RANK[self.level]:
+        if expected != self.level:
+            direction = ("低于" if RANK[expected] > RANK[self.level] else "高于")
             problems.append(
-                f"C4 定级高于依据可支撑上限：自报 {self.level}，重算 {expected}")
+                f"C4 定级与依据重算不一致：自报 {self.level}，重算 {expected}"
+                f"（自报{direction}依据支撑，二者必须相等）")
         if self.level == "official_verified":
             if not self.locator.strip():
                 problems.append("official_verified 必须带 locator")

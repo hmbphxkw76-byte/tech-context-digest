@@ -240,8 +240,9 @@ def doc_pair_problems(markdown: str, html_doc: str) -> list[str]:
 def render_run(run_id: str, reports_dir: Path, title: str,
                footer: list[str] | None = None,
                html_template: str | None = None,
-               stem: str = "baseline") -> dict[str, str]:
-    run_dir = Path("runtime/agent") / run_id / "1"
+               stem: str = "baseline", attempt: int | str = 1) -> dict[str, str]:
+    # attempt 必须可指定：多轮重试后 attempt>1 的 C6 才是最新产物
+    run_dir = Path("runtime/agent") / run_id / str(attempt)
     c6 = json.loads((run_dir / "C6.json").read_text(encoding="utf-8"))
     md = render_markdown(c6, title, footer)
     html_doc = render_html(c6, title, footer, template_path=html_template)
@@ -335,7 +336,9 @@ if __name__ == "__main__":
     parser.add_argument("--html-template", default=None,
                         help="可选阅读型 HTML 模板（如 engine/templates/report.html）")
     parser.add_argument("--stem", default="baseline", help="产物文件主名（默认 baseline）")
+    parser.add_argument("--attempt", default="1", help="run 尝试号（默认 1）")
     args = parser.parse_args()
     result = render_run(args.run_id, Path(args.reports_dir), args.title, args.footer,
-                        html_template=args.html_template, stem=args.stem)
+                        html_template=args.html_template, stem=args.stem,
+                        attempt=args.attempt)
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -216,10 +216,14 @@ def mode_happy() -> int:
 def mode_resume() -> int:
     if not (run_dir() / "C1.json").exists():
         return verdict(False, "尚未 seed，请先跑 happy")
-    result, _ = report("resume：应全 skipped")
+    before = S.load_state(RUN_ID, ATTEMPT)
+    before_hashes = list(before.history) if before else []
+    result, after = report("resume：应全 skipped")
+    after_hashes = list(after.history) if after else []
     ok = (result["stopped_at"] is None
-          and all(p["status"] == "skipped" for p in result["phases"]))
-    return verdict(ok, "八阶段全部复用验收，无重跑")
+          and all(p["status"] == "skipped" for p in result["phases"])
+          and before_hashes == after_hashes)
+    return verdict(ok, "八阶段全部复用验收、无重跑且验收哈希未变")
 
 
 def mode_tamper() -> int:
@@ -312,8 +316,11 @@ def mode_theme(theme: str, scope: str) -> int:
     for item in result["phases"]:
         print(f"  {item['phase']:<9} {item['status']:<9} {' '.join(item.get('problems', []))}")
     st = S.load_state(run_id, ATTEMPT)
-    ok = (result["stopped_at"] is None and st is not None and st.status == "accepted")
-    return verdict(ok, f"主题 {theme} 端到端放行（新主题零代码接入）")
+    publish = next((p for p in result["phases"] if p["phase"] == "publish"), {})
+    ok = (result["stopped_at"] is None and st is not None and st.status == "accepted"
+          and all(p["status"] == "accepted" for p in result["phases"])
+          and publish.get("synthesized"))
+    return verdict(ok, f"主题 {theme} 八阶段全 accepted 且回执由调度器合成（零代码接入）")
 
 
 def mode_cleanup() -> int:

@@ -43,7 +43,7 @@ def build_phases() -> list[dict]:
 
 
 def build_plan(brief: dict) -> dict:
-    return {"schema_version": "3.1", "run_id": build_run_id(brief),
+    return {"schema_version": "3.2", "run_id": build_run_id(brief),
             "brief": brief, "phases": build_phases()}
 
 

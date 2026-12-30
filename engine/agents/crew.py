@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from crewai import Crew, Process, Task
 
+from engine.agents.llm_gate import require_llm
 from engine.agents.roles import UNIT_SPECS, build_agents
 
 OUTPUTS = {"collector": "C1", "screener": "C2", "organizer": "C3",
@@ -36,12 +37,24 @@ def build_tasks(run_id: str) -> list[Task]:
 
 
 def build_crew(run_id: str) -> Crew:
+    # 唯一会调用 IDE 模型的装配入口：通道不可用即停（不降级、不注入外部提供器）
+    require_llm()
     return Crew(agents=build_agents(), tasks=build_tasks(run_id),
                 process=Process.sequential, verbose=False)
 
 
 def self_test() -> int:
-    crew = build_crew("selftest-run")
+    import os
+    probe = "CATPAW_CONVERSATION_ID"
+    saved = os.environ.get(probe)
+    os.environ.setdefault(probe, "selftest")
+    try:
+        crew = build_crew("selftest-run")
+    finally:
+        if saved is None:
+            os.environ.pop(probe, None)
+        else:
+            os.environ[probe] = saved
     assert len(crew.agents) == 7
     assert len(crew.tasks) == 7
     assert [t.expected_output or "" for t in crew.tasks] == [

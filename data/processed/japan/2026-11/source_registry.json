@@ -1,0 +1,64 @@
+{
+  "business_line": "japan/2026-11",
+  "period": "2026-11",
+  "locator_rule": "快照内条目文本（G2 anchor 归一化空白后子串命中）",
+  "sources": [
+    {
+      "source_id": "src-jp-2026-11-01-driver-roudou-jikan-notice",
+      "institution": "厚生労働省",
+      "domain": "mhlw.go.jp",
+      "tier": "official",
+      "url": "https://driver-roudou-jikan.mhlw.go.jp/truck/notice",
+      "snapshot_ref": "data/raw/japan/2026-11/01-driver-roudou-jikan-notice.md",
+      "archive_hash": "51ed6b1a03bc399c1ac57c6b3084e5921b73735ad82ec821da49309e2f23b471",
+      "published_at": "",
+      "lang": "ja",
+      "credibility": "high",
+      "fetched_at": "2026-12-29T09:33:44Z"
+    },
+    {
+      "source_id": "src-jp-2026-11-02-yamato-fpt-release-20251113",
+      "institution": "ヤマトホールディングス",
+      "domain": "yamato-hd.co.jp",
+      "tier": "official",
+      "url": "https://www.yamato-hd.co.jp/news/2025/newsrelease_20251113_1.html",
+      "snapshot_ref": "data/raw/japan/2026-11/02-yamato-fpt-release-20251113.md",
+      "archive_hash": "0d7d7681f794937aa674a034b366ab3899cd9f928f938c9a75467e0caf0560d7",
+      "published_at": "",
+      "lang": "ja",
+      "credibility": "high",
+      "fetched_at": "2026-12-29T09:33:44Z"
+    },
+    {
+      "source_id": "src-jp-2026-11-03-jta-chingin-2025-announce",
+      "institution": "全日本トラック協会",
+      "domain": "jta.or.jp",
+      "tier": "official",
+      "url": "https://jta.or.jp/member/chosa/chinginjittai2025.html",
+      "snapshot_ref": "data/raw/japan/2026-11/03-jta-chingin-2025-announce.md",
+      "archive_hash": "bb8947fb85223897c6a88735afc3f9debb36eb1880c4c3d511eff72fea10a72c",
+      "published_at": "",
+      "lang": "ja",
+      "credibility": "high",
+      "fetched_at": "2026-12-29T09:33:44Z"
+    },
+    {
+      "source_id": "src-jp-2026-11-04-moj-isa-automobiletransportation",
+      "institution": "出入国在留管理庁",
+      "domain": "moj.go.jp",
+      "tier": "official",
+      "url": "https://www.moj.go.jp/isa/policies/ssw/automobiletransportation",
+      "snapshot_ref": "data/raw/japan/2026-11/04-moj-isa-automobiletransportation.md",
+      "archive_hash": "7191f62c22e9f135756edfe69343c8c13ed9c7aeaa0321677e8c14b387b2db11",
+      "published_at": "",
+      "lang": "ja",
+      "credibility": "high",
+      "fetched_at": "2026-12-29T09:33:44Z"
+    }
+  ],
+  "independence": [],
+  "cross_checks": [],
+  "gaps": [
+    "archive/reference 为历史导入参考素材，不计入本登记册"
+  ]
+}

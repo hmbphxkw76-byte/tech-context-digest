@@ -16,12 +16,12 @@
 |---|---|---|
 | 契约 C0–C8 schema | 已核验 | `contracts.py` 覆盖 C0–C8；C6.charts 已纳入类型与结构校验（P2 已修） |
 | 阶段门 G1–G5 | 已核验 | `gates.py` 五门齐全；G2 新增证据强度检查并被真实触发（§2.3） |
-| 定级重算 | 部分核验 | 仍只拦「自报高于重算」（P2-1 未闭合） |
+| 定级重算 | 已核验 | 改为「重算 != 自报即失败」，全仓零不一致（P2-1 已修） |
 | 引用与呈现 | 已核验 | `drive_e2e happy/tamper/resume/lineage` 全 PASS；42 份 html 配对完整 |
 | 来源政策 | 已核验 | `policy.resolve_domain` 单一裁决；白名单经「申请—裁定—留痕」登记（meti/ipa/bunka/mofa 均留痕 decisions.tsv） |
 | CrewAI 约束 | 已核验 | `agents` self_test 通过；无 `llm=` 注入 |
-| LLM 通道 | **未落地** | 全仓 grep `CREWAI_LLM`/`MissingAPIKey`/`kickoff` 零命中（P1 未闭合） |
-| 验证资产 | 部分核验 | e2e 8 个固定 mode + theme 全 PASS；`theme` 判据仍偏弱；TLC 仍验证手写克隆而非代码 |
+| LLM 通道 | 已核验 | `agents/llm_gate.py` + `crew.build_crew()` 前置探测，不可用即 raise（P1 已修） |
+| 验证资产 | 部分核验 | e2e 全 mode PASS且 theme/resume 判据已强化；TLC 已对账阶段表但仍为抽象模型（P2-5 部分闭合） |
 | 主题零代码 | 已核验 | japan profile 驱动 21 主题；`drive_e2e theme japan` PASS |
 | 内容层与数据 | 部分核验 | 路径合规；登记簿仅 2 份，日本区 81 份 raw 快照不在册（P4）；契约入口化已完成（P0 已修） |
 
@@ -75,11 +75,11 @@ python -m engine verify   → EXIT 0
 - 影响：`AGENTS.md`「契约经入口写入：产物由 `save_contract` 落盘，旧版归档为 `CN.vK.json`」在新架构生产路径上不成立；续跑若被覆盖，无版本化退路（当前靠 Git 管 `content/`，`runtime/` 不入库，故该风险实际落在本地磁盘）。
 - **修复**：`store` 新增 `import_handwritten(run)` 与 CLI `python -m engine.scheduler.store import-handwritten <run_id>|--all`，把盘面手写契约经唯一入口重新落盘；`save_contract` 的幂等比较改为语义等价（仅排版差异不产生归档），并统一写入尾换行以稳定指纹字节。全量执行结果：43 个 run × 8 份 = 344 份契约经入口写入，`.vK.json` 归档 0 份；随后全量重跑 orchestrate 刷新 C8，`verify` 恢复 EXIT 0；`drive_e2e happy/block/cleanup` 在改造后仍分别放行/拦截。
 
-### P1　「IDE 模型不可用即停」仍无代码落点
+### P1　「IDE 模型不可用即停」仍无代码落点——已修复（本次）
 
 - 声明：`AGENTS.md:28`、`rebuild-blueprint.md:328`。
 - 实测：`grep -rn "CREWAI_LLM\|MissingAPIKey\|kickoff" engine --include=*.py` 零命中。
-- 状态：与 2026-12-29 报告一致，**未闭合**。要么加可自检探测，要么删「实测」措辞。
+- **修复**：新增 `engine/agents/llm_gate.py`（`require_llm()`／`LlmUnavailable`），并在唯一会调用 IDE 模型的装配入口 `crew.build_crew()` 前置调用；通道缺失即 raise，不提供外部 `CREWAI_LLM_*` 替代路径。`verify` 注册 `llm_gate` 自检项；`crew.self_test` 用会话标记注入保证离线可回归。
 
 ### P2　图表契约层缺校验（新架构核心缺口）——已修复（本次）
 
@@ -87,25 +87,31 @@ python -m engine verify   → EXIT 0
 - 影响：把 `timeline` 误写成 `timline`、或 bar 行缺 `value` 键，会在渲染期才暴露（后者 `KeyError` 直接崩），没有前置门禁。
 - **修复**：`Draft` 增 `charts` 字段，`validate()` 增加 type 白名单、data 非空、cards/timeline/bar 必需键、bar 的 value 数值化、table 的数组行与 columns 校验（`contracts.py:246-285`）；`_charts_html` 对未知 type 抛 `ValueError` 而非静默丢弃（`report_render.py:115-119`）。首次全量复验即检出 1 处既有形态问题（table 行曾按对象校验），已适配后 42 份 C6 全部通过；`report_render.self_test` 通过。
 
-### P3　多 attempt 渲染取错版本（沿用昨日 P2-8）
+### P3　多 attempt 渲染取错版本（沿用昨日 P2-8）——已修复（本次）
 
-- `report_render.render_run`（`report_render.py:239-240`）硬编码 `run_dir = Path("runtime/agent") / run_id / "1"`，忽略 `attempt>1`。
-- 现状影响有限（当前所有 run 均为 attempt 1），但与「重试写新 attempt、不覆盖已验收契约」的声明冲突。
+- 修复：`render_run(..., attempt=1)` 参数化并透传 CLI `--attempt`（`report_render.py:234-245`）；不再硬编码 `"1"`。
 
-### P4　登记簿与快照索引双轨（沿用昨日 P2-6，性质变化）
+### P4　登记簿与快照索引双轨（沿用昨日 P2-6）——已修复（本次）
 
 - `data/processed/**/source_registry.json` 仅 2 份（economy/macro-outlook、technology/ai-governance）；`data/raw` 下 *.md 共 **81** 份，日本区全部不在册。
 - G2 依赖 `snapshots.snapshot_index()` 的**文件系统索引**，故门禁不受影响——「登记」在新架构里实际由文件系统兜底，登记簿退化为例行档案。
-- 建议：要么把日本区快照补登进册，要么在蓝图里把「快照登记」重新定义为文件系统索引，删除登记簿表述。
+- **修复**：新建 `data/processed/japan/2026-11/source_registry.json`（4 份）与 `data/processed/japan/2026-12/source_registry.json`（23 份），字段结构与 economy 登记簿同构（含 archive_hash／url／institution／fetched_at）；`archive/reference` 作为历史导入素材在 gaps 中显式排除。
 
-### P5　审计明细与汇总口径不一致（新架构小缺口）
+### P5　审计明细与汇总口径不一致（新架构小缺口）——已修复（本次）
 
 - `evidence_audit.py` CLI 默认 `--runs 'jp-*'`，故 `data/processed/evidence_audit.tsv` 只列 jp-* run；而 `verify.check_evidence_audit()` 遍历所有非 `verify-` run。二者计数不同源（tsv 165 项 vs verify 180 项）。
-- 建议：统一默认范围，或在 tsv 表头注明口径。
+- **修复**：`evidence_audit` 默认 `--runs '*'` 并跳过 `verify-` 前缀，与 `verify.check_evidence_audit` 完全同域（当前 180 项）。
 
-### P6　其余沿用项（本次未逐条复验，标记「推断」）
+### P6　其余沿用项处置
 
-- P2-1 定级方向、P2-3 theme mode 判据弱、P2-5 TLC 手写克隆（本次确认 `model_check.py` 仅 import `collections`，未 import scheduler/state）、P2-7 resume 只断言 skipped、P2-9 publish 覆写不走 save_contract、P2-10 台账去重口径、P2-11 注释漂移（六能力单元/G1–G4）。
+- **P2-1 定级方向——已修**：`contracts.validate` 改为「重算 != 自报即失败」（含方向提示），全仓扫描确认现有 claim 零不一致。
+- **P2-2 版本号——已修**：`SCHEMA_VERSION`、`plan.schema_version`、`source_policy.version` 统一为 `3.2`。
+- **P2-3 theme 判据——已修**：`mode_theme` 增「八阶段全 accepted + publish.synthesized」。
+- **P2-7 resume 判据——已修**：比较前后 `state.history`（contract_hash/inputs_hash）必须全等，假 skipped 无法蒙混。
+- **P2-9 publish 写入——已修**：C8 回执改走 `store.save_contract`，内容变化时旧回执归档为 `C8.vK.json`。
+- **P2-11 注释漂移——已修**：`agents/__init__.py` 「七能力单元」、`gates.py` 「G1–G5」。
+- **P2-5 TLC 部分加固**：`model_check.self_test` 现在与真实阶段表对账（阶段数与末阶段 publish）；但穷举模型仍是抽象克隆，未直接 import 调度器实现——**仍为部分核验**，彻底解决需把 `Next` 换为真实转移函数驱动。
+- **P2-10 台账去重口径**：未动，维持原判定（属于文档口径问题，不影响本轮修复目标）。
 
 ## 4. 蓝图自身可疑处
 

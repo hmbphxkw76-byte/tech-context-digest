@@ -147,13 +147,16 @@ def audit_run(run_id: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(prog="evidence_audit")
-    ap.add_argument("--runs", default="jp-*")
+    ap.add_argument("--runs", default="*",
+                    help="run 目录 glob（默认 *，与 verify 的汇总口径一致）")
     ap.add_argument("--tsv", default=None)
     args = ap.parse_args()
 
     rows: list[tuple[int, str, str]] = []
     details: list[dict] = []
     for base in sorted(RUNS_DIR.glob(args.runs)):
+        if base.name.startswith("verify-"):
+            continue
         if not (base / "1" / "C4.json").exists():
             continue
         rep = audit_run(base.name)

@@ -220,6 +220,7 @@ def run_all() -> dict:
         ("model", "编排状态机不变量穷举", _import_self_test("engine.scheduler.model_check")),
         ("formal_tlc", "TLC 形式化背书（正/反两例）", _import_self_test("engine.verification.tlc")),
         ("aggregation", "行业聚合编排", _import_self_test("engine.tools.aggregate_industry")),
+        ("llm_gate", "LLM 通道硬门禁", _import_self_test("engine.agents.llm_gate")),
         ("agents", "CrewAI 七单元装配", _import_self_test("engine.agents.roles")),
         ("crew", "CrewAI 顺序 crew 装配", _import_self_test("engine.agents.crew")),
     ]

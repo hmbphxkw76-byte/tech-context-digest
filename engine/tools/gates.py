@@ -1,4 +1,4 @@
-"""阶段门 G1–G4 与机器强制门禁。
+"""阶段门 G1–G5 与机器强制门禁。
 
 依据 engine/docs/rebuild-blueprint.md §7 与 §12.1。要点：
 - G2 为硬通道：official 等级必须有真实快照指纹与 locator，索引为空即拒绝；

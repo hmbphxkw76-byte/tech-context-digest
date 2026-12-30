@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from engine.scheduler import state as S
+from engine.scheduler import store as STORE
 from engine.scheduler.phases import PHASES
 from engine.tools import contracts as C
 from engine.tools import fingerprint as FP
@@ -251,7 +252,8 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
                 expected = _build_receipt(run_id, attempt, theme)
                 if produced is None or S.contract_hash(produced) != S.contract_hash(expected):
                     produced = expected
-                    _write_json(run / f"{output}.json", produced)
+                    # 回执也走唯一契约入口：内容变化时旧回执归档为 C8.vK.json
+                    STORE.save_contract(run, output, produced)
                     synthesized = True
             record = {"phase": phase_id, "output": output,
                       "present": produced is not None, "synthesized": synthesized}

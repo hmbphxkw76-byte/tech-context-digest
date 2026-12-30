@@ -87,6 +87,14 @@ def explore() -> tuple[int, int, list[tuple[str, tuple]]]:
 
 
 def self_test() -> int:
+    # 与真实阶段表对账：抽象模型的 PHASES 必须等于调度器阶段数，
+    # 否则 TLC/穷举验证的是另一台机器（形式化背书退化为自洽性检查）。
+    from engine.scheduler.phases import PHASES as REAL_PHASES
+    names = [row[0] for row in REAL_PHASES]
+    assert len(REAL_PHASES) == PHASES, (
+        f"模型阶段数 {PHASES} 与 engine.scheduler.phases.PHASES（{len(REAL_PHASES)}）不一致")
+    assert names[-1] == "publish", names
+
     states, edges, violations = explore()
     assert not violations, f"状态机不变量被违反：{violations[:3]}"
     assert states >= PHASES + 2, f"可达状态数异常偏少：{states}"
