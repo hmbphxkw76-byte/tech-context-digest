@@ -173,6 +173,31 @@ def check_content_layer() -> tuple[str, str]:
             (f"；缺失 {missing}" if missing else ""))
 
 
+# 核心资产保护（AGENTS.md 硬约束）：这些路径不得删除，缺失即 FAIL。
+# fact_cards / vocabulary 已于 v3.1 平台化重建移除；若日后重建则重新纳入保护。
+PROTECTED_PATHS = ("content", "data", "engine/templates")
+PROTECTED_FILES = ("engine/run_log/ledger.jsonl",)
+OPTIONAL_PROTECTED = ("engine/fact_cards", "engine/vocabulary")
+
+
+def _has_files(path: Path) -> bool:
+    return path.is_file() if path.suffix else path.is_dir() and any(path.rglob("*"))
+
+
+def check_protected_assets() -> tuple[str, str]:
+    """核心资产存在性：受保护目录不得被删空（机器化 AGENTS.md「不得删除」条款）。"""
+    missing = [p for p in PROTECTED_PATHS if not (ROOT / p).exists()
+               or not _has_files(ROOT / p)]
+    missing += [p for p in PROTECTED_FILES if not (ROOT / p).is_file()
+                or (ROOT / p).stat().st_size == 0]
+    rebuilt = [p for p in OPTIONAL_PROTECTED if (ROOT / p).exists()]
+    detail = f"受保护 {len(PROTECTED_PATHS)} 目录 + {len(PROTECTED_FILES)} 文件"
+    if rebuilt:
+        detail += f"；重建目录在保 {len(rebuilt)} 项"
+    return ("FAIL" if missing else "OK", detail +
+            (f"；缺失或空 {missing}" if missing else ""))
+
+
 def check_content_render() -> tuple[str, str]:
     """内容层双份产物一致性：同名 md/html 必须逐句一致（模板硬约束的门禁化）。
 
@@ -281,6 +306,7 @@ def run_all() -> dict:
         ("ledger_condition", "台账对账条件检查", check_ledger_condition()),
         ("matrix_dimensions", "矩阵维度段合法性", check_matrix_dimensions()),
         ("report_uniqueness", "报告唯一性与命名", check_report_uniqueness()),
+        ("protected_assets", "核心资产存在性", check_protected_assets()),
         ("content_layer", "内容层存在性", check_content_layer()),
         ("content_render", "内容层双份产物一致性", check_content_render()),
         ("themes", "主题白名单可解析", _theme_check()),

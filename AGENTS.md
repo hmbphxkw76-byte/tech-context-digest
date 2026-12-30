@@ -13,7 +13,7 @@
 - `engine/`：`skills/<unit>/SKILL.md`（七单元能力，可选 `scripts/`）、`tools/`（契约·门禁·政策·指纹·台账）、`scheduler/`、`verification/`、`templates/`、`docs/`（唯一设计基线）。
 - `.planning/skills/`：项目级技能（入库、跨 IDE）。
 - 归属：能力只在 `engine/skills/<unit>/`，工具只在 `engine/tools/`，主题知识只在 `themes/`；不得另写平行 skill/工具，跨单元验证能力归 `engine/verification/`。
-- **核心资产保护**：`content/**`、`data/**`、`engine/fact_cards/**`、`engine/vocabulary/**`、`engine/templates/**` 不得删除。
+- **核心资产保护**：`content/**`、`data/**`、`engine/templates/**` 与 `engine/run_log/ledger.jsonl` 不得删除或删空；`engine/fact_cards/**`、`engine/vocabulary/**` 已于 v3.1 平台化重建移除，若日后重建则重新受保。由 `python -m engine verify` 的 `protected_assets` 项机器拦截，不再仅靠文字约束。
 
 ## 生产方式（唯一）
 

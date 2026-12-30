@@ -16,7 +16,7 @@ cd .worktrees/<session>
 
 - `.worktrees/` 已在 `.gitignore`，不入库。
 - 只 `git add` 自己改动的路径，**禁用 `git add .`**（避免把他人未完成的暂存一并提交）。
-- 共享热点：`engine/run_log/ledger.jsonl` 用 `engine/tools/ledger_merge.py` 缝合；`data/processed/**`、`content/**`、`engine/fact_cards|vocabulary/**` 按主题目录分片，禁止整目录覆写。
+- 共享热点：`engine/run_log/ledger.jsonl` 用 `engine/tools/ledger_merge.py` 缝合；`data/processed/**`、`content/**` 按主题目录分片，禁止整目录覆写。（`engine/fact_cards|vocabulary/**` 已于 v3.1 平台化重建移除，不再作为分片目录。）
 
 ## 2. 一条命令同步
 
