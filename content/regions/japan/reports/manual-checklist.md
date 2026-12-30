@@ -15,3 +15,4 @@
 
 对齐试产（report-align-jp-2026-12）：industry-logistics 按 `themes/japan/report_structures.yaml`「行业深度研究型・标准骨架」重跑（run `jp-logi-align-2026-12`，13 节 / 13 条官方证据 / G1–G5 全 accepted），产物原位覆盖 `2026-12-30-industry-logistics.html`；补采信快照 29–38（mlit.go.jp），复用 11/14。
 去基线占位整改（2026-12-30 晚）：删除全部「待基线确立／归后续补证／缺位／未取得项」类推迟与占位表述（C5/C6 同步修订，44 句 → 38 句）；两处清空节以可回溯事实句与口径使用注意收束；该主题此后按**单份滚动更新**维护（更新即整体重命名，不另立基线版）。
+全批对齐（japan-align-all-2026-12）：其余 20 篇日本区报告按 `report_structures.yaml` 各类型骨架重排＋全量补采官方源（每篇新 run `jp-<slug>-align-2026-12`；新增快照约 200 份，单篇证据池由 2–7 条扩至 17–49 条），产物原位覆盖 `2026-12-30-*.html`；G1–G5 全 accepted、全仓 `verify` 通过、independence 零残留。正文无占位推迟表述（仅 market 型骨架固定节名保留「首期基线」字样，属结构配置）。
