@@ -93,7 +93,23 @@
     }
   ],
   "gaps": [
-    "缺政策面事实：货币政策与利率路径、财政空间（现有快照仅零散提及）",
-    "缺上行动因的全球量化：BIS 仅有美国 AI 投资约 1 个百分点的转述估计，无全球数字"
+    {
+      "gap_id": "economy/global/macro-outlook#1",
+      "kind": "缺政策面",
+      "metric_id": "",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "缺政策面事实：货币政策与利率路径、财政空间（现有快照仅零散提及）"
+    },
+    {
+      "gap_id": "economy/global/macro-outlook#2",
+      "kind": "缺量化",
+      "metric_id": "",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "缺上行动因的全球量化：BIS 仅有美国 AI 投资约 1 个百分点的转述估计，无全球数字"
+    }
   ]
 }

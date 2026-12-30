@@ -164,7 +164,7 @@ flowchart TB
 | `C1 RawItems` | Collector | url、domain、tier、lang、snapshot_ref、fetched_at |
 | `C2 Candidates` | Screener | item_id、dedup_key、relevance_score、filter_reason |
 | `C3 Intake` | Organizer | items[]、caliber_map、timeline |
-| `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level、metric_id（可选）、caliber_key（可选）；conflicts[]（可选）：跨来源冲突裁决记录（含 rule_version） |
+| `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level、metric_id（可选）、caliber_key（可选）、ticket_id（可选，缺口补证溯源，见 §6.3）；conflicts[]（可选）：跨来源冲突裁决记录（含 rule_version） |
 | `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、evidence_ids |
 | `C6 Draft` | Author | sections[]：title、sentences[]：text、refs[]；decisions[] |
 | `C7 Deck` | Presenter | slides[]：slide_id、kind、title、sentences[]：text、refs[]、decision_refs；style |
@@ -199,6 +199,31 @@ flowchart TB
 - `declared_level` 不得高于源草稿，也不得高于所引证据最低秩。
 - `visual`、`speaker_notes` 禁带来源、数字或判断，只描述版式与讲述提示。
 
+### 6.3 缺口驱动定向补证（v3.3）
+
+证据不足时不再只「阻断 + 人工补」，而是把登记簿缺口转成**受控工单**：
+
+```jsonc
+// runtime/agent/<run_id>/<attempt>/retrieval_tickets.json
+{"tickets": [{
+  "ticket_id": "economy:2026-12:economy/global/macro-outlook#2",
+  "gap_id": "economy/global/macro-outlook#2", "theme": "economy",
+  "period": "2026-12", "target_domains": ["bis.org"],
+  "needed_tier": "official", "status": "planned",
+  "attempts": [], "created_at": "", "updated_at": ""}]}
+
+// C4.claims[] 增可选字段：
+{"claim_id": "clm-09", "ticket_id": "economy:2026-12:...",
+ "statement": "...", "locator": "p.1#para-2", "level_basis": {...},
+ "self_level": "single_source"}
+```
+
+- 状态机：`planned → approved → collected → closed`；`planned → rejected`。只有 `approved／collected／closed` 可佐证。
+- 签发定向域**只取主题白名单内尚未覆盖的 `official`/`organization`**；白名单内无候选则留空域待人工裁定——**不引入未登记域名**。
+- 批准（`approve_ticket`）是人工动作，对应「申请—裁定—留痕」的裁定环节；工具层不提供自动写白名单的接口。
+- 同一 gap 只保留一张活跃工单（`ticket_id = theme:period:gap_id`），被拒后重签原地替换。
+- 工单不是契约：不进 C0–C8、不参与血缘哈希与续跑判定，只受 G2 一致性校验。
+
 ---
 
 ## 7. 阶段门（核心质量机制）
@@ -208,7 +233,7 @@ flowchart TB
 | 门 | 位置 | 通过条件 |
 |---|---|---|
 | G1 筛选门 | Screener 后 | 候选集非空；无禁用源命中；去重键唯一 |
-| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决的跨来源冲突（同指标/口径/周期平级不可分即拦）；C4.conflicts 的声明须与唯一函数实算一致（规则版本、赢家、输家、未解决标记） |
+| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决的跨来源冲突（同指标/口径/周期平级不可分即拦）；C4.conflicts 的声明须与唯一函数实算一致（规则版本、赢家、输家、未解决标记）；挂 `ticket_id` 的证据须由**已获批且同域**的补证工单佐证（§6.3） |
 | G3 分析门 | Analyst 后 | 结论均挂证据；等级上限通过；反证已记录 |
 | G4 评审门 | Author 后 | 语义插件全过；指纹一致；人工清单留痕完成 |
 | G5 呈现门 | Presenter 后 | 呈现句逐字命中 C6；断裂引用 0；等级不高于源草稿与所引证据；决策件全部上屏 |
@@ -305,7 +330,8 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 | 域名政策 | `engine/tools/source_policy.json` | 允许与禁用清单，唯一裁决入口 |
 | 机构分级 | `institution_tiers.json` | 来源档位 |
 | 主题白名单 | `themes/<theme>/profile.json::sources.whitelist` | 主题级真实来源（机构/类型/档位/优先级）与最低档位 |
-| 采用台账 | `data/processed/**/source_registry.json` | 实际采用情况 |
+| 采用台账 | `data/processed/**/source_registry.json` | 实际采用情况（含结构化 `gaps`） |
+| 补证工单 | `runtime/agent/<run_id>/<attempt>/retrieval_tickets.json` | 缺口驱动的定向补证（域/等级/状态机）；批准仍走人工裁定 |
 
 所有判定复用同一函数。历史冲突域名逐个裁定，结果写入 source_policy 并留痕。新域名走申请、裁定、留痕流程，不静默放宽。采集器按主题白名单 `priority` 升序取源（official → media → industry）；禁止 `.cn` 与中文站点进白名单。
 
@@ -315,7 +341,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；TLC 形式化背书（正/反例）。
+核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）。
 
 > 本节为摘要；**全量门禁项与判定以 `python -m engine verify` 的实际输出为准**（实测 OK 行 30+），二者不一致时以实测为准并回写本节。
 
@@ -371,7 +397,7 @@ themes/<theme>/profile.json
 data/raw|processed/<theme>/...
 content/regions/<region_slug>/reports/[<lang>/]<file>.{md,html}   # 区域视图（外部汇聚区带 EXTERNAL_REFERENCE.md 标记）
 content/industries/<slug>/reports/[<lang>/]<file>.{md,html}          # 行业视图（经济沿 content/industries/economy/global/macro-outlook/）
-runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
+runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl + retrieval_tickets.json
 ```
 
 **报告文件单份制**：`reports/` 下报告统一命名 `YYYY-MM-DD-<slug>.{md,html}`（日期＝更新当日）；每主题只保留一份，更新即整体重命名、不留历史期次；由门禁 `report_uniqueness` 强制。
@@ -400,6 +426,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl
 3. **IDE 单点**：执行质量依赖 IDE 模型；七单元只用 IDE 模型（子代理），外部端点不用；不可用即停。
 4. **证据欠账**：历史证据无快照哈希，迁移期会整体降级，属修正而非回退。
 5. **决策边界**：结构化决策件可能诱导过度自信，需在模板中强制列反证与不确定性。
+6. **补证工单的形式化背书**：`retrieval_tickets` 未纳入 `Pipeline.tla` 状态向量，TLC 目前只覆盖八阶段推进；工单一致性由 `gates.self_test` 与 `drive_e2e.py gap` 承担，待专项扩展模型（见 [design-rationale.md](design-rationale.md) §五）。
 
 ---
 

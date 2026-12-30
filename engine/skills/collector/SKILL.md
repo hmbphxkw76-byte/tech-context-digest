@@ -35,10 +35,12 @@ description: 通用信息采集单元。按简报与主题来源白名单抓取�
 5. **语言纪律**：`lead_lang=en`，白名单只收英文源；`zh_as_lead_only=true`，任何中文页面只作线索且须标「需核实原文」。禁止新增 `.cn` 或中文站点。
 6. **饱和判据**：以 `info_gain` 度量新增信息量；零增量候选由 G1 机检剔除（`gates.g1_candidates`），采集不得用旧闻充数。
 7. **动态更新**：新增或停用域名走「申请—裁定—留痕」，编辑 `profile.json::sources.whitelist` 并同步 `source_policy.json`，不静默放宽。
+8. **缺口驱动定向补证**（v3.3）：读取本次 run 目录下的 `retrieval_tickets.json`，仅消费 `status ∈ {approved, collected}` 的工单，按 `target_domains` 定向补采；目标域若未登记，仍走第 7 条裁定流程，拒绝即记 `failures.jsonl` 并升级人工，**不得自行放宽到白名单之外**。
 
 ## 输出
 
 `C1` 的每条包含 `item_id`、`url`、`domain`、`tier`、`lang`、`snapshot_ref`、`fetched_at`。缺快照的条目不允许产出。
+补证所得条目附 `ticket_id`（与 C4 `EvidenceClaim.ticket_id` 对齐），供 G2 校验「已获批且同域」。
 每条须记录来源 `type` 与可支撑上限（`source_match.match(...).ceiling`），供核验与定级对齐。
 
 ## 失败处理

@@ -155,6 +155,8 @@ class EvidenceClaim:
     valid_to: str = ""
     metric_id: str = ""
     caliber_key: str = ""
+    # v3.3：缺口驱动定向补证的工单 id（可空；非空则受 retrieval.ticket_problems 校验）
+    ticket_id: str = ""
 
     @property
     def level(self) -> str:
@@ -404,7 +406,7 @@ def claim_from_dict(data: dict) -> EvidenceClaim:
                             if k in {"claim_id", "statement", "locator",
                                      "level_basis", "self_level",
                                      "valid_from", "valid_to",
-                                     "metric_id", "caliber_key"}})
+                                     "metric_id", "caliber_key", "ticket_id"}})
 
 
 def unit_from_dict(data: dict) -> AnalysisUnit:

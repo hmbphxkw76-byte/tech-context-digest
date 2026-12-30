@@ -18,6 +18,7 @@ from engine.tools import fingerprint as FP
 from engine.tools import gates as G
 from engine.tools import ledger as L
 from engine.tools import policy as P
+from engine.tools import retrieval as R
 from engine.tools import snapshots as SN
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,6 +83,65 @@ def _claim_levels(run: Path) -> dict[str, str]:
     return levels
 
 
+TICKET_FILE = "retrieval_tickets.json"
+
+
+def _load_tickets(run: Path) -> list:
+    """读取本次 run 的补证工单（无则空表）。"""
+    return R.load_tickets(run / TICKET_FILE)
+
+
+def _covered_domains(run: Path) -> set[str]:
+    """本次 run 已采集的来源域，供签发时排除重复补采。"""
+    data = _safe_load(run, "C1") or {}
+    items = data.get("items", [])
+    return {str(i.get("domain", "")) for i in items if isinstance(i, dict)}
+
+
+def _issue_tickets(run: Path, run_id: str, theme: str, period: str) -> list[str]:
+    """verifier 阻断时，对登记簿 open gap 幂等签发定向工单。
+
+    只在**主题白名单内尚未覆盖的官方/机构源**中选取定向域；白名单内无候选时
+    生成 ``planned`` 空域工单，等待人工商定新域（不自动放宽来源）。
+    """
+    scope = str((_safe_load(run, "C0") or {}).get("scope", ""))
+    registry_path, registry = R.find_registry(theme=theme, period=period,
+                                              scope=scope)
+    if registry_path is None:
+        return []
+    gaps = [g for g in R.gaps_from_registry(registry)
+            if g.status == "open" and g.kind != "说明"]
+    if not gaps:
+        return []
+    candidates = R.candidate_domains(P.load_profile(theme),
+                                     exclude=_covered_domains(run))
+    path = run / TICKET_FILE
+    tickets = R.load_tickets(path)
+    by_gap = {t.gap_id: t for t in tickets}
+    issued: list[str] = []
+    changed = False
+    for gap in gaps:
+        existing = by_gap.get(gap.gap_id)
+        if existing is not None and existing.status != "rejected":
+            continue
+        ticket = R.issue_ticket(gap, theme, period, candidates, now=_now())
+        if existing is None:
+            tickets.append(ticket)
+        else:
+            # 被拒后重签：原地替换，避免同一 ticket_id 出现两条工单。
+            ticket.attempts = list(existing.attempts) + [
+                {"attempt": len(existing.attempts) + 1, "at": ticket.created_at,
+                 "action": "reissue"}]
+            tickets[tickets.index(existing)] = ticket
+        issued.append(ticket.ticket_id)
+        changed = True
+    if changed:
+        R.save_tickets(path, tickets)
+        _emit_ledger("RETRIEVAL_ISSUED", run_id, phase="verify", gate="G2",
+                     reason="；".join(issued))
+    return issued
+
+
 def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[str]:
     index = SN.snapshot_index()
     if name == "G1":
@@ -96,7 +156,8 @@ def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[s
         if not isinstance(rows, list):
             return ["G2：C4.claims 缺失或类型错误"]
         return G.g2_evidence([C.claim_from_dict(d) for d in rows], period=period,
-                             snapshot_index=index, theme=theme)
+                             snapshot_index=index, theme=theme,
+                             tickets=_load_tickets(run))
     if name == "G3":
         evidence = _load(run, "C4") or {}
         analysis = _load(run, "C5")
@@ -278,6 +339,11 @@ def orchestrate(run_id: str, attempt: int = 1) -> dict:
                 _append_failure(run, phase_id, problems)
                 _emit_ledger("GATE_BLOCKED", run_id, gate=gate or "-",
                              phase=phase_id, reason="；".join(problems))
+                if phase_id == "verify":
+                    # 缺口驱动定向补证：核验被拦且有未闭合缺口时，签发受控工单。
+                    issued = _issue_tickets(run, run_id, theme, period)
+                    if issued:
+                        report["issued_tickets"] = issued
                 return finish()
             state.phase = phase_id
             state.contract_hash = digest

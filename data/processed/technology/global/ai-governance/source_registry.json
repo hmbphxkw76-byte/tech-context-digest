@@ -19,6 +19,14 @@
   "independence": [],
   "cross_checks": [],
   "gaps": [
-    "仅一家官方来源：任何事实型结论受 single_source 封顶，需补第二家独立官方来源才可升级"
+    {
+      "gap_id": "technology/global/ai-governance#1",
+      "kind": "缺独立官方源",
+      "metric_id": "",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "仅一家官方来源：任何事实型结论受 single_source 封顶，需补第二家独立官方来源才可升级"
+    }
   ]
 }

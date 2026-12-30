@@ -277,6 +277,7 @@ def run_all() -> dict:
         ("snapshots", "快照登记核验", snapshots.self_test),
         ("report_render", "报告渲染与一致性", _import_self_test("engine.tools.report_render")),
         ("review", "复盘登记与召回", _import_self_test("engine.tools.review")),
+        ("retrieval", "缺口补证工单一致性", _import_self_test("engine.tools.retrieval")),
         ("checklists", "人工清单勾选解析", _import_self_test("engine.tools.checklists")),
         ("plan", "执行单与阶段绑定", sched_plan.self_test),
         ("store", "契约版本化归档", _import_self_test("engine.scheduler.store")),

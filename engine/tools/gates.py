@@ -15,6 +15,7 @@ from typing import Any
 from engine.tools import contracts as C
 from engine.tools import evidence_audit as EA
 from engine.tools import policy as P
+from engine.tools import retrieval as R
 from engine.tools import snapshots as S
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,8 +66,12 @@ def g1_candidates(candidates: list[Any], policy: dict | None = None) -> list[str
 def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
                 snapshot_index: dict[str, str] | None = None,
                 snapshot_root: Path | None = None, theme: str = "",
-                conflicts: Any = None) -> list[str]:
-    """核验门：字段完整、定级不高于依据、官方等级必须命中真实快照且锚点可回查、时效有效。"""
+                conflicts: Any = None, tickets: Any = None) -> list[str]:
+    """核验门：字段完整、定级不高于依据、官方等级必须命中真实快照且锚点可回查、时效有效。
+
+    v3.3：``tickets`` 提供缺口驱动定向补证的工单集；凡挂 ``ticket_id`` 的证据
+    必须由已获批且同域的工单佐证（判定见 ``retrieval.ticket_problems``）。
+    """
     claims = _claims(claims)
     index = S.snapshot_index() if snapshot_index is None else snapshot_index
     root = ROOT if snapshot_root is None else Path(snapshot_root)
@@ -132,6 +137,8 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
     # 跨来源冲突：只拦未解决冲突；C4.conflicts 的持久化声明须与唯一函数实算一致。
     problems.extend(C.conflict_problems(claims, period))
     problems.extend(C.conflict_declaration_problems(claims, conflicts, period))
+    # 缺口驱动定向补证：未获批/越域/幽灵工单一律不得佐证。
+    problems.extend(R.ticket_problems(claims, tickets, theme=theme))
     return problems
 
 
@@ -196,7 +203,8 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
                           snapshot_index=payload.get("_snapshot_index"),
                           snapshot_root=payload.get("_snapshot_root"),
                           theme=str(payload.get("theme", "")),
-                          conflicts=payload.get("conflicts")),
+                          conflicts=payload.get("conflicts"),
+                          tickets=payload.get("_tickets")),
         "G3": g3_analysis(payload.get("units", []), {c.claim_id for c in claims}),
     }
     claim_levels = {}
@@ -378,6 +386,37 @@ def self_test() -> int:
         out_of_theme = {**_good_payload(digest), "theme": "economy"}
         out_of_theme["claims"][0]["level_basis"]["domain"] = "random-blog.example"
         assert run(out_of_theme)["G2"], "主题白名单外的域名未被拦下"
+
+        # 缺口驱动定向补证：获批且同域的工单放行；未获批/越域/幽灵一律拦
+        gap_p = R.Gap(gap_id="economy/global/macro-outlook#p", kind="缺独立官方源")
+        gap_a = R.Gap(gap_id="economy/global/macro-outlook#a", kind="缺政策面")
+        planned = R.issue_ticket(gap_p, "economy", "2026-12", ["imf.org"])
+        approved = R.issue_ticket(gap_a, "economy", "2026-12", ["imf.org"])
+        R.approve_ticket(approved, domain="imf.org", allowed=True)
+        tickets = [planned, approved]
+
+        clean = {**_good_payload(digest), "theme": "economy"}
+        clean["claims"][0]["ticket_id"] = approved.ticket_id
+        clean["_tickets"] = tickets
+        assert not [p for p in run(clean)["G2"] if "补证工单" in p], run(clean)
+
+        not_approved = {**_good_payload(digest), "theme": "economy"}
+        not_approved["claims"][0]["ticket_id"] = planned.ticket_id
+        not_approved["_tickets"] = tickets
+        assert any("未获批工单不得佐证" in p for p in run(not_approved)["G2"]), \
+            "未获批工单未被拦"
+
+        ghost = {**_good_payload(digest), "theme": "economy"}
+        ghost["claims"][0]["ticket_id"] = "ghost"
+        ghost["_tickets"] = tickets
+        assert any("不存在的补证工单" in p for p in run(ghost)["G2"]), \
+            "幽灵工单未被拦"
+
+        cross = {**_good_payload(digest), "theme": "economy"}
+        cross["claims"][0]["level_basis"]["domain"] = "worldbank.org"
+        cross["claims"][0]["ticket_id"] = approved.ticket_id
+        cross["_tickets"] = tickets
+        assert any("超出工单" in p for p in run(cross)["G2"]), "跨域工单未被拦"
 
         expired = _good_payload(digest)
         expired["claims"][0]["valid_to"] = "2020-12"

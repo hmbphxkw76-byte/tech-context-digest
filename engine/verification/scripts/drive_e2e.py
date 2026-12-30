@@ -7,6 +7,7 @@
   python drive_e2e.py tamper      # 改 C4 后再跑，期望仅 verify 重跑
   python drive_e2e.py theme <theme> [scope]   # 任选主题造 run，验证零代码接入
   python drive_e2e.py block       # 禁用域／伪造哈希／平级冲突应停在 verify 且 state=failed
+  python drive_e2e.py gap         # 缺口补证闭环：签发/获批放行/未批拦截/越域拦截
   python drive_e2e.py cleanup     # 删除演示 run 产物（只删 runtime/agent/verify-*/）
 
 判据（脚本以退出码表达）：
@@ -14,6 +15,7 @@
   resume  八阶段全 skipped，stopped_at=None
   tamper  verify=accepted，其余 skipped
   block   stopped_at=verify，state=failed，failures.jsonl 存在（含未解决跨来源冲突）
+  gap     阻断时签发 planned 工单；approved+同域放行；planned/越域均停在 verify
 
 注意：happy/block 会向 engine/run_log/ledger.jsonl 追加审计事件（append-only，设计行为）。
 """
@@ -345,6 +347,71 @@ def mode_theme(theme: str, scope: str) -> int:
     return verdict(ok, f"主题 {theme} 八阶段全 accepted 且回执由调度器合成（零代码接入）")
 
 
+def _write_ticket(run: Path, *, status: str = "approved",
+                  domain: str = "imf.org") -> str:
+    """模拟人工裁定：写入一张补证工单，返回 ticket_id。"""
+    from engine.tools import retrieval as R
+
+    gap = R.Gap(gap_id="economy/global/macro-outlook#e2e", kind="缺独立官方源")
+    ticket = R.issue_ticket(gap, "economy", "2026-12", [domain])
+    if status != "planned":
+        R.approve_ticket(ticket, domain=domain, allowed=True)
+    R.save_tickets(run / "retrieval_tickets.json", [ticket])
+    return ticket.ticket_id
+
+
+def mode_gap() -> int:
+    """缺口驱动定向补证：签发闭环 + 获批放行 + 未获批/越域拦截。"""
+    # (1) 核验被拦时自动签发受控工单（仅在白名单内定向，不放宽来源）
+    seed()
+    c4 = read_json(run_dir() / "C4.json")
+    c4["claims"][0]["level_basis"]["domain"] = "example-gossip.com"
+    write_json(run_dir() / "C4.json", c4)
+    result, st = report("gap/block：坏证据停在 verify 并签发定向工单")
+    issued = list(result.get("issued_tickets") or [])
+    ticket_path = run_dir() / "retrieval_tickets.json"
+    ok_block = (result["stopped_at"] == "verify" and st is not None
+                and st.status == "failed" and ticket_path.exists() and issued)
+    print(f"[gap] 签发工单：{issued}")
+
+    # (2) 获批且同域 → 放行
+    seed()
+    tid = _write_ticket(run_dir(), status="approved")
+    c4 = read_json(run_dir() / "C4.json")
+    c4["claims"][0]["ticket_id"] = tid
+    write_json(run_dir() / "C4.json", c4)
+    result, st = report("gap/approved：获批工单佐证应放行")
+    ok_pass = (result["stopped_at"] is None and st is not None
+               and st.status == "accepted")
+
+    # (3) 未获批 → G2 拦
+    seed()
+    tid = _write_ticket(run_dir(), status="planned")
+    c4 = read_json(run_dir() / "C4.json")
+    c4["claims"][0]["ticket_id"] = tid
+    write_json(run_dir() / "C4.json", c4)
+    result, st = report("gap/planned：未获批工单不得佐证")
+    ok_planned = (result["stopped_at"] == "verify" and st is not None
+                  and st.status == "failed")
+
+    # (4) 越域 → G2 拦
+    seed()
+    tid = _write_ticket(run_dir(), status="approved", domain="imf.org")
+    c4 = read_json(run_dir() / "C4.json")
+    c4["claims"][0]["level_basis"]["domain"] = "worldbank.org"
+    c4["claims"][0]["ticket_id"] = tid
+    write_json(run_dir() / "C4.json", c4)
+    result, st = report("gap/cross：来源域超出工单定向范围应拦")
+    ok_cross = (result["stopped_at"] == "verify" and st is not None
+                and st.status == "failed")
+
+    if ok_block and ok_pass and ok_planned and ok_cross:
+        print("NOTE  gap 结束时会留下失败 run，`python -m engine verify` 将因 run_products")
+        print("      复验报 FAIL；执行 cleanup 后恢复全绿。")
+    return verdict(ok_block and ok_pass and ok_planned and ok_cross,
+                   "缺口补证闭环：签发/获批放行/未批拦截/越域拦截")
+
+
 def mode_cleanup() -> int:
     base = ROOT / "runtime" / "agent"
     removed = 0
@@ -376,7 +443,7 @@ def mode_doctor() -> int:
 
 MODES = {"doctor": mode_doctor, "happy": mode_happy, "resume": mode_resume,
          "tamper": mode_tamper, "lineage": mode_lineage, "crash": mode_crash,
-         "block": mode_block, "cleanup": mode_cleanup}
+         "block": mode_block, "gap": mode_gap, "cleanup": mode_cleanup}
 
 
 def main() -> int:

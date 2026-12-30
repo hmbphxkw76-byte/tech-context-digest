@@ -306,6 +306,14 @@
   "independence": [],
   "cross_checks": [],
   "gaps": [
-    "archive/reference 为历史导入参考素材，不计入本登记册"
+    {
+      "gap_id": "japan/2026-12#1",
+      "kind": "说明",
+      "metric_id": "",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "archive/reference 为历史导入参考素材，不计入本登记册"
+    }
   ]
 }
