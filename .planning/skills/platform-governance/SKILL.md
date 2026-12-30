@@ -9,6 +9,10 @@ description: 平台治理评审（唤醒词：平台治理评审 / 治理评审 
 
 请先读该文件，然后严格按其中的五步方法执行：取证（只读）→ 跑真实门禁与 e2e → 十维度逐条比对 → 四级分级结论 → 落盘报告并交叉校验。
 
+> **闭环唤醒词**「平台治理闭环」（同义：治理闭环／审计优化闭环／架构治理闭环／治理评审闭环／比治／必清）由
+> `.planning/skills/tcd-dispatch/` 接管：一次触发即串行 审计（本技能）→ 优化（tcd-engineering）→
+> 举证（verify-tech-context-digest）。只说本技能的唤醒词则只跑审计段。
+
 本文件只是路由入口，不重复方法内容；如与本体有差异，一律以本体为准。本体改动只改
 `engine/docs/agent-skills/platform-governance-review.md`，不要在入口维护副本。
 

@@ -19,6 +19,12 @@ IDE 专属目录（`.claude/`、`.cursor/`、`.meituan-catpaw/`）不建、不�
 技能是**提示词包**：由 agent 按需读取并遵循，不是常驻服务。
 接到任务时先读 `skills/tcd-dispatch/SKILL.md`，由它决定装配哪条链路。
 
+## 一次唤醒的治理闭环
+
+说 **平台治理闭环**（同义：治理闭环／审计优化闭环／架构治理闭环／治理评审闭环／比治／必清），
+由 `tcd-dispatch` 串行跑完 **审计 → 优化 → 举证**（`platform-governance` → `tcd-engineering` →
+`verify-tech-context-digest`），收尾给出「本会话可否安全关闭」的确切结论。改动与提交仍按 PCE 取确认。
+
 ## 边界
 
 - 能力层唯一事实源仍是 `engine/skills/<unit>/SKILL.md`；本目录只做路由、装配与入口指针。

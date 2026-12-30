@@ -32,9 +32,26 @@ description: tech-context-digest 任务总路由。接到「执行报告／跑�
 | 「评审」 | tcd-engineering → code-review（标准/规格双轴） | — |
 | 「验证平台/过门/复现 G2」 | `.planning/skills/verify-tech-context-digest/` | 读 `engine/verification/SKILL.md` |
 | 「平台治理评审」及同义唤醒词 | `.planning/skills/platform-governance/` | 读 `engine/docs/agent-skills/platform-governance-review.md` |
+| 闭环唤醒词「平台治理闭环」及同义 | 闭环模式：platform-governance → tcd-engineering → verify-tech-context-digest | 见下节 |
 | 无法归类 | **先问一次**归类（采集/分析/核验/工程/验证），确认后立即执行 | — |
 
 > 报告类请求遵循 AGENTS.md「报告生成规则」：读对应模板与业务提示词，结构/排版/数据/术语全维度对齐模板。
+
+## 闭环模式（一次唤醒，串行执行）
+
+唤醒词 **平台治理闭环**（同义：治理闭环／审计优化闭环／架构治理闭环／治理评审闭环／比治／必清）命中后，不再逐步唤醒，按序自动推进：
+
+| 序 | 阶段 | 装配 | 产出 |
+|---|---|---|---|
+| 1 | 审计 | `.planning/skills/platform-governance/` | `engine/docs/governance-review-<YYYY-MM-DD>.md`（差距清单带证据分级） |
+| 2 | 优化 | `.planning/skills/tcd-engineering/` | 按清单实施；**动 `engine/`、`content/**`、`data/**` 前先展示变更清单取确认** |
+| 3 | 举证 | `.planning/skills/verify-tech-context-digest/` | 运行证据（`orchestrate.json` / `state.json` / 台账） |
+| 4 | 收尾 | `python -m engine verify` | 回执：差距清单＋变更清单＋证据落点 |
+| 5 | 关闭判定 | 核对提交/推送状态与工作区残留 | **本会话可否安全关闭的确切结论** |
+
+- 第 2 步是不可逆/共享状态的**强制确认点**（PCE）；其余阶段自动推进。
+- 提交、推送另需确认，走 `git sync`。
+- 收尾必须给出确切答复（三条全满足才可判「可安全关闭」）：① 本会话改动已全部提交并推送到远端；② 工作区无任何本会话的未提交/未暂存残留；③ 并发会话的改动与数据完整未受影响。任一不满足即答「不可关闭」并说明缺哪一条。
 
 ## 采集子路由（自动匹配来源可靠性）
 
