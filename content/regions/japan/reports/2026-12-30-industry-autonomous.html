@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
 <title>日本自动驾驶产业 · 2026-12 月度报告</title>
 <style>
 :root{
@@ -53,79 +54,89 @@ td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-
 h2+.x, ul li strong{color:var(--fg)}
 ul li{margin-bottom:10px}
 footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献 */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs{margin-top:18px}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:0 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
 <header class="hero"><div class="inner"><h1>日本自动驾驶产业 · 2026-12 月度报告</h1><div class="sub">数据期间：2026-12</div></div></header>
 <main>
 <h2>一、执行摘要</h2>
-<p>本期以国土交通省・経済産業省官方直读快照为主，全部证据 official_verified。 <span class='source'>[clm-a-002-a] [clm-a-003-a]</span></p>
-<p>制度面：自动生成移动服务手引き已到第3版（R8.9），安全确保ガイドライン到第3版（R8.12）。 <span class='source'>[clm-a-002-a] [clm-a-001-b]</span></p>
-<p>令和8年12月25日公布自动運転系统国际基准国内导入，12月27日施行。 <span class='source'>[clm-a-009-a]</span></p>
-<p>运行面：L4无驾驶员运行按「特定自動運行」许可管理，材料由警察庁制定。 <span class='source'>[clm-a-001-c]</span></p>
-<p>推断：制度提速主要降低Robotaxi合规成本，卡车货运无人化仍受ODD与交接约束。 <span class='source'>[clm-a-001-a] [clm-a-011-a]</span></p>
+<p>本期以国土交通省・経済産業省官方直读快照为主，全部证据 official_verified。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000042.html" target="_blank" rel="noopener">[9]</a></sup></p>
+<p>制度面：自动生成移动服务手引き已到第3版（R8.9），安全确保ガイドライン到第3版（R8.12）。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>令和8年12月25日公布自动運転系统国际基准国内导入，12月27日施行。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>运行面：L4无驾驶员运行按「特定自動運行」许可管理，材料由警察庁制定。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[3]</a></sup></p>
+<p>推断：制度提速主要降低Robotaxi合规成本，卡车货运无人化仍受ODD与交接约束。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup></p>
 <h2>二、研究范围与方法</h2>
-<p>范围限于主题白名单 mlit.go.jp・police.go.jp・meti.go.jp；MLIT・METI 页面实读成功。 <span class='source'>[clm-a-003-a] [clm-a-013-a]</span></p>
-<p>采用官方页面直读加 anchor 逐字核验，不引用外部转载。 <span class='source'>[clm-a-002-a]</span></p>
-<p>PDF/XLSX 正文未存档，仅页面清单与链接留痕，不作断言。 <span class='source'>[clm-a-002-a]</span></p>
-<p>受众为关注日本物流与出行岗位影响的中文读者；边界外内容只交叉引用。 <span class='source'>[clm-a-011-a]</span></p>
+<p>范围限于主题白名单 mlit.go.jp・police.go.jp・meti.go.jp；MLIT・METI 页面实读成功。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000042.html" target="_blank" rel="noopener">[9]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>采用官方页面直读加 anchor 逐字核验，不引用外部转载。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>PDF/XLSX 正文未存档，仅页面清单与链接留痕，不作断言。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>受众为关注日本物流与出行岗位影响的中文读者；边界外内容只交叉引用。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup></p>
 <h2>三、产业链图谱</h2>
-<p>上游制度层：申请手引き・安全ガイドライン・基准缓和认定构成准入工具链。 <span class='source'>[clm-a-001-a] [clm-a-001-d] [clm-a-004-a]</span></p>
-<p>中游机关层：国交省审査・警察庁运行许可・経済産業省产业化推进分工明确。 <span class='source'>[clm-a-001-c] [clm-a-002-a] [clm-a-013-a]</span></p>
-<p>地方落地层：LEVEL4地域コミッティ与自治体共建，聚焦许认可课题。 <span class='source'>[clm-a-005-a]</span></p>
-<p>实证层：自动運転卡车干线输送实证与自動運転社会実装补助金（令和6至9年度）配套。 <span class='source'>[clm-a-011-a] [clm-a-012-a]</span></p>
-<p>资金层：令和4・5年度实证调查、令和6至9年度社会実装推进接力支持。 <span class='source'>[clm-a-012-a]</span></p>
+<p>上游制度层：申请手引き・安全ガイドライン・基准缓和认定构成准入工具链。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000044.html" target="_blank" rel="noopener">[10]</a></sup></p>
+<p>中游机关层：国交省审査・警察庁运行许可・経済産業省产业化推进分工明确。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[3]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>地方落地层：LEVEL4地域コミッティ与自治体共建，聚焦许认可课题。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000045.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>实证层：自动運転卡车干线输送实证与自動運転社会実装补助金（令和6至9年度）配套。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000066.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>资金层：令和4・5年度实证调查、令和6至9年度社会実装推进接力支持。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000066.html" target="_blank" rel="noopener">[21]</a></sup></p>
 <h2>四、市场规模与格局</h2>
-<p>官方面向2025年度的目标是40カ所以上展开无人自动運転服务（RoAD to the L4）。 <span class='source'>[clm-a-013-a]</span></p>
-<p>経産省另设2025年度目途国内50か所程度無人運転移动服务目标。 <span class='source'>[clm-a-014-a]</span></p>
-<p>两个口径分属国交省系与経産省系，并列呈现、不合并。 <span class='source'>[clm-a-013-a] [clm-a-014-a]</span></p>
-<p>本次官方页面未提供日本L4车辆保有量或市场规模数值。 <span class='source'>[clm-a-013-a]</span></p>
-<p>实证项目按年度募集推进，令和7年二次募集自8月4日至8月29日。 <span class='source'>[clm-a-011-a]</span></p>
+<p>官方面向2025年度的目标是40カ所以上展开无人自动運転服务（RoAD to the L4）。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>経産省另设2025年度目途国内50か所程度無人運転移动服务目标。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>两个口径分属国交省系与経産省系，并列呈现、不合并。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>本次官方页面未提供日本L4车辆保有量或市场规模数值。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>实证项目按年度募集推进，令和7年二次募集自8月4日至8月29日。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup></p>
 <h2>五、头部玩家与竞争格局</h2>
-<p>官方页面不点名商业车企排名，矩阵以省厅与项目为主体。 <span class='source'>[clm-a-006-a]</span></p>
-<p>LEVEL4加速委员会按企业案件逐案审议，程序公开。 <span class='source'>[clm-a-006-b]</span></p>
-<p>自动驾驶关联委员会群覆盖战略本部・损害赔償责任・事故调査・安全性能，形成多头并行的省厅矩阵。 <span class='source'>[clm-a-006-a]</span></p>
-<p>竞争格局要点：制度供给与实证资金并行，尚无市占率式排序。 <span class='source'>[clm-a-012-a]</span></p>
-<p>推断：卡车场景仍以实证募集与补助金验证效率，而非成熟商用规模。 <span class='source'>[clm-a-011-a]</span></p>
+<p>官方页面不点名商业车企排名，矩阵以省厅与项目为主体。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_mn7_000006.html" target="_blank" rel="noopener">[12]</a></sup></p>
+<p>LEVEL4加速委员会按企业案件逐案审议，程序公开。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000015.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>自动驾驶关联委员会群覆盖战略本部・损害赔償责任・事故调査・安全性能，形成多头并行的省厅矩阵。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_mn7_000006.html" target="_blank" rel="noopener">[12]</a></sup></p>
+<p>竞争格局要点：制度供给与实证资金并行，尚无市占率式排序。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000066.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>推断：卡车场景仍以实证募集与补助金验证效率，而非成熟商用规模。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup></p>
 <h2>六、驱动因素与风险</h2>
-<p>规制改革推进会议早急事项推动12月国际基准国内导入。 <span class='source'>[clm-a-009-a]</span></p>
-<p>安全确保ガイドライン第3版明确系统责任范围与判断方式。 <span class='source'>[clm-a-001-b]</span></p>
-<p>L4事故报告义务与召回行政处分补齐事前事后监管。 <span class='source'>[clm-a-010-a]</span></p>
-<p>使用过程车改造为L4须受构造等变更检査。 <span class='source'>[clm-a-010-a]</span></p>
-<p>风险：地方道路使用许可与个别要件可能拉长落地周期。 <span class='source'>[clm-a-004-a]</span></p>
-<p>推断：标准统一降低重复审査成本，但货运ODD外扩仍需时间。 <span class='source'>[clm-a-009-a] [clm-a-011-a]</span></p>
+<p>规制改革推进会议早急事项推动12月国际基准国内导入。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>安全确保ガイドライン第3版明确系统责任范围与判断方式。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>L4事故报告义务与召回行政处分补齐事前事后监管。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>使用过程车改造为L4须受构造等变更检査。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>风险：地方道路使用许可与个别要件可能拉长落地周期。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000044.html" target="_blank" rel="noopener">[10]</a></sup></p>
+<p>推断：标准统一降低重复审査成本，但货运ODD外扩仍需时间。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup><sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup></p>
 <h2>七、趋势判断（推断）</h2>
-<p>推断：2027年前后无人出租车商用运行率先在限定区域落地。 <span class='source'>[clm-a-010-a]</span></p>
-<p>推断：国际基准导入使无方向盘车辆的认证路径统一。 <span class='source'>[clm-a-009-a]</span></p>
-<p>推断：40カ所与50か所两目标反映政府主导的渐进扩张而非爆发式增长。 <span class='source'>[clm-a-013-a] [clm-a-014-a]</span></p>
-<p>推断：辅助驾驶升级与改装路径会先于全新无人车型普及。 <span class='source'>[clm-a-010-a]</span></p>
-<p>推断：卡车货运无人化受高速ODD与货主交接约束，短期不构成卡车司机岗位替代。 <span class='source'>[clm-a-011-a] [clm-a-001-b]</span></p>
-<p>修正触发器：都道府县许可放行案例或新版ガイドライン改定将改变判断。 <span class='source'>[clm-a-004-a] [clm-a-001-b]</span></p>
+<p>推断：2027年前后无人出租车商用运行率先在限定区域落地。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>推断：国际基准导入使无方向盘车辆的认证路径统一。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>推断：40カ所与50か所两目标反映政府主导的渐进扩张而非爆发式增长。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>推断：辅助驾驶升级与改装路径会先于全新无人车型普及。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>推断：卡车货运无人化受高速ODD与货主交接约束，短期不构成卡车司机岗位替代。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>修正触发器：都道府县许可放行案例或新版ガイドライン改定将改变判断。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000044.html" target="_blank" rel="noopener">[10]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[2]</a></sup></p>
 <h2>八、数据可靠性与局限说明</h2>
-<p>本期证据全部官方直读、archive_hash 命中且 anchor 逐字可回查。 <span class='source'>[clm-a-002-a] [clm-a-009-a]</span></p>
-<p>PDF/XLSX 附件未存档，相关细节只通过页面清单引用。 <span class='source'>[clm-a-002-a]</span></p>
-<p>警察庁候选页在本次抓取中返回访问限制，未形成可核验快照。 <span class='source'>[clm-a-003-a]</span></p>
-<p>官方页面多为制度与程序说明，市场规模数值缺席，未以估算填充。 <span class='source'>[clm-a-013-a]</span></p>
-<p>监测触发器：次期手引き・ガイドライン改版、每月实证招募结果。 <span class='source'>[clm-a-002-a] [clm-a-011-a]</span></p>
+<p>本期证据全部官方直读、archive_hash 命中且 anchor 逐字可回查。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>PDF/XLSX 附件未存档，相关细节只通过页面清单引用。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>警察庁候选页在本次抓取中返回访问限制，未形成可核验快照。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000042.html" target="_blank" rel="noopener">[9]</a></sup></p>
+<p>官方页面多为制度与程序说明，市场规模数值缺席，未以估算填充。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>监测触发器：次期手引き・ガイドライン改版、每月实证招募结果。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup></p>
 <h2>置信度标注</h2>
-<p>official_verified：制度版本・许可路径・国际基准与事故应对条目。 <span class='source'>[clm-a-002-a] [clm-a-009-a] [clm-a-010-a]</span></p>
-<p>inference：岗位替代与商用节奏判断，均以「推断」开头并与事实层分离。 <span class='source'>[clm-a-011-a] [clm-a-010-a]</span></p>
-<p>single_source 官方页： convoy 试点数值（40・50か所）为官方单源目标，不作独立确认。 <span class='source'>[clm-a-013-a] [clm-a-014-a]</span></p>
+<p>official_verified：制度版本・许可路径・国际基准与事故应对条目。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>inference：岗位替代与商用节奏判断，均以「推断」开头并与事实层分离。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>single_source 官方页： convoy 试点数值（40・50か所）为官方单源目标，不作独立确认。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html" target="_blank" rel="noopener">[23]</a></sup></p>
 <h2>信息差与未核验清单</h2>
-<p>本次无官方L4实绩台数与市场份额口径，清单保持空白。 <span class='source'>[clm-a-013-a]</span></p>
-<p>特定自動運行许可件数未在MLIT页面量化，正文不引用具体件数。 <span class='source'>[clm-a-001-c]</span></p>
-<p>警察庁运行規制页面本次被拦截，相关表述只依据MLIT转述。 <span class='source'>[clm-a-003-a]</span></p>
+<p>本次无官方L4实绩台数与市场份额口径，清单保持空白。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>特定自動運行许可件数未在MLIT页面量化，正文不引用具体件数。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[3]</a></sup></p>
+<p>警察庁运行規制页面本次被拦截，相关表述只依据MLIT转述。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000042.html" target="_blank" rel="noopener">[9]</a></sup></p>
 <h2>决策建议</h2>
-<p>建议：把R8.12安全ガイドライン第3版与国际基准导入作为观察锚。 <span class='source'>[clm-a-001-b] [clm-a-009-a]</span></p>
-<p>建议：跟踪40・50か所落地进度与都道府县许可案例，再评估无人出租扩张。 <span class='source'>[clm-a-013-a] [clm-a-014-a]</span></p>
-<p>建议：卡车货运关注令和7年实证与补助金接续，不把早期实证等同岗位替代。 <span class='source'>[clm-a-011-a] [clm-a-012-a]</span></p>
-<p>建议：把指南版本与实证招募当观察项，不作为个人资格与岗位规划依据。 <span class='source'>[clm-a-001-b] [clm-a-001-c]</span></p>
+<p>建议：把R8.12安全ガイドライン第3版与国际基准导入作为观察锚。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[2]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>建议：跟踪40・50か所落地进度与都道府县许可案例，再评估无人出租扩张。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>建议：卡车货运关注令和7年实证与补助金接续，不把早期实证等同岗位替代。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000066.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>建议：把指南版本与实证招募当观察项，不作为个人资格与岗位规划依据。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[2]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[3]</a></sup></p>
 <h2>九、参考来源清单</h2>
-<p>国土交通省：自動運転について／公道走行に向けて／基準緩和／地域コミッティ／委員会・検討会／社会実現本部／R8.12.25・R8.12.3 报道发表。 <span class='source'>[clm-a-003-a] [clm-a-009-a] [clm-a-010-a]</span></p>
-<p>経済産業省：RoAD to the L4／自動運転に関する取組／モビリティDX検討会。 <span class='source'>[clm-a-013-a] [clm-a-014-a] [clm-a-015-a]</span></p>
-<p>结构设计参照冻结参考档案，技术预测类内容不入正文。 <span class='source'>[clm-a-001-b]</span></p>
+<p>国土交通省：自動運転について／公道走行に向けて／基準緩和／地域コミッティ／委員会・検討会／社会実現本部／R8.12.25・R8.12.3 报道发表。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000042.html" target="_blank" rel="noopener">[9]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>経済産業省：RoAD to the L4／自動運転に関する取組／モビリティDX検討会。 <sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html" target="_blank" rel="noopener">[23]</a></sup><sup><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/index.html" target="_blank" rel="noopener">[24]</a></sup></p>
+<p>结构设计参照冻结参考档案，技术预测类内容不入正文。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">[2]</a></sup></p>
 <h2>自动验证结果</h2>
-<p>G1–G5 全绿；正文禁用词与外部特征扫描均为零。 <span class='source'>[clm-a-009-a]</span></p>
+<p>G1–G5 全绿；正文禁用词与外部特征扫描均为零。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">[16]</a></sup></p>
 <h2>关键读数</h2><div class="cards"><div class="metric"><div class="metric-v">第3版</div><div class="metric-k">安全確保ガイドライン</div></div><div class="metric"><div class="metric-v">40カ所</div><div class="metric-k">RoAD to the L4 展开目标</div></div><div class="metric"><div class="metric-v">50か所</div><div class="metric-k">経産省無人運転目標</div></div></div>
 <h2>官方资料版本时点</h2><ul class="timeline"><li><span class="tl-date">2022</span><span class="tl-text">RoAD to the L4：限定エリア・遠隔監視 L4 実現目途</span></li><li><span class="tl-date">2023</span><span class="tl-text">RoAD to the L4 専用サイト立ち上げ</span></li><li><span class="tl-date">令和5年</span><span class="tl-text">自動走行ビジネス検討会報告書 version7</span></li><li><span class="tl-date">令和6年</span><span class="tl-text">モビリティDX戦略公表</span></li><li><span class="tl-date">令和7年</span><span class="tl-text">自動運転トラック幹線輸送実証 二次募集</span></li><li><span class="tl-date">令和8年12月</span><span class="tl-text">安全確保ガイドライン 第3版</span></li><li><span class="tl-date">令和8年12月</span><span class="tl-text">安全普及対策方向＋国际基准国内導入</span></li><li><span class="tl-date">2025</span><span class="tl-text">双口径目标：40カ所／50か所</span></li></ul>
 <h2>L4 推进中的机关分工</h2><table><thead><tr><th>口径</th><th>官方表述</th><th>出处</th></tr></thead><tbody><tr><td>安全水准</td><td>システム責任範囲と判断のあり方の両面</td><td>国交省</td></tr><tr><td>安全指南</td><td>安全確保ガイドライン 第3版</td><td>国交省</td></tr><tr><td>运行许可</td><td>特定自動運行（運転者不在）申請</td><td>警察庁</td></tr><tr><td>普及目标</td><td>40カ所以上（RoAD）／50か所</td><td>国交省・経産省</td></tr></tbody></table>
@@ -165,34 +176,35 @@ footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:
 </ul>
 </main>
 <footer>
+<section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] 国土交通省 物流・自動車局·自動運転車の公道走行に向けて（国土交通省 物流・自動車局）[EB/OL].（本文 ○） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-a-001-a</span></li>
+<li value="2">[2] 国土交通省 物流・自動車局·自動運転車の公道走行に向けて（国土交通省 物流・自動車局）[EB/OL].（本文 ♢（※３）） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-a-001-b</span></li>
+<li value="3">[3] 国土交通省 物流・自動車局·自動運転車の公道走行に向けて（国土交通省 物流・自動車局）[EB/OL].（本文 ♢（※４）（※５）） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-a-001-c</span></li>
+<li value="4">[4] 国土交通省 物流・自動車局·自動運転車の公道走行に向けて（国土交通省 物流・自動車局）[EB/OL].（本文 ○） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-a-001-d</span></li>
+<li value="5">[5] 国土交通省[EB/OL].（本文 ○） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-002-a</span></li>
+<li value="6">[6] 国土交通省[EB/OL].（本文 ♢（※３）） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-002-b</span></li>
+<li value="7">[7] 国土交通省[EB/OL].（本文 ♢（※４）（※５）） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-002-c</span></li>
+<li value="8">[8] 国土交通省[EB/OL].（本文 ○） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000043.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-002-d</span></li>
+<li value="9">[9] 国土交通省[EB/OL].（本文 リンク） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000042.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000042.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-003-a</span></li>
+<li value="10">[10] 国土交通省[EB/OL].（本文 ○） <a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000044.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_fr7_000044.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-004-a</span></li>
+<li value="11">[11] 国土交通省[EB/OL].（本文） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000045.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000045.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-005-a</span></li>
+<li value="12">[12] 国土交通省[EB/OL].（本文 列表） <a href="https://www.mlit.go.jp/jidosha/jidosha_mn7_000006.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_mn7_000006.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-006-a</span></li>
+<li value="13">[13] 国土交通省[EB/OL].（本文 RoAD to the L4） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000015.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000015.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-006-b</span></li>
+<li value="14">[14] 国土交通省[EB/OL].（本文 表） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk7_000015.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk7_000015.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-007-a</span></li>
+<li value="15">[15] 国土交通省[EB/OL].（本文 開催状況） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk1_000048.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk1_000048.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-008-a</span></li>
+<li value="16">[16] 国土交通省[EB/OL].（本文 公布・施行） <a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-009-a</span></li>
+<li value="17">[17] 国土交通省[EB/OL].（本文 (1)➀） <a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html" target="_blank" rel="noopener">https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-009-b</span></li>
+<li value="18">[18] 国土交通省[EB/OL].（本文 ２．概要） <a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-010-a</span></li>
+<li value="19">[19] 国土交通省[EB/OL].（本文 ２．(１)） <a href="https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html" target="_blank" rel="noopener">https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-010-b</span></li>
+<li value="20">[20] 国土交通省[EB/OL].（本文 応募受付期間） <a href="https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html" target="_blank" rel="noopener">https://www.mlit.go.jp/seisakutokatsu/freight/seisakutokatsu_freight_tk1_000271.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-011-a</span></li>
+<li value="21">[21] 国土交通省[EB/OL].（本文 列表） <a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000066.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_fr7_000066.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-012-a</span></li>
+<li value="22">[22] 経済産業省[EB/OL].（本文（2）目標・KPI） <a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/RoADtotheL4.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-013-a</span></li>
+<li value="23">[23] 経済産業省[EB/OL].（本文 レベル４モビリティ） <a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/mono_info_service/mono/automobile/Automated-driving/automated-driving.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-014-a</span></li>
+<li value="24">[24] 経済産業省[EB/OL].（本文 2023年度） <a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/index.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/index.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-a-015-a</span></li>
+</ol></section>
 信息等级声明：official_verified<br>
 数据基准日：2026-12-30<br>
-运行回执：runtime/agent/jp-auto-align-2026-12/1<br>
-来源对照（claim_id｜来源域名｜定位）：<br>
-clm-a-001-a｜mlit.go.jp｜本文 ○<br>
-clm-a-001-b｜mlit.go.jp｜本文 ♢（※３）<br>
-clm-a-001-c｜mlit.go.jp｜本文 ♢（※４）（※５）<br>
-clm-a-001-d｜mlit.go.jp｜本文 ○<br>
-clm-a-002-a｜mlit.go.jp｜本文 ○<br>
-clm-a-002-b｜mlit.go.jp｜本文 ♢（※３）<br>
-clm-a-002-c｜mlit.go.jp｜本文 ♢（※４）（※５）<br>
-clm-a-002-d｜mlit.go.jp｜本文 ○<br>
-clm-a-003-a｜mlit.go.jp｜本文 リンク<br>
-clm-a-004-a｜mlit.go.jp｜本文 ○<br>
-clm-a-005-a｜mlit.go.jp｜本文<br>
-clm-a-006-a｜mlit.go.jp｜本文 列表<br>
-clm-a-006-b｜mlit.go.jp｜本文 RoAD to the L4<br>
-clm-a-007-a｜mlit.go.jp｜本文 表<br>
-clm-a-008-a｜mlit.go.jp｜本文 開催状況<br>
-clm-a-009-a｜mlit.go.jp｜本文 公布・施行<br>
-clm-a-009-b｜mlit.go.jp｜本文 (1)➀<br>
-clm-a-010-a｜mlit.go.jp｜本文 ２．概要<br>
-clm-a-010-b｜mlit.go.jp｜本文 ２．(１)<br>
-clm-a-011-a｜mlit.go.jp｜本文 応募受付期間<br>
-clm-a-012-a｜mlit.go.jp｜本文 列表<br>
-clm-a-013-a｜meti.go.jp｜本文（2）目標・KPI<br>
-clm-a-014-a｜meti.go.jp｜本文 レベル４モビリティ<br>
-clm-a-015-a｜meti.go.jp｜本文 2023年度
+运行回执：runtime/agent/jp-auto-align-2026-12/1
 </footer>
 </body>
 </html>

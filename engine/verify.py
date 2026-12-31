@@ -13,7 +13,7 @@ from engine.scheduler import plan as sched_plan
 from engine.scheduler import runner, state as sched_state
 from engine.tools import (checklists, contracts, fingerprint, gates, ledger,
                           ledger_merge, policy, snapshots)
-from engine.tools.report_render import doc_pair_problems
+from engine.tools.report_render import doc_pair_problems, reference_problems
 from engine.tools.independence import report_problems
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -212,14 +212,40 @@ def check_content_render() -> tuple[str, str]:
             continue
         pairs += 1
         rel = html_path.relative_to(ROOT).as_posix()
-        for problem in doc_pair_problems(md_path.read_text(encoding="utf-8"),
-                                          html_path.read_text(encoding="utf-8")):
+        doc = html_path.read_text(encoding="utf-8")
+        legacy = 'name="engine-render"' not in doc
+        for problem in doc_pair_problems(md_path.read_text(encoding="utf-8"), doc,
+                                          require_refs=not legacy):
             problems.append(f"{rel}：{problem}")
     if pairs == 0:
         return "SKIP", "无可配对的 md/html 产物"
     detail = f"配对 {pairs} 组"
     return ("FAIL" if problems else "OK"), detail + (
         "；" + "；".join(problems[:3]) if problems else "")
+
+
+def check_reference_links() -> tuple[str, str]:
+    """来源引用规范门禁：带 `engine-render` 标记的发布物必须有可核验参考文献块。
+
+    校验真实链接、访问日期、权威等级标注，以及正文上标与文献表的一一对应（断链即报）。
+    只审计经 report_render 产出的 HTML，deck 等其它形态豁免。
+    """
+    audited = 0
+    problems: list[str] = []
+    for html_path in published_products():
+        doc = html_path.read_text(encoding="utf-8")
+        if 'name="engine-render"' not in doc:
+            continue
+        audited += 1
+        rel = html_path.relative_to(ROOT).as_posix()
+        for problem in reference_problems(doc):
+            problems.append(f"{rel}：{problem}")
+    if audited == 0:
+        return "SKIP", "无经报告渲染器的发布物"
+    detail = f"审计 {audited} 份"
+    return ("FAIL" if problems else "OK"), detail + (
+        "；" + "；".join(problems[:3]) + ("…" if len(problems) > 3 else "")
+        if problems else "")
 
 
 def check_independence(base: Path | None = None) -> tuple[str, str]:
@@ -321,6 +347,7 @@ def run_all() -> dict:
         ("protected_assets", "核心资产存在性", check_protected_assets()),
         ("content_layer", "内容层存在性", check_content_layer()),
         ("content_render", "内容层双份产物一致性", check_content_render()),
+        ("reference_links", "来源引用链接完整性", check_reference_links()),
         ("themes", "主题白名单可解析", _theme_check()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
 <title>{{title}}</title>
 <style>
 :root{
@@ -53,6 +54,16 @@ td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-
 h2+.x, ul li strong{color:var(--fg)}
 ul li{margin-bottom:10px}
 footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献 */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs{margin-top:18px}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:0 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
@@ -61,6 +72,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:
 {{body}}
 </main>
 <footer>
+{{references}}
 {{footer}}
 </footer>
 </body>

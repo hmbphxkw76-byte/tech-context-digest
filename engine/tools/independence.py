@@ -35,11 +35,33 @@ FORBIDDEN = (
 )
 
 
+def _registry_domains() -> set[str]:
+    """已登记来源域：data/processed/**/source_registry.json 的 sources[].domain。
+
+    采集登记与独立性白名单共用同一事实源，避免新来源域在引用块触发 F2。
+    """
+    out: set[str] = set()
+    base = ROOT / "data" / "processed"
+    if not base.is_dir():
+        return out
+    for path in base.rglob("source_registry.json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for src in data.get("sources", []) or []:
+            domain = str(src.get("domain", "")).strip().lower()
+            if domain:
+                out.add(domain)
+    return out
+
+
 def registered_domains(themes_dir: Path | None = None) -> set[str]:
-    """本仓库登记的全部来源域（全局允许 ＋ 主题白名单 ＋ 已裁定非阻断冲突域）。"""
+    """本仓库登记的全部来源域（全局允许 ＋ 主题白名单 ＋ 冲突裁定 ＋ 采集登记）。"""
     themes_dir = themes_dir or (ROOT / "themes")
     policy = P.load_policy()
     out: set[str] = {str(d).lower() for d in policy.get("allowed_domains", [])}
+    out |= _registry_domains()
     if themes_dir.is_dir():
         for theme in sorted(p.name for p in themes_dir.iterdir() if p.is_dir()):
             for item in P.theme_whitelist(theme, themes_dir=themes_dir):
@@ -115,6 +137,7 @@ def report_problems(base: Path | None = None,
 
 
 def self_test() -> int:
+    assert "moj.go.jp" in _registry_domains(), "采集登记域应进入独立性白名单"
     known = {"stat.gov.ae", "mlit.go.jp"}
     # github.com 同时命中 F1（托管链接特征）与 F2（未登记域名）；AUD 编号命中 F1
     bad = scan_text("见 https://github.com/x/y 与 AUD-202612-007", known)

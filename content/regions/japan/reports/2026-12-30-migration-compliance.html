@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
 <title>日本移住·中介合规 · 2026-12 月度报告</title>
 <style>
 :root{
@@ -53,82 +54,92 @@ td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-
 h2+.x, ul li strong{color:var(--fg)}
 ul li{margin-bottom:10px}
 footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献 */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs{margin-top:18px}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:0 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
 <header class="hero"><div class="inner"><h1>日本移住·中介合规 · 2026-12 月度报告</h1><div class="sub">数据期间：2026-12</div></div></header>
 <main>
 <h2>一、核心结论（摘要）</h2>
-<p>本期（2026-12）以入管庁・国交省・経産省官方直读为轴，全文等级 official_verified；R8 在留统计 2026-10-16 公布的 5 条证据直接复用。 <span class='source'>[clm-mg-001-a] [clm-mg-002-a]</span></p>
-<p>令和 8 年 6 月末在留外国人总数 4,281,026 人，创新高（前年末比 +155,631・+3.8%），构成为中长期 401 万 7,321 人与特别永住 26 万 3,705 人。 <span class='source'>[clm-mg-001-a]</span></p>
-<p>推断：特定技能 444,256 人、年度增量 +53,960 居资格别前列，但总量续增不等于全域用工均质宽松。 <span class='source'>[clm-mg-001-c] [clm-mg-001-e]</span></p>
-<p>登録支援機関登録簿 2026-12-24 現在 11,945 件、抹消機関は非掲載——名单照合是日本侧核验中介的第一入口。 <span class='source'>[clm-mg-002-a]</span></p>
-<p>中介合规的强制层由登记簿・官方名单、行政処分公示、在留資格取消与改善命令三类工具构成。 <span class='source'>[clm-mg-002-b] [clm-mg-008-a] [clm-mg-003-a]</span></p>
+<p>本期（2026-12）以入管庁・国交省・経産省官方直读为轴，全文等级 official_verified；R8 在留统计 2026-10-16 公布的 5 条证据直接复用。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>令和 8 年 6 月末在留外国人总数 4,281,026 人，创新高（前年末比 +155,631・+3.8%），构成为中长期 401 万 7,321 人与特别永住 26 万 3,705 人。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>推断：特定技能 444,256 人、年度增量 +53,960 居资格别前列，但总量续增不等于全域用工均质宽松。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[3]</a></sup><sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>登録支援機関登録簿 2026-12-24 現在 11,945 件、抹消機関は非掲載——名单照合是日本侧核验中介的第一入口。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>中介合规的强制层由登记簿・官方名单、行政処分公示、在留資格取消与改善命令三类工具构成。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[8]</a></sup></p>
 <h2>二、中日中介监管框架与政策趋势</h2>
-<p>本报告的采集白名单为 moj.go.jp／mlit.go.jp／cao.go.jp／meti.go.jp；中国侧对应制度不在该白名单内，正文仅以在日可核实口径呈现。 <span class='source'>[clm-mg-009-a]</span></p>
-<p>日本侧的中介监管按「受入機関—支援機関—送出機関」三段组织，各段分别绑定受入、支援与送出职能。 <span class='source'>[clm-mg-004-a] [clm-mg-007-a] [clm-mg-009-a]</span></p>
-<p>特定技能所属機関的改善命令依据入管法第 19 条之 21 第 1 項公开，形成对受入机构的常态化约束。 <span class='source'>[clm-mg-002-b]</span></p>
-<p>技能実習法（平成 28 年法律第 89 号）自平成 29 年 11 月 1 日施行，行政処分覆盖実習実施者与監理団体。 <span class='source'>[clm-mg-006-a] [clm-mg-008-a]</span></p>
-<p>国交省将 2026 年 10 月・11 月定为『集中監視月間』强化对悪質荷主的督导；入管庁亦于 2026 年 1 月 16 日公开育成就労衔接资料。 <span class='source'>[clm-mg-010-a] [clm-mg-006-b]</span></p>
+<p>本报告的采集白名单为 moj.go.jp／mlit.go.jp／cao.go.jp／meti.go.jp；中国侧对应制度不在该白名单内，正文仅以在日可核实口径呈现。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>日本侧的中介监管按「受入機関—支援機関—送出機関」三段组织，各段分别绑定受入、支援与送出职能。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/10_00020.html" target="_blank" rel="noopener">[17]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>特定技能所属機関的改善命令依据入管法第 19 条之 21 第 1 項公开，形成对受入机构的常态化约束。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>技能実習法（平成 28 年法律第 89 号）自平成 29 年 11 月 1 日施行，行政処分覆盖実習実施者与監理団体。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri05_00014.html" target="_blank" rel="noopener">[15]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>国交省将 2026 年 10 月・11 月定为『集中監視月間』强化对悪質荷主的督导；入管庁亦于 2026 年 1 月 16 日公开育成就労衔接资料。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html" target="_blank" rel="noopener">[21]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri05_00014.html" target="_blank" rel="noopener">[16]</a></sup></p>
 <h2>三、招募渠道与中介市场（核心模块）</h2>
-<p>招募渠道在日本侧分为直接受入、支援受托与认定送出三类，分别对应雇主、登録支援機関与送出国機関。 <span class='source'>[clm-mg-004-a] [clm-mg-009-a]</span></p>
-<p>登録支援機関须取得入管庁注册，注册簿逐次更新；2026-12-24 現在 11,945 件。 <span class='source'>[clm-mg-002-a] [clm-mg-004-b]</span></p>
-<p>注册审查约需 2 か月、手数料 28,400 円、有効期間 5 年，且以注册拒否事由为审查基准。 <span class='source'>[clm-mg-004-a] [clm-mg-004-b]</span></p>
-<p>技能実習由認定送出機関输送，名单依二国間取決め由送出国政府提供并经外国人技能実習機構公示。 <span class='source'>[clm-mg-009-a]</span></p>
-<p>运输业场景叠加两项官方工具：Gマーク（安全性优良事業所认定）与 Gメン（交易适正化集中监视）。 <span class='source'>[clm-mg-011-a] [clm-mg-010-a]</span></p>
-<p>推断：本次证据未给出中介市场的统一计数，可追溯的登记类口径为 11,945 件登録支援機関与 29,206 事業所 Gマーク。 <span class='source'>[clm-mg-002-a] [clm-mg-011-a]</span></p>
+<p>招募渠道在日本侧分为直接受入、支援受托与认定送出三类，分别对应雇主、登録支援機関与送出国機関。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>登録支援機関须取得入管庁注册，注册簿逐次更新；2026-12-24 現在 11,945 件。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>注册审查约需 2 か月、手数料 28,400 円、有効期間 5 年，且以注册拒否事由为审查基准。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>技能実習由認定送出機関输送，名单依二国間取決め由送出国政府提供并经外国人技能実習機構公示。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>运输业场景叠加两项官方工具：Gマーク（安全性优良事業所认定）与 Gメン（交易适正化集中监视）。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>推断：本次证据未给出中介市场的统一计数，可追溯的登记类口径为 11,945 件登録支援機関与 29,206 事業所 Gマーク。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup></p>
 <h2>四、渠道与主体类型细分</h2>
-<p>主体类型决定核验路径：受入機関看届出与改善命令，支援機関看登记簿，送出機関看认定名单，运输事业者看 Gマーク。 <span class='source'>[clm-mg-002-b] [clm-mg-002-a] [clm-mg-009-a] [clm-mg-011-a]</span></p>
-<p>届出様式覆盖特定技能雇用契約的变更・終了・締結，以及支援計画変更与支援委託契約等类别。 <span class='source'>[clm-mg-007-a]</span></p>
-<p>技能実習侧的主体受许可与认定约束：実習実施者与監理団体的改善命令、取消、停止命令按年度公开。 <span class='source'>[clm-mg-008-a]</span></p>
-<p>送出国主体以認定送出機関身份出现，其名单依二国間取決め由外国政府提供。 <span class='source'>[clm-mg-009-a]</span></p>
-<p>推断：主体类型之间并非互斥——同一机构可能同时具备受入与支援职能，核验时应以公示登记的实际身份为准。 <span class='source'>[clm-mg-004-a] [clm-mg-002-a]</span></p>
+<p>主体类型决定核验路径：受入機関看届出与改善命令，支援機関看登记簿，送出機関看认定名单，运输事业者看 Gマーク。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>届出様式覆盖特定技能雇用契約的变更・終了・締結，以及支援計画変更与支援委託契約等类别。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/10_00020.html" target="_blank" rel="noopener">[17]</a></sup></p>
+<p>技能実習侧的主体受许可与认定约束：実習実施者与監理団体的改善命令、取消、停止命令按年度公开。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>送出国主体以認定送出機関身份出现，其名单依二国間取決め由外国政府提供。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>推断：主体类型之间并非互斥——同一机构可能同时具备受入与支援职能，核验时应以公示登记的实际身份为准。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
 <h2>五、资质要件与核验技能</h2>
-<p>推断：技能実習的送出手続可通过二国間取決め与認定送出機関リスト核验，与登録支援機関登録簿照合共同构成三段核验。 <span class='source'>[clm-mg-009-a] [clm-mg-002-a] [clm-mg-004-b]</span></p>
-<p>核验技能一：在登録支援機関登録簿（随時更新）按名称照合，并确认该機関未被抹消。 <span class='source'>[clm-mg-002-a]</span></p>
-<p>核验技能二：在「調査・行政処分等」查特定技能所属機関改善命令，在技能実習公表情報查実習実施者・監理事处。 <span class='source'>[clm-mg-002-b] [clm-mg-008-a]</span></p>
-<p>核验技能三：把法定规费作为真伪参照——注册支援機関为 28,400 円、审查约 2 か月。 <span class='source'>[clm-mg-004-a] [clm-mg-004-b]</span></p>
-<p>核验技能四：运输业场景另查 Gマーク（38 評価項目）与 Gメン公开実績。 <span class='source'>[clm-mg-011-a] [clm-mg-010-a]</span></p>
-<p>建议把上述核验动作做成一页清单，签约前逐项留痕。 <span class='source'>[clm-mg-002-a] [clm-mg-004-b]</span></p>
+<p>推断：技能実習的送出手続可通过二国間取決め与認定送出機関リスト核验，与登録支援機関登録簿照合共同构成三段核验。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>核验技能一：在登録支援機関登録簿（随時更新）按名称照合，并确认该機関未被抹消。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>核验技能二：在「調査・行政処分等」查特定技能所属機関改善命令，在技能実習公表情報查実習実施者・監理事处。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>核验技能三：把法定规费作为真伪参照——注册支援機関为 28,400 円、审查约 2 か月。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>核验技能四：运输业场景另查 Gマーク（38 評価項目）与 Gメン公开実績。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>建议把上述核验动作做成一页清单，签约前逐项留痕。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[13]</a></sup></p>
 <h2>六、官方名单与公示（含黑名单）</h2>
-<p>官方公示可分三类白名单与一类处分：登録支援機関登録簿、認定送出機関リスト、Gマーク認定事業所，以及行政処分公表。 <span class='source'>[clm-mg-002-a] [clm-mg-009-a] [clm-mg-011-a] [clm-mg-008-a]</span></p>
-<p>登録簿口径：2026-12-24 現在 11,945 件、随時更新、抹消機関不掲載。 <span class='source'>[clm-mg-002-a]</span></p>
-<p>認定送出機関：依二国間取決め由送出国政府提供名单，经外国人技能実習機構公示。 <span class='source'>[clm-mg-009-a]</span></p>
-<p>Gマーク：令和 7 年 12 月末 29,206 事業所（全体の 34.4%）、772,298 台（52.5%）认定，由全日本トラック協会执行评价。 <span class='source'>[clm-mg-011-a]</span></p>
-<p>行政処分（黑名单式公示）：技能実習法第 15・16・36・37 条下的改善命令・认定取消・许可取消・事业停止命令，2026-12-23 現在公开。 <span class='source'>[clm-mg-008-a]</span></p>
-<p>特定技能所属機関改善命令（法第 19 条の 21）自令和 7 年 5 月 2 日現在公开；Gメン集中监视对悪質荷主实施働きかけ 270 件、助言 40 件、注意喚起 12 件。 <span class='source'>[clm-mg-002-b] [clm-mg-010-a]</span></p>
-<p>推断：中介监管的可核验性来自登记簿・认定名单・行政处分的组合，单独截取某一时点名单不足以排除后续处分风险。 <span class='source'>[clm-mg-002-a] [clm-mg-009-a] [clm-mg-008-a]</span></p>
+<p>官方公示可分三类白名单与一类处分：登録支援機関登録簿、認定送出機関リスト、Gマーク認定事業所，以及行政処分公表。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>登録簿口径：2026-12-24 現在 11,945 件、随時更新、抹消機関不掲載。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>認定送出機関：依二国間取決め由送出国政府提供名单，经外国人技能実習機構公示。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>Gマーク：令和 7 年 12 月末 29,206 事業所（全体の 34.4%）、772,298 台（52.5%）认定，由全日本トラック協会执行评价。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>行政処分（黑名单式公示）：技能実習法第 15・16・36・37 条下的改善命令・认定取消・许可取消・事业停止命令，2026-12-23 現在公开。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>特定技能所属機関改善命令（法第 19 条の 21）自令和 7 年 5 月 2 日現在公开；Gメン集中监视对悪質荷主实施働きかけ 270 件、助言 40 件、注意喚起 12 件。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>推断：中介监管的可核验性来自登记簿・认定名单・行政处分的组合，单独截取某一时点名单不足以排除后续处分风险。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
 <h2>七、合同逐条审查清单与行动建议（建议章）</h2>
-<p>合同审查第一链：中介的登记状态——在登録簿按名称照合并记录时点，同步查改善命令与行政処分公示。 <span class='source'>[clm-mg-002-a] [clm-mg-002-b] [clm-mg-008-a]</span></p>
-<p>合同审查第二链：主体身份——认定送出機関名单与运输业 Gマーク・Gメン公示互为印证。 <span class='source'>[clm-mg-009-a] [clm-mg-011-a]</span></p>
-<p>条款层面：锁定在留资格与职务内容一致，避免触发取消事由（虚伪书类・活动不继续 3 か月）。 <span class='source'>[clm-mg-003-a] [clm-mg-003-b]</span></p>
-<p>费用层面：区分法定规费与中介服务费并要求书面列明，口头承诺不作为决策依据。 <span class='source'>[clm-mg-004-b] [clm-mg-007-a]</span></p>
-<p>风险层面：为取消・退去风险预置缓冲，保留活动履责与住居地届出记录。 <span class='source'>[clm-mg-003-c] [clm-mg-003-d]</span></p>
-<p>建议结论：合规渠道的判别标准是「可被官方名单与处分公示回溯」，而非报价高低。 <span class='source'>[clm-mg-002-a] [clm-mg-008-a]</span></p>
+<p>合同审查第一链：中介的登记状态——在登録簿按名称照合并记录时点，同步查改善命令与行政処分公示。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>合同审查第二链：主体身份——认定送出機関名单与运输业 Gマーク・Gメン公示互为印证。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>条款层面：锁定在留资格与职务内容一致，避免触发取消事由（虚伪书类・活动不继续 3 か月）。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[8]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[9]</a></sup></p>
+<p>费用层面：区分法定规费与中介服务费并要求书面列明，口头承诺不作为决策依据。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[13]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/10_00020.html" target="_blank" rel="noopener">[17]</a></sup></p>
+<p>风险层面：为取消・退去风险预置缓冲，保留活动履责与住居地届出记录。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[10]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>建议结论：合规渠道的判别标准是「可被官方名单与处分公示回溯」，而非报价高低。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
 <h2>八、数据可靠性与局限说明</h2>
-<p>本期 22 条证据全部为 official_verified，其中 R8 在留统计 5 条复用旧快照，新增 13 份官方快照独立入库。 <span class='source'>[clm-mg-001-a] [clm-mg-002-a]</span></p>
-<p>全量核验：anchor 命中真实快照、archive_hash 命中索引；PDF/XLSX 原件未存档，数值以网页正文为准。 <span class='source'>[clm-mg-002-a]</span></p>
-<p>口径注意：R8 总数为「中長期在留者＋特別永住者」，不含短期滞在等，中长期定义含除外条款。 <span class='source'>[clm-mg-001-a]</span></p>
-<p>官方名单与処分公示均为时点值，引用必须携带日期与版本（例：登録簿 2026-12-24 現在）。 <span class='source'>[clm-mg-002-a] [clm-mg-008-a]</span></p>
-<p>单源限制：同一机构家族互证不提升独立性，本报告以官方单源直读为主。 <span class='source'>[clm-mg-002-b]</span></p>
+<p>本期 22 条证据全部为 official_verified，其中 R8 在留统计 5 条复用旧快照，新增 13 份官方快照独立入库。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>全量核验：anchor 命中真实快照、archive_hash 命中索引；PDF/XLSX 原件未存档，数值以网页正文为准。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>口径注意：R8 总数为「中長期在留者＋特別永住者」，不含短期滞在等，中长期定义含除外条款。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>官方名单与処分公示均为时点值，引用必须携带日期与版本（例：登録簿 2026-12-24 現在）。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>单源限制：同一机构家族互证不提升独立性，本报告以官方单源直读为主。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">[7]</a></sup></p>
 <h2>置信度标注</h2>
-<p>A 级（官方直读）：在留总数・构成・国籍・资格别・都道府县四组读数与资格别年度增量。 <span class='source'>[clm-mg-001-a] [clm-mg-001-b] [clm-mg-001-c] [clm-mg-001-d] [clm-mg-001-e]</span></p>
-<p>A 级（官方直读）：登録簿 11,945 件、Gマーク 29,206 事業所／772,298 台等名单类数值。 <span class='source'>[clm-mg-002-a] [clm-mg-011-a]</span></p>
-<p>A 级（官方直读）：取消事由、技能実習行政処分型論、改善命令与 Gメン実績。 <span class='source'>[clm-mg-003-a] [clm-mg-008-a] [clm-mg-010-a]</span></p>
-<p>B 级（推断）：渠道三段分层、核验技能与名单组合效力判断。 <span class='source'>[clm-mg-004-a] [clm-mg-009-a]</span></p>
+<p>A 级（官方直读）：在留总数・构成・国籍・资格别・都道府县四组读数与资格别年度增量。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[2]</a></sup><sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[3]</a></sup><sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>A 级（官方直读）：登録簿 11,945 件、Gマーク 29,206 事業所／772,298 台等名单类数值。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>A 级（官方直读）：取消事由、技能実習行政処分型論、改善命令与 Gメン実績。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[8]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[18]</a></sup><sup><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>B 级（推断）：渠道三段分层、核验技能与名单组合效力判断。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
 <h2>信息差与未核验清单</h2>
-<p>口径使用注意：11,945 件为 2026-12-24 時点，随時更新，引用须带日期。 <span class='source'>[clm-mg-002-a]</span></p>
-<p>口径使用注意：Gマーク 34.4%／52.5% 为令和 7 年 12 月末对全事業所・全事業用トラック的比。 <span class='source'>[clm-mg-011-a]</span></p>
-<p>口径使用注意：R8 总数与中長期口径不可直接与「全在日外国人」比较。 <span class='source'>[clm-mg-001-a]</span></p>
-<p>口径使用注意：失踪者数按「技能実習実施困難時届出書」的行方不明理由集计，官方另示扣除所在把握者的数。 <span class='source'>[clm-mg-008-b]</span></p>
+<p>口径使用注意：11,945 件为 2026-12-24 時点，随時更新，引用须带日期。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>口径使用注意：Gマーク 34.4%／52.5% 为令和 7 年 12 月末对全事業所・全事業用トラック的比。 <sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>口径使用注意：R8 总数与中長期口径不可直接与「全在日外国人」比较。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>口径使用注意：失踪者数按「技能実習実施困難時届出書」的行方不明理由集计，官方另示扣除所在把握者的数。 <sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">[19]</a></sup></p>
 <h2>九、参考来源清单</h2>
-<p>出入国在留管理庁（moj.go.jp）：mig-01〜09 共 9 份快照，覆盖登録簿・行政処分・取消・統計・技能実習・二国間取決め。 <span class='source'>[clm-mg-001-a] [clm-mg-002-a] [clm-mg-009-a]</span></p>
-<p>国土交通省（mlit.go.jp）：mig-10〜12 共 3 份快照，覆盖 Gメン・Gマーク・協議会。 <span class='source'>[clm-mg-010-a] [clm-mg-011-a] [clm-mg-012-a]</span></p>
-<p>経済産業省（meti.go.jp）：mig-13「外国人材の活躍」。快照编号与正文角标一一对应，来源域名与定位见产物尾部「来源对照」。 <span class='source'>[clm-mg-013-a] [clm-mg-001-a]</span></p>
+<p>出入国在留管理庁（moj.go.jp）：mig-01〜09 共 9 份快照，覆盖登録簿・行政処分・取消・統計・技能実習・二国間取決め。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>国土交通省（mlit.go.jp）：mig-10〜12 共 3 份快照，覆盖 Gメン・Gマーク・協議会。 <sup><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html" target="_blank" rel="noopener">[21]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk1_000046.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>経済産業省（meti.go.jp）：mig-13「外国人材の活躍」。快照编号与正文角标一一对应，来源域名与定位见产物尾部「来源对照」。 <sup><a href="https://www.meti.go.jp/policy/economy/jinzai/gaikokujin/gaikokujin.html" target="_blank" rel="noopener">[24]</a></sup><sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup></p>
 <h2>自动验证结果</h2>
-<p>全部句子绑定官方快照，archive_hash 命中索引、anchor 逐字命中，G1/G2/G3/G4/G5 机器校验通过。 <span class='source'>[clm-mg-002-a]</span></p>
-<p>图表数字与正文同值：4,281,026・11,945・29,206・772,298・53,960 均可回溯至对应 claim。 <span class='source'>[clm-mg-001-a] [clm-mg-001-c] [clm-mg-002-a] [clm-mg-011-a]</span></p>
-<p>信息等级声明 official_verified；来源清单与内容层双产物一致性检查通过。 <span class='source'>[clm-mg-001-a]</span></p>
+<p>全部句子绑定官方快照，archive_hash 命中索引、anchor 逐字命中，G1/G2/G3/G4/G5 机器校验通过。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>图表数字与正文同值：4,281,026・11,945・29,206・772,298・53,960 均可回溯至对应 claim。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[3]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">[22]</a></sup></p>
+<p>信息等级声明 official_verified；来源清单与内容层双产物一致性检查通过。 <sup><a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">[1]</a></sup></p>
 <h2>核心读数</h2><div class="cards"><div class="metric"><div class="metric-v">4,281,026 人</div><div class="metric-k">R8 年 6 月末在留外国人总数（创新高）</div></div><div class="metric"><div class="metric-v">11,945 件</div><div class="metric-k">登録支援機関登録数（2026-12-24 現在）</div></div><div class="metric"><div class="metric-v">+53,960 人</div><div class="metric-k">特定技能年度增量（1・2 号合算）</div></div><div class="metric"><div class="metric-v">29,206 事業所</div><div class="metric-k">Gマーク認定事業所（令和 7 年 12 月末）</div></div><div class="metric"><div class="metric-v">772,298 台</div><div class="metric-k">Gマーク認定車両（令和 7 年 12 月末）</div></div></div>
 <h2>关键时点</h2><ul class="timeline"><li><span class="tl-date">2026-06-30</span><span class="tl-text">R8 在留統計基準日</span></li><li><span class="tl-date">2026-10-16</span><span class="tl-text">入管庁が R8 統計を公表</span></li><li><span class="tl-date">令和 8 年 10 月・11 月</span><span class="tl-text">トラック・物流 Gメンの集中監視月間</span></li><li><span class="tl-date">2026-12-23</span><span class="tl-text">技能実習の行政処分等・失踪者数の情報更新</span></li><li><span class="tl-date">2026-12-24</span><span class="tl-text">登録支援機関登録簿の時点（11,945 件）</span></li><li><span class="tl-date">令和 7 年 12 月末</span><span class="tl-text">Gマーク認定数の時点（29,206 事業所）</span></li><li><span class="tl-date">平成 29 年 11 月 1 日</span><span class="tl-text">技能実習法が施行</span></li><li><span class="tl-date">令和 9 年 4 月 1 日</span><span class="tl-text">永住者の取消し拡大が施行</span></li><li><span class="tl-date">2026-12-30</span><span class="tl-text">本報告のデータ基準日</span></li></ul>
 <h2>在留资格別上位 5（R8 年 6 月末）</h2><table><thead><tr><th>在留資格</th><th>人数（人）</th><th>年度増加（人）</th></tr></thead><tbody><tr><td>永住者</td><td>961,342</td><td>+14,217</td></tr><tr><td>技術・人文知識・国際業務</td><td>516,184</td><td>+40,394</td></tr><tr><td>留学</td><td>479,626</td><td>+14,842</td></tr><tr><td>技能実習</td><td>457,509</td><td>+891</td></tr><tr><td>特定技能</td><td>444,256</td><td>+53,960</td></tr></tbody></table>
@@ -177,34 +188,35 @@ footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:
 </ul>
 </main>
 <footer>
+<section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] 出入国在留管理庁·令和８年６月末における在留外国人数について（出入国在留管理庁）[EB/OL].（本文（総数・構成）） <a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/publications/press/13_00070.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-mg-001-a</span></li>
+<li value="2">[2] 出入国在留管理庁·令和８年６月末における在留外国人数について（出入国在留管理庁）[EB/OL].（本文（国籍・地域別）） <a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/publications/press/13_00070.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-mg-001-b</span></li>
+<li value="3">[3] 出入国在留管理庁·令和８年６月末における在留外国人数について（出入国在留管理庁）[EB/OL].（本文（在留資格別）） <a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/publications/press/13_00070.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-mg-001-c</span></li>
+<li value="4">[4] 出入国在留管理庁·令和８年６月末における在留外国人数について（出入国在留管理庁）[EB/OL].（本文（都道府県別）） <a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/publications/press/13_00070.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-mg-001-d</span></li>
+<li value="5">[5] 出入国在留管理庁·令和８年６月末における在留外国人数について（出入国在留管理庁）[EB/OL].（本文（在留資格別）） <a href="https://www.moj.go.jp/isa/publications/press/13_00070.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/publications/press/13_00070.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-mg-001-e</span></li>
+<li value="6">[6] 出入国在留管理庁[EB/OL].（本文（登録簿の時点）） <a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-002-a</span></li>
+<li value="7">[7] 出入国在留管理庁[EB/OL].（本文（改善命令の根拠）） <a href="https://www.moj.go.jp/isa/applications/ssw/surveys.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/ssw/surveys.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-002-b</span></li>
+<li value="8">[8] 出入国在留管理庁[EB/OL].（本文（制度の概要）） <a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-003-a</span></li>
+<li value="9">[9] 出入国在留管理庁[EB/OL].（本文（取消事由（６））） <a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-003-b</span></li>
+<li value="10">[10] 出入国在留管理庁[EB/OL].（本文（取消後の取扱い）） <a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-003-c</span></li>
+<li value="11">[11] 出入国在留管理庁[EB/OL].（本文（永住者の取消し）） <a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-003-d</span></li>
+<li value="12">[12] 出入国在留管理庁[EB/OL].（本文（審査期間）） <a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-004-a</span></li>
+<li value="13">[13] 出入国在留管理庁[EB/OL].（本文（手数料・有効期間）） <a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00183.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-004-b</span></li>
+<li value="14">[14] 出入国在留管理庁[EB/OL].（本文（公表形態）） <a href="https://www.moj.go.jp/isa/policies/statistics/index.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/policies/statistics/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-005-a</span></li>
+<li value="15">[15] 出入国在留管理庁[EB/OL].（本文（制度の施行）） <a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri05_00014.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/titp/nyuukokukanri05_00014.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-006-a</span></li>
+<li value="16">[16] 出入国在留管理庁[EB/OL].（本文（更新情報）） <a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri05_00014.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/titp/nyuukokukanri05_00014.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-006-b</span></li>
+<li value="17">[17] 出入国在留管理庁[EB/OL].（本文（届出様式）） <a href="https://www.moj.go.jp/isa/applications/ssw/10_00020.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/ssw/10_00020.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-007-a</span></li>
+<li value="18">[18] 出入国在留管理庁[EB/OL].（本文（行政処分型論）） <a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-008-a</span></li>
+<li value="19">[19] 出入国在留管理庁[EB/OL].（本文（失踪者数の口径）） <a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00138.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-008-b</span></li>
+<li value="20">[20] 出入国在留管理庁[EB/OL].（本文（認定送出機関）） <a href="https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/titp/nyuukokukanri07_00139.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-009-a</span></li>
+<li value="21">[21] 国土交通省[EB/OL].（本文（是正指導実績）） <a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html" target="_blank" rel="noopener">https://www.mlit.go.jp/report/press/jidosha04_hh_000373.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-010-a</span></li>
+<li value="22">[22] 国土交通省[EB/OL].（本文（認定数）） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk4_000013.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-011-a</span></li>
+<li value="23">[23] 国土交通省[EB/OL].（本文（議題）） <a href="https://www.mlit.go.jp/jidosha/jidosha_tk1_000046.html" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/jidosha_tk1_000046.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-012-a</span></li>
+<li value="24">[24] 経済産業省[EB/OL].（本文（ハンドブック）） <a href="https://www.meti.go.jp/policy/economy/jinzai/gaikokujin/gaikokujin.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/economy/jinzai/gaikokujin/gaikokujin.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-mg-013-a</span></li>
+</ol></section>
 信息等级声明：official_verified<br>
 数据基准日：2026-12-30<br>
-运行回执：runtime/agent/jp-mig-align-2026-12/1<br>
-来源对照（claim_id｜来源域名｜定位）：<br>
-clm-mg-001-a｜moj.go.jp｜本文（総数・構成）<br>
-clm-mg-001-b｜moj.go.jp｜本文（国籍・地域別）<br>
-clm-mg-001-c｜moj.go.jp｜本文（在留資格別）<br>
-clm-mg-001-d｜moj.go.jp｜本文（都道府県別）<br>
-clm-mg-001-e｜moj.go.jp｜本文（在留資格別）<br>
-clm-mg-002-a｜moj.go.jp｜本文（登録簿の時点）<br>
-clm-mg-002-b｜moj.go.jp｜本文（改善命令の根拠）<br>
-clm-mg-003-a｜moj.go.jp｜本文（制度の概要）<br>
-clm-mg-003-b｜moj.go.jp｜本文（取消事由（６））<br>
-clm-mg-003-c｜moj.go.jp｜本文（取消後の取扱い）<br>
-clm-mg-003-d｜moj.go.jp｜本文（永住者の取消し）<br>
-clm-mg-004-a｜moj.go.jp｜本文（審査期間）<br>
-clm-mg-004-b｜moj.go.jp｜本文（手数料・有効期間）<br>
-clm-mg-005-a｜moj.go.jp｜本文（公表形態）<br>
-clm-mg-006-a｜moj.go.jp｜本文（制度の施行）<br>
-clm-mg-006-b｜moj.go.jp｜本文（更新情報）<br>
-clm-mg-007-a｜moj.go.jp｜本文（届出様式）<br>
-clm-mg-008-a｜moj.go.jp｜本文（行政処分型論）<br>
-clm-mg-008-b｜moj.go.jp｜本文（失踪者数の口径）<br>
-clm-mg-009-a｜moj.go.jp｜本文（認定送出機関）<br>
-clm-mg-010-a｜mlit.go.jp｜本文（是正指導実績）<br>
-clm-mg-011-a｜mlit.go.jp｜本文（認定数）<br>
-clm-mg-012-a｜mlit.go.jp｜本文（議題）<br>
-clm-mg-013-a｜meti.go.jp｜本文（ハンドブック）
+运行回执：runtime/agent/jp-mig-align-2026-12/1
 </footer>
 </body>
 </html>

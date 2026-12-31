@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
 <title>日本移住决策枢纽 · 2026-12 月度报告</title>
 <style>
 :root{
@@ -53,91 +54,101 @@ td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-
 h2+.x, ul li strong{color:var(--fg)}
 ul li{margin-bottom:10px}
 footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献 */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs{margin-top:18px}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:0 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
 <header class="hero"><div class="inner"><h1>日本移住决策枢纽 · 2026-12 月度报告</h1><div class="sub">数据期间：2026-12</div></div></header>
 <main>
 <h2>一、执行摘要（五问结论速览）</h2>
-<p>本期（2026-12）把分散于各主题的官方阈值重排为五问决策枢纽，全文信息等级为 official_verified。 <span class='source'>[clm-dh-001-a]</span></p>
-<p>去不去：全国加重平均最低賃金令和 7 年度 1,121 日元/时，东京 1,226、大阪 1,177，收入窗口存在但需对照迁移成本。 <span class='source'>[clm-dh-002-a]</span></p>
-<p>能不能去：门槛由在留资格、日语、技能与驾照四关构成；2027-04-01 起部分区分日语要求升至 B1 相当以上。 <span class='source'>[clm-dh-003-b]</span></p>
-<p>怎么去：标准链条为技能試験合格→雇用契約→在留資格認定証明書交付→入国→在留資格変更・更新，认定证明书处理约 1 个月至 3 个月。 <span class='source'>[clm-dh-004-a] [clm-dh-004-b]</span></p>
-<p>去哪：地域别最低賃金为定居地主轴，东京 1,280 日元/时最高、高知 1,086 日元/时处最低档。 <span class='source'>[clm-dh-001-a] [clm-dh-002-c]</span></p>
-<p>最坏怎么办：退出分三层——在留资格变更转职、取消事由合规规避、2 号与永住长期化，1 号在留上限 5 年。 <span class='source'>[clm-dh-005-a] [clm-dh-005-b]</span></p>
-<p>推断：五问均为条件化结论，事实面已覆盖，判定瓶颈在本人资金、时间与驾照类别等参数输入。 <span class='source'>[clm-dh-001-a]</span></p>
+<p>本期（2026-12）把分散于各主题的官方阈值重排为五问决策枢纽，全文信息等级为 official_verified。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>去不去：全国加重平均最低賃金令和 7 年度 1,121 日元/时，东京 1,226、大阪 1,177，收入窗口存在但需对照迁移成本。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>能不能去：门槛由在留资格、日语、技能与驾照四关构成；2027-04-01 起部分区分日语要求升至 B1 相当以上。 <sup><a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>怎么去：标准链条为技能試験合格→雇用契約→在留資格認定証明書交付→入国→在留資格変更・更新，认定证明书处理约 1 个月至 3 个月。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/16-1.html" target="_blank" rel="noopener">[13]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/index.html" target="_blank" rel="noopener">[14]</a></sup></p>
+<p>去哪：地域别最低賃金为定居地主轴，东京 1,280 日元/时最高、高知 1,086 日元/时处最低档。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>最坏怎么办：退出分三层——在留资格变更转职、取消事由合规规避、2 号与永住长期化，1 号在留上限 5 年。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>推断：五问均为条件化结论，事实面已覆盖，判定瓶颈在本人资金、时间与驾照类别等参数输入。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup></p>
 <h2>二、问题 1：去不去（值不值）</h2>
-<p>收益侧读数：全国加重平均最低賃金（时间额）令和 7 年度 1,121 日元/时，同表列示东京都 1,226 日元、大阪府 1,177 日元。 <span class='source'>[clm-dh-002-a]</span></p>
-<p>现行阈值：东京最低賃金自令和 8 年 10 月 1 日起 1,280 日元/时；高知县同年度 1,086 日元/时。 <span class='source'>[clm-dh-001-a] [clm-dh-002-c]</span></p>
-<p>需求侧：特定技能自动车运输业 1 号受入上限 22,100 人，适用至令和 11 年 3 月末。 <span class='source'>[clm-dh-002-b]</span></p>
-<p>工资核对：最低賃金适格判定须把月給换算为时间额后与最低賃金额比较，低于即违法。 <span class='source'>[clm-dh-002-d]</span></p>
-<p>固定支出保护：健康保険証切换后诊疗凭マイナ保険証或資格確認書；大额治疗有高額療養費封顶。 <span class='source'>[clm-dh-001-b] [clm-dh-006-b]</span></p>
-<p>高额疗养费示例：年收约 370 万至 510 万日元、70 岁以下者，100 万日元治疗费自付约 9.3 万日元。 <span class='source'>[clm-dh-006-b]</span></p>
-<p>反证：最低賃金只是法定下限，司机实际到手还受行业、经验与加班结构影响。 <span class='source'>[clm-dh-002-e] [clm-dh-007-a]</span></p>
-<p>推断：以东京 1,280 日元/时对全国加重平均 1,121 日元/时的地域差衡量，选址对年收入的影响先于单次涨薪谈判。 <span class='source'>[clm-dh-001-a] [clm-dh-002-a]</span></p>
-<p>监测触发器：下一年度最低賃金改定公布后复算本节收入差与门槛。 <span class='source'>[clm-dh-001-a]</span></p>
+<p>收益侧读数：全国加重平均最低賃金（时间额）令和 7 年度 1,121 日元/时，同表列示东京都 1,226 日元、大阪府 1,177 日元。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>现行阈值：东京最低賃金自令和 8 年 10 月 1 日起 1,280 日元/时；高知县同年度 1,086 日元/时。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>需求侧：特定技能自动车运输业 1 号受入上限 22,100 人，适用至令和 11 年 3 月末。 <sup><a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>工资核对：最低賃金适格判定须把月給换算为时间额后与最低賃金额比较，低于即违法。 <sup><a href="https://saiteichingin.mhlw.go.jp/point/page_point_check.html" target="_blank" rel="noopener">[8]</a></sup></p>
+<p>固定支出保护：健康保険証切换后诊疗凭マイナ保険証或資格確認書；大额治疗有高額療養費封顶。 <sup><a href="https://www.digital.go.jp/" target="_blank" rel="noopener">[2]</a></sup><sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>高额疗养费示例：年收约 370 万至 510 万日元、70 岁以下者，100 万日元治疗费自付约 9.3 万日元。 <sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>反证：最低賃金只是法定下限，司机实际到手还受行业、经验与加班结构影响。 <sup><a href="https://driver-roudou-jikan.mhlw.go.jp/truck/work" target="_blank" rel="noopener">[9]</a></sup><sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html" target="_blank" rel="noopener">[21]</a></sup></p>
+<p>推断：以东京 1,280 日元/时对全国加重平均 1,121 日元/时的地域差衡量，选址对年收入的影响先于单次涨薪谈判。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>监测触发器：下一年度最低賃金改定公布后复算本节收入差与门槛。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup></p>
 <h2>三、问题 2：能不能去（门槛）</h2>
-<p>资格轴：在留资格检索按「日本で行う活動内容」与「身分や地位」两组组织。 <span class='source'>[clm-dh-009-a]</span></p>
-<p>硬门槛一：特定技能 1 号须通过技能試験与日本語試験，技能実習 2 号良好修了者可免除。 <span class='source'>[clm-dh-005-a] [clm-dh-008-a]</span></p>
-<p>硬门槛二：2027-04-01 起，汽车运输业的巴士・出租车区分与铁路（运输职员区分）1 号日语水准由 JLPT N3 改为 B1 相当以上。 <span class='source'>[clm-dh-003-b]</span></p>
-<p>硬门槛三：1 号在留上限 5 年且原则不可家族帯同；2 号可配偶者と子帯同、更新无上限。 <span class='source'>[clm-dh-005-a]</span></p>
-<p>硬门槛四：运行管理者试验受験手数料 6,000 日元＋系统利用料 660 日元，是管理岗路径的显性考试成本。 <span class='source'>[clm-dh-001-c]</span></p>
-<p>行业门槛：厚労省所管接收分野为介护与大楼保洁 2 分野；汽车运输业由国交省协议会框架管理。 <span class='source'>[clm-dh-008-a] [clm-dh-010-b]</span></p>
-<p>行政门槛：在留資格認定証明書交付申请的标准処理期間为 1 个月至 3 个月。 <span class='source'>[clm-dh-004-a]</span></p>
-<p>反证：资格门槛可通过 2 号升级与家族滞在衔接，但前提是有稳定受入机关且技能达标。 <span class='source'>[clm-dh-005-a] [clm-dh-005-d]</span></p>
-<p>推断：门槛属可枚举、可准备型风险，清单式消除即可；真正不可控的是受入机关稳定性与政策改定节奏。 <span class='source'>[clm-dh-008-a] [clm-dh-002-b]</span></p>
-<p>当前真实缺口：驾照类别、日语水平、资金证明等个人参数未纳入本批次直读证据，需本人补录后再定判定。 <span class='source'>[clm-dh-003-b]</span></p>
+<p>资格轴：在留资格检索按「日本で行う活動内容」与「身分や地位」两组组织。 <sup><a href="https://www.moj.go.jp/isa/applications/status/index.html" target="_blank" rel="noopener">[24]</a></sup></p>
+<p>硬门槛一：特定技能 1 号须通过技能試験与日本語試験，技能実習 2 号良好修了者可免除。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup><sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>硬门槛二：2027-04-01 起，汽车运输业的巴士・出租车区分与铁路（运输职员区分）1 号日语水准由 JLPT N3 改为 B1 相当以上。 <sup><a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>硬门槛三：1 号在留上限 5 年且原则不可家族帯同；2 号可配偶者と子帯同、更新无上限。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup></p>
+<p>硬门槛四：运行管理者试验受験手数料 6,000 日元＋系统利用料 660 日元，是管理岗路径的显性考试成本。 <sup><a href="https://www.unkan.or.jp/outline/cbt_new.html" target="_blank" rel="noopener">[3]</a></sup></p>
+<p>行业门槛：厚労省所管接收分野为介护与大楼保洁 2 分野；汽车运输业由国交省协议会框架管理。 <sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">[23]</a></sup><sup><a href="https://www.mlit.go.jp/jidosha/" target="_blank" rel="noopener">[28]</a></sup></p>
+<p>行政门槛：在留資格認定証明書交付申请的标准処理期間为 1 个月至 3 个月。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/16-1.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>反证：资格门槛可通过 2 号升级与家族滞在衔接，但前提是有稳定受入机关且技能达标。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/status/dependent.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>推断：门槛属可枚举、可准备型风险，清单式消除即可；真正不可控的是受入机关稳定性与政策改定节奏。 <sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">[23]</a></sup><sup><a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>当前真实缺口：驾照类别、日语水平、资金证明等个人参数未纳入本批次直读证据，需本人补录后再定判定。 <sup><a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">[11]</a></sup></p>
 <h2>四、问题 3：怎么去（路径）</h2>
-<p>主链条：試験合格→雇用契約→在留資格認定証明書交付→入国→在留資格変更・更新，逐段可在オンライン申請・電子届出办理。 <span class='source'>[clm-dh-004-b] [clm-dh-004-a]</span></p>
-<p>入口分支：海外新規受入与国内既在留者转向两条入口；后者可用「特定活動（6 月・就労可）」边工作边准备移行。 <span class='source'>[clm-dh-003-a] [clm-dh-008-a]</span></p>
-<p>通算口径：该特定活动在留期間计入 1 号通算在留期間，上限 5 年。 <span class='source'>[clm-dh-003-c] [clm-dh-005-a]</span></p>
-<p>时点一：认定证明书交付处理 1 个月至 3 个月，须在在留期满前完成变更。 <span class='source'>[clm-dh-004-a]</span></p>
-<p>时点二：B1 相当以上的日语要求适用于 2027-04-01 以后的认定证明书交付申请。 <span class='source'>[clm-dh-003-b]</span></p>
-<p>时点三：受入上限 22,100 人适用至令和 11 年 3 月末，逾期以新告示为准。 <span class='source'>[clm-dh-002-b]</span></p>
-<p>支援体系：1 号受入机关或登录支援机关提供支援；2 号不在支援对象内。 <span class='source'>[clm-dh-005-a]</span></p>
-<p>反证：链条任一段失败即中断，需备选路径（技能実習或留学转职）作为缓冲。 <span class='source'>[clm-dh-009-a] [clm-dh-008-a]</span></p>
-<p>数字工具：経産省 Gビズフォーム等在线行政服务与 DX 目标一致，可降低落地后的行政摩擦。 <span class='source'>[clm-dh-009-b] [clm-dh-009-c]</span></p>
+<p>主链条：試験合格→雇用契約→在留資格認定証明書交付→入国→在留資格変更・更新，逐段可在オンライン申請・電子届出办理。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/index.html" target="_blank" rel="noopener">[14]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/16-1.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>入口分支：海外新規受入与国内既在留者转向两条入口；后者可用「特定活動（6 月・就労可）」边工作边准备移行。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/10_00025.html" target="_blank" rel="noopener">[10]</a></sup><sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>通算口径：该特定活动在留期間计入 1 号通算在留期間，上限 5 年。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/10_00025.html" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup></p>
+<p>时点一：认定证明书交付处理 1 个月至 3 个月，须在在留期满前完成变更。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/16-1.html" target="_blank" rel="noopener">[13]</a></sup></p>
+<p>时点二：B1 相当以上的日语要求适用于 2027-04-01 以后的认定证明书交付申请。 <sup><a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>时点三：受入上限 22,100 人适用至令和 11 年 3 月末，逾期以新告示为准。 <sup><a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>支援体系：1 号受入机关或登录支援机关提供支援；2 号不在支援对象内。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup></p>
+<p>反证：链条任一段失败即中断，需备选路径（技能実習或留学转职）作为缓冲。 <sup><a href="https://www.moj.go.jp/isa/applications/status/index.html" target="_blank" rel="noopener">[24]</a></sup><sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>数字工具：経産省 Gビズフォーム等在线行政服务与 DX 目标一致，可降低落地后的行政摩擦。 <sup><a href="https://www.meti.go.jp/policy/digital_transformation/index.html" target="_blank" rel="noopener">[25]</a></sup><sup><a href="https://www.meti.go.jp/policy/economy/jinzai/index.html" target="_blank" rel="noopener">[26]</a></sup></p>
 <h2>五、问题 4：去哪（定居地）</h2>
-<p>主轴：令和 8 年度地域别最低賃金最高为东京 1,280 日元/时，最低档为高知 1,086 日元/时。 <span class='source'>[clm-dh-001-a] [clm-dh-002-c]</span></p>
-<p>全国参照：全国加重平均（时间额）令和 7 年度 1,121 日元/时，东京显著高于该均值。 <span class='source'>[clm-dh-002-a]</span></p>
-<p>迁居手续：住所确定之日起 14 日以内须办転入申报；跨市搬迁须先転出、后転入。 <span class='source'>[clm-dh-006-a]</span></p>
-<p>医疗门槛：旧健康保険証于 2025-12-01 満了，此后凭マイナ保険証或資格確認書受诊。 <span class='source'>[clm-dh-001-b]</span></p>
-<p>高额支出保护：高額療養費把年收 370 万至 510 万日元档的 100 万日元治疗自付压到约 9.3 万日元。 <span class='source'>[clm-dh-006-b]</span></p>
-<p>行业地理：自动车运输业受入机关须加入国土交通省特定技能协议会，产地与干线节点决定定居地适配。 <span class='source'>[clm-dh-010-b] [clm-dh-002-b]</span></p>
-<p>物流环境：国交省物流政策把物流 DX 推进与生产性向上列为重点，长期影响运输岗位分布。 <span class='source'>[clm-dh-010-c]</span></p>
-<p>推断：最低賃金差直接改变同等工时的年收入，定居地选择应先于薪资谈判。 <span class='source'>[clm-dh-002-c] [clm-dh-002-a]</span></p>
-<p>当前真实缺口：候选地的上学距离、家属医疗与驾照路线未纳入本批次，需本人补录。 <span class='source'>[clm-dh-006-a]</span></p>
+<p>主轴：令和 8 年度地域别最低賃金最高为东京 1,280 日元/时，最低档为高知 1,086 日元/时。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>全国参照：全国加重平均（时间额）令和 7 年度 1,121 日元/时，东京显著高于该均值。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>迁居手续：住所确定之日起 14 日以内须办転入申报；跨市搬迁须先転出、后転入。 <sup><a href="https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/move-in_move-out.html" target="_blank" rel="noopener">[19]</a></sup></p>
+<p>医疗门槛：旧健康保険証于 2025-12-01 満了，此后凭マイナ保険証或資格確認書受诊。 <sup><a href="https://www.digital.go.jp/" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>高额支出保护：高額療養費把年收 370 万至 510 万日元档的 100 万日元治疗自付压到约 9.3 万日元。 <sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html" target="_blank" rel="noopener">[20]</a></sup></p>
+<p>行业地理：自动车运输业受入机关须加入国土交通省特定技能协议会，产地与干线节点决定定居地适配。 <sup><a href="https://www.mlit.go.jp/jidosha/" target="_blank" rel="noopener">[28]</a></sup><sup><a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>物流环境：国交省物流政策把物流 DX 推进与生产性向上列为重点，长期影响运输岗位分布。 <sup><a href="https://www.mlit.go.jp/seisakutokatsu/freight/index.html" target="_blank" rel="noopener">[29]</a></sup></p>
+<p>推断：最低賃金差直接改变同等工时的年收入，定居地选择应先于薪资谈判。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>当前真实缺口：候选地的上学距离、家属医疗与驾照路线未纳入本批次，需本人补录。 <sup><a href="https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/move-in_move-out.html" target="_blank" rel="noopener">[19]</a></sup></p>
 <h2>六、问题 5：最坏怎么办（退出）</h2>
-<p>退出不等于归国：可透过在留资格变更许可转换资格；各类申请・届出支持在线办理。 <span class='source'>[clm-dh-004-b]</span></p>
-<p>合规底线：在留取消事由包括以虚假或不正当手段取得上陆许可、提交虚偽书类、虚偽申报住居地等。 <span class='source'>[clm-dh-005-b] [clm-dh-005-c]</span></p>
-<p>居住合规：中長期在留者确定新住所后 14 日以内须办転入申报，否则可能触及取消事由。 <span class='source'>[clm-dh-006-a] [clm-dh-005-c]</span></p>
-<p>长期化对冲：2 号可更新且无上限、可帯同配偶者与子女；家族滞在为扶养配偶者・子提供日常活动资格。 <span class='source'>[clm-dh-005-a] [clm-dh-005-d]</span></p>
-<p>推断：退出成本随在留年限上升，合约首年退出代价最高。 <span class='source'>[clm-dh-005-a]</span></p>
-<p>推断：若合约提前终止，先用「特定活動（6 月・就労可）」保留合法在留与就劳，再决定转职或归国。 <span class='source'>[clm-dh-003-a] [clm-dh-004-b]</span></p>
-<p>监测触发器：在留资格取消指南与仮放免制度更新时复跑退出预案。 <span class='source'>[clm-dh-005-b]</span></p>
-<p>当前真实缺口：退出预案需本人存款、家属与护照状态输入，报告不代拟方案。 <span class='source'>[clm-dh-006-a]</span></p>
+<p>退出不等于归国：可透过在留资格变更许可转换资格；各类申请・届出支持在线办理。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/index.html" target="_blank" rel="noopener">[14]</a></sup></p>
+<p>合规底线：在留取消事由包括以虚假或不正当手段取得上陆许可、提交虚偽书类、虚偽申报住居地等。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[16]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[17]</a></sup></p>
+<p>居住合规：中長期在留者确定新住所后 14 日以内须办転入申报，否则可能触及取消事由。 <sup><a href="https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/move-in_move-out.html" target="_blank" rel="noopener">[19]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[17]</a></sup></p>
+<p>长期化对冲：2 号可更新且无上限、可帯同配偶者与子女；家族滞在为扶养配偶者・子提供日常活动资格。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/status/dependent.html" target="_blank" rel="noopener">[18]</a></sup></p>
+<p>推断：退出成本随在留年限上升，合约首年退出代价最高。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup></p>
+<p>推断：若合约提前终止，先用「特定活動（6 月・就労可）」保留合法在留与就劳，再决定转职或归国。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/10_00025.html" target="_blank" rel="noopener">[10]</a></sup><sup><a href="https://www.moj.go.jp/isa/applications/procedures/index.html" target="_blank" rel="noopener">[14]</a></sup></p>
+<p>监测触发器：在留资格取消指南与仮放免制度更新时复跑退出预案。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>当前真实缺口：退出预案需本人存款、家属与护照状态输入，报告不代拟方案。 <sup><a href="https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/move-in_move-out.html" target="_blank" rel="noopener">[19]</a></sup></p>
 <h2>七、暴露的缺失清单</h2>
-<p>本批次未采集中文一手来源，全部条目为日本官方日文直读。 <span class='source'>[clm-dh-008-a]</span></p>
-<p>个人参数未纳入：可用资金、时间窗、驾照类别、日语水平、定居地偏好。 <span class='source'>[clm-dh-003-b]</span></p>
-<p>汇率与资产处置未纳入，报告不提供买卖价位与仓位建议。 <span class='source'>[clm-dh-002-a]</span></p>
-<p>司机岗位的实际到手工资只有统计栏目与调查名，未直读数值序列。 <span class='source'>[clm-dh-002-e]</span></p>
-<p>跨月趋势需两期以上数据，本批次只建立本期读数。 <span class='source'>[clm-dh-001-a]</span></p>
+<p>本批次未采集中文一手来源，全部条目为日本官方日文直读。 <sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>个人参数未纳入：可用资金、时间窗、驾照类别、日语水平、定居地偏好。 <sup><a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>汇率与资产处置未纳入，报告不提供买卖价位与仓位建议。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>司机岗位的实际到手工资只有统计栏目与调查名，未直读数值序列。 <sup><a href="https://driver-roudou-jikan.mhlw.go.jp/truck/work" target="_blank" rel="noopener">[9]</a></sup></p>
+<p>跨月趋势需两期以上数据，本批次只建立本期读数。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup></p>
 <h2>八、数据可靠性与局限说明</h2>
-<p>全部条目按 archive_hash＋anchor 回查真实快照；声明句中的数字与日期均可回溯。 <span class='source'>[clm-dh-001-a]</span></p>
-<p>单源结构：多数条目为单一官方源，跨主题一致性由五问骨架交叉引用保证。 <span class='source'>[clm-dh-002-b]</span></p>
-<p>时点口径：页面抓取于 2026-12-31；阈值生效日不同（2025-12-01、2026-10-01、2027-04-01）。 <span class='source'>[clm-dh-001-b] [clm-dh-001-a] [clm-dh-003-b]</span></p>
-<p>本报告不构成法律意见或税务意见，重大决策请咨询执业专业人士。 <span class='source'>[clm-dh-004-a]</span></p>
+<p>全部条目按 archive_hash＋anchor 回查真实快照；声明句中的数字与日期均可回溯。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>单源结构：多数条目为单一官方源，跨主题一致性由五问骨架交叉引用保证。 <sup><a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>时点口径：页面抓取于 2026-12-31；阈值生效日不同（2025-12-01、2026-10-01、2027-04-01）。 <sup><a href="https://www.digital.go.jp/" target="_blank" rel="noopener">[2]</a></sup><sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>本报告不构成法律意见或税务意见，重大决策请咨询执业专业人士。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/16-1.html" target="_blank" rel="noopener">[13]</a></sup></p>
 <h2>置信度标注</h2>
-<p>官方直读阈值（最低賃金・受入上限・在留资格）置信 high。 <span class='source'>[clm-dh-001-a] [clm-dh-002-b]</span></p>
-<p>路径与时点（认定证明书处理期间・B1 适用）置信 high。 <span class='source'>[clm-dh-004-a] [clm-dh-003-b]</span></p>
-<p>五问综合判断置信 medium，依赖本人参数输入，按条件化结论使用。 <span class='source'>[clm-dh-005-a]</span></p>
+<p>官方直读阈值（最低賃金・受入上限・在留资格）置信 high。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>路径与时点（认定证明书处理期间・B1 适用）置信 high。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/16-1.html" target="_blank" rel="noopener">[13]</a></sup><sup><a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">[11]</a></sup></p>
+<p>五问综合判断置信 medium，依赖本人参数输入，按条件化结论使用。 <sup><a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">[15]</a></sup></p>
 <h2>九、参考来源清单</h2>
-<p>本批次新增 10 份官方快照，覆盖 cao.go.jp、mhlw.go.jp、mlit.go.jp、moj.go.jp、meti.go.jp 五个白名单域。 <span class='source'>[clm-dh-008-a]</span></p>
-<p>另复用入库快照与既有 4 条 claims；明细见页脚「来源对照」。 <span class='source'>[clm-dh-002-b]</span></p>
-<p>旧参考档案为二手汇总，未作为证据引用。 <span class='source'>[clm-dh-001-a]</span></p>
+<p>本批次新增 10 份官方快照，覆盖 cao.go.jp、mhlw.go.jp、mlit.go.jp、moj.go.jp、meti.go.jp 五个白名单域。 <sup><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">[23]</a></sup></p>
+<p>另复用入库快照与既有 4 条 claims；明细见页脚「来源对照」。 <sup><a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>旧参考档案为二手汇总，未作为证据引用。 <sup><a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">[1]</a></sup></p>
 <h2>自动验证结果</h2>
-<p>阶段门复验 G1–G5 全绿，G2 自检为空，C8 回执指纹与产物一致。 <span class='source'>[clm-dh-004-b]</span></p>
-<p>内容层独立性扫描无外部仓库名称、链接、编号与未登记域名。 <span class='source'>[clm-dh-009-b]</span></p>
+<p>阶段门复验 G1–G5 全绿，G2 自检为空，C8 回执指纹与产物一致。 <sup><a href="https://www.moj.go.jp/isa/applications/procedures/index.html" target="_blank" rel="noopener">[14]</a></sup></p>
+<p>内容层独立性扫描无外部仓库名称、链接、编号与未登记域名。 <sup><a href="https://www.meti.go.jp/policy/digital_transformation/index.html" target="_blank" rel="noopener">[25]</a></sup></p>
 <h2>关键阈值卡</h2><div class="cards"><div class="metric"><div class="metric-v">1,280 円/时</div><div class="metric-k">东京都最低賃金（令和8年10月1日 起）</div></div><div class="metric"><div class="metric-v">1,121 円/时</div><div class="metric-k">全国加重平均（令和7年度）</div></div><div class="metric"><div class="metric-v">22,100 人</div><div class="metric-k">自动车运输业1号受入上限</div></div><div class="metric"><div class="metric-v">6,000 円</div><div class="metric-k">运行管理者试验受験手数料</div></div><div class="metric"><div class="metric-v">2025-12-01</div><div class="metric-k">健康保険証満了</div></div><div class="metric"><div class="metric-v">9.3 万円</div><div class="metric-k">高額療養費自付示例</div></div></div>
 <h2>关键时点</h2><ul class="timeline"><li><span class="tl-date">2025-12-01</span><span class="tl-text">健康保険証満了，切换マイナ保険証・資格確認書</span></li><li><span class="tl-date">2026-10-01</span><span class="tl-text">东京都最低賃金 1,280 円施行</span></li><li><span class="tl-date">2026-12-31</span><span class="tl-text">本批次官方快照采集</span></li><li><span class="tl-date">2027-04-01</span><span class="tl-text">B1 相当以上适用于巴士・出租车・铁路 1 号</span></li><li><span class="tl-date">令和8年8月</span><span class="tl-text">高額療養費新上限额适用</span></li><li><span class="tl-date">平成31年4月1日</span><span class="tl-text">特定技能制度施行</span></li><li><span class="tl-date">令和11年3月末</span><span class="tl-text">自动车运输业1号受入上限 22,100 人适用期限</span></li><li><span class="tl-date">令和6年1月9日</span><span class="tl-text">特定活動付与期間改为 6 月</span></li></ul>
 <h2>跨主题阈值速览</h2><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>最低賃金（东京）</td><td>1,280 円/时（令和8年10月1日 起）</td></tr><tr><td>最低賃金（全国加重平均）</td><td>1,121 円/时（令和7年度）</td></tr><tr><td>特定技能1号受入上限</td><td>22,100 人（至令和11年3月末）</td></tr><tr><td>运行管理者试验</td><td>受験料 6,000 円＋系统利用料 660 円</td></tr><tr><td>健康保険証</td><td>2025-12-01 満了</td></tr><tr><td>DX推進スキル標準</td><td>ver1.2（令和6年7月）</td></tr></tbody></table>
@@ -190,39 +201,40 @@ footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:
 </ul>
 </main>
 <footer>
+<section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] 厚生労働省·地域別最低賃金 全国一覧（厚生労働省）[EB/OL].（阈值条目） <a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-dh-001-a</span></li>
+<li value="2">[2] 暮らしの行政手続入口·デジタル庁 ホーム（暮らしの行政手続入口）[EB/OL].（阈值条目） <a href="https://www.digital.go.jp/" target="_blank" rel="noopener">https://www.digital.go.jp/</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-dh-001-b</span></li>
+<li value="3">[3] CBT·運行管理者試験センター 新規受験概要（CBT）[EB/OL].（阈值条目） <a href="https://www.unkan.or.jp/outline/cbt_new.html" target="_blank" rel="noopener">https://www.unkan.or.jp/outline/cbt_new.html</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-dh-001-c</span></li>
+<li value="4">[4] METI 政策ページ·経済産業省「デジタル人材の育成」（METI 政策ページ）[EB/OL].（阈值条目） <a href="https://www.meti.go.jp/policy/it_policy/jinzai/index.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/it_policy/jinzai/index.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-001-d</span></li>
+<li value="5">[5] 厚生労働省[EB/OL].（表・全国加重平均額行） <a href="https://saiteichingin.mhlw.go.jp/table/page_list_past.html" target="_blank" rel="noopener">https://saiteichingin.mhlw.go.jp/table/page_list_past.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-002-a</span></li>
+<li value="6">[6] 出入国在留管理庁[EB/OL].（分野页 §詳細情報） <a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation" target="_blank" rel="noopener">https://www.moj.go.jp/isa/policies/ssw/automobiletransportation</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-002-b</span></li>
+<li value="7">[7] 厚生労働省·地域別最低賃金 全国一覧（厚生労働省）[EB/OL].（阈值条目） <a href="https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php" target="_blank" rel="noopener">https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.php</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-dh-002-c</span></li>
+<li value="8">[8] 厚生労働省[EB/OL].（本文・計算方法） <a href="https://saiteichingin.mhlw.go.jp/point/page_point_check.html" target="_blank" rel="noopener">https://saiteichingin.mhlw.go.jp/point/page_point_check.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-002-d</span></li>
+<li value="9">[9] 厚生労働省[EB/OL].（本文・統計） <a href="https://driver-roudou-jikan.mhlw.go.jp/truck/work" target="_blank" rel="noopener">https://driver-roudou-jikan.mhlw.go.jp/truck/work</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-002-e</span></li>
+<li value="10">[10] 出入国在留管理庁[EB/OL].（本文） <a href="https://www.moj.go.jp/isa/applications/ssw/10_00025.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/ssw/10_00025.html</a>. 访问 —. <span class="lvl">official</span> <span class="cid">clm-dh-003-a</span></li>
+<li value="11">[11] 出入国在留管理庁[EB/OL].（本文・確認時期） <a href="https://www.moj.go.jp/isa/03_00198.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/03_00198.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-003-b</span></li>
+<li value="12">[12] 出入国在留管理庁[EB/OL].（本文・注记） <a href="https://www.moj.go.jp/isa/applications/ssw/10_00025.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/ssw/10_00025.html</a>. 访问 —. <span class="lvl">official</span> <span class="cid">clm-dh-003-c</span></li>
+<li value="13">[13] 出入国在留管理庁[EB/OL].（標準処理期間） <a href="https://www.moj.go.jp/isa/applications/procedures/16-1.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/16-1.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-004-a</span></li>
+<li value="14">[14] 出入国在留管理庁[EB/OL].（本文・申請类别） <a href="https://www.moj.go.jp/isa/applications/procedures/index.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-004-b</span></li>
+<li value="15">[15] 出入国在留管理庁[EB/OL].（本文・1号2号比较） <a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00103.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-005-a</span></li>
+<li value="16">[16] 出入国在留管理庁[EB/OL].（本文・概要） <a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-005-b</span></li>
+<li value="17">[17] 出入国在留管理庁[EB/OL].（本文・事由（10）） <a href="https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/procedures/torikeshi_00002.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-005-c</span></li>
+<li value="18">[18] 出入国在留管理庁[EB/OL].（本文・該当活動） <a href="https://www.moj.go.jp/isa/applications/status/dependent.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/status/dependent.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-005-d</span></li>
+<li value="19">[19] 総務省[EB/OL].（本文・転入） <a href="https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/move-in_move-out.html" target="_blank" rel="noopener">https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/move-in_move-out.html</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-dh-006-a</span></li>
+<li value="20">[20] 厚生労働省[EB/OL].（本文・上限額） <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html" target="_blank" rel="noopener">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-006-b</span></li>
+<li value="21">[21] 厚生労働省[EB/OL].（本文・36協定） <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html" target="_blank" rel="noopener">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-007-a</span></li>
+<li value="22">[22] 厚生労働省[EB/OL].（本文・最低賃金の種類） <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/index.html" target="_blank" rel="noopener">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-007-b</span></li>
+<li value="23">[23] 厚生労働省[EB/OL].（本文・特定技能创设） <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html" target="_blank" rel="noopener">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-008-a</span></li>
+<li value="24">[24] 出入国在留管理庁[EB/OL].（本文・在留資格一覧） <a href="https://www.moj.go.jp/isa/applications/status/index.html" target="_blank" rel="noopener">https://www.moj.go.jp/isa/applications/status/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-009-a</span></li>
+<li value="25">[25] 経済産業省[EB/OL].（本文・DX方針） <a href="https://www.meti.go.jp/policy/digital_transformation/index.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/digital_transformation/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-009-b</span></li>
+<li value="26">[26] 経済産業省[EB/OL].（新着情報） <a href="https://www.meti.go.jp/policy/economy/jinzai/index.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/economy/jinzai/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-009-c</span></li>
+<li value="27">[27] 内閣府[EB/OL].（本文・公表） <a href="https://www8.cao.go.jp/kourei/whitepaper/index-w.html" target="_blank" rel="noopener">https://www8.cao.go.jp/kourei/whitepaper/index-w.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-010-a</span></li>
+<li value="28">[28] 国土交通省[EB/OL].（本文・运输行政） <a href="https://www.mlit.go.jp/jidosha/" target="_blank" rel="noopener">https://www.mlit.go.jp/jidosha/</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-010-b</span></li>
+<li value="29">[29] 国土交通省[EB/OL].（本文・政策一覧） <a href="https://www.mlit.go.jp/seisakutokatsu/freight/index.html" target="_blank" rel="noopener">https://www.mlit.go.jp/seisakutokatsu/freight/index.html</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-dh-010-c</span></li>
+</ol></section>
 信息等级声明：official_verified<br>
 数据基准日：2026-12-30<br>
-运行回执：runtime/agent/jp-hub-align-2026-12/1<br>
-来源对照（claim_id｜来源域名｜定位）：<br>
-clm-dh-001-a｜mhlw.go.jp｜阈值条目<br>
-clm-dh-001-b｜digital.go.jp｜阈值条目<br>
-clm-dh-001-c｜unkan.or.jp｜阈值条目<br>
-clm-dh-001-d｜meti.go.jp｜阈值条目<br>
-clm-dh-002-a｜mhlw.go.jp｜表・全国加重平均額行<br>
-clm-dh-002-b｜moj.go.jp｜分野页 §詳細情報<br>
-clm-dh-002-c｜mhlw.go.jp｜阈值条目<br>
-clm-dh-002-d｜mhlw.go.jp｜本文・計算方法<br>
-clm-dh-002-e｜mhlw.go.jp｜本文・統計<br>
-clm-dh-003-a｜moj.go.jp｜本文<br>
-clm-dh-003-b｜moj.go.jp｜本文・確認時期<br>
-clm-dh-003-c｜moj.go.jp｜本文・注记<br>
-clm-dh-004-a｜moj.go.jp｜標準処理期間<br>
-clm-dh-004-b｜moj.go.jp｜本文・申請类别<br>
-clm-dh-005-a｜moj.go.jp｜本文・1号2号比较<br>
-clm-dh-005-b｜moj.go.jp｜本文・概要<br>
-clm-dh-005-c｜moj.go.jp｜本文・事由（10）<br>
-clm-dh-005-d｜moj.go.jp｜本文・該当活動<br>
-clm-dh-006-a｜soumu.go.jp｜本文・転入<br>
-clm-dh-006-b｜mhlw.go.jp｜本文・上限額<br>
-clm-dh-007-a｜mhlw.go.jp｜本文・36協定<br>
-clm-dh-007-b｜mhlw.go.jp｜本文・最低賃金の種類<br>
-clm-dh-008-a｜mhlw.go.jp｜本文・特定技能创设<br>
-clm-dh-009-a｜moj.go.jp｜本文・在留資格一覧<br>
-clm-dh-009-b｜meti.go.jp｜本文・DX方針<br>
-clm-dh-009-c｜meti.go.jp｜新着情報<br>
-clm-dh-010-a｜cao.go.jp｜本文・公表<br>
-clm-dh-010-b｜mlit.go.jp｜本文・运输行政<br>
-clm-dh-010-c｜mlit.go.jp｜本文・政策一覧
+运行回执：runtime/agent/jp-hub-align-2026-12/1
 </footer>
 </body>
 </html>
