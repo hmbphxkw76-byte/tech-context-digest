@@ -411,12 +411,13 @@ engine/tools/                    # 契约、门禁、来源政策、指纹与台
 engine/run_log/                  # 回执哈希与关键留痕（入库）
 themes/<theme>/profile.json
 data/raw|processed/<theme>/...
-content/regions/<region_slug>/reports/[<lang>/]<file>.{md,html}   # 区域视图（外部汇聚区带 EXTERNAL_REFERENCE.md 标记）
-content/industries/<slug>/reports/[<lang>/]<file>.{md,html}          # 行业视图（经济沿 content/industries/economy/global/macro-outlook/）
+content/regions/<region_slug>/reports/[<lang>/]<file>.html         # 区域视图（外部汇聚区带 EXTERNAL_REFERENCE.md 标记）
+content/industries/<slug>/reports/[<lang>/]<file>.html             # 行业视图（经济沿 content/industries/economy/global/macro-outlook/）
 runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl + retrieval_tickets.json
 ```
 
-**报告文件单份制**：`reports/` 下报告统一命名 `YYYY-MM-DD-<slug>.{md,html}`（日期＝更新当日）；每主题只保留一份，更新即整体重命名、不留历史期次；由门禁 `report_uniqueness` 强制。
+**发布物仅 HTML**：md 证据稿只作 runtime 留档（`runtime/agent/<run_id>/<attempt>/rendered-<stem>.md`），不进内容层；内容层不维护 md/html 双份。
+**报告文件单份制（HTML）**：`reports/` 下报告统一命名 `YYYY-MM-DD-<slug>.html`（日期＝更新当日）；每主题只保留一份，更新即整体重命名、不留历史期次；由门禁 `report_uniqueness` 强制。
 
 `runtime/` 不入库；回执哈希入库 `engine/run_log/`。
 
