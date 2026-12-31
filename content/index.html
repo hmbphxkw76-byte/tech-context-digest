@@ -198,7 +198,7 @@ a:hover{text-decoration:underline}
   function reportRow(r){
     return '<div class="report-row">'
       + '<span class="rdate">' + esc(fmtDate(r.date)) + '</span>'
-      + '<a class="rt" href="' + esc(r.path) + '">' + esc(r.title) + '</a>'
+      + '<a class="rt" href="' + esc(r.path) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>'
       + '</div>';
   }
 
