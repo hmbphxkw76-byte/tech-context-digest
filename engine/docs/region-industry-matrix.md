@@ -108,7 +108,7 @@ real-estate    房地产
 
 ## 8. 实施现状（已落地）
 
-- **区域汇聚**：`content/regions/japan/reports/` 84 份（21 主题 × 2 期，md+html）+ README + EXTERNAL_REFERENCE.md（外部参考区标记）；失效交叉引用已由 `engine/tools/cleanup_xrefs.py` 清除（可复用、幂等）。上游同步由 `engine/tools/sync_japan_reports.py` 承担（源→去链一条管线）。行业侧移入 `content/industries/`（economy、technology），矩阵两层结构：`content/regions/<区域>/` 与 `content/industries/<行业>/`。
+- **区域汇聚**：`content/regions/japan/reports/` 21 份 HTML（21 主题，单份制，更新日期 2026-12-30）+ README；**发布物仅 HTML**，md 只作 `runtime/agent/<run_id>/<attempt>/rendered-*.md` 证据留档（见该目录 README 与蓝图 §14）。失效交叉引用已由 `engine/tools/cleanup_xrefs.py` 清除（可复用、幂等）。上游同步由 `engine/tools/sync_japan_reports.py` 承担（源→去链一条管线）。行业侧移入 `content/industries/`（economy、technology），矩阵两层结构：`content/regions/<区域>/` 与 `content/industries/<行业>/`。
 - **配置体系**：themes/economy/profile.json 增 `matrix_registry`（12 区域 + default_industries + aggregations.economy 指向现有实体路径）；themes/technology 增 industries 树（ai/ai-safety 标 `render: section` + `display: prominent`），渲染约定见 methods.yaml（单一事实源在 profile）。
 - **门禁接线**：`matrix_dimension_segments`（区域/行业白名单校验，外部区豁免）、`matrix_derived_from`（派生血缘）、聚合器 `engine/tools/aggregate_industry.py`（区域 Draft → 聚合 Draft，取最低等级、refs 保留、decision 去重）；均已接入 `python -m engine verify`。
 - **产物口径**：verify 区分自产产物与外部参考区（`产物 4 份（另有外部参考区 42 份，不计入自产产物）`）。

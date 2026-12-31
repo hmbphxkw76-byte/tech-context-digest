@@ -561,6 +561,20 @@ a:hover{text-decoration:underline}
 """
 
 
+def check() -> tuple[bool, str]:
+    """只读比对：现有汇总页与扫描结果是否一致（不写盘），供 verify 门禁复用。"""
+    data = build_data()
+    html = render_html(data)
+    if not OUT_PATH.exists():
+        return False, f"{OUT_PATH} 不存在，请运行本脚本生成"
+    if OUT_PATH.read_text(encoding="utf-8") != html:
+        return False, (f"{OUT_PATH} 与扫描结果不一致（手改或陈旧），"
+                       "请重跑 python -m engine.tools.build_summary")
+    stats = data["stats"]
+    return True, (f"已是最新（{stats['countries']} 国家 / {stats['industries']} 行业"
+                  f" / {stats['reports']} 报告）")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="生成 content/index.html 报告汇总页")
     parser.add_argument("--check", action="store_true",
@@ -572,13 +586,10 @@ def main() -> int:
     html = render_html(data)
 
     if args.check:
-        current = OUT_PATH.read_text(encoding="utf-8") if OUT_PATH.exists() else ""
-        if current != html:
-            print(f"check 失败：{OUT_PATH} 与扫描结果不一致（或不存在），请重跑本脚本", file=sys.stderr)
-            return 1
-        print(f"check 通过：{OUT_PATH} 已是最新"
-              f"（{stats['countries']} 国家 / {stats['industries']} 行业 / {stats['reports']} 报告）")
-        return 0
+        ok, detail = check()
+        print(("check 通过：" if ok else "check 失败：") + detail,
+              file=None if ok else sys.stderr)
+        return 0 if ok else 1
 
     OUT_PATH.write_text(html, encoding="utf-8")
     for g in data["regions"]:

@@ -105,6 +105,7 @@ def check_run_products() -> tuple[str, str]:
             payload = {"period": (c0 or {}).get("period", ""),
                        "theme": (c0 or {}).get("theme", ""),
                        "candidates": c2.get("items", []), "claims": c4.get("claims", []),
+                       "conflicts": c4.get("conflicts"),
                        "units": c5.get("units", []), "draft": c6}
             if c7:
                 payload["deck"] = c7
@@ -231,10 +232,12 @@ def check_reference_links() -> tuple[str, str]:
     只审计经 report_render 产出的 HTML，deck 等其它形态豁免。
     """
     audited = 0
+    unmarked = 0
     problems: list[str] = []
     for html_path in published_products():
         doc = html_path.read_text(encoding="utf-8")
         if 'name="engine-render"' not in doc:
+            unmarked += 1
             continue
         audited += 1
         rel = html_path.relative_to(ROOT).as_posix()
@@ -243,9 +246,18 @@ def check_reference_links() -> tuple[str, str]:
     if audited == 0:
         return "SKIP", "无经报告渲染器的发布物"
     detail = f"审计 {audited} 份"
+    if unmarked:
+        detail += f"（另有 {unmarked} 份无渲染标记产物不纳入本门禁：汇总页／呈现件／自测件按设计豁免，遗留件登记于 verification/SKILL.md 接受边界）"
     return ("FAIL" if problems else "OK"), detail + (
         "；" + "；".join(problems[:3]) + ("…" if len(problems) > 3 else "")
         if problems else "")
+
+
+def check_summary() -> tuple[str, str]:
+    """汇总页一致性：content/index.html 必须由 build_summary 生成且为最新（防手改／陈旧）。"""
+    from engine.tools import build_summary
+    ok, detail = build_summary.check()
+    return ("OK" if ok else "FAIL"), detail
 
 
 def check_independence(base: Path | None = None) -> tuple[str, str]:
@@ -347,6 +359,7 @@ def run_all() -> dict:
         ("protected_assets", "核心资产存在性", check_protected_assets()),
         ("content_layer", "内容层存在性", check_content_layer()),
         ("content_render", "内容层双份产物一致性", check_content_render()),
+        ("summary", "汇总页生成一致性", check_summary()),
         ("reference_links", "来源引用链接完整性", check_reference_links()),
         ("themes", "主题白名单可解析", _theme_check()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),

@@ -1,0 +1,24 @@
+# 经济主题报告结构锚（theme-level structure anchors）
+#
+# 用途：为 author / presenter 提供「类型 → 骨架」的固化锚，对齐 engine/templates/baseline.md（蓝图 §5.3）。
+# 口径：骨架 = 正文一级小节（h2）的先后顺序；子模块措辞可按业务线重命名。
+# 来源：已发布基线产物 content/industries/economy/global/macro-outlook/reports/baseline.html 的实际节序；
+#       该基线的 run 目录未留存（runtime/agent/verify-economy 为空），故以发布产物为准；
+#       后续重跑以新 run 的 C6.sections 复核并更新本文件。
+version: v1.0
+updated: 2026-12-31
+
+types:
+
+  - id: market_monitoring
+    name: 市场指标监测型（基线期）
+    template: engine/templates/baseline.md
+    variants:
+      - usage: 首期基线骨架（全球经济）
+        themes: [global/macro-outlook]
+        skeleton:
+          - 核心判断
+          - 一、增长前景
+          - 二、通胀与能源
+          - 三、风险与政策含义
+          - 决策件

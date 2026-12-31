@@ -149,7 +149,12 @@ def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[s
         rows = payload.get("items") if payload else None
         if not isinstance(rows, list):
             return ["G1：C2.items 缺失或类型错误"]
-        return G.g1_candidates([C.candidate_from_dict(d) for d in rows])
+        problems = G.g1_candidates([C.candidate_from_dict(d) for d in rows])
+        # 蓝图 §7 G1 通过条件之一「无禁用源命中」：与采集/核验共用同一套来源政策裁决。
+        raw = _safe_load(run, "C1") or {}
+        items = raw.get("items") if isinstance(raw.get("items"), list) else []
+        problems.extend(P.check_items(items, theme=theme))
+        return problems
     if name == "G2":
         payload = _load(run, "C4")
         rows = payload.get("claims") if payload else None
@@ -157,6 +162,7 @@ def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[s
             return ["G2：C4.claims 缺失或类型错误"]
         return G.g2_evidence([C.claim_from_dict(d) for d in rows], period=period,
                              snapshot_index=index, theme=theme,
+                             conflicts=payload.get("conflicts"),
                              tickets=_load_tickets(run))
     if name == "G3":
         evidence = _load(run, "C4") or {}
@@ -433,6 +439,36 @@ def self_test() -> int:
         problems = _structure_problems("C3", run, "economy")
         assert any("caliber_map" in p for p in problems), problems
         assert any("timeline" in p for p in problems), problems
+
+        # D6：G1 命中禁用域即拦下（蓝图 §7）
+        _write_json(run / "C1.json", {"items": [
+            {"item_id": "i-bad", "url": "https://example-gossip.com/a",
+             "domain": "example-gossip.com", "tier": "media", "lang": "en",
+             "snapshot_ref": "s", "fetched_at": "2026-12-31T00:00:00+08:00"}]})
+        _write_json(run / "C2.json", {"items": [
+            {"item_id": "i-bad", "dedup_key": "d1", "relevance_score": 0.9,
+             "info_gain": 0.5}]})
+        g1 = _gate_problems("G1", run, "2026-12", "economy")
+        assert any("命中禁用名单" in p for p in g1), g1
+
+        # D7：C4.conflicts 声明与唯一函数实算不一致即拦下（蓝图 §7 G2）
+        _write_json(run / "C4.json", {"claims": [
+            {"claim_id": "clm-a", "statement": "GDP 增长 3.0%。", "locator": "p.1",
+             "level_basis": {"tier": "official", "domain": "imf.org",
+                             "source_count": 1, "independent_count": 0},
+             "self_level": "single_source", "metric_id": "gdp",
+             "caliber_key": "yoy"},
+            {"claim_id": "clm-b", "statement": "GDP 增长 5.0%。", "locator": "p.1",
+             "level_basis": {"tier": "official", "domain": "imf.org",
+                             "source_count": 1, "independent_count": 0},
+             "self_level": "single_source", "metric_id": "gdp",
+             "caliber_key": "yoy"}],
+            "conflicts": [{"metric_id": "gdp", "caliber_key": "yoy",
+                           "period": "2026-12", "rule_version": "bogus",
+                           "unresolved": False, "winner_claim_id": "clm-a",
+                           "loser_claim_ids": ["clm-b"]}]})
+        g2 = _gate_problems("G2", run, "2026-12", "")
+        assert any("规则版本过期" in p for p in g2), g2
 
         # D2：C8 回执字段齐全，人工清单按主题定位
         receipt = _build_receipt("r-demo", 1, "economy")

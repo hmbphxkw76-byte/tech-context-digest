@@ -105,6 +105,7 @@ python engine/verification/scripts/drive_e2e.py cleanup
 2. **未持久化的冲突声明**：C4 未写 `conflicts[]` 时 G2 仍以 `resolve_conflicts` 实算为准，不把「未持久化」放大成阻断；已声明则必须与实算一致。
 3. **历史产物的来源对照**：C4 未留存的旧产物无从补 `claim_id｜域名｜定位` 图例，不臆造补齐（已在 content-render-parity 登记）。
 4. **语义等价冲突**：同义改写、跨语言表述差异不在确定性比较范围内；仅做数值/写法归一化（`contracts.CONFLICT_RULE_VERSION` 约束），语义建模需单独立项。
+5. **无渲染标记的遗留发布物**：`content/regions/japan/reports/2026-12-30-industry-logistics.html` 为旧版式（无 `engine-render` 标记／正文上标），其源 run（claim 前缀 `clm-lg-*`）未留存于仓库，无可信数据重渲，不臆造改造；按遗留豁免不审计，由 `reference_links` 在 detail 中显式计数公开（另有汇总页／呈现件／自测件按设计不适用本门禁）。
 
 ## Helpers
 
