@@ -44,13 +44,13 @@ real-estate    房地产
 
 ### 3.1 区域视图（默认）
 
-- 入口：`content/regions/<region_slug>/reports/[<lang>/]<file>.{md,html}`（已落地：`content/regions/japan/reports/`）
+- 入口：`content/regions/<region_slug>/reports/[<lang>/]<file>.html`（已落地：`content/regions/japan/reports/`）
 - 内容 = 该区域 × 其默认行业集的交叉；行业子集可被显式覆盖（如《日本·物流专刊》= regions/japan + industries=[logistics]）。
 
 ### 3.2 行业视图（聚合）
 
 - 内容 = 跨区域派生汇总：从各区域报告中抽取该行业条目合并；覆盖国家集 = **当前已存在的区域报告集合**，随区域扩充自动更新（配置项 `aggregations` 只登记行业名，不锁死国家清单）。
-- 入口分两类：① `economy`（全球经济）沿用现有实体路径 `content/industries/economy/global/macro-outlook/`（见 §4）；② 其余行业用 `content/industries/<industry_slug>/reports/[<lang>/]<file>.{md,html}`。
+- 入口分两类：① `economy`（全球经济）沿用现有实体路径 `content/industries/economy/global/macro-outlook/`（见 §4）；② 其余行业用 `content/industries/<industry_slug>/reports/[<lang>/]<file>.html`。
 - 派生链：聚合报告 → 引用的区域报告（C 链下游）；每条结论的 refs/locator 必须回指区域报告中的原始条目，证据等级不高于来源条目（门禁「结论等级不得高于所引证据最低秩」自动满足）。
 
 ## 4. 「经济」定位的择优决定

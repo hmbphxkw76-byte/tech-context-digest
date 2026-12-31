@@ -5,7 +5,7 @@
 - **基线**：`AGENTS.md` 硬约束 ＋ `engine/docs/rebuild-blueprint.md` v3.2（`contracts.SCHEMA_VERSION=3.2`）＋ `engine/docs/design-rationale.md`。
 - **方法**：`.planning/skills/platform-governance/` 五步法（取证 → 真实证据 → 十维度比对 → 四级分级 → 落盘交叉校验）。
 - **取证范围**：`engine/{skills,tools,scheduler,agents,verification,docs}/`、`themes/`（3 个）、`content/`、`data/{raw,processed}`、`engine/run_log/`；git 历史与 reflog。
-- **时点状态**：`HEAD=56d75db`＝`origin/main`（参考文献折叠提交之后），工作区干净，无并发会话脏改动（worktree `japan-align-all-2026-12` 干净独立）。
+- **时点状态**：`HEAD=66430fa`＝`origin/main`（第 1 次闭环修复提交之后；§八为同日第 2 次滚动复审），工作区干净，无并发会话脏改动（worktree `japan-align-all-2026-12` 干净独立）。
 
 ## 二、运行证据（原文摘录）
 
@@ -72,3 +72,11 @@
 ## 七、结论
 
 方案设计（AGENTS.md ＋ v3.2 基线）与实际执行总体一致，七单元串行、契约/门禁/定级/政策/CrewAI/LLM 通道/验证资产/零代码主题均落到代码且经真实门禁与 e2e 复现。唯一实质性差距是 §14 文档滞后于「发布物仅 HTML」的实现演进（G1，文档层，不影响门禁与产物），另有 1 项低优先级的运行时整洁性残留（G2）。修复后本报告与仓库门禁重新对齐。
+
+## 八、滚动复审（第 2 次，同日 2026-12-31）
+
+- **触发**：第 2 次「必治」，处于提交 `66430fa` 之后；代码基线与第 1 次审计相同（期间仅文档提交），本轮做全量证据刷新与同类残留排查。
+- **证据刷新**：`python -m engine verify` 全部通过；`drive_e2e` doctor/happy/resume/tamper/lineage/crash/block/theme japan 全 rc=0；台账备份恢复一致（238 行）；演示产物与空壳清理后复跑 verify 全绿。
+- **上轮缺口复核**：G1（§14 双份制）✅ 修复生效并经本轮逐字核对；G2（空壳）✅ 未复现；O1/O2 维持观察。
+- **新增缺口 G3【低】**：`region-industry-matrix.md:47,53` 入口路径仍写 `{md,html}`，与蓝图 §14 及该文 §8「发布物仅 HTML」自相矛盾——判定为 G1 的同类漏改残留，已由 F3 修复。
+- **结论**：F3 落地后全文口径一致；除 O1/O2 观察项外无残留缺口。
