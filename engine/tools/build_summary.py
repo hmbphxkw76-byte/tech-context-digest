@@ -259,6 +259,23 @@ a:hover{text-decoration:underline}
 .crumb .back:hover{border-color:var(--navy2)}
 .crumb .cur{font-size:15px;font-weight:700;color:var(--navy)}
 
+/* ── 区域详情：左侧页面组织栏 ── */
+.detail-layout{display:flex;max-width:1160px;margin:0 auto;align-items:flex-start}
+.sidebar{width:236px;flex:none;position:sticky;top:0;height:calc(100vh - 36px);overflow-y:auto;
+  padding:12px 10px 40px;border-right:1px solid var(--line);background:#fbfcfe}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:#d3dce6;border-radius:3px}
+.back-link{display:block;font-size:13px;color:var(--navy2);padding:6px 9px;
+  border-radius:6px;margin:0 0 10px}
+.back-link:hover{background:var(--blue-l);text-decoration:none}
+.subtopic{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--ink2);
+  padding:5px 9px;border-radius:6px;margin:2px 0;line-height:1.45;
+  cursor:pointer;font-family:inherit;text-align:left;border:0;background:none;width:100%}
+.subtopic:hover{background:var(--blue-l)}
+.subtopic.active{background:var(--blue-l);color:var(--navy);font-weight:700}
+.subtopic .num{font-size:11px;color:var(--ink3);flex:none}
+.detail-main{flex:1;min-width:0;padding:4px 20px 50px}
+
 /* ── 报告行 ── */
 .report-list{margin:6px 0 10px}
 .report-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
@@ -275,7 +292,11 @@ a:hover{text-decoration:underline}
 .footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:24px 20px 36px;
   border-top:1px solid var(--line)}
 @media (max-width: 1100px){.country-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width: 960px){.main{padding-left:14px;padding-right:14px}}
+@media (max-width:960px){.main{padding-left:14px;padding-right:14px}
+  .detail-layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;max-height:280px;border-right:0;
+    border-bottom:1px solid var(--line)}
+  .detail-main{padding:12px 14px 50px}}
 @media (max-width: 820px){
   .hero{padding:18px 14px 16px}
   .ccard{width:100%}
@@ -296,22 +317,26 @@ a:hover{text-decoration:underline}
   <section id="view-region" aria-label="区域视图">
     <div class="country-grid" id="country-grid"></div>
     <div id="region-detail" hidden>
-      <div class="crumb">
-        <button class="back" id="back-country">← 区域总览</button>
-        <span class="cur" id="cur-country"></span>
+      <div class="detail-layout">
+        <aside class="sidebar" id="region-sidebar" aria-label="页面组织栏"></aside>
+        <div class="detail-main">
+          <div class="crumb"><span class="cur" id="cur-country"></span></div>
+          <div class="report-list" id="region-reports"></div>
+        </div>
       </div>
-      <div class="report-list" id="region-reports"></div>
     </div>
   </section>
   <!-- 行业视图 -->
   <section id="view-industry" aria-label="行业视图" hidden>
     <div class="country-grid" id="industry-grid"></div>
     <div id="industry-detail" hidden>
-      <div class="crumb">
-        <button class="back" id="back-industry">← 行业总览</button>
-        <span class="cur" id="cur-industry"></span>
+      <div class="detail-layout">
+        <aside class="sidebar" id="industry-sidebar" aria-label="页面组织栏"></aside>
+        <div class="detail-main">
+          <div class="crumb"><span class="cur" id="cur-industry"></span></div>
+          <div class="report-list" id="industry-reports"></div>
+        </div>
       </div>
-      <div class="report-list" id="industry-reports"></div>
     </div>
   </section>
 </main>
@@ -325,8 +350,45 @@ a:hover{text-decoration:underline}
 (function(){
   "use strict";
   var DATA = JSON.parse(document.getElementById("data").textContent);
-  var state = { tab: "region", country: null, industry: null };
+  var state = { tab: "region", country: null, industry: null, topic: null };
   var $ = function(id){ return document.getElementById(id); };
+
+  // 子主题清单（编号 + 名称按主题序；未收录 slug 回退原样殿后）
+  var SUBTOPIC_MAP = {"decision-hub":["00","赴日决策仪表盘"],"ssw-driver":["01","特定技能司机"],"career-driver":["02","司机职业发展"],"career-management":["03","职业管理与晋升"],"industry-logistics":["04","物流行业"],"industry-autonomous":["05","自动驾驶与自动化"],"industry-technology":["06","技术行业"],"economy-finance":["07","经济与财务"],"visa-immigration":["08","签证与移民"],"politics-law":["09","政治与法律"],"education-qualification":["10","教育与资格"],"language-japanese":["11","日语语言"],"culture-life":["12","文化与生活"],"regional-info":["13","地区信息"],"life-operations":["14","在日生活实务"],"health-wellbeing":["15","医疗·健康·心理"],"exit-transition-return":["16","退出·转型·回国"],"migration-compliance":["17","劳务输出与中介合规"],"family-parenting":["18","家族·育儿·人生事件"],"safety-disaster":["19","防灾·安全·治安"],"overseas-china":["20","中国侧行前与回国"]};
+  function subtopicSlug(r){
+    var file = String(r.path).split("/").pop().replace(/\\.html$/i, "");
+    var m = file.match(/^\\d{4}-\\d{2}(?:-\\d{2})?-([A-Za-z0-9_-]+)$/);
+    return m ? m[1] : file;
+  }
+  function subtopicsOf(g){
+    var byKey = {};
+    g.reports.forEach(function(r){
+      var slug = subtopicSlug(r);
+      if (!byKey[slug]) byKey[slug] = [];
+      byKey[slug].push(r);
+    });
+    var known = [], unknown = [];
+    Object.keys(SUBTOPIC_MAP).forEach(function(slug){
+      if (byKey[slug]) known.push({ slug: slug, num: SUBTOPIC_MAP[slug][0],
+        name: SUBTOPIC_MAP[slug][1], reports: byKey[slug] });
+    });
+    Object.keys(byKey).forEach(function(slug){
+      if (!SUBTOPIC_MAP[slug]) unknown.push({ slug: slug, num: "", name: slug, reports: byKey[slug] });
+    });
+    unknown.sort(function(a, b){ return a.name.localeCompare(b.name); });
+    return known.concat(unknown);
+  }
+  // 行业子主题：受管子级各自成项，组直属报告作为主报告项置顶
+  function industryTopics(g){
+    var out = [];
+    if (g.reports && g.reports.length) {
+      out.push({ slug: "__main__", num: "★", name: "行业主报告", reports: g.reports });
+    }
+    (g.children || []).forEach(function(c){
+      out.push({ slug: c.key, num: "", name: c.name, reports: c.reports || [] });
+    });
+    return out;
+  }
 
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -363,6 +425,17 @@ a:hover{text-decoration:underline}
       + '<span class="go">' + esc(goLabel) + ' →</span></button>';
   }
 
+  function renderSidebar(topics, sidebarId, backId, backLabel){
+    var html = '<a class="back-link" id="' + backId + '">← ' + backLabel + '</a>';
+    topics.forEach(function(t){
+      html += '<button class="subtopic' + (state.topic === t.slug ? ' active' : '')
+        + '" data-slug="' + esc(t.slug) + '">'
+        + (t.num ? '<span class="num">' + esc(t.num) + '</span>' : '')
+        + esc(t.name) + '</button>';
+    });
+    $(sidebarId).innerHTML = html;
+  }
+
   function findGroup(list, key){
     var parts = key.split("/");
     var g = list.filter(function(x){ return x.slug === parts[0]; })[0];
@@ -371,12 +444,15 @@ a:hover{text-decoration:underline}
     return (g.children || []).filter(function(c){ return c.key === key; })[0] || null;
   }
 
-  // 受管子级（如阿联酋/城市、科技/细分）：只渲染子级卡片，父级不再重复出卡
-  // mode="region" 时叶卡微标为大洲；子卡微标一律为父级名
+  // 受管子级（如阿联酋/城市、科技/细分）：区域视图只渲染子级卡片；
+  // 行业视图额外先出父级卡，便于进入「主报告 + 各子主题」的组织栏
   function cardEntries(list, goLabel, mode){
     var cards = [];
     list.forEach(function(g){
       if (g.children && g.children.length) {
+        if (mode === "industry") {
+          cards.push(groupCard(g.slug, g.name, g.count, g.latest, "", goLabel));
+        }
         g.children.forEach(function(c){
           cards.push(groupCard(c.key, c.name, c.count, c.latest, g.name, goLabel));
         });
@@ -414,8 +490,25 @@ a:hover{text-decoration:underline}
     var g = findGroup(conf.list, conf.active);
     if (!g) { conf.set(null); renderGrid(kind); return; }
     grid.hidden = true; detail.hidden = false;
-    $(conf.cur).textContent = g.name + " · " + g.count + " 份报告";
-    var rows = g.reports.filter(function(r){ return matches(r.title); });
+    var topics = kind === "region" ? subtopicsOf(g) : industryTopics(g);
+    if (topics) {
+      if (!state.topic || !topics.some(function(t){ return t.slug === state.topic; })) {
+        state.topic = topics.length ? topics[0].slug : null;
+      }
+      renderSidebar(topics, kind === "region" ? "region-sidebar" : "industry-sidebar",
+                    kind === "region" ? "back-country" : "back-industry",
+                    kind === "region" ? "区域总览" : "行业总览");
+    }
+    var curTopic = null;
+    if (topics) {
+      curTopic = topics.filter(function(t){ return t.slug === state.topic; })[0] || null;
+      $(conf.cur).textContent = g.name + (curTopic ? " · " + curTopic.name : "")
+        + " · " + (curTopic ? curTopic.reports.length : 0) + " 份报告";
+    } else {
+      $(conf.cur).textContent = g.name + " · " + g.count + " 份报告";
+    }
+    var src = curTopic ? curTopic.reports : g.reports;
+    var rows = src.filter(function(r){ return matches(r.title); });
     $(conf.listEl).innerHTML = rows.length
       ? rows.map(reportRow).join("")
       : '<div class="empty-note">无匹配报告</div>';
@@ -434,8 +527,30 @@ a:hover{text-decoration:underline}
     var el = e.target.closest(".stat[data-kind]");
     if (el) { state.tab = el.dataset.kind; render(); }
   });
-  $("back-country").addEventListener("click", function(){ state.country = null; render(); });
-  $("back-industry").addEventListener("click", function(){ state.industry = null; render(); });
+  $("region-sidebar").addEventListener("click", function(e){
+    var btn = e.target.closest(".subtopic");
+    if (btn) {
+      state.topic = btn.dataset.slug;
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (e.target.closest("#back-country")) {
+      state.country = null; state.topic = null; render();
+    }
+  });
+  $("industry-sidebar").addEventListener("click", function(e){
+    var btn = e.target.closest(".subtopic");
+    if (btn) {
+      state.topic = btn.dataset.slug;
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (e.target.closest("#back-industry")) {
+      state.industry = null; state.topic = null; render();
+    }
+  });
 
   renderStats();
   render();
