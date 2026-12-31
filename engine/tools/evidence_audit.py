@@ -25,7 +25,7 @@ from engine.tools import policy as P  # noqa: E402
 from engine.tools import snapshots as S  # noqa: E402
 
 RUNS_DIR = ROOT / "runtime" / "agent"
-THEME = "japan"
+THEME = "japan"  # 默认/回退主题；各 run 按自身 C0.theme 取白名单（见 _run_theme）
 
 _ZEN = str.maketrans("０１２３４５６７８９．，", "0123456789.,")
 _NUM = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
@@ -85,9 +85,20 @@ def _date_class(date_token: str, body: str) -> str:
     return "W6换算" if (f"令和{era}" in body or f"令和{era}" in body.translate(_ZEN)) else "W7无据"
 
 
-def _domain_types() -> dict[str, dict]:
+def _run_theme(run_id: str) -> str:
+    """取该 run 的 C0.theme；缺失或损坏时回退默认主题，避免误报。"""
+    c0_path = RUNS_DIR / run_id / "1" / "C0.json"
+    if not c0_path.exists():
+        return THEME
+    try:
+        return str(json.loads(c0_path.read_text(encoding="utf-8")).get("theme") or THEME)
+    except (OSError, ValueError):
+        return THEME
+
+
+def _domain_types(theme: str = THEME) -> dict[str, dict]:
     types: dict[str, dict] = {}
-    for entry in P.theme_whitelist(THEME):
+    for entry in P.theme_whitelist(theme):
         types[entry["domain"]] = entry
     return types
 
@@ -95,7 +106,7 @@ def _domain_types() -> dict[str, dict]:
 def audit_run(run_id: str) -> dict:
     base = RUNS_DIR / run_id / "1"
     c4 = json.loads((base / "C4.json").read_text(encoding="utf-8"))
-    types = _domain_types()
+    types = _domain_types(_run_theme(run_id))
     findings: list[dict] = []
     for claim in c4.get("claims", []):
         cid = claim.get("claim_id", "?")

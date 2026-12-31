@@ -3,7 +3,7 @@
 > 状态：现行设计基线（唯一事实源）。
 > 定位调整（2026-12-28）：从「报告生产仓库」升级为「通用信息收集、分析与决策支撑底座」。
 > 前置版本：v1、v2 已归档于 `_backup_pre_rebuild_2026-12-28/`，不再作为施工依据。
-> v3.1 增补：方法论底座（§19）与完整闭环八环（§20），把信息论、决策论、博弈论与行业方法论落成机制。
+> v3.1 增补：方法论底座（§19）与完整闭环九环（§20），把信息论、决策论、博弈论与行业方法论落成机制。
 > v3.2 增补：新增第七单元 Presenter（§4、§6、§7、§20），报告可派生为逐句可追溯的演示件。
 
 ---
@@ -52,6 +52,7 @@ flowchart TB
     subgraph CAP["能力层 engine/skills/"]
         C1["collector"] --> C2["screener"] --> C3["organizer"]
         C3 --> C4["verifier"] --> C5["analyst"] --> C6["author"]
+        C6 --> C7["presenter"]
     end
     subgraph RT["运行时 runtime/"]
         SCH["调度器 · 阶段门 · chase"] --> ST["state.json"]
@@ -164,7 +165,7 @@ flowchart TB
 | employment-research 职业就业调研型 | `employment-research.md` | 单一职业方向调研（含医疗／育儿／中介／退出转型／华侨等变体） |
 | industry-research 行业深度研究型 | `industry-research.md` | 行业／赛道中观研究 |
 | policy-analysis 政策合规分析型 | `policy-analysis.md` | 制度·法令·签证出入境 |
-| market-monitoring 市场指标监测型 | `market-monitoring.md` | 指标监测（月度骨架／首期基线骨架） |
+| market-monitoring 市场指标监测型 | `market-monitoring.md`（首期基线期可用 `baseline.md`） | 指标监测（月度骨架／首期基线骨架） |
 | decision-hub 决策枢纽型 | `decision-hub.md` | 多主题汇总的个人决策结论 |
 
 跨主题必选节：**置信度标注 / 信息差与未核验清单 / 自动验证结果**（顺序随类型骨架固定，见各模板与 `report_structures.yaml`）。骨架只约束节序与最小集合，子模块措辞按主题重命名；不得增删节或调整顺序。改模板 ＝ 改内容形态，属架构变更，须留痕并全量复验。
@@ -175,10 +176,10 @@ flowchart TB
 
 | 契约 | 产出单元 | 关键字段 |
 |---|---|---|
-| `C0 Brief` | 人 | scope、period、cycle、allowed_domains、metric_ids |
+| `C0 Brief` | 人 | scope、theme、period、cycle、allowed_domains、metric_ids |
 | `C1 RawItems` | Collector | url、domain、tier、lang、snapshot_ref、fetched_at |
 | `C2 Candidates` | Screener | item_id、dedup_key、relevance_score、filter_reason |
-| `C3 Intake` | Organizer | items[]、caliber_map、timeline |
+| `C3 Intake` | Organizer | items[]、caliber_map、timeline（**不设契约类**：由调度器对 C3 产物做结构检查，见 §13.6 例外二） |
 | `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level、metric_id（可选）、caliber_key（可选）、ticket_id（可选，缺口补证溯源，见 §6.3）；conflicts[]（可选）：跨来源冲突裁决记录（含 rule_version） |
 | `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、evidence_ids |
 | `C6 Draft` | Author | sections[]：title、sentences[]：text、refs[]；decisions[] |
@@ -238,7 +239,7 @@ flowchart TB
 - 签发定向域**只取主题白名单内尚未覆盖的 `official`/`organization`**；白名单内无候选则留空域待人工裁定——**不引入未登记域名**。
 - 批准（`approve_ticket`）是人工动作，对应「申请—裁定—留痕」的裁定环节；工具层不提供自动写白名单的接口。
 - 同一 gap 只保留一张活跃工单（`ticket_id = theme:period:gap_id`），被拒后重签原地替换。
-- 工单不是契约：不进 C0–C8、不参与血缘哈希与续跑判定，只受 G2 一致性校验。
+- 工单本体不是契约：不作为 C0–C8 的独立契约，不参与血缘哈希与续跑判定；仅通过 C4.claims[].ticket_id 引用进入核验，并受 G2 一致性校验。
 
 ---
 
@@ -249,7 +250,7 @@ flowchart TB
 | 门 | 位置 | 通过条件 |
 |---|---|---|
 | G1 筛选门 | Screener 后 | 候选集非空；无禁用源命中；去重键唯一 |
-| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决的跨来源冲突（同指标/口径/周期平级不可分即拦）；C4.conflicts 的声明须与唯一函数实算一致（规则版本、赢家、输家、未解决标记）；挂 `ticket_id` 的证据须由**已获批且同域**的补证工单佐证（§6.3） |
+| G2 核验门 | Verifier 后 | 每条待用证据满足「官方源 ＋ 校验成功 ＋ 有快照与 locator」；无未解决的跨来源冲突（同指标/口径/周期平级不可分即拦）；C4.conflicts 的声明须与唯一函数实算一致（规则版本、赢家、输家、未解决标记）；挂 `ticket_id` 的证据须由状态为 `approved／collected／closed`（即已获批及其后续态）且来源域在工单定向范围内的补证工单佐证（§6.3） |
 | G3 分析门 | Analyst 后 | 结论均挂证据；等级上限通过；反证已记录 |
 | G4 评审门 | Author 后 | 语义插件全过；指纹一致；人工清单留痕完成 |
 | G5 呈现门 | Presenter 后 | 呈现句逐字命中 C6；断裂引用 0；等级不高于源草稿与所引证据；决策件全部上屏 |
@@ -290,7 +291,7 @@ G2 是用户要求的硬通道：未通过官方校验的信息不得以任何�
 
 ### 8.5 定级重算
 
-`level_basis` 记录 source_count、independent_count、compared_fields、reason。门禁用同一函数重算并与 `self_level` 比对，不一致即失败。
+`level_basis` 记录 source_count、independent_count、compared_fields、reason，并可含 tier、archive_hash、locator、anchor（供快照反查与 W1–W7 核验）。门禁用同一函数重算并与 `self_level` 比对，不一致即失败。
 
 ### 8.6 安全防线
 
@@ -344,7 +345,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 | 层 | 位置 | 作用 |
 |---|---|---|
 | 域名政策 | `engine/tools/source_policy.json` | 允许与禁用清单，唯一裁决入口 |
-| 机构分级 | `institution_tiers.json` | 来源档位 |
+| 机构分级 | 主题白名单 `profile.json::sources.whitelist[].tier` ＋ `source_match.CEILING` | 来源档位（原拟 `institution_tiers.json`，经裁定由白名单承载，不另建文件） |
 | 主题白名单 | `themes/<theme>/profile.json::sources.whitelist` | 主题级真实来源（机构/类型/档位/优先级）与最低档位 |
 | 采用台账 | `data/processed/**/source_registry.json` | 实际采用情况（含结构化 `gaps`） |
 | 补证工单 | `runtime/agent/<run_id>/<attempt>/retrieval_tickets.json` | 缺口驱动的定向补证（域/等级/状态机）；批准仍走人工裁定 |
@@ -359,7 +360,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）。
 
-> 本节为摘要；**全量门禁项与判定以 `python -m engine verify` 的实际输出为准**（实测 OK 行 30+），二者不一致时以实测为准并回写本节。
+> 本节为摘要；全量门禁项与判定以 `python -m engine verify` 实际输出为准，二者不一致时先复核实测口径再回写本节（不以被判定对象自证）。
 
 ### 12.2 人工清单
 

@@ -388,7 +388,7 @@ class Receipt:
         if not self.run_id.strip():
             problems.append("C8.run_id 不能为空")
         if self.attempt < 1:
-            problems.append("C7.attempt 从 1 起")
+            problems.append("C8.attempt 从 1 起")
         return problems
 
 

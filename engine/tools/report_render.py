@@ -147,7 +147,8 @@ def build_sources(claims: list[dict], index: dict[str, Path] | None = None) -> l
 
 
 def require_urls(sources: list[dict]) -> None:
-    missing = [s["claim_id"] for s in sources if not s["url"].startswith(("http://", "https://"))]
+    missing = [s.get("claim_id", "?") for s in sources
+               if not str(s.get("url") or "").startswith(("http://", "https://"))]
     if missing:
         raise SystemExit(
             "来源缺少可核验 URL（快照无 source_url／archive_hash 未命中）："

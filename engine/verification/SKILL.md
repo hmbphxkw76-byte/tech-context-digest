@@ -50,6 +50,7 @@ python engine/verification/scripts/drive_e2e.py <mode>
 | `theme <theme> [scope]` | 任选主题造 run（读 profile＋快照） | 八阶段全 `accepted`，验证新主题零代码接入 |
 | `crash` | 把 C4 写成损坏 JSON | 停在 `verify`、`state=failed`，状态与判定证据齐全且不崩溃 |
 | `block` | 造含禁用域／伪造哈希／平级未解决冲突的坏证据 | 停在 `verify`，`state.status=failed`，`failures.jsonl` 留痕 |
+| `gap` | 缺口驱动定向补证四子场景：签发／获批放行／未批拦截／越域拦截 | 阻断时 `retrieval_tickets.json` 落地且 `issued_tickets` 非空；approved＋同域全 accepted；planned／越域停在 `verify` |
 | `cleanup` | 删掉演示 run 目录 | `runtime/agent/verify-e2e/` 清空 |
 
 每轮跑完读这些文件作为判据（不要只看退出码）：
@@ -59,6 +60,11 @@ python engine/verification/scripts/drive_e2e.py <mode>
 - `python -m engine verify`：`run_products` 应从 SKIP 变 `OK`（复验 1 个 run）
 
 **关于 `block` 与聚合门禁**：`block` 会把演示 run 留在失败态，此时 `python -m engine verify` 的 `run_products` 会 **FAIL**——这是复验在起作用，不是平台坏了。跑完 `block` 务必 `cleanup`，再跑一次 `verify` 确认恢复全绿。
+
+**`run_products` 复验口径**（2026-12-31 必治闭环订正）：
+
+- 复验 payload 必须携带 `_tickets`（读 `run/retrieval_tickets.json`），与生产路径 `runner._gate_problems` 对齐；否则带 `ticket_id` 的合法 claim 会被误判为「引用不存在的补证工单」（已由 `gap` 场景实证并修复，见 `engine/docs/governance-review-2026-12-31-bi-zhi.md` P1）。
+- 阶段门重放限于契约齐备（C2/C4/C5/C6）的 run；失败 run 由 C1 来源政策检查与 `failures.jsonl` 存在性兜底。当前 63 个 run 中唯一失败 run（`teach-e2e`）无 C2–C6，该边界暂无实例，登记为已知接受边界。
 
 ## Evidence
 

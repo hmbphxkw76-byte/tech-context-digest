@@ -12,7 +12,7 @@ from pathlib import Path
 from engine.scheduler import plan as sched_plan
 from engine.scheduler import runner, state as sched_state
 from engine.tools import (checklists, contracts, fingerprint, gates, ledger,
-                          ledger_merge, policy, snapshots)
+                          ledger_merge, policy, retrieval, snapshots)
 from engine.tools.report_render import doc_pair_problems, reference_problems
 from engine.tools.independence import report_problems
 
@@ -102,11 +102,14 @@ def check_run_products() -> tuple[str, str]:
             problems.extend(f"{rid} C1：{p}" for p in policy.check_items(
                 c1.get("items", []), theme=str((c0 or {}).get("theme", ""))))
         if all((c2, c4, c5, c6)):
+            # _tickets 必须与生产路径对齐（runner._gate_problems）：否则带 ticket_id 的
+            # 合法 claim 会被复验误判为「引用不存在的补证工单」。见治理评审 2026-12-31-bi-zhi P1。
             payload = {"period": (c0 or {}).get("period", ""),
                        "theme": (c0 or {}).get("theme", ""),
                        "candidates": c2.get("items", []), "claims": c4.get("claims", []),
                        "conflicts": c4.get("conflicts"),
-                       "units": c5.get("units", []), "draft": c6}
+                       "units": c5.get("units", []), "draft": c6,
+                       "_tickets": retrieval.load_tickets(run / "retrieval_tickets.json")}
             if c7:
                 payload["deck"] = c7
             replay = gates.run_pipeline_gates(payload)

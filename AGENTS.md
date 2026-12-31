@@ -8,7 +8,7 @@
 ## 结构与归属
 
 - `themes/<theme>/`：`profile.json`（来源域/指标/节拍/模板/决策）＋ `methods.yaml`；新增主题零代码。
-- `content/`：报告与决策件（md/html），路径规范见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §14。
+- `content/`：发布物为 HTML（报告与决策件）；md 仅用于说明／人工清单／runtime 留档，不维护 md/html 双份。路径规范见 [rebuild-blueprint.md](engine/docs/rebuild-blueprint.md) §14。
 - `data/`：`raw/` 快照、`processed/` 证据台账；`runtime/` 不入库，回执哈希入 `engine/run_log/`。
 - `engine/`：`skills/<unit>/SKILL.md`（七单元能力，可选 `scripts/`）、`tools/`（契约·门禁·政策·指纹·台账）、`scheduler/`、`verification/`、`templates/`、`docs/`（唯一设计基线）。
 - `.planning/skills/`：项目级技能（入库、跨 IDE）。
