@@ -81,13 +81,15 @@ def _host_known(host: str, known: set[str]) -> bool:
     return any(h == k or h.endswith("." + k) for k in known)
 
 
-def scan_text(text: str, known: set[str]) -> list[str]:
-    """返回文本中的独立性问题描述（F1／F2）。"""
+def scan_text(text: str, known: set[str], f1_only: bool = False) -> list[str]:
+    """返回文本中的独立性问题描述（F1／F2）。f1_only=True 只查禁用特征，用于历史归档。"""
     problems: list[str] = []
     for label, pattern in FORBIDDEN:
         m = pattern.search(text)
         if m:
             problems.append(f"F1 {label}：{m.group(0)}")
+    if f1_only:
+        return problems
     seen: set[str] = set()
     for m in URL_RE.finditer(text):
         host = m.group(1)
@@ -120,9 +122,20 @@ def iter_report_files(base: Path | None = None):
     return files
 
 
+def iter_archive_files(base: Path | None = None) -> list[Path]:
+    """历史归档（data/raw/**/archive/**）：只做 F1 禁用特征扫描。"""
+    root = (base / "data" / "raw") if base is not None else (ROOT / "data" / "raw")
+    if not root.is_dir():
+        return []
+    return sorted(p for p in root.rglob("*")
+                  if p.is_file() and "archive" in p.relative_to(root).parts)
+
+
 def report_problems(base: Path | None = None,
-                    themes_dir: Path | None = None) -> tuple[list[str], int]:
-    """全量扫描，返回 (问题清单, 扫描份数)。"""
+                    themes_dir: Path | None = None,
+                    scan_archive: bool = True
+                    ) -> tuple[list[str], int, int]:
+    """全量扫描，返回 (问题清单, 内容层份数, 归档份数)。"""
     known = registered_domains(themes_dir)
     files = iter_report_files(base)
     problems: list[str] = []
@@ -133,11 +146,24 @@ def report_problems(base: Path | None = None,
             continue
         for issue in scan_text(text, known):
             problems.append(f"{path.relative_to(ROOT).as_posix()}：{issue}")
-    return problems, len(files)
+    archived = 0
+    if scan_archive:
+        # 归档根固定为仓库根（data/raw/**/archive），不随内容层入参漂移
+        for path in iter_archive_files(ROOT):
+            archived += 1
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            for issue in scan_text(text, known, f1_only=True):
+                problems.append(f"{path.relative_to(ROOT).as_posix()}：{issue}")
+    return problems, len(files), archived
 
 
 def self_test() -> int:
     assert "moj.go.jp" in _registry_domains(), "采集登记域应进入独立性白名单"
+    aud = scan_text("审计编号 AUD-202612-008｜通过", set(), f1_only=True)
+    assert len(aud) == 1 and aud[0].startswith("F1"), aud
     known = {"stat.gov.ae", "mlit.go.jp"}
     # github.com 同时命中 F1（托管链接特征）与 F2（未登记域名）；AUD 编号命中 F1
     bad = scan_text("见 https://github.com/x/y 与 AUD-202612-007", known)
@@ -156,14 +182,14 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="independence")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
-    problems, scanned = report_problems()
+    problems, scanned, archived = report_problems()
     if args.json:
-        print(json.dumps({"scanned": scanned, "problems": problems},
-                         ensure_ascii=False, indent=2))
+        print(json.dumps({"scanned": scanned, "archived": archived,
+                          "problems": problems}, ensure_ascii=False, indent=2))
     else:
         for line in problems:
             print(line)
-        print(f"扫描 {scanned} 份；问题 {len(problems)} 条")
+        print(f"扫描内容层 {scanned} 份＋归档 {archived} 份；问题 {len(problems)} 条")
     return 0
 
 

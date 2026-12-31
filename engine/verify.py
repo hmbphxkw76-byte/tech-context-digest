@@ -251,8 +251,8 @@ def check_reference_links() -> tuple[str, str]:
 def check_independence(base: Path | None = None) -> tuple[str, str]:
     """发布物外部独立性（蓝图 §1.2）：不得残留外部 repo 链接／名称／编号与未登记域名。"""
     root = (base / "content") if base is not None else ROOT / "content"
-    problems, scanned = report_problems(root)
-    detail = f"扫描 {scanned} 份"
+    problems, scanned, archived = report_problems(root)
+    detail = f"扫描内容层 {scanned} 份＋归档 {archived} 份"
     return ("FAIL" if problems else "OK"), detail + (
         "；" + "；".join(problems[:4]) + ("…" if len(problems) > 4 else "") if problems else "")
 
