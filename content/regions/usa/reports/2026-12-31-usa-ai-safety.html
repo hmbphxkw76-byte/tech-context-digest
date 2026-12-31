@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
+<title>美国 AI 安全报告 2026-12</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
+  --accent:#2f5597; --accent2:#16324f; --line:#e3eaf3;
+  --ok:#1c7444; --warn:#956612;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);line-height:1.78;font-size:15px}
+header.hero{background:linear-gradient(120deg,#0f2338 0%,#16324f 55%,#2f5597 100%);color:#fff;padding:34px 24px 26px;border-radius:0 0 16px 16px}
+header.hero .inner{max-width:1040px;margin:0 auto}
+header.hero h1{font-size:26px;font-weight:700;line-height:1.35}
+header.hero .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1040px;margin:0 auto;padding:10px 24px 60px}
+h2{font-size:20px;color:var(--accent2);margin:34px 0 10px;padding-left:12px;border-left:4px solid var(--accent);font-weight:700}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.78em}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.metric-v{font-size:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric-k{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:14px 0 18px;position:relative}
+.timeline li{position:relative;padding:0 0 16px 88px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-date{position:absolute;left:-82px;width:74px;text-align:right;font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tl-text{font-size:14.5px}
+
+/* 条形图（纯 CSS） */
+.bars{margin:12px 0 18px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-k{flex:0 0 140px;color:var(--muted)}
+.bar-track{flex:1;background:#e9eef6;border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2f5597,#5a86c9);border-radius:6px}
+.bar-v{flex:0 0 84px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;margin:12px 0 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+th{background:var(--accent2);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+
+/* 决策件 */
+h2+.x, ul li strong{color:var(--fg)}
+ul li{margin-bottom:10px}
+footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献（文献表默认折叠，点击展开；打印强制展开） */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs-fold{margin-top:18px}
+.refs-fold>summary{cursor:pointer;list-style:none;color:var(--accent2);font-weight:700;font-size:12.5px;padding:2px 0}
+.refs-fold>summary::-webkit-details-marker{display:none}
+.refs-fold>summary::before{content:"▸";color:var(--accent);margin-right:4px}
+.refs-fold[open]>summary::before{content:"▾"}
+.refs-fold>summary:hover{color:var(--accent)}
+@media print{
+.refs-fold{display:block}
+.refs-fold:not([open])>*:not(summary){display:block}
+}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:8px 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner"><h1>美国 AI 安全报告 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
+<main>
+<h2>一、前沿实验室政策序列</h2>
+<p>METR 汇总前沿实验室已发布的安全政策文本，并声明索引不构成实质背书。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>Anthropic 的 Responsible Scaling Policy 已更新至 v3.4（2026 年七月）。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>OpenAI 的 Preparedness Framework 版本为 v2.0（2025 年四月）。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[3]</a></sup></p>
+<p>Meta 的 Superintelligence Scaling Framework 版本为 v2.1（2026 年十月）。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[4]</a></sup></p>
+<h2>二、评测与研究生态</h2>
+<p>METR 曾与 OpenAI、Anthropic、Google DeepMind、Meta 与亚马逊合作开展前沿风险评估试点。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>METR 是 NIST AI 安全研究所联盟（AISIC）成员。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>CAIS 于 2026 年十二月发布 Reckless Self-Improvement 研究。 <sup><a href="https://safe.ai/" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>CAIS 于 2026 年九月发布 CheatBench，测量 AI 智能体奖励博弈行为。 <sup><a href="https://safe.ai/" target="_blank" rel="noopener">[8]</a></sup></p>
+<h2>三、证据等级与缺口</h2>
+<p>本报告全部读数为 METR/CAIS 机构口径（含与官方体系的隶属关系说明），声明 official_verified。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://safe.ai/" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>各政策正文强度与执行细节未逐条核读，缺口记入决策件触发器。 <sup><a href="https://metr.org/fsp" target="_blank" rel="noopener">[2]</a></sup></p>
+<h2>前沿安全政策版本（METR 索引）</h2><table><thead><tr><th>机构</th><th>政策</th><th>版本</th><th>月份</th></tr></thead><tbody><tr><td>Anthropic</td><td>Responsible Scaling Policy</td><td>v3.4</td><td>七月</td></tr><tr><td>OpenAI</td><td>Preparedness Framework</td><td>v2.0</td><td>四月</td></tr><tr><td>Meta</td><td>Superintelligence Scaling Framework</td><td>v2.1</td><td>十月</td></tr></tbody></table>
+<h2>决策件</h2><ul>
+<li>
+<strong>以 METR 版本序列与 CAIS 产出为线索跟踪美国 AI 安全生态，政策强度需回读正文后升级判断。</strong> （证据等级 official_verified，置信 medium）
+<ul>
+<li>反证：版本号与索引不能代表政策执行力</li>
+<li>触发器：主要实验室发布新政策版本</li>
+<li>触发器：METR/CAIS 发布新的评估报告</li>
+<li>否决条件：以版本号推断安全水位</li>
+<li>不确定性：政策正文的可比口径未建立</li>
+</ul></li>
+<li>
+<strong>将各实验室政策正文与 NIST AISIC 公开材料列为定向补证触发器。</strong> （证据等级 official_verified，置信 medium）
+<ul>
+<li>反证：部分政策含保密条款，公开部分有限</li>
+<li>触发器：下一采集周期取得政策 PDF 快照</li>
+<li>触发器：AISIC 公开会议材料更新</li>
+<li>否决条件：跨期外推现有锚点</li>
+<li>否决条件：以媒体二手概述替代政策原文</li>
+<li>不确定性：PDF 托管域可达性未验证</li>
+</ul></li>
+</ul>
+</main>
+<footer>
+<details class="refs-fold"><summary>参考文献（8 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] METR 前沿安全政策索引与机构说明[EB/OL].（FSP 页导言） <a href="https://metr.org/fsp" target="_blank" rel="noopener">https://metr.org/fsp</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-01</span></li>
+<li value="2">[2] METR 前沿安全政策索引与机构说明[EB/OL].（政策列表 Anthropic 行） <a href="https://metr.org/fsp" target="_blank" rel="noopener">https://metr.org/fsp</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-02</span></li>
+<li value="3">[3] METR 前沿安全政策索引与机构说明[EB/OL].（政策列表 OpenAI 行） <a href="https://metr.org/fsp" target="_blank" rel="noopener">https://metr.org/fsp</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-03</span></li>
+<li value="4">[4] METR 前沿安全政策索引与机构说明[EB/OL].（政策列表 Meta 行） <a href="https://metr.org/fsp" target="_blank" rel="noopener">https://metr.org/fsp</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-04</span></li>
+<li value="5">[5] METR 前沿安全政策索引与机构说明[EB/OL].（机构说明段） <a href="https://metr.org/fsp" target="_blank" rel="noopener">https://metr.org/fsp</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-05</span></li>
+<li value="6">[6] METR 前沿安全政策索引与机构说明[EB/OL].（机构说明段） <a href="https://metr.org/fsp" target="_blank" rel="noopener">https://metr.org/fsp</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-06</span></li>
+<li value="7">[7] CAIS·Center for AI Safety（CAIS）研究清单[EB/OL].（Technical Research 列表） <a href="https://safe.ai/" target="_blank" rel="noopener">https://safe.ai/</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-07</span></li>
+<li value="8">[8] CAIS·Center for AI Safety（CAIS）研究清单[EB/OL].（Technical Research 列表） <a href="https://safe.ai/" target="_blank" rel="noopener">https://safe.ai/</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-us-08</span></li>
+</ol></section></details>
+信息等级声明：official_verified
+</footer>
+</body>
+</html>

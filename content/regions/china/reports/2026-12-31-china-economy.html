@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
+<title>中国经济月报 2026-12</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
+  --accent:#2f5597; --accent2:#16324f; --line:#e3eaf3;
+  --ok:#1c7444; --warn:#956612;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);line-height:1.78;font-size:15px}
+header.hero{background:linear-gradient(120deg,#0f2338 0%,#16324f 55%,#2f5597 100%);color:#fff;padding:34px 24px 26px;border-radius:0 0 16px 16px}
+header.hero .inner{max-width:1040px;margin:0 auto}
+header.hero h1{font-size:26px;font-weight:700;line-height:1.35}
+header.hero .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1040px;margin:0 auto;padding:10px 24px 60px}
+h2{font-size:20px;color:var(--accent2);margin:34px 0 10px;padding-left:12px;border-left:4px solid var(--accent);font-weight:700}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.78em}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.metric-v{font-size:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric-k{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:14px 0 18px;position:relative}
+.timeline li{position:relative;padding:0 0 16px 88px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-date{position:absolute;left:-82px;width:74px;text-align:right;font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tl-text{font-size:14.5px}
+
+/* 条形图（纯 CSS） */
+.bars{margin:12px 0 18px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-k{flex:0 0 140px;color:var(--muted)}
+.bar-track{flex:1;background:#e9eef6;border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2f5597,#5a86c9);border-radius:6px}
+.bar-v{flex:0 0 84px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;margin:12px 0 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+th{background:var(--accent2);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+
+/* 决策件 */
+h2+.x, ul li strong{color:var(--fg)}
+ul li{margin-bottom:10px}
+footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献（文献表默认折叠，点击展开；打印强制展开） */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs-fold{margin-top:18px}
+.refs-fold>summary{cursor:pointer;list-style:none;color:var(--accent2);font-weight:700;font-size:12.5px;padding:2px 0}
+.refs-fold>summary::-webkit-details-marker{display:none}
+.refs-fold>summary::before{content:"▸";color:var(--accent);margin-right:4px}
+.refs-fold[open]>summary::before{content:"▾"}
+.refs-fold>summary:hover{color:var(--accent)}
+@media print{
+.refs-fold{display:block}
+.refs-fold:not([open])>*:not(summary){display:block}
+}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:8px 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner"><h1>中国经济月报 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
+<main>
+<h2>一、官方宏观读数</h2>
+<p>IMF 官方国别页显示，中国 2026 年实际 GDP 增速预测为 4.6%。 <sup><a href="https://www.imf.org/en/Countries/CHN" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>同页显示，2026 年消费者价格变动预测为 1.2%。 <sup><a href="https://www.imf.org/en/Countries/CHN" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>同页列示人口为 1401.923 million。 <sup><a href="https://www.imf.org/en/Countries/CHN" target="_blank" rel="noopener">[3]</a></sup></p>
+<h2>二、结构挑战与政策评估</h2>
+<p>IMF 第四条磋商材料称，中国经济展现显著韧性并继续成为全球增长的重要动力。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">[4]</a></sup></p>
+<p>同一材料列出内需持续疲弱作为房地产调整与地方财政外溢的后果之一。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>同一材料同时指出存在通缩压力。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>同一材料还称，净出口上升已导致外部失衡出现，并对贸易伙伴产生不利溢出。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>该材料的评估认为，已实施的政策措施相对挑战规模仍属温和。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">[8]</a></sup></p>
+<h2>三、证据等级与缺口</h2>
+<p>本报告全部读数为 IMF 官方预测与评估，无平台或行业源，声明 official_verified。 <sup><a href="https://www.imf.org/en/Countries/CHN" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>中国国内官方统计（.cn 站点）按现行来源政策不纳入，结构性数据以 IMF 转述口径为准。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">[4]</a></sup></p>
+<h2>官方预测读数</h2><div class="cards"><div class="metric"><div class="metric-v">4.6%</div><div class="metric-k">2026 实际GDP增速预测（IMF）</div></div><div class="metric"><div class="metric-v">1.2%</div><div class="metric-k">2026 消费者价格变动预测（IMF）</div></div></div>
+<h2>决策件</h2><ul>
+<li>
+<strong>以 IMF 官方预测与评估为基线跟踪中国宏观，关注内需与外需结构再平衡信号。</strong> （证据等级 official_verified，置信 medium）
+<ul>
+<li>反证：IMF 为单一机构口径，若其他国际机构或后续修订改变判断，需要更新</li>
+<li>触发器：IMF 下一版 WEO/第四条报告更新</li>
+<li>触发器：出现内需或价格序列的连续改善证据</li>
+<li>否决条件：以预训练知识或中文转载补充官方数值</li>
+<li>不确定性：中国官方统计公开节拍与口径差异未核验</li>
+</ul></li>
+<li>
+<strong>将 UNESCO/OECD 等国际机构涉华报告列为定向补证触发器。</strong> （证据等级 official_verified，置信 low）
+<ul>
+<li>反证：国际组织口径同样依赖官方报送，独立核验能力有限</li>
+<li>触发器：下一采集周期取得国际组织可回溯数值</li>
+<li>触发器：出现权威第三方测算发布</li>
+<li>否决条件：以市场机构预测替代 IMF 口径</li>
+<li>不确定性：国际机构数据修订周期未知</li>
+</ul></li>
+</ul>
+</main>
+<footer>
+<details class="refs-fold"><summary>参考文献（8 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] 官方宏观读数·IMF《People&#x27;s Republic of China and the IMF》At a Glance（官方宏观读数）[EB/OL].（At a Glance 列表） <a href="https://www.imf.org/en/Countries/CHN" target="_blank" rel="noopener">https://www.imf.org/en/Countries/CHN</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-01</span></li>
+<li value="2">[2] 官方宏观读数·IMF《People&#x27;s Republic of China and the IMF》At a Glance（官方宏观读数）[EB/OL].（At a Glance 列表） <a href="https://www.imf.org/en/Countries/CHN" target="_blank" rel="noopener">https://www.imf.org/en/Countries/CHN</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-02</span></li>
+<li value="3">[3] 官方宏观读数·IMF《People&#x27;s Republic of China and the IMF》At a Glance（官方宏观读数）[EB/OL].（At a Glance 列表） <a href="https://www.imf.org/en/Countries/CHN" target="_blank" rel="noopener">https://www.imf.org/en/Countries/CHN</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-03</span></li>
+<li value="4">[4] Staff Country Reports, 2026-02-18·IMF 中国 2025 年第四条磋商新闻稿（Staff Country Reports, 2026-02-18）[EB/OL].（Macro performance and resilience 段） <a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-04</span></li>
+<li value="5">[5] Staff Country Reports, 2026-02-18·IMF 中国 2025 年第四条磋商新闻稿（Staff Country Reports, 2026-02-18）[EB/OL].（Key macroeconomic challenges 段） <a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-05</span></li>
+<li value="6">[6] Staff Country Reports, 2026-02-18·IMF 中国 2025 年第四条磋商新闻稿（Staff Country Reports, 2026-02-18）[EB/OL].（Key macroeconomic challenges 段） <a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-06</span></li>
+<li value="7">[7] Staff Country Reports, 2026-02-18·IMF 中国 2025 年第四条磋商新闻稿（Staff Country Reports, 2026-02-18）[EB/OL].（Key macroeconomic challenges 段） <a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-07</span></li>
+<li value="8">[8] Staff Country Reports, 2026-02-18·IMF 中国 2025 年第四条磋商新闻稿（Staff Country Reports, 2026-02-18）[EB/OL].（Policy response and assessment 段） <a href="https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-ce-08</span></li>
+</ol></section></details>
+信息等级声明：official_verified
+</footer>
+</body>
+</html>

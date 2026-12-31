@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
+<title>沙特阿拉伯经济月报 2026-12</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
+  --accent:#2f5597; --accent2:#16324f; --line:#e3eaf3;
+  --ok:#1c7444; --warn:#956612;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);line-height:1.78;font-size:15px}
+header.hero{background:linear-gradient(120deg,#0f2338 0%,#16324f 55%,#2f5597 100%);color:#fff;padding:34px 24px 26px;border-radius:0 0 16px 16px}
+header.hero .inner{max-width:1040px;margin:0 auto}
+header.hero h1{font-size:26px;font-weight:700;line-height:1.35}
+header.hero .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1040px;margin:0 auto;padding:10px 24px 60px}
+h2{font-size:20px;color:var(--accent2);margin:34px 0 10px;padding-left:12px;border-left:4px solid var(--accent);font-weight:700}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.78em}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.metric-v{font-size:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric-k{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:14px 0 18px;position:relative}
+.timeline li{position:relative;padding:0 0 16px 88px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-date{position:absolute;left:-82px;width:74px;text-align:right;font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tl-text{font-size:14.5px}
+
+/* 条形图（纯 CSS） */
+.bars{margin:12px 0 18px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-k{flex:0 0 140px;color:var(--muted)}
+.bar-track{flex:1;background:#e9eef6;border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2f5597,#5a86c9);border-radius:6px}
+.bar-v{flex:0 0 84px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;margin:12px 0 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+th{background:var(--accent2);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+
+/* 决策件 */
+h2+.x, ul li strong{color:var(--fg)}
+ul li{margin-bottom:10px}
+footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献（文献表默认折叠，点击展开；打印强制展开） */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs-fold{margin-top:18px}
+.refs-fold>summary{cursor:pointer;list-style:none;color:var(--accent2);font-weight:700;font-size:12.5px;padding:2px 0}
+.refs-fold>summary::-webkit-details-marker{display:none}
+.refs-fold>summary::before{content:"▸";color:var(--accent);margin-right:4px}
+.refs-fold[open]>summary::before{content:"▾"}
+.refs-fold>summary:hover{color:var(--accent)}
+@media print{
+.refs-fold{display:block}
+.refs-fold:not([open])>*:not(summary){display:block}
+}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:8px 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner"><h1>沙特阿拉伯经济月报 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
+<main>
+<h2>一、官方宏观读数</h2>
+<p>IMF 官方国别页显示，沙特 2026 年实际 GDP 增速预测为 1.7%。 <sup><a href="https://www.imf.org/en/Countries/SAU" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>同页显示，2026 年消费者价格变动预测为 2.3%。 <sup><a href="https://www.imf.org/en/Countries/SAU" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>同页列示人口为 36.726 million。 <sup><a href="https://www.imf.org/en/Countries/SAU" target="_blank" rel="noopener">[3]</a></sup></p>
+<h2>二、结构与政策评估</h2>
+<p>IMF 第四条磋商材料指出，沙特非油经济活动正在扩张。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252" target="_blank" rel="noopener">[4]</a></sup></p>
+<p>同一材料称，沙特失业率已降至历史低位。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>同一材料还称，外部与财政缓冲仍然充足，但经常账户与财政赤字在中期内持续存在。 <sup><a href="https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252" target="_blank" rel="noopener">[6]</a></sup></p>
+<h2>三、增长结构交叉（行业口径）</h2>
+<p>行业口径（引沙特统计总局）显示，沙特非油活动 2026 年第三季度同比扩张 2.8%，快于第二季度的 2.0%。 <sup><a href="https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>相关表列石油部门同比增长 -21.03%（前值 -24.78%）。 <sup><a href="https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector" target="_blank" rel="noopener">[8]</a></sup></p>
+<h2>四、证据等级与缺口</h2>
+<p>本报告核心宏观读数为 IMF 官方预测与评估，另纳入行业口径增长结构交叉，全文声明因此封顶 single_source。 <sup><a href="https://www.imf.org/en/Countries/SAU" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>沙特统计总局、SAMA 等官方站本网络不可直读，官方数值缺口记入决策件触发器，不以行业口径回填。 <sup><a href="https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector" target="_blank" rel="noopener">[7]</a></sup></p>
+<h2>官方预测读数</h2><div class="cards"><div class="metric"><div class="metric-v">1.7%</div><div class="metric-k">2026 实际GDP增速预测（IMF）</div></div><div class="metric"><div class="metric-v">2.3%</div><div class="metric-k">2026 消费者价格变动预测（IMF）</div></div></div>
+<h2>决策件</h2><ul>
+<li>
+<strong>以 IMF 官方预测与非油活动跟踪为基线，待官方统计序列落地后升级定级。</strong> （证据等级 single_source，置信 medium）
+<ul>
+<li>反证：IMF 为预测/定性口径，油价下行可能使实际增长低于预期</li>
+<li>触发器：沙特统计总局或 SAMA 发布可回溯数值</li>
+<li>触发器：IMF 下一版 WEO 更新预测</li>
+<li>否决条件：以行业整理口径直接替代官方口径</li>
+<li>不确定性：官方序列发布节拍与字段未知</li>
+</ul></li>
+<li>
+<strong>将沙特统计总局与 SAMA 官方页面列为定向补证触发器。</strong> （证据等级 single_source，置信 high）
+<ul>
+<li>反证：不可直读属采集方式缺口而非官方无数据</li>
+<li>触发器：下一采集周期取得官方快照</li>
+<li>触发器：出现可回溯的官方数值页指纹</li>
+<li>否决条件：跨期外推现有锚点</li>
+<li>否决条件：以行业口径数值回填官方缺口</li>
+<li>不确定性：官方英文入口可达性未验证</li>
+</ul></li>
+</ul>
+</main>
+<footer>
+<details class="refs-fold"><summary>参考文献（8 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] 官方宏观读数·IMF《Saudi Arabia and the IMF》At a Glance（官方宏观读数）[EB/OL].（At a Glance 列表） <a href="https://www.imf.org/en/Countries/SAU" target="_blank" rel="noopener">https://www.imf.org/en/Countries/SAU</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-se-01</span></li>
+<li value="2">[2] 官方宏观读数·IMF《Saudi Arabia and the IMF》At a Glance（官方宏观读数）[EB/OL].（At a Glance 列表） <a href="https://www.imf.org/en/Countries/SAU" target="_blank" rel="noopener">https://www.imf.org/en/Countries/SAU</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-se-02</span></li>
+<li value="3">[3] 官方宏观读数·IMF《Saudi Arabia and the IMF》At a Glance（官方宏观读数）[EB/OL].（At a Glance 列表） <a href="https://www.imf.org/en/Countries/SAU" target="_blank" rel="noopener">https://www.imf.org/en/Countries/SAU</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-se-03</span></li>
+<li value="4">[4] Staff Country Reports, 2025-08-04·IMF 沙特 2025 年第四条磋商新闻稿（Staff Country Reports, 2025-08-04）[EB/OL].（Macroeconomic assessment 段） <a href="https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-se-04</span></li>
+<li value="5">[5] Staff Country Reports, 2025-08-04·IMF 沙特 2025 年第四条磋商新闻稿（Staff Country Reports, 2025-08-04）[EB/OL].（Macroeconomic assessment 段） <a href="https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-se-05</span></li>
+<li value="6">[6] Staff Country Reports, 2025-08-04·IMF 沙特 2025 年第四条磋商新闻稿（Staff Country Reports, 2025-08-04）[EB/OL].（Macroeconomic assessment 段） <a href="https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252" target="_blank" rel="noopener">https://www.imf.org/en/publications/cr/issues/2025/08/02/saudi-arabia-2025-article-iv-consultation-press-release-and-staff-report-569252</a>. 访问 2026-12-31. <span class="lvl">official</span> <span class="cid">clm-se-06</span></li>
+<li value="7">[7] 引沙特统计总局·Trading Economics 沙特非油 GDP 增长页（引沙特统计总局）[EB/OL].（导语段） <a href="https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector" target="_blank" rel="noopener">https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector</a>. 访问 2026-12-31. <span class="lvl">industry</span> <span class="cid">clm-se-07</span></li>
+<li value="8">[8] 引沙特统计总局·Trading Economics 沙特非油 GDP 增长页（引沙特统计总局）[EB/OL].（Related 表 GDP Growth Oil Sector 行） <a href="https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector" target="_blank" rel="noopener">https://tradingeconomics.com/saudi-arabia/gdp-growth-non-oil-sector</a>. 访问 2026-12-31. <span class="lvl">industry</span> <span class="cid">clm-se-08</span></li>
+</ol></section></details>
+信息等级声明：single_source
+</footer>
+</body>
+</html>

@@ -11,6 +11,7 @@
       {"id": "finland", "name_zh": "芬兰"}, {"id": "netherlands", "name_zh": "荷兰"},
       {"id": "ireland", "name_zh": "爱尔兰"}, {"id": "malaysia", "name_zh": "马来西亚"},
       {"id": "japan", "name_zh": "日本"}, {"id": "korea", "name_zh": "韩国"},
+      {"id": "saudi-arabia", "name_zh": "沙特"}, {"id": "singapore", "name_zh": "新加坡"},
       {"id": "dubai", "name_zh": "迪拜"}
     ],
     "default_industries": ["*"],
@@ -82,7 +83,9 @@
       {"domain": "jll.com", "org_name": "JLL（仲量联行）", "type": "industry", "tier": "industry", "lang": "en", "priority": 207},
       {"domain": "knightfrank.com", "org_name": "Knight Frank（莱坊）", "type": "industry", "tier": "industry", "lang": "en", "priority": 208},
       {"domain": "propertyfinder.ae", "org_name": "Property Finder", "type": "platform", "tier": "platform", "lang": "en", "priority": 301},
-      {"domain": "bayut.com", "org_name": "Bayut", "type": "platform", "tier": "platform", "lang": "en", "priority": 302}
+      {"domain": "bayut.com", "org_name": "Bayut", "type": "platform", "tier": "platform", "lang": "en", "priority": 302},
+      {"domain": "iie.org", "org_name": "Institute of International Education（IIE，Open Doors 发布方）", "type": "industry", "tier": "industry", "lang": "en", "priority": 210},
+      {"domain": "france24.com", "org_name": "France 24（法国国际新闻媒体，英文频道）", "type": "media", "tier": "media", "lang": "en", "priority": 112}
     ]
   },
   "metrics": [

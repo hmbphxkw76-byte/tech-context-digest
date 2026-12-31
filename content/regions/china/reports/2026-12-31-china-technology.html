@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
+<title>中国科技月报 2026-12</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
+  --accent:#2f5597; --accent2:#16324f; --line:#e3eaf3;
+  --ok:#1c7444; --warn:#956612;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);line-height:1.78;font-size:15px}
+header.hero{background:linear-gradient(120deg,#0f2338 0%,#16324f 55%,#2f5597 100%);color:#fff;padding:34px 24px 26px;border-radius:0 0 16px 16px}
+header.hero .inner{max-width:1040px;margin:0 auto}
+header.hero h1{font-size:26px;font-weight:700;line-height:1.35}
+header.hero .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1040px;margin:0 auto;padding:10px 24px 60px}
+h2{font-size:20px;color:var(--accent2);margin:34px 0 10px;padding-left:12px;border-left:4px solid var(--accent);font-weight:700}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.78em}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.metric-v{font-size:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric-k{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:14px 0 18px;position:relative}
+.timeline li{position:relative;padding:0 0 16px 88px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-date{position:absolute;left:-82px;width:74px;text-align:right;font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tl-text{font-size:14.5px}
+
+/* 条形图（纯 CSS） */
+.bars{margin:12px 0 18px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-k{flex:0 0 140px;color:var(--muted)}
+.bar-track{flex:1;background:#e9eef6;border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2f5597,#5a86c9);border-radius:6px}
+.bar-v{flex:0 0 84px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;margin:12px 0 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+th{background:var(--accent2);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+
+/* 决策件 */
+h2+.x, ul li strong{color:var(--fg)}
+ul li{margin-bottom:10px}
+footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献（文献表默认折叠，点击展开；打印强制展开） */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs-fold{margin-top:18px}
+.refs-fold>summary{cursor:pointer;list-style:none;color:var(--accent2);font-weight:700;font-size:12.5px;padding:2px 0}
+.refs-fold>summary::-webkit-details-marker{display:none}
+.refs-fold>summary::before{content:"▸";color:var(--accent);margin-right:4px}
+.refs-fold[open]>summary::before{content:"▾"}
+.refs-fold>summary:hover{color:var(--accent)}
+@media print{
+.refs-fold{display:block}
+.refs-fold:not([open])>*:not(summary){display:block}
+}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:8px 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner"><h1>中国科技月报 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
+<main>
+<h2>一、开源模型竞争格局</h2>
+<p>该报道称，DeepSeek 于 2025 年 1 月发布 R1 推理模型后，中国公司多次以远低成本交付性能比肩西方领先模型的 AI 模型。 <sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>同一报道称，Moonshot AI 的 Kimi K2.5 在部分早期基准上接近 Claude Opus 等头部闭源系统，价格约为其七分之一。 <sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>该文还称，阿里 Qwen 系列 2025 与 2026 年居 Hugging Face 下载量第一，累计下载已超越 Meta 的 Llama。 <sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[3]</a></sup></p>
+<h2>二、全球采用与政策信号</h2>
+<p>该文援引 OpenRouter 数据称，中国开源模型使用占比从 2024 年末几乎为零升至近期部分周的近 30%。 <sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[4]</a></sup></p>
+<p>该文还称，中国国务院发布草案政策鼓励高校把开源贡献纳入学术激励。 <sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[5]</a></sup></p>
+<h2>三、成本叙事与产业影响</h2>
+<p>另一篇复盘报道记载，DeepSeek R1 发布引发美股大幅波动，市值蒸发约 1 万亿美元。 <sup><a href="https://www.technologyreview.com/2025/01/31/1110740/how-deepseek-ripped-up-the-ai-playbook-and-why-everyones-going-to-follow-it/" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>该复盘报道质疑 DeepSeek「V3 训练成本低于 6 百万美元」的对外口径并非全貌。 <sup><a href="https://www.technologyreview.com/2025/01/31/1110740/how-deepseek-ripped-up-the-ai-playbook-and-why-everyones-going-to-follow-it/" target="_blank" rel="noopener">[7]</a></sup></p>
+<h2>四、证据等级与缺口</h2>
+<p>本报告证据为国际媒体深度报道，官方统计与行业组织口径缺位，全文声明封顶 single_source。 <sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[4]</a></sup></p>
+<p>按现行来源政策不采集 .cn 站点，官方产业规模数值缺口记入决策件触发器。 <sup><a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">[5]</a></sup></p>
+<h2>采用份额（媒体转述）</h2><div class="cards"><div class="metric"><div class="metric-v">近 30%</div><div class="metric-k">中国开源模型占 OpenRouter 使用份额（部分周）</div></div></div>
+<h2>决策件</h2><ul>
+<li>
+<strong>维持对中国科技行业的观察性跟踪，以国际媒体与学会源为线索，官方口径待补证。</strong> （证据等级 single_source，置信 medium）
+<ul>
+<li>反证：两篇文章均出自同一媒体，存在出版商口径偏差</li>
+<li>触发器：出现官方或国际组织可回溯数值</li>
+<li>触发器：新一波模型发布改变竞争格局判断</li>
+<li>否决条件：以预训练知识补充中国官方数据</li>
+<li>不确定性：.cn 官方源按政策不可用</li>
+</ul></li>
+<li>
+<strong>将 UNESCO/OECD.AI 等国际机构涉华指标列为定向补证触发器。</strong> （证据等级 single_source，置信 low）
+<ul>
+<li>反证：国际机构同样依赖官方报送，独立核验能力有限</li>
+<li>触发器：下一采集周期取得国际组织可回溯数值</li>
+<li>触发器：出现权威第三方测算发布</li>
+<li>否决条件：以市场机构预测替代官方口径</li>
+<li>不确定性：OECD.AI 等平台页面在本网络不可直读</li>
+</ul></li>
+</ul>
+</main>
+<footer>
+<details class="refs-fold"><summary>参考文献（7 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] 2026-02-12·MIT Technology Review《What&#x27;s next for Chinese open-source AI》（2026-02-12）[EB/OL].（导语段） <a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/</a>. 访问 2026-12-31. <span class="lvl">media</span> <span class="cid">clm-ct-01</span></li>
+<li value="2">[2] 2026-02-12·MIT Technology Review《What&#x27;s next for Chinese open-source AI》（2026-02-12）[EB/OL].（第二段） <a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/</a>. 访问 2026-12-31. <span class="lvl">media</span> <span class="cid">clm-ct-02</span></li>
+<li value="3">[3] 2026-02-12·MIT Technology Review《What&#x27;s next for Chinese open-source AI》（2026-02-12）[EB/OL].（第三段） <a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/</a>. 访问 2026-12-31. <span class="lvl">media</span> <span class="cid">clm-ct-03</span></li>
+<li value="4">[4] 2026-02-12·MIT Technology Review《What&#x27;s next for Chinese open-source AI》（2026-02-12）[EB/OL].（末段） <a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/</a>. 访问 2026-12-31. <span class="lvl">media</span> <span class="cid">clm-ct-04</span></li>
+<li value="5">[5] 2026-02-12·MIT Technology Review《What&#x27;s next for Chinese open-source AI》（2026-02-12）[EB/OL].（开源承诺段） <a href="https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/02/12/1132811/whats-next-for-chinese-open-source-ai/</a>. 访问 2026-12-31. <span class="lvl">media</span> <span class="cid">clm-ct-05</span></li>
+<li value="6">[6] 2025-01-31·MIT Technology Review《How DeepSeek ripped up the AI playbook—and why everyone&#x27;s going to follow it》（2025-01-31）[EB/OL].（导语后段） <a href="https://www.technologyreview.com/2025/01/31/1110740/how-deepseek-ripped-up-the-ai-playbook-and-why-everyones-going-to-follow-it/" target="_blank" rel="noopener">https://www.technologyreview.com/2025/01/31/1110740/how-deepseek-ripped-up-the-ai-playbook-and-why-everyones-going-to-follow-it/</a>. 访问 2026-12-31. <span class="lvl">media</span> <span class="cid">clm-ct-06</span></li>
+<li value="7">[7] 2025-01-31·MIT Technology Review《How DeepSeek ripped up the AI playbook—and why everyone&#x27;s going to follow it》（2025-01-31）[EB/OL].（成本段） <a href="https://www.technologyreview.com/2025/01/31/1110740/how-deepseek-ripped-up-the-ai-playbook-and-why-everyones-going-to-follow-it/" target="_blank" rel="noopener">https://www.technologyreview.com/2025/01/31/1110740/how-deepseek-ripped-up-the-ai-playbook-and-why-everyones-going-to-follow-it/</a>. 访问 2026-12-31. <span class="lvl">media</span> <span class="cid">clm-ct-07</span></li>
+</ol></section></details>
+信息等级声明：single_source
+</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
+<title>阿布扎比房地产月报 2026-12</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
+  --accent:#2f5597; --accent2:#16324f; --line:#e3eaf3;
+  --ok:#1c7444; --warn:#956612;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);line-height:1.78;font-size:15px}
+header.hero{background:linear-gradient(120deg,#0f2338 0%,#16324f 55%,#2f5597 100%);color:#fff;padding:34px 24px 26px;border-radius:0 0 16px 16px}
+header.hero .inner{max-width:1040px;margin:0 auto}
+header.hero h1{font-size:26px;font-weight:700;line-height:1.35}
+header.hero .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1040px;margin:0 auto;padding:10px 24px 60px}
+h2{font-size:20px;color:var(--accent2);margin:34px 0 10px;padding-left:12px;border-left:4px solid var(--accent);font-weight:700}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.78em}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.metric-v{font-size:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric-k{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:14px 0 18px;position:relative}
+.timeline li{position:relative;padding:0 0 16px 88px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-date{position:absolute;left:-82px;width:74px;text-align:right;font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tl-text{font-size:14.5px}
+
+/* 条形图（纯 CSS） */
+.bars{margin:12px 0 18px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-k{flex:0 0 140px;color:var(--muted)}
+.bar-track{flex:1;background:#e9eef6;border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2f5597,#5a86c9);border-radius:6px}
+.bar-v{flex:0 0 84px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;margin:12px 0 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+th{background:var(--accent2);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+
+/* 决策件 */
+h2+.x, ul li strong{color:var(--fg)}
+ul li{margin-bottom:10px}
+footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献（文献表默认折叠，点击展开；打印强制展开） */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs-fold{margin-top:18px}
+.refs-fold>summary{cursor:pointer;list-style:none;color:var(--accent2);font-weight:700;font-size:12.5px;padding:2px 0}
+.refs-fold>summary::-webkit-details-marker{display:none}
+.refs-fold>summary::before{content:"▸";color:var(--accent);margin-right:4px}
+.refs-fold[open]>summary::before{content:"▾"}
+.refs-fold>summary:hover{color:var(--accent)}
+@media print{
+.refs-fold{display:block}
+.refs-fold:not([open])>*:not(summary){display:block}
+}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:8px 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner"><h1>阿布扎比房地产月报 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
+<main>
+<h2>一、市场概览</h2>
+<p>平台口径显示，阿布扎比 2026 年第一季度房地产交易总额约 AED 66 billion，期房占住宅活动的相当份额。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>莱坊 PIRI 100 报告称，阿布扎比正成为寻求更低调生活方式的 UHNWI 目的地。 <sup><a href="https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index" target="_blank" rel="noopener">[7]</a></sup></p>
+<h2>二、价格与租金收益</h2>
+<p>平台对比文章给出阿布扎比平均要约价约 AED 4.4M，Al Reef 单间起步约 AED 620,000。 <sup><a href="https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/" target="_blank" rel="noopener">[4]</a></sup></p>
+<p>同一文章称阿布扎比热门区域的租金收益率通常为 6%–8%。 <sup><a href="https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>平台口径下，阿布扎比多个区域毛租金收益率目前约在 6.5%–8.5% 之间，视物业类型与位置而定。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[3]</a></sup></p>
+<h2>三、供应与需求环境</h2>
+<p>平台口径称，阿布扎比公寓价格同比持续强劲增长，别墅价格出现趋稳迹象。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>该文章还列明外资可购区为 Saadiyat Island、Yas Island、Al Reem Island 与 Al Reef 等投资区。 <sup><a href="https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>平台调查显示，多数买家对未来五年抱有信心或谨慎乐观，预期未来 12 个月房价上涨者（45%）明显多于预期下跌者（20%）。 <sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[8]</a></sup></p>
+<p>该调查基于逾 2,000 份完成回复、于 2026 年第三季度采集，属全阿联酋情感情绪口径。 <sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[9]</a></sup></p>
+<h2>四、证据等级与缺口</h2>
+<p>本报告全部读数来自平台与行业来源，未见阿布扎比官方成交序列的可回溯快照，故声明等级为 single_source。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/" target="_blank" rel="noopener">[4]</a></sup></p>
+<p>平台口径之间互相独立（Property Finder、Bayut、Knight Frank），但均非官方注册数据，不能替代 ADREC 类官方统计。 <sup><a href="https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[8]</a></sup></p>
+<h2>关键读数</h2><div class="cards"><div class="metric"><div class="metric-v">AED 4.4M</div><div class="metric-k">阿布扎比平均要约价</div></div><div class="metric"><div class="metric-v">6%–8%</div><div class="metric-k">热门区域租金收益率</div></div></div>
+<h2>决策件</h2><ul>
+<li>
+<strong>维持对阿布扎比住宅的中性观察，不因单一平台口径读数调整仓位。</strong> （证据等级 single_source，置信 low）
+<ul>
+<li>反证：多份平台文档方向一致，若官方确认则存在等待或错失窗口</li>
+<li>触发器：ADREC 官方租赁指数与成交统计落地并确认平台方向</li>
+<li>触发器：关键指标连续两期越过预注册阈值</li>
+<li>否决条件：仅以单一平台来源作为调仓依据</li>
+<li>不确定性：要约/挂牌口径与官方注册口径可能系统性偏差</li>
+</ul></li>
+<li>
+<strong>将阿布扎比官方交易与租赁统计列为定向补证触发器，官方序列落地前所有数值标注平台口径。</strong> （证据等级 single_source，置信 high）
+<ul>
+<li>反证：本次采集窗口内官方页面未提供可读数值，属采集缺口而非官方无数据</li>
+<li>触发器：下一采集周期取得 ADREC 公开数值</li>
+<li>触发器：出现可回溯的官方快照指纹</li>
+<li>否决条件：跨期外推或二次引用现有锚点</li>
+<li>否决条件：以平台口径直接替代官方口径</li>
+<li>不确定性：官方口径发布节拍与字段未知</li>
+</ul></li>
+</ul>
+</main>
+<footer>
+<details class="refs-fold"><summary>参考文献（9 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] 社区/价格/租金收益率·Property Finder《Dubai &amp; Abu Dhabi Real Estate Trends 2026》（社区/价格/租金收益率）[EB/OL].（Abu Dhabi Real Estate Trends 2026 段） <a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/</a>. 访问 2026-12-30. <span class="lvl">platform</span> <span class="cid">clm-ad-01</span></li>
+<li value="2">[2] 社区/价格/租金收益率·Property Finder《Dubai &amp; Abu Dhabi Real Estate Trends 2026》（社区/价格/租金收益率）[EB/OL].（Abu Dhabi Real Estate Trends 2026 段） <a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/</a>. 访问 2026-12-30. <span class="lvl">platform</span> <span class="cid">clm-ad-02</span></li>
+<li value="3">[3] 社区/价格/租金收益率·Property Finder《Dubai &amp; Abu Dhabi Real Estate Trends 2026》（社区/价格/租金收益率）[EB/OL].（Abu Dhabi gross rental yields 句） <a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/</a>. 访问 2026-12-30. <span class="lvl">platform</span> <span class="cid">clm-ad-03</span></li>
+<li value="4">[4] 各酋长国对比，含阿布扎比·Property Finder《Best Emirate to Buy Property in the UAE》（各酋长国对比，含阿布扎比）[EB/OL].（Abu Dhabi property 段） <a href="https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/</a>. 访问 2026-12-31. <span class="lvl">platform</span> <span class="cid">clm-ad-04</span></li>
+<li value="5">[5] 各酋长国对比，含阿布扎比·Property Finder《Best Emirate to Buy Property in the UAE》（各酋长国对比，含阿布扎比）[EB/OL].（Abu Dhabi property 段） <a href="https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/</a>. 访问 2026-12-31. <span class="lvl">platform</span> <span class="cid">clm-ad-05</span></li>
+<li value="6">[6] 各酋长国对比，含阿布扎比·Property Finder《Best Emirate to Buy Property in the UAE》（各酋长国对比，含阿布扎比）[EB/OL].（Where foreigners can buy 句） <a href="https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/best-emirate-to-buy-property/</a>. 访问 2026-12-31. <span class="lvl">platform</span> <span class="cid">clm-ad-06</span></li>
+<li value="7">[7] Knight Frank PIRI 100 — 全球高端住宅价格指数 2026[EB/OL].（Middle East 段） <a href="https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index" target="_blank" rel="noopener">https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index</a>. 访问 2026-12-30. <span class="lvl">industry</span> <span class="cid">clm-ad-07</span></li>
+<li value="8">[8] Bayut &amp; dubizzle《UAE Property Market Sentiment Survey Q3 2026》买家篇[EB/OL].（Buyer Confidence 段） <a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/</a>. 访问 2026-12-31. <span class="lvl">platform</span> <span class="cid">clm-ad-08</span></li>
+<li value="9">[9] Bayut &amp; dubizzle《UAE Property Market Sentiment Survey Q3 2026》买家篇[EB/OL].（Data sourcing and methodology 段） <a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/</a>. 访问 2026-12-31. <span class="lvl">platform</span> <span class="cid">clm-ad-09</span></li>
+</ol></section></details>
+信息等级声明：single_source
+</footer>
+</body>
+</html>

@@ -41,6 +41,7 @@
       {"domain": "mitre.org", "org_name": "MITRE（ATT&CK/CWE/CAPEC）", "type": "organization", "tier": "official", "lang": "en", "priority": 19},
       {"domain": "kb.cert.org", "org_name": "CERT/CC 知识库（卡内基梅隆 SEI）", "type": "organization", "tier": "official", "lang": "en", "priority": 20},
       {"domain": "safe.ai", "org_name": "Center for AI Safety", "type": "organization", "tier": "official", "lang": "en", "priority": 21},
+      {"domain": "imda.gov.sg", "org_name": "Infocomm Media Development Authority（IMDA，新加坡数码发展及新闻部下属）", "type": "official", "tier": "official", "lang": "en", "priority": 26},
       {"domain": "metr.org", "org_name": "METR（前沿模型评测机构）", "type": "organization", "tier": "official", "lang": "en", "priority": 22},
       {"domain": "partnershiponai.org", "org_name": "Partnership on AI", "type": "organization", "tier": "official", "lang": "en", "priority": 23},
       {"domain": "ainowinstitute.org", "org_name": "AI Now Institute", "type": "organization", "tier": "official", "lang": "en", "priority": 24},
@@ -50,7 +51,10 @@
       {"domain": "darkreading.com", "org_name": "Dark Reading", "type": "media", "tier": "media", "lang": "en", "priority": 303},
       {"domain": "theregister.com", "org_name": "The Register", "type": "media", "tier": "media", "lang": "en", "priority": 304},
       {"domain": "portswigger.net", "org_name": "PortSwigger Web Security", "type": "enterprise", "tier": "enterprise", "lang": "en", "priority": 305},
-      {"domain": "msrc.microsoft.com", "org_name": "Microsoft Security Response Center", "type": "enterprise", "tier": "enterprise", "lang": "en", "priority": 306}
+      {"domain": "msrc.microsoft.com", "org_name": "Microsoft Security Response Center", "type": "enterprise", "tier": "enterprise", "lang": "en", "priority": 306},
+      {"domain": "neom.com", "org_name": "NEOM（沙特未来新城，含 Oxagon 产业城）", "type": "enterprise", "tier": "enterprise", "lang": "en", "priority": 307},
+      {"domain": "nzstory.govt.nz", "org_name": "New Zealand Story（新西兰国家品牌，与 NZTE 共建）", "type": "industry", "tier": "industry", "lang": "en", "priority": 308},
+      {"domain": "france24.com", "org_name": "France 24（法国国际新闻媒体，英文频道）", "type": "media", "tier": "media", "lang": "en", "priority": 309}
     ]
   },
   "metrics": [

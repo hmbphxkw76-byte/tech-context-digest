@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="engine-render" content="report-render/1">
+<title>美国人工智能报告 2026-12</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
+  --accent:#2f5597; --accent2:#16324f; --line:#e3eaf3;
+  --ok:#1c7444; --warn:#956612;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);line-height:1.78;font-size:15px}
+header.hero{background:linear-gradient(120deg,#0f2338 0%,#16324f 55%,#2f5597 100%);color:#fff;padding:34px 24px 26px;border-radius:0 0 16px 16px}
+header.hero .inner{max-width:1040px;margin:0 auto}
+header.hero h1{font-size:26px;font-weight:700;line-height:1.35}
+header.hero .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1040px;margin:0 auto;padding:10px 24px 60px}
+h2{font-size:20px;color:var(--accent2);margin:34px 0 10px;padding-left:12px;border-left:4px solid var(--accent);font-weight:700}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:.78em}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.metric-v{font-size:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric-k{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:14px 0 18px;position:relative}
+.timeline li{position:relative;padding:0 0 16px 88px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-date{position:absolute;left:-82px;width:74px;text-align:right;font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tl-text{font-size:14.5px}
+
+/* 条形图（纯 CSS） */
+.bars{margin:12px 0 18px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-k{flex:0 0 140px;color:var(--muted)}
+.bar-track{flex:1;background:#e9eef6;border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2f5597,#5a86c9);border-radius:6px}
+.bar-v{flex:0 0 84px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;margin:12px 0 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+th{background:var(--accent2);color:#fff;padding:8px 10px;text-align:left;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+
+/* 决策件 */
+h2+.x, ul li strong{color:var(--fg)}
+ul li{margin-bottom:10px}
+footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 来源引用：编号上标＋参考文献（文献表默认折叠，点击展开；打印强制展开） */
+sup a{color:var(--accent);text-decoration:none;font-size:.72em}
+.refs-fold{margin-top:18px}
+.refs-fold>summary{cursor:pointer;list-style:none;color:var(--accent2);font-weight:700;font-size:12.5px;padding:2px 0}
+.refs-fold>summary::-webkit-details-marker{display:none}
+.refs-fold>summary::before{content:"▸";color:var(--accent);margin-right:4px}
+.refs-fold[open]>summary::before{content:"▾"}
+.refs-fold>summary:hover{color:var(--accent)}
+@media print{
+.refs-fold{display:block}
+.refs-fold:not([open])>*:not(summary){display:block}
+}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:8px 0 6px}
+.refs ol{padding-left:20px;margin:0;word-break:break-word}
+.refs li{margin-bottom:5px;line-height:1.8}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
+.refs .lvl{color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:0 2px}
+.refs .cid{color:var(--muted);font-size:10.5px;font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner"><h1>美国人工智能报告 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
+<main>
+<h2>一、框架更新</h2>
+<p>NIST 于 2026 年十二月发布《超级智能风险管理框架（SI RMF）2.0》草案，为 2023 年 AI RMF 的首次更新。 <sup><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>该草案回应白宫 2025 年七月发布的 AI 行动计划。 <sup><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">[2]</a></sup></p>
+<p>NIST 正就新草案公开征求意见，截止至 2027 年二月。 <sup><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">[3]</a></sup></p>
+<p>NIST 就新草案举办了网络研讨会（页面记 2026 年十二月十五日）。 <sup><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">[4]</a></sup></p>
+<h2>二、配套体系</h2>
+<p>NIST 发布生成式 AI 跨行业配套文件（AI RMF 1.0 profile）。 <sup><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">[5]</a></sup></p>
+<p>该生成式 AI 配套文件发布于 2024 年七月。 <sup><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">[6]</a></sup></p>
+<p>NIST 的 ARIA 0.1 试点评估报告描述了评估程序。 <sup><a href="https://airc.nist.gov/" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>AI RMF 框架核心为 govern、map、measure、manage 四项功能。 <sup><a href="https://www.nist.gov/news-events/news/2023/01/nist-risk-management-framework-aims-improve-trustworthiness-artificial" target="_blank" rel="noopener">[8]</a></sup></p>
+<h2>三、证据等级与缺口</h2>
+<p>本报告全部读数为 NIST/AIRC 官方页面，声明 official_verified。 <sup><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://airc.nist.gov/" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>SI RMF 2.0 最终版要点与意见征集结果未在采集窗口内落地，记入决策件触发器。 <sup><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">[3]</a></sup></p>
+<h2>治理框架时间线</h2><ul class="timeline"><li><span class="tl-date">2023</span><span class="tl-text">AI RMF 1.0 发布</span></li><li><span class="tl-date">2024</span><span class="tl-text">生成式 AI Profile 发布</span></li><li><span class="tl-date">2026</span><span class="tl-text">SI RMF 2.0 草案发布</span></li></ul>
+<h2>决策件</h2><ul>
+<li>
+<strong>跟踪《超级智能风险管理框架》草案到定版的演进，作为美国 AI 治理主线索引。</strong> （证据等级 official_verified，置信 medium）
+<ul>
+<li>反证：草案内容未逐条核读，正式稿可能调整</li>
+<li>触发器：NIST 发布 SI RMF 正式版</li>
+<li>触发器：意见征集结果公示</li>
+<li>否决条件：以草案措辞替代最终要求</li>
+<li>不确定性：最终版发布时间未知</li>
+</ul></li>
+<li>
+<strong>将该框架正式稿与 NIST 新闻稿列为定向补证触发器。</strong> （证据等级 official_verified，置信 high）
+<ul>
+<li>反证：页面为动态站，后续快照可直接复采</li>
+<li>触发器：下一采集周期取得正式版快照</li>
+<li>触发器：出现可回溯的官方页指纹</li>
+<li>否决条件：跨期外推现有锚点</li>
+<li>不确定性：意见征集期间文本仍可能修订</li>
+</ul></li>
+</ul>
+</main>
+<footer>
+<details class="refs-fold"><summary>参考文献（8 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<li value="1">[1] Overview 段[EB/OL].（Overview 段） <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">https://www.nist.gov/itl/ai-risk-management-framework</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-01</span></li>
+<li value="2">[2] Overview 段[EB/OL].（Overview 段） <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">https://www.nist.gov/itl/ai-risk-management-framework</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-02</span></li>
+<li value="3">[3] Overview 段[EB/OL].（Overview 段） <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">https://www.nist.gov/itl/ai-risk-management-framework</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-03</span></li>
+<li value="4">[4] Overview 段[EB/OL].（Overview 段） <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">https://www.nist.gov/itl/ai-risk-management-framework</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-04</span></li>
+<li value="5">[5] Abstract 段[EB/OL].（Abstract 段） <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-05</span></li>
+<li value="6">[6] Published 行[EB/OL].（Published 行） <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-06</span></li>
+<li value="7">[7] Technical Reports 段[EB/OL].（Technical Reports 段） <a href="https://airc.nist.gov/" target="_blank" rel="noopener">https://airc.nist.gov/</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-07</span></li>
+<li value="8">[8] 新闻稿框架结构段[EB/OL].（新闻稿框架结构段） <a href="https://www.nist.gov/news-events/news/2023/01/nist-risk-management-framework-aims-improve-trustworthiness-artificial" target="_blank" rel="noopener">https://www.nist.gov/news-events/news/2023/01/nist-risk-management-framework-aims-improve-trustworthiness-artificial</a>. 访问 2026-12-29. <span class="lvl">official</span> <span class="cid">clm-ua-08</span></li>
+</ol></section></details>
+信息等级声明：official_verified
+</footer>
+</body>
+</html>
