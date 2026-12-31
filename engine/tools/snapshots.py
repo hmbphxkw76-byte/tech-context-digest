@@ -2,9 +2,14 @@
 
 依据 engine/docs/rebuild-blueprint.md §8.2。快照存 data/raw/，索引由文件系统
 实时构建，门禁据此判定 archive_hash 是否为真实快照的指纹。
+
+性能：索引与正文按签名缓存，避免逐 claim 重复全量哈希。索引签名取
+`(相对路径, mtime_ns, size)` 元组（仅 stat，不读内容），新增／修改／删除均可
+感知；正文缓存按同一口径校验。缓存为进程内状态，返回值按只读对待。
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from engine.tools import fingerprint
@@ -14,10 +19,36 @@ SNAPSHOT_SUFFIXES = {".md", ".html", ".json", ".txt", ".csv", ".pdf"}
 
 # 官方核验的必要条件：快照必须落在 raw 目录，避免用任意产物冒充。
 
+_INDEX_CACHE: dict[str, tuple[tuple, dict[str, str]]] = {}
+_TEXT_CACHE: dict[str, tuple[tuple, str]] = {}
 
-def snapshot_index(root: Path = ROOT) -> dict[str, str]:
-    """返回 {sha256: 相对路径}，覆盖 data/raw/ 下的全部快照。"""
-    base = root / "data" / "raw"
+
+def _tree_signature(base: Path) -> tuple:
+    """raw 树的严格签名：(相对路径, mtime_ns, size)，只 stat 不读内容。
+
+    用 os.scandir 而非 Path.rglob：后者在 Windows 上逐条目走 pathlib 内部
+    转换，单次签名可达数十毫秒；scandir 直取目录项元数据，快约一个数量级。
+    """
+    items: list[tuple] = []
+    if not base.is_dir():
+        return ()
+    stack: list[tuple[str, str]] = [("", str(base))]
+    while stack:
+        rel, dirpath = stack.pop()
+        with os.scandir(dirpath) as entries:
+            for ent in entries:
+                name = f"{rel}/{ent.name}" if rel else ent.name
+                if ent.is_dir(follow_symlinks=False):
+                    stack.append((name, ent.path))
+                elif (ent.is_file(follow_symlinks=False)
+                      and Path(ent.name).suffix.lower() in SNAPSHOT_SUFFIXES):
+                    st = ent.stat(follow_symlinks=False)
+                    items.append((name, st.st_mtime_ns, st.st_size))
+    items.sort()
+    return tuple(items)
+
+
+def _build_index(base: Path, root: Path) -> dict[str, str]:
     index: dict[str, str] = {}
     if not base.exists():
         return index
@@ -25,6 +56,19 @@ def snapshot_index(root: Path = ROOT) -> dict[str, str]:
         if path.is_file() and path.suffix.lower() in SNAPSHOT_SUFFIXES:
             digest = fingerprint.fingerprint_file(path)
             index[digest] = path.relative_to(root).as_posix()
+    return index
+
+
+def snapshot_index(root: Path = ROOT) -> dict[str, str]:
+    """返回 {sha256: 相对路径}，覆盖 data/raw/ 下的全部快照（签名命中即复用）。"""
+    base = root / "data" / "raw"
+    key = base.resolve().as_posix()
+    sig = _tree_signature(base)
+    hit = _INDEX_CACHE.get(key)
+    if hit is not None and hit[0] == sig:
+        return hit[1]
+    index = _build_index(base, root)
+    _INDEX_CACHE[key] = (sig, index)
     return index
 
 
@@ -36,11 +80,25 @@ def resolve_archive(archive_hash: str, root: Path = ROOT) -> tuple[bool, str]:
 
 
 def snapshot_text(rel_path: str, root: Path = ROOT) -> str:
-    """读取快照正文，供定位锚点做机器校验；缺文件返回空串。"""
+    """读取快照正文，供定位锚点做机器校验；缺文件返回空串（签名命中即复用）。"""
     path = root / rel_path
     if not path.is_file():
         return ""
-    return path.read_text(encoding="utf-8", errors="replace")
+    key = path.resolve().as_posix()
+    st = path.stat()
+    sig = (st.st_mtime_ns, st.st_size)
+    hit = _TEXT_CACHE.get(key)
+    if hit is not None and hit[0] == sig:
+        return hit[1]
+    text = path.read_text(encoding="utf-8", errors="replace")
+    _TEXT_CACHE[key] = (sig, text)
+    return text
+
+
+def clear_cache() -> None:
+    """清空索引与正文缓存，供测试在复用同一 root 时强制重建。"""
+    _INDEX_CACHE.clear()
+    _TEXT_CACHE.clear()
 
 
 def normalize_text(text: str) -> str:
