@@ -5,7 +5,7 @@
 - **基线**：`AGENTS.md` 硬约束 ＋ `engine/docs/rebuild-blueprint.md` v3.2（`contracts.SCHEMA_VERSION=3.2`）＋ `engine/docs/design-rationale.md`。
 - **方法**：`.planning/skills/platform-governance/` 五步法（取证 → 真实证据 → 十维度比对 → 四级分级 → 落盘交叉校验）。
 - **取证范围**：`engine/{skills,tools,scheduler,agents,verification,docs}/`、`themes/`（3 个）、`content/`、`data/{raw,processed}`、`engine/run_log/`；git 历史与 reflog。
-- **时点状态**：`HEAD=66430fa`＝`origin/main`（第 1 次闭环修复提交之后；§八为同日第 2 次滚动复审），工作区干净，无并发会话脏改动（worktree `japan-align-all-2026-12` 干净独立）。
+- **时点状态**：`HEAD=a30548f`＝`origin/main`（第 2 次闭环修复提交之后；§八/§九为同日滚动复审），工作区干净，无并发会话脏改动（worktree `japan-align-all-2026-12` 干净独立）。
 
 ## 二、运行证据（原文摘录）
 
@@ -80,3 +80,11 @@
 - **上轮缺口复核**：G1（§14 双份制）✅ 修复生效并经本轮逐字核对；G2（空壳）✅ 未复现；O1/O2 维持观察。
 - **新增缺口 G3【低】**：`region-industry-matrix.md:47,53` 入口路径仍写 `{md,html}`，与蓝图 §14 及该文 §8「发布物仅 HTML」自相矛盾——判定为 G1 的同类漏改残留，已由 F3 修复。
 - **结论**：F3 落地后全文口径一致；除 O1/O2 观察项外无残留缺口。
+
+## 九、滚动复审（第 3 次，同日 2026-12-31）
+
+- **触发**：第 3 次「必治」，处于 `a30548f` 之后；代码/文档基线与前两次相同。
+- **证据刷新**：verify 全绿；e2e 全 mode（含 theme japan）rc=0；台账恢复一致（238 行）；空壳零残留。
+- **口径排查**：主库全文已无 `{md,html}` 旧口径；G1/G2/G3 均确认闭环。
+- **新增观察项 O3【低·并发边界】**：`.worktrees/japan-align-all`（分支 `japan-align-all-2026-12`，未合并 main）仍含旧口径；不影响主库门禁与产物，留待该分支对齐 main 时收敛，本会话不代为改动。
+- **结论**：主库除 O1/O2/O3 观察项外无缺口；连续两轮滚动复审未再发现新的实质缺口。
