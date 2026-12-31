@@ -12,13 +12,16 @@
 
 - 正文 `<sup><a href=URL target="_blank" rel="noopener">[n]</a></sup>`；
 - footer `<section class="refs">` 文献表：`机构·题名[EB/OL].（定位） URL. 访问 YYYY-MM-DD. <tier> <claim_id>`；
+- 文献表默认折叠：由 `<details class="refs-fold"><summary>参考文献（N 条·点击展开）</summary>` 包裹且不带 `open`，点击展开；打印时 `@media print` 强制展开；
 - 真实 URL 由 `level_basis.archive_hash` 反查 `data/raw/**` 的 `source_url:`／`抓取来源：`／`# 快照：` 得到；
 - **无 URL 拒绝渲染**（`require_urls`），不允许静默缺源；来源域以 `data/processed/**/source_registry.json` 登记口径为准。
 
 ## 机制
 
 `engine/tools/report_render.py::reference_problems(html_doc)`：文献块存在、条目含 http(s) 链接与
-访问日期、权威等级标注齐全、正文上标 href 全部收入文献表（断链即报）。
+访问日期、权威等级标注齐全、正文上标 href 全部收入文献表（断链即报）；并强制文献块被
+默认闭合的 `<details><summary>` 包裹（未折叠或缺 `</details>`、带 `open` 即报），使后续所有
+HTML 版式/新模板遵循同一折叠规则。
 
 `engine/verify.py::check_reference_links()` 将其接入门禁：仅审计带 `<meta name="engine-render">`
 标记的产物（report_render 唯一入口注入；deck 等其它形态豁免）。

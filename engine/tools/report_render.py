@@ -4,7 +4,8 @@
 
 - md 证据稿：正文用 ``【clm-XX】`` 标记，文末为纯文本参考文献条目；
 - HTML 发布物：正文用数字上标 ``<sup><a href=URL target="_blank" rel="noopener">[n]</a></sup>``，
-  文末 ``<section class="refs">`` 文献表（GB/T 7714—2025 著录：机构·题名[EB/OL]＋真实 URL＋
+  文末 ``<details class="refs-fold"><summary>`` 包裹的 ``<section class="refs">`` 文献表
+  （默认折叠、点击展开；GB/T 7714—2025 著录：机构·题名[EB/OL]＋真实 URL＋
   访问日期＋权威等级 official/…＋claim_id 供回查）。
 
 真实 URL 取自快照元数据（SHA256=``level_basis.archive_hash`` 反查 ``data/raw/**`` 的
@@ -175,9 +176,11 @@ def references_html(sources: list[dict]) -> str:
             f'访问 {date}. <span class="lvl">{H.escape(src["authority"])}</span> '
             f'<span class="cid">{H.escape(src["claim_id"])}</span></li>')
     body = "\n".join(items)
-    return ('<section class="refs">'
+    return ('<details class="refs-fold">'
+            f'<summary>参考文献（{len(sources)} 条·点击展开）</summary>'
+            '<section class="refs">'
             '<p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p>'
-            f'<ol>\n{body}\n</ol></section>')
+            f'<ol>\n{body}\n</ol></section></details>')
 
 
 def references_markdown(sources: list[dict]) -> list[str]:
@@ -452,6 +455,13 @@ def reference_problems(html_doc: str) -> list[str]:
     problems: list[str] = []
     if 'class="refs"' not in html_doc:
         return ["缺少参考文献块 <section class=\"refs\">"]
+    fold = re.search(
+        r'<details[^>]*>\s*<summary[^>]*>.*?</summary>\s*<section class="refs"',
+        html_doc, re.S)
+    if fold is None:
+        problems.append("文献表未默认折叠：须由 <details><summary>…</summary> 包裹")
+    elif re.search(r"\sopen(?=[\s=>])", fold.group(0)):
+        problems.append("文献表不得默认展开：<details> 不应带 open")
     block = html_doc.split('class="refs"', 1)[1]
     hrefs = URL_IN_HREF.findall(block)
     if not hrefs:
@@ -540,6 +550,8 @@ def self_test() -> int:
     assert not consistency_problems(md, html_doc, c6)
     assert not doc_pair_problems(md, html_doc)
     assert not reference_problems(html_doc)
+    assert '<details class="refs-fold"><summary>' in html_doc, "文献表应默认折叠"
+    assert not re.search(r"<details[^>]*\sopen(?=[\s=>])", html_doc), "文献表不应默认展开"
     assert "【clm-1】" in md and "【clm-1】" not in html_doc
     assert '<sup><a href="http' in html_doc and ">clm-1<" in html_doc
     # 模板注入路径：阅读型版式（themes/japan/profile.json#presentation.template_ref）
@@ -570,6 +582,11 @@ def self_test() -> int:
     # 来源引用反例：缺链接、伪日期缺失、上标断链均须被拦
     no_refs = pair_html.replace('class="refs"', 'class="xrefs"')
     assert any("缺少参考文献块" in p for p in reference_problems(no_refs))
+    unfolded = (pair_html.replace('<details class="refs-fold">', '<div class="refs-fold">', 1)
+                .replace('</details>', '</div>', 1))
+    assert any("未默认折叠" in p for p in reference_problems(unfolded)), "未折叠未被拦"
+    expanded = pair_html.replace('<details class="refs-fold">', '<details class="refs-fold" open>', 1)
+    assert any("不得默认展开" in p for p in reference_problems(expanded)), "默认展开未被拦"
     no_date = re.sub(r"访问 \d{4}-\d{2}-\d{2}\.", "访问。", pair_html)
     assert any("访问日期" in p for p in reference_problems(no_date))
     no_lvl = pair_html.replace('<span class="lvl">', '<span class="tag">')

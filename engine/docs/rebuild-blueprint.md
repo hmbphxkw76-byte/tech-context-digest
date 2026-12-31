@@ -196,7 +196,7 @@ flowchart TB
 ```
 
 - 句子 refs 必须能在 `C4.claims` 解析，无 ref 句子数必须为 0。
-- 来源标注（全项目统一「编号上标＋参考文献」）：md 证据稿正文用 `【clm-XX】` 并附文末纯文本文献条目；HTML 正文用数字上标 `<sup><a href=URL target="_blank" rel="noopener">[n]</a></sup>`，footer 用 `<section class="refs">` 文献表，著录 GB/T 7714—2025：`机构·题名[EB/OL].（定位） URL. 访问 YYYY-MM-DD. <tier> <claim_id>`；md 每个 clm id 必须出现在 HTML 文献表、正文上标 href 必须与文献表一致，断链即拦。唯一 HTML 版式 `engine/templates/report.html` 必须含 `{{references}}` 注入与 `.refs` 样式。
+- 来源标注（全项目统一「编号上标＋参考文献」）：md 证据稿正文用 `【clm-XX】` 并附文末纯文本文献条目；HTML 正文用数字上标 `<sup><a href=URL target="_blank" rel="noopener">[n]</a></sup>`，footer 用 `<section class="refs">` 文献表，著录 GB/T 7714—2025：`机构·题名[EB/OL].（定位） URL. 访问 YYYY-MM-DD. <tier> <claim_id>`；md 每个 clm id 必须出现在 HTML 文献表、正文上标 href 必须与文献表一致，断链即拦。唯一 HTML 版式 `engine/templates/report.html` 必须含 `{{references}}` 注入与 `.refs` 样式。文献表默认折叠：`<details class="refs-fold"><summary>参考文献（N 条·点击展开）</summary>` 包裹文献块且不带 `open`（打印时经 `@media print` 强制展开）；由渲染器统一产出，`reference_problems()` 门禁强制，新模板/手写产物缺折叠或带 `open` 即拦。
 - 真实 URL 取自快照元数据（`level_basis.archive_hash` 反查 `data/raw/**` 的 `source_url:`／`抓取来源：`／`# 快照：`）；**无 URL 拒绝渲染**，不允许静默缺源。来源域以 `data/processed/**/source_registry.json` 为登记口径，新增采集域须先登记，避免触发独立性 F2。
 - `C4.claims[].locator` 指向快照段落或表格位置；缺失则该 claim 最高 `single_source`。
 - 章节骨架由 `themes/<theme>/report_structures.yaml` 指定的类型模板固化（§5.3）；`C6.sections` 的节序与必选节须与之逐字一致。
