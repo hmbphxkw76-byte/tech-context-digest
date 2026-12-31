@@ -1,0 +1,109 @@
+{
+  "business_line": "economy/uae/dubai",
+  "period": "2026-12",
+  "locator_rule": "段落计数含 dateline 导语段（空行分段）；平台快照用「#p-」锚点名对应摘录段",
+  "sources": [
+    {
+      "source_id": "src-cbuae-mandate-2026",
+      "institution": "Central Bank of the UAE",
+      "domain": "centralbank.ae",
+      "tier": "official",
+      "url": "https://www.centralbank.ae/en/research-and-statistics/",
+      "snapshot_ref": "data/raw/economy/2026-12/01-cbuae-research-statistics.md",
+      "archive_hash": "15629e21952e148bb65e41d49f2926a032bea60bc31327f597508e137bd47683",
+      "published_at": "2026-02-24",
+      "lang": "en",
+      "credibility": "high"
+    },
+    {
+      "source_id": "src-kf-piri-2026",
+      "institution": "Knight Frank",
+      "domain": "knightfrank.com",
+      "tier": "industry",
+      "url": "https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index",
+      "snapshot_ref": "data/raw/economy/2026-12/02-knightfrank-piri-100-2026.md",
+      "archive_hash": "264b31fc04708956646866f1022faaba8aca6196ae86a7edfa25517317f59e14",
+      "published_at": "2026-04-23",
+      "lang": "en",
+      "credibility": "medium"
+    },
+    {
+      "source_id": "src-pf-trends-2026",
+      "institution": "Property Finder",
+      "domain": "propertyfinder.ae",
+      "tier": "platform",
+      "url": "https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/",
+      "snapshot_ref": "data/raw/economy/2026-12/03-propertyfinder-trends-2026.md",
+      "archive_hash": "d1e78b4ba22983cf8d4e5a12858c8c1fd773dd19f67ebcbd2bfbd566c95535c0",
+      "published_at": "2026-12-30",
+      "lang": "en",
+      "credibility": "medium"
+    },
+    {
+      "source_id": "src-bayut-sentiment-q3-2026",
+      "institution": "Bayut & dubizzle",
+      "domain": "bayut.com",
+      "tier": "platform",
+      "url": "https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/",
+      "snapshot_ref": "data/raw/economy/2026-12/09-bayut-sentiment-q3-2026.md",
+      "archive_hash": "9748d5cf7c9c3d58ace0c3bd67ef92d894b92da79d7c41025ef9b7b2ff02028e",
+      "published_at": "2026-12-31",
+      "lang": "en",
+      "credibility": "medium"
+    }
+  ],
+  "independence": [
+    {
+      "a": "src-pf-trends-2026",
+      "b": "src-bayut-sentiment-q3-2026",
+      "independent": true,
+      "reason": "注册域与运营主体不同（propertyfinder.ae / bayut.com），非转载，可构成独立来源；但指标口径不同（成交/挂牌 vs 情绪调查），不构成同指标互证"
+    },
+    {
+      "a": "src-kf-piri-2026",
+      "b": "src-pf-trends-2026",
+      "independent": true,
+      "reason": "机构主体不同（knightfrank.com / propertyfinder.ae），口径不同（全球高端价格 vs 平台要约数据），仅作方向性交叉"
+    }
+  ],
+  "cross_checks": [
+    {
+      "field": "demand_direction_qualitative",
+      "values": {
+        "src-bayut-sentiment-q3-2026": "45% 预期上涨、20% 预期下跌、60% 信心或谨慎乐观",
+        "src-pf-trends-2026": "Q1 高基数后转弱、需求指数两极（+69.8% 至 -50.3%）"
+      },
+      "verdict": "consistent",
+      "note": "两个独立平台在「选择性市场、未全面转冷」上方向一致；口径不同，不作数值互证"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "economy/uae/dubai#1",
+      "kind": "缺量化",
+      "metric_id": "dubai_residential_price_index_yoy,dubai_rental_yield,dubai_transaction_volume_yoy",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "DLD/RERA 官方交易与租赁序列、CBUAE 指标均未取得：DLD 开放数据入口 404、CBUAE 统计页登录墙、stat.gov.ae 无内容"
+    },
+    {
+      "gap_id": "economy/uae/dubai#2",
+      "kind": "缺第二口径",
+      "metric_id": "dubai_residential_price_index_yoy,dubai_rental_yield",
+      "needed_tier": "industry",
+      "status": "open",
+      "ticket_id": "",
+      "note": "REIDIN 指数抓取受 Cloudflare 拦截；Savills/CBRE 仅列表页无迪拜住宅数值，价格/租金缺独立第二口径"
+    },
+    {
+      "gap_id": "economy/uae/dubai#3",
+      "kind": "缺参数",
+      "metric_id": "dubai_net_rental_yield,dubai_price_to_rent",
+      "needed_tier": "industry",
+      "status": "open",
+      "ticket_id": "",
+      "note": "净收益率换算的服务费/空置/管理费参数无平台口径明细与官方租赁指数支撑，当前为 ex-ante 假设"
+    }
+  ]
+}

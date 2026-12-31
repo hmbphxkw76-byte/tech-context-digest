@@ -22,3 +22,21 @@ types:
           - 二、通胀与能源
           - 三、风险与政策含义
           - 决策件
+
+  - id: real-estate-investment
+    name: 房地产投资评估型
+    template: engine/templates/real-estate-investment.md
+    variants:
+      - usage: 城市住宅投资评估（首期：迪拜）
+        themes: [uae/dubai]
+        skeleton:
+          - 执行摘要
+          - 一、市场读数：量·价·租
+          - 二、估值与收益
+          - 三、宏观与资金成本
+          - 四、供应与杠杆风险
+          - 五、情景与敏感性（假设推演）
+          - 六、投资决策件
+          - 七、置信度标注
+          - 八、信息差与未核验清单
+          - 九、自动验证结果

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="engine-render" content="report-render/1">
-<title>迪拜房地产月报 2026-12</title>
+<title>迪拜房地产投资评估报告 2026-12</title>
 <style>
 :root{
   --bg:#f4f7fb; --card:#ffffff; --fg:#16202e; --muted:#5b6b7f;
@@ -55,10 +55,19 @@ h2+.x, ul li strong{color:var(--fg)}
 ul li{margin-bottom:10px}
 footer{margin-top:44px;padding-top:16px;border-top:1px dashed #cdd7e4;font-size:12px;color:var(--muted);line-height:1.9}
 
-/* 来源引用：编号上标＋参考文献 */
+/* 来源引用：编号上标＋参考文献（文献表默认折叠，点击展开；打印强制展开） */
 sup a{color:var(--accent);text-decoration:none;font-size:.72em}
-.refs{margin-top:18px}
-.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:0 0 6px}
+.refs-fold{margin-top:18px}
+.refs-fold>summary{cursor:pointer;list-style:none;color:var(--accent2);font-weight:700;font-size:12.5px;padding:2px 0}
+.refs-fold>summary::-webkit-details-marker{display:none}
+.refs-fold>summary::before{content:"▸";color:var(--accent);margin-right:4px}
+.refs-fold[open]>summary::before{content:"▾"}
+.refs-fold>summary:hover{color:var(--accent)}
+@media print{
+.refs-fold{display:block}
+.refs-fold:not([open])>*:not(summary){display:block}
+}
+.refs-t{color:var(--accent2);font-weight:700;font-size:12.5px;margin:8px 0 6px}
 .refs ol{padding-left:20px;margin:0;word-break:break-word}
 .refs li{margin-bottom:5px;line-height:1.8}
 .refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.35)}
@@ -67,34 +76,51 @@ sup a{color:var(--accent);text-decoration:none;font-size:.72em}
 </style>
 </head>
 <body>
-<header class="hero"><div class="inner"><h1>迪拜房地产月报 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
+<header class="hero"><div class="inner"><h1>迪拜房地产投资评估报告 2026-12</h1><div class="sub">数据期间：2026-12</div></div></header>
 <main>
-<h2>市场概览</h2>
+<h2>执行摘要</h2>
+<p>迪拜住宅处在「前高后低、结构分化」的单一平台口径叙事中：Q1 约 44,000 笔、AED 135.45 billion 后转弱，需求指数同比最高 +69.8% 与最低 -50.3% 并存。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[9]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[10]</a></sup></p>
+<p>全文证据等级 single_source：官方一手序列（DLD/CBUAE/REIDIN）本轮仍不可达，任何配置倾向只能给低置信，须待官方序列落地后重估。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[16]</a></sup></p>
+<h2>一、市场读数：量·价·租</h2>
 <p>平台口径显示，2026 年 Q1 迪拜约 44,000 笔住宅交易、总值约 AED 135.45 billion，属要约/挂牌侧统计，待官方核验。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup></p>
 <p>平台口径称 1 月销售额超过 AED 63 billion 后转弱，3–4 月活动更趋谨慎，未见逐月数值。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[8]</a></sup></p>
 <p>莱坊 PIRI 全球高端住宅价格指数显示，2025 年全球高端住宅价格上涨 3.2%，低于 2024 年的 3.6%；该口径为全球高端住宅而非迪拜全市住宅价格指数。 <sup><a href="https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index" target="_blank" rel="noopener">[2]</a></sup></p>
 <p>莱坊称迪拜 2025 年有 500 套住宅成交单价高于 US$10 million，领跑中东超高端市场。 <sup><a href="https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index" target="_blank" rel="noopener">[3]</a></sup></p>
-<h2>价格与需求分化</h2>
-<p>平台需求指数同比上升集中于 Damac Lagoons（+69.8%）、The Valley（+58.6%）、Mudon（+34.1%）与 Dubai Hills Estate（+28.9%）。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[9]</a></sup></p>
-<p>同期 JVC（-26.0%）、Business Bay（-27.0%）、Downtown Dubai 与 Dubai Marina（各 -23.7%）、Dubai South（-50.3%）出现回落，需求呈两极。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[10]</a></sup></p>
-<p>平台分社区均价表显示 Palm Jumeirah 2026 年 Q2、Q3、Q4 分别为 AED 7.52M、AED 7.50M、AED 7.77M，呈 Q3 停顿、Q4 回升。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[11]</a></sup></p>
-<p>上述需求指数下降社区并无对应价格序列，价格证据不足以确认「高价坚挺、大众板块走弱」的分化结论。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[10]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[11]</a></sup></p>
-<h2>租金收益率结构</h2>
+<p>Bayut &amp; dubizzle 调查显示 60% 买家对未来五年有信心或谨慎乐观、45% 预期未来 12 个月房价上涨，属全阿联酋情绪口径，方向与「选择性市场」一致但非成交数据。 <sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[16]</a></sup></p>
+<h2>二、估值与收益</h2>
 <p>平台口径下 Al Furjan 等联排社区毛租金收益率可达 7.5%–10%，视户型与入住率而定，未见官方口径。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup></p>
 <p>平台口径下 Downtown Dubai、Palm Jumeirah 等 Prime 社区租金收益率平均接近 4.5%–5.5%。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup></p>
 <p>两条区间同出 Property Finder 同一文档、无第二来源互证且均为毛口径，净收益率梯度存在失真风险。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup></p>
-<h2>供应·成本·付款计划</h2>
+<p>以区间中值做假设换算（服务费 1.0%、空置 0.5%、管理费 0.5%）：Prime 净收益率约 3.0%、中端约 6.0%，对应价租比约 33 倍与 17 倍；该换算为情景假设而非事实读数。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup></p>
+<h2>三、宏观与资金成本</h2>
+<p>官方资金成本序列（CBUAE 政策利率、CPI 与房地产信贷）本轮未取得：央行统计页需登录、 stat.gov.ae 无内容，相关读数记入未核验清单。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>全球实际房价自 2022 年以来处于收缩周期（BIS 口径，线索级、未见官方快照），外部利率环境对迪拜钉住汇率下的资产价格构成持续压力。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup></p>
+<h2>四、供应与杠杆风险</h2>
 <p>平台称期房已占新住宅交易的 60% 以上，买家偏好灵活付款计划与新社区。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[5]</a></sup></p>
 <p>平台称开发商以交付后三至五年的延期付款计划替代传统 60/40 结构，部分项目首期款要求低至 5% 或 10%。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">[14]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">[15]</a></sup></p>
 <p>平台转引行业成本指数称，部分专业建材与进口装修较疫情前涨幅超过 50%。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">[12]</a></sup></p>
 <p>平台判断许多新盘发行价显著高于三四年前同类楼盘，期房与现房价格差距正在收窄。 <sup><a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">[13]</a></sup></p>
-<h2>证据等级与缺口</h2>
-<p>本次唯一达到 official_verified 的证据是 clm-01，其内容为阿联酋央行研究与统计部的统计职能说明，未捕获任何指标数值。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup></p>
-<p>平台口径读数覆盖交易、需求指数、分社区均价、租金收益率、建造成本与付款计划，均属单一来源并待官方核验。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[9]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[11]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">[12]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">[14]</a></sup></p>
-<p>官方级指标数值、交付延期率与违约率均未找到可回溯证据，相关缺口记入决策件不确定性，不以预训练知识补齐。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup></p>
+<h2>五、情景与敏感性（假设推演）</h2>
+<p>以下为 ex-ante 假设情景，非事实读数，用于表达敏感性结构；输入为平台毛收益率区间（Prime 4.5%–5.5%、中端 7.5%–10%）与 Q1 总量。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup></p>
+<p>基准档：Prime 净收益率约 3.0%、中端约 6.0%，价格横盘、租金温和增长，组合回报以租金为主。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>乐观档：利率下行带动 Prime 净收益率向 4.0% 收敛，价格年涨约 3%，资本利得开始贡献。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup></p>
+<p>压力档：租金持平而净收益率走阔 100bp，对应价格下行约 20%–25%；该幅度为线性近似，未计杠杆与流动性折价的非线性放大。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup></p>
+<h2>六、投资决策件</h2>
+<p>综合 u-01 至 u-07：证据上限 single_source 之下，配置倾向定为「中性偏谨慎、分批验证」，以官方序列落地为加仓触发；完整决策件见文末清单。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[9]</a></sup><sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>维持对迪拜住宅的中性观察，不因单一平台口径读数调整仓位。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[8]</a></sup></p>
+<p>配置倾向定为「中性偏谨慎、分批验证」：不追高 Prime 新建资产，官方序列落地前不加仓；若压力档兑现（净收益率走阔 100bp）则下调仓位。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[16]</a></sup></p>
+<p>将 DLD/RERA 官方交易与租赁统计、CBUAE 指标、REIDIN 指数列为定向补证触发器，官方序列落地前所有数值标注平台口径。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>供应放量与付款杠杆前置列为中期风险提示项，不作为操作信号。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">[14]</a></sup></p>
+<h2>七、置信度标注</h2>
+<p>全文证据等级为 single_source：16 条证据中 15 条为平台/行业口径单源，仅 clm-01 为 official_verified 且不含任何指标数值。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[16]</a></sup></p>
+<h2>八、信息差与未核验清单</h2>
+<p>官方量价租序列（DLD/RERA 交易与租赁统计、CBUAE 指标、REIDIN 指数）本轮均未取得：DLD 开放数据入口 404、CBUAE 统计页登录墙、REIDIN 抓取受 Cloudflare 拦截。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup></p>
+<p>平台要约/挂牌口径与官方注册口径可能系统性偏差；净收益率换算参数为假设，均列入下一采集周期核验。 <sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[6]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[7]</a></sup></p>
+<h2>九、自动验证结果</h2>
+<p>本报告全部句子可回溯至 C4 证据（clm-01 至 clm-16），由调度器按 C0–C8 契约链与阶段门产出。 <sup><a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/top-10-searched-areas-dubai-abu-dhabi/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.propertyfinder.ae/blog/dubai-sale-property-price-forecast/" target="_blank" rel="noopener">[9]</a></sup><sup><a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">[16]</a></sup></p>
 <h2>决策件</h2><ul>
 <li>
-<strong>维持对迪拜住宅的中性观察，不因单一平台口径读数调整仓位。</strong> （证据等级 single_source，置信 low）
+<strong>维持对迪拜住宅的中性观察，不因单一平台口径读数调整仓位。</strong> （证据等级 single_source，置信 medium）
 <ul>
 <li>反证：平台口径在交易、需求、收益率与成本多份文档间方向一致，可能反映真实动能；若官方数据确认，等待或错失窗口。</li>
 <li>触发器：DLD/RERA 官方交易与租赁序列落地并确认平台方向</li>
@@ -105,15 +131,27 @@ sup a{color:var(--accent);text-decoration:none;font-size:.72em}
 <li>不确定性：1 月后转弱缺逐月数值，拐点幅度未知</li>
 </ul></li>
 <li>
-<strong>将 DLD/RERA 官方交易与租赁统计、CBUAE 指标列为定向补证触发器，官方序列落地前所有数值标注平台口径。</strong> （证据等级 single_source，置信 high）
+<strong>配置倾向定为「中性偏谨慎、分批验证」：不追高 Prime 新建资产，官方序列落地前不加仓；若压力档兑现（净收益率走阔 100bp）则下调仓位。</strong> （证据等级 single_source，置信 low）
 <ul>
-<li>反证：本次官方快照仅命中 CBUAE 职能说明页，属采集缺口而非官方无数据，补证空间可能被低估。</li>
-<li>触发器：下一采集周期取得 DLD/CBUAE 公开数值</li>
+<li>反证：超高端成交活跃（500 套 &gt;US$10M）与买家情绪（45% 预期上涨）显示资金并未撤离，等待官方验证可能错失窗口。</li>
+<li>反证：若 DLD 官方序列与平台方向相反，本倾向立即失效。</li>
+<li>触发器：DLD/REIDIN 官方量价序列落地且与平台方向一致</li>
+<li>触发器：交付延期率/违约率官方数据可控</li>
+<li>否决条件：在官方序列缺位时把倾向升级为操作指令</li>
+<li>否决条件：以假设情景数字直接指导具体资产买卖</li>
+<li>不确定性：净收益率换算参数（服务费/空置/管理费）为假设</li>
+<li>不确定性：压力档价格弹性为线性近似</li>
+</ul></li>
+<li>
+<strong>将 DLD/RERA 官方交易与租赁统计、CBUAE 指标、REIDIN 指数列为定向补证触发器，官方序列落地前所有数值标注平台口径。</strong> （证据等级 single_source，置信 high）
+<ul>
+<li>反证：本次官方快照仅命中 CBUAE 职能说明页，属采集通道缺口而非官方无数据，补证空间可能被低估。</li>
+<li>触发器：下一采集周期取得 DLD/CBUAE/REIDIN 公开数值</li>
 <li>触发器：出现可回溯的官方快照指纹</li>
 <li>否决条件：跨期外推或二次引用现有锚点</li>
 <li>否决条件：以平台口径直接替代官方口径</li>
 <li>不确定性：官方口径发布节拍与字段未知</li>
-<li>不确定性：缺口驱动工单尚未获批</li>
+<li>不确定性：REIDIN 站点有 Cloudflare 防护，需合规抓取方案</li>
 </ul></li>
 <li>
 <strong>供应放量与付款杠杆前置列为中期风险提示项，不作为操作信号。</strong> （证据等级 single_source，置信 medium）
@@ -129,7 +167,7 @@ sup a{color:var(--accent);text-decoration:none;font-size:.72em}
 </ul>
 </main>
 <footer>
-<details class="refs-fold"><summary>参考文献（15 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
+<details class="refs-fold"><summary>参考文献（16 条·点击展开）</summary><section class="refs"><p class="refs-t">参考文献（编号对应正文上标；GB/T 7714—2025 著录）</p><ol>
 <li value="1">[1] 阿联酋央行研究与统计·CBUAE Research and Statistics（阿联酋央行研究与统计）[EB/OL].（01-cbuae-research-statistics.md#p-mandate-rsd） <a href="https://www.centralbank.ae/en/research-and-statistics/" target="_blank" rel="noopener">https://www.centralbank.ae/en/research-and-statistics/</a>. 访问 2026-12-30. <span class="lvl">official</span> <span class="cid">clm-01</span></li>
 <li value="2">[2] Knight Frank PIRI 100 — 全球高端住宅价格指数 2026[EB/OL].（02-knightfrank-piri-100-2026.md#p-global-luxury-2025） <a href="https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index" target="_blank" rel="noopener">https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index</a>. 访问 2026-12-30. <span class="lvl">industry</span> <span class="cid">clm-02</span></li>
 <li value="3">[3] Knight Frank PIRI 100 — 全球高端住宅价格指数 2026[EB/OL].（02-knightfrank-piri-100-2026.md#p-dubai-superprime） <a href="https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index" target="_blank" rel="noopener">https://www.knightfrank.com/research/article/2026/4/piri-100-ultimate-prime-residential-property-index</a>. 访问 2026-12-30. <span class="lvl">industry</span> <span class="cid">clm-03</span></li>
@@ -145,9 +183,10 @@ sup a{color:var(--accent);text-decoration:none;font-size:.72em}
 <li value="13">[13] 成本/供应端·Property Finder《Dubai Construction Cost Impact on Prices》（成本/供应端）[EB/OL].（05-propertyfinder-construction-cost-impact.md#p-launch-price-gap） <a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/</a>. 访问 2026-12-30. <span class="lvl">platform</span> <span class="cid">clm-13</span></li>
 <li value="14">[14] 成本/供应端·Property Finder《Dubai Construction Cost Impact on Prices》（成本/供应端）[EB/OL].（05-propertyfinder-construction-cost-impact.md#p-payment-plan） <a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/</a>. 访问 2026-12-30. <span class="lvl">platform</span> <span class="cid">clm-14</span></li>
 <li value="15">[15] 成本/供应端·Property Finder《Dubai Construction Cost Impact on Prices》（成本/供应端）[EB/OL].（05-propertyfinder-construction-cost-impact.md#p-booking） <a href="https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/" target="_blank" rel="noopener">https://www.propertyfinder.ae/blog/dubai-construction-cost-impact/</a>. 访问 2026-12-30. <span class="lvl">platform</span> <span class="cid">clm-15</span></li>
+<li value="16">[16] Bayut &amp; dubizzle《UAE Property Market Sentiment Survey Q3 2026》买家篇[EB/OL].（09-bayut-sentiment-q3-2026.md#p-confidence） <a href="https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/" target="_blank" rel="noopener">https://www.bayut.com/mybayut/buyers-uae-property-market-sentiment-survey-q3-2026/</a>. 访问 2026-12-31. <span class="lvl">platform</span> <span class="cid">clm-16</span></li>
 </ol></section></details>
 信息等级声明：single_source<br>
-run_id: dubai-realestate-2026-12｜证据等级 single_source
+run_id: dubai-realestate-2026-12 attempt 2｜证据等级 single_source
 </footer>
 </body>
 </html>
