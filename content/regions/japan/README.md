@@ -1,6 +1,6 @@
 # 区域报告 · 日本（content/regions/japan）
 
-> 日本区域月度报告集：21 个主题方向 × 月度期次，全部由本平台七单元自产（C0–C8 真实运行 ＋ 门禁）。2026-12-30 起按**主题类型**采用固定骨架（就业调研 / 行业研究 / 政策合规 / 市场监测 / 决策枢纽），并保留置信度标注 / 信息差与未核验清单 / 自动验证结果三个跨主题必选节；类型模板见 `engine/templates/`，逐主题锚点见 `themes/japan/report_structures.yaml`。
+> 日本区域月度报告集：22 个主题方向 × 月度期次，全部由本平台七单元自产（C0–C8 真实运行 ＋ 门禁）。2026-12-30 起按**主题类型**采用固定骨架（就业调研 / 行业研究 / 政策合规 / 市场监测 / 决策枢纽 / 升学方向選択），并保留置信度标注 / 信息差与未核验清单 / 自动验证结果三个跨主题必选节；类型模板见 `engine/templates/`，逐主题锚点见 `themes/japan/report_structures.yaml`。
 > 命名规范 `YYYY-MM-DD-<主题slug>.html`（日期＝更新当日；发布物仅 HTML）；**每主题只保留一份，后续更新整体重命名为新日期、不留历史期次**；md 只作 `runtime/agent/<run_id>/<attempt>/rendered-*.md` 证据留档。
 > 每主题对应 `runtime/agent/<run_id>/<attempt>/` 回执并入台账；当前已发布 21 份 HTML（21 主题，更新日期 2026-12-30）。
 
@@ -29,6 +29,7 @@
 | 18-family-parenting | family-parenting | `YYYY-MM-DD-family-parenting.html` |
 | 19-safety-disaster | safety-disaster | `YYYY-MM-DD-safety-disaster.html` |
 | 20-overseas-china | overseas-china | `YYYY-MM-DD-overseas-china.html` |
+| 21-gradschool-selection | gradschool-selection | `YYYY-MM-DD-gradschool-selection.html` |
 
 ## 说明
 
