@@ -166,6 +166,7 @@ flowchart TB
 | industry-research 行业深度研究型 | `industry-research.md` | 行业／赛道中观研究 |
 | policy-analysis 政策合规分析型 | `policy-analysis.md` | 制度·法令·签证出入境 |
 | market-monitoring 市场指标监测型 | `market-monitoring.md`（首期基线期可用 `baseline.md`） | 指标监测（月度骨架／首期基线骨架） |
+| real-estate-investment 房地产投资评估型 | `real-estate-investment.md` | 收益估值·情景推演·投资决策件（逐主题锚点见 `report_structures.yaml`） |
 | decision-hub 决策枢纽型 | `decision-hub.md` | 多主题汇总的个人决策结论 |
 
 跨主题必选节：**置信度标注 / 信息差与未核验清单 / 自动验证结果**（顺序随类型骨架固定，见各模板与 `report_structures.yaml`）。骨架只约束节序与最小集合，子模块措辞按主题重命名；不得增删节或调整顺序。改模板 ＝ 改内容形态，属架构变更，须留痕并全量复验。
@@ -407,7 +408,7 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 ```
 engine/skills/<unit>/SKILL.md (+ scripts/)
-engine/templates/                # 类型模板（五类骨架：employment-research / industry-research / policy-analysis / market-monitoring / decision-hub；含 presenter/deck.html 固定舞台）
+engine/templates/                # 类型模板（六类骨架：employment-research / industry-research / policy-analysis / market-monitoring / real-estate-investment / decision-hub；含 presenter/deck.html 固定舞台与 baseline.md 首期基线锚）
 engine/tools/                    # 契约、门禁、来源政策、指纹与台账
 engine/run_log/                  # 回执哈希与关键留痕（入库）
 themes/<theme>/profile.json

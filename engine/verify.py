@@ -389,7 +389,11 @@ def check_evidence_audit() -> tuple[str, str]:
     soft = {"W6换算未标注": 0, "W2锚点过短": 0, "W6纪年换算": 0,
             "W4非官方类型": 0, "W3单源官方": 0}
     total_findings = 0
-    for base in sorted(ea.RUNS_DIR.iterdir()):
+    # runtime 不入库：缺失（冷启动）时按既有口径 SKIP，不得抛异常（对齐 run_dirs():73-75）。
+    bases = sorted(ea.RUNS_DIR.iterdir()) if ea.RUNS_DIR.is_dir() else []
+    if not bases:
+        return "SKIP", "运行期目录为空（runtime 不入库）"
+    for base in bases:
         if base.name.startswith("verify-"):
             continue
         if not (base / "1" / "C4.json").exists():

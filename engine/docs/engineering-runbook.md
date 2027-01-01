@@ -61,10 +61,10 @@
 | 步骤 | 证据 |
 |---|---|
 | 真实链路实证 | `java -cp tla2tools.jar tlc2.TLC -config Pipeline.cfg -metadir <scratch> -cleanup -nowarning Pipeline.tla` → `Model checking completed. No error has been found.`，`49 states generated, 32 distinct states found, depth 18` |
-| 来源核验 | 官方 `releases/latest/download/tla2tools.jar` 下载字节与本地既存 jar SHA-256 一致（`660e7b33…c8`），确立锁定值 |
+| 来源核验 | 官方**版本化** `releases/download/v1.8.0/tla2tools.jar`（v1.8.0「The Clarke release」，2026-12-31 发布，4,516,775B）SHA-256=`31fe0a81bb10c68f42b1a3fbfb9b3134122e866bfe6191869291b4d41a55191c`；正例 distinct=32==BFS 32、反例被拦 |
 | 双实现对账 | TLC `distinct=32` == `model_check.explore()` `states=32`；`generated=49` 差异归因于 `.tla` 的 `Stay` 终态自环（16 个终态）+ 初始态计数 |
 | 对抗破窗 | `negative_probe` 注入恒假不变量，TLC 非 0 退出并报 violated |
-| 决策留痕 | `decisions.tsv` 2026-12-29 toolchain 行 |
+| 决策留痕 | `decisions.tsv` 2026-12-29／2027-01-01 toolchain 行 |
 | 形式化背书 + CI 兜底 | 门禁项 `formal_tlc`（严格：缺 jar FAIL）；`.github/workflows/ci.yml` setup-java + fetch + verify 双矩阵 |
 | 复盘 | 本文即复盘载体；坑（中文路径调用姿势）入 L3 |
 

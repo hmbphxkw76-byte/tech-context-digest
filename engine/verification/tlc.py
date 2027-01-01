@@ -26,10 +26,13 @@ SPEC = ROOT / "engine" / "docs" / "Pipeline.tla"
 CFG = ROOT / "engine" / "docs" / "Pipeline.cfg"
 VENDOR_DIR = ROOT / "runtime" / "vendor"
 JAR_NAME = "tla2tools.jar"
+# 版本化资产 URL：不用 /releases/latest/download/——latest 可变，上游一发版旧锁定即失配
+# （实证 2026-12-31 v1.8.0 发布后 fetch 拒绝落位）。对齐 runbook L3「官方源固定 URL」。
 OFFICIAL_URL = ("https://github.com/tlaplus/tlaplus/releases"
-                "/latest/download/tla2tools.jar")
-# 首购实测自官方源的 SHA-256（2026-12-29 下载比对，与本地既存 jar 一致）
-KNOWN_SHA256 = "660e7b331afbf57249801377f8352d12d953c838bf94e1dedd6b4c42bc6766c8"
+                "/download/v1.8.0/tla2tools.jar")
+# v1.8.0「The Clarke release」，published 2026-12-31T14:54:24Z，4,516,775B。
+# 实证：正向 distinct=32 == BFS states=32、generated=49；反向注入恒假不变量被拦。
+KNOWN_SHA256 = "31fe0a81bb10c68f42b1a3fbfb9b3134122e866bfe6191869291b4d41a55191c"
 SUCCESS = "Model checking completed. No error has been found."
 STAT_RE = re.compile(r"(\d+) states generated, (\d+) distinct states found")
 

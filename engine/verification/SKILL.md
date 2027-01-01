@@ -66,6 +66,8 @@ python engine/verification/scripts/drive_e2e.py <mode>
 - 复验 payload 必须携带 `_tickets`（读 `run/retrieval_tickets.json`），与生产路径 `runner._gate_problems` 对齐；否则带 `ticket_id` 的合法 claim 会被误判为「引用不存在的补证工单」（已由 `gap` 场景实证并修复，见 `engine/docs/governance-review-2026-12-31-bi-zhi.md` P1）。
 - 阶段门重放限于契约齐备（C2/C4/C5/C6）的 run；失败 run 由 C1 来源政策检查与 `failures.jsonl` 存在性兜底。当前 63 个 run 中唯一失败 run（`teach-e2e`）无 C2–C6，该边界暂无实例，登记为已知接受边界。
 
+**快照缓存失效口径**（2027-01-01 必治闭环登记）：`snapshots.snapshot_index()` 按 `(相对路径, mtime_ns, size)` 签名复用、`snapshot_text()` 按 `(mtime_ns, size)` 复用，缓存为进程内状态；同尺寸且 mtime 未变的内容替换不会触发失效。当前引擎均为一次性 CLI 进程，无实际误判实例，登记为已知边界；若改为长驻服务须加内容哈希兜底。
+
 ## Evidence
 
 举证标准（缺一不可）：

@@ -44,7 +44,7 @@ python engine/verification/scripts/drive_e2e.py theme <theme>
 python engine/verification/scripts/drive_e2e.py cleanup
 ```
 
-**必须先备份台账再跑**：`happy` / `block` / `crash` 会向 `engine/run_log/ledger.jsonl` 追加审计事件，而 `cleanup` 只删 `runtime/agent/verify-*`，不撤销台账。跑完用备份覆盖回去，再跑一次 `python -m engine verify` 确认恢复全绿。
+**必须先备份台账再跑**：`happy` / `block` / `crash` 会向 `engine/run_log/ledger.jsonl` 追加审计事件，而 `cleanup` 只删 `runtime/agent/verify-*`，不撤销台账。**不得整文件覆盖**——先记录基准 `seq` 与链尾哈希；跑完优先用 `python -m engine.tools.ledger_merge --out engine/run_log/ledger.jsonl <备份> <当前>` 缝合（`ledger.jsonl` 是共享热点，多会话并发时覆盖会吞掉他人并行追加的事件），仅在确认无并发会话时才可用备份直接回写。最后跑一次 `python -m engine verify` 确认恢复全绿。
 
 ### 第 3 步　逐条比对
 
