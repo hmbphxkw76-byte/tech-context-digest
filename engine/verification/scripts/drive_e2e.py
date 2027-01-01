@@ -39,15 +39,28 @@ SNAP_REL = "data/raw/economy/global/macro-outlook/imf-weo-2026-04.md"
 ANCHOR = "World Economic Outlook, April 2026: Global Economy in the Shadow of War"
 SENTENCE = "IMF 4 月 WEO 将全球增长置于战争阴影之下。"
 
-# economy/global-macro-outlook 的注册骨架（themes/economy/report_structures.yaml）
-# 骨架门禁 G4 要求 C6.sections 与之逐字一致，合成夹具也须合规。
-C6_TITLES = ("核心判断", "一、增长前景", "二、通胀与能源",
-              "三、风险与政策含义", "决策件")
+# 骨架门禁 G4 要求 C6.sections 与 themes/<theme>/report_structures.yaml 逐字一致，
+# 合成夹具必须从同一注册表取标题——不得硬编码某一主题的骨架
+# （反例见 engine/docs/governance-review-2027-01-01-bi-zhi-3.md §四 G1）。
+
+def structure_titles(theme: str, scope: str) -> tuple[list[str], str]:
+    """从主题注册表解析合规骨架标题与其变体用途（注册表为唯一声明）。"""
+    from engine.tools import skeleton as SK
+
+    structure = SK.load_structure(theme)
+    candidates, unique = SK.resolve_variants(structure, scope or "")
+    if not candidates:
+        raise SystemExit(f"主题 {theme} 未解析出任何骨架变体（scope={scope!r}）")
+    if not unique:
+        print(f"[fixture] 提示：hint={scope or '(空)'!r} 未唯一命中，"
+              f"按首个候选变体构造（共 {len(candidates)} 个候选）")
+    variant = candidates[0]
+    return list(variant["skeleton"]), str(variant["usage"])
 
 
-def c6_sections(text: str) -> list[dict]:
-    return [{"title": t, "sentences": [{"text": text, "refs": ["clm-theme-1"]}]}
-            for t in C6_TITLES]
+def c6_sections(text: str, titles: list[str], ref: str) -> list[dict]:
+    return [{"title": t, "sentences": [{"text": text, "refs": [ref]}]}
+            for t in titles]
 
 
 def run_dir() -> Path:
@@ -87,6 +100,8 @@ def theme_payloads(theme: str, scope: str, run_id: str) -> tuple[dict[str, dict]
     sentence = _pick_sentence(snap.read_text(encoding="utf-8"))
     digest = fingerprint_file(snap)
     rel = snap.relative_to(ROOT).as_posix()
+    titles, usage = structure_titles(theme, scope)
+    print(f"[fixture] 主题 {theme} 骨架变体：{usage}")
     return {
         "C0": {"scope": scope, "period": "2026-12", "cycle": "baseline",
                "theme": theme, "run_id": run_id,
@@ -114,7 +129,7 @@ def theme_payloads(theme: str, scope: str, run_id: str) -> tuple[dict[str, dict]
                           "third_party_response": "其他官方机构尚未发布同口径文件",
                           "evidence_ids": ["clm-theme-1"]}]},
         "C6": {"period": "2026-12", "declared_level": "single_source",
-               "sections": c6_sections(sentence),
+               "sections": c6_sections(sentence, titles, "clm-theme-1"),
                "decisions": [{"decision_id": "d-1", "statement": sentence,
                               "evidence_level": "single_source",
                               "confidence": "low",
@@ -137,6 +152,11 @@ def theme_payloads(theme: str, scope: str, run_id: str) -> tuple[dict[str, dict]
 
 def payloads() -> dict[str, dict]:
     digest = fingerprint_file(ROOT / SNAP_REL)
+    titles, usage = structure_titles("economy", "global/macro-outlook")
+    assert titles == ["核心判断", "一、增长前景", "二、通胀与能源",
+                      "三、风险与政策含义", "决策件"], \
+        f"economy 夹具漂移：{titles}"
+    print(f"[fixture] 主题 economy 骨架变体：{usage}")
     return {
         "C0": {"scope": "global/macro-outlook", "period": "2026-12", "cycle": "monthly",
                "theme": "economy",
@@ -167,9 +187,7 @@ def payloads() -> dict[str, dict]:
                           "third_party_response": "主要央行维持紧缩倾向",
                           "evidence_ids": ["clm-imf-1"]}]},
         "C6": {"period": "2026-12", "declared_level": "single_source",
-               "sections": [{"title": t,
-                             "sentences": [{"text": SENTENCE, "refs": ["clm-imf-1"]}]}
-                            for t in C6_TITLES],
+               "sections": c6_sections(SENTENCE, titles, "clm-imf-1"),
                "decisions": [{"decision_id": "d-1", "statement": SENTENCE,
                               "evidence_level": "single_source", "confidence": "low",
                               "counterevidence": ["单月样本，季节调整口径待核"],
