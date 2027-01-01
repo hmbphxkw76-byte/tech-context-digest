@@ -51,6 +51,24 @@ description: tech-context-digest 任务总路由。接到「执行报告／跑�
 
 - 第 2 步默认**自动实施修复**：以预注册优先级与质量门槛（`AGENTS.md` 硬约束、`rebuild-blueprint.md` 基线、`python -m engine verify`）自动决策、择优执行，直到任务全部完成。仅 **PCE 强制触发点**（删文件、force-push、改 main、发外部消息等不可逆/共享状态动作）才暂停取确认。
 - 提交、推送另需确认；收口走并列的 **必清**（`.planning/skills/git-closeout/`），不在本链内。
+
+### 收敛保证（硬性约束，防无限循环）
+
+闭环**有界收敛**：任何不升级人工的自动运行必须在有限步内到达终态。开工前先读台账
+`engine/run_log/governance_gaps.json`（缺失则建空账），随后受四条约束：
+
+| 约束 | 触发 | 必须做的事 |
+|---|---|---|
+| R1 步数预算 | 单周期自动推进满 `ROUND_LIMIT=8` 步（每次修复 / 失败校验 / 修复前重评估各耗 1 步；**含「无未闭 gap 却仍不绿」的空转**） | 停止自动推进，`mark_escalated` 并取人工确认 |
+| R1′ 跨周期上限 | 累计开新周期/重置满 `CYCLE_LIMIT=3` 次 | 拒绝再开（`CycleLimitExhausted`），须人工裁定 |
+| R2 重复升级 | 同一 `gap_id` **累计**复现满 2 次未闭 | 转人工裁定，不再重试同一处 |
+| R3 回归守卫 | 上周期已收敛而本轮又现新 gap | 停下先判定：修复引入 还是 审计口径变化 |
+| R4 终态冻结 | `accepted_boundary`／`escalated` 的 gap 再现 | 直接忽略；人工只能经 `reopen_gap` 留痕重开 |
+
+- `gap_id` 用稳定标识（`维度:对象:短 slug`），**禁止**用行号或措辞原文；否则字面漂移会伪造「新」gap，台账永远清不空。
+- 状态迁移一律调 `engine/tools/governance.py`（`begin_cycle/begin_round/record_audit/record_fix/record_verify/mark_escalated/mark_accepted_boundary/reopen_gap`），不得绕过台账直接改文件。
+- 达 R1/R2/R3 任一条件即**停手报告**，不得为求绿灯放宽判据；升级后重开须显式 `begin_cycle` 并写明理由（人工确认）。
+- 机器背书：`python -m engine verify` 的 `governance`/`gov_model`/`gov_formal`/`gov_ledger`；规格 `engine/docs/Governance.tla`（设计基线见 blueprint §21）。
 - 收尾必须给出确切答复（三条全满足才可判「可安全关闭」）：① 本会话改动已全部提交并推送到远端；② 工作区无任何本会话的未提交/未暂存残留；③ 并发会话的改动与数据完整未受影响。任一不满足即答「不可关闭」并说明缺哪一条。
 
 ## 采集子路由（自动匹配来源可靠性）

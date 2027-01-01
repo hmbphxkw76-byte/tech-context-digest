@@ -359,7 +359,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）。
+核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）；治理闭环收敛（台账合法、无超时未闭／重复未升级／待处置回归，`governance`、`gov_model`、`gov_formal`、`gov_ledger`，基线 §21）。
 
 > 本节为摘要；全量门禁项与判定以 `python -m engine verify` 实际输出为准，二者不一致时先复核实测口径再回写本节（不以被判定对象自证）。
 
@@ -504,7 +504,31 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl + ret
 
 ---
 
-## 21. 参考
+## 21. 治理闭环与收敛保证（必治，v3.4 增补）
+
+必治不是「一路修到绿灯」的无限过程，而是**有界收敛的闭环**：任何不升级人工的自动运行，必须在有限步内到达终态（`done` 或 `escalated`）。靠四条机器可判的约束，而不是执行者自觉：
+
+| 约束 | 内容 | 机器判据 |
+|---|---|---|
+| R1 步数预算 | 单周期**自动推进**最多 `ROUND_LIMIT=8` 步（每次修复、失败校验、修复前重评估各耗 1 步，约 4 次完整尝试）；达限即拒推进——**含「无未闭 gap 却仍不绿」的空转与「审计↔修复」振荡** | `BudgetExhausted`、`gov_model` |
+| R1′ 跨周期上限 | 累计开新周期／重置最多 `CYCLE_LIMIT=3` 次——「升级→重置」不得零成本套娃 | `CycleLimitExhausted`、`_spend_cycle` |
+| R2 重复升级 | 同一 `gap_id` **累计**复现满 `REPEAT_LIMIT=2` 次 → 转人工裁定，不再自动重试 | `governance.escalations`、`gov_ledger` |
+| R3 回归守卫 | 上一周期已收敛而本轮又出现新 gap → 禁止自动续修，先人工判定是修复引入还是审计口径变化 | `session.regressed`、`next_action` |
+| R4 终态冻结 | `accepted_boundary` 与 `escalated` 不被自动重开；人工如需重开只能走 `reopen_gap` 并留痕 | `frozen_ids`、`record_audit` |
+
+**gap_id 必须是稳定标识**（`维度:对象:短 slug`），不得含行号或措辞原文——否则字面漂移会制造「新」gap，台账永远清不空，R1/R2 形同失效。
+
+载体与出处：台账 `engine/run_log/governance_gaps.json`；判定器 `engine/tools/governance.py`；形式化规格 `engine/docs/Governance.tla`（＋ `Governance.cfg`），穷举与反向探针 `engine/verification/governance_model.py`。核心性质：**自动转移子图无环**，且 TLC 可达状态与 BFS 穷举逐值对账（实测 `distinct = bfs_states = 273`）；反向探针注入「去步数守卫」与「计数器归零」，必须分别被 `RoundBounded`/`TypeOK` 抓住、检出长度为 5 的环。
+
+门禁落点：`python -m engine verify` 的 `governance`（台账反例 12 组）、`gov_model`（无环＋有界）、`gov_formal`（TLC 正/反两例）、`gov_ledger`（无超时未闭、无重复未升级、无待处置回归、无口径冲突）。
+
+另：`reset_session`/新开周期仅在终态可用且累计受限（R1′），是人工续跑入口而非绕过预算的后门；`record_audit` 仅在**上一次校验为绿**时关闭在修项（防「失败修复被空审计关闭」的假收敛）；`save` 原子落盘。
+
+> 与 §12.1 同理：本节为摘要，全量判据以 `python -m engine verify` 实测输出为准；不一致时先复核实测口径再回写本节（不以被判定对象自证）。
+
+---
+
+## 22. 参考
 
 - 仓库规约：[AGENTS.md](../../AGENTS.md)
 - 设计决策理由：[design-rationale.md](design-rationale.md)

@@ -11,8 +11,9 @@ from pathlib import Path
 
 from engine.scheduler import plan as sched_plan
 from engine.scheduler import runner, state as sched_state
-from engine.tools import (checklists, contracts, fingerprint, gates, ledger,
-                          ledger_merge, policy, retrieval, snapshots)
+from engine.verification import governance_model as gov_model
+from engine.tools import (checklists, contracts, fingerprint, gates, governance,
+                          ledger, ledger_merge, policy, retrieval, snapshots)
 from engine.tools.report_render import doc_pair_problems, reference_problems
 from engine.tools.independence import report_problems
 
@@ -181,7 +182,8 @@ def check_content_layer() -> tuple[str, str]:
 # 核心资产保护（AGENTS.md 硬约束）：这些路径不得删除，缺失即 FAIL。
 # fact_cards / vocabulary 已于 v3.1 平台化重建移除；若日后重建则重新纳入保护。
 PROTECTED_PATHS = ("content", "data", "engine/templates")
-PROTECTED_FILES = ("engine/run_log/ledger.jsonl",)
+PROTECTED_FILES = ("engine/run_log/ledger.jsonl",
+                    "engine/run_log/governance_gaps.json")
 OPTIONAL_PROTECTED = ("engine/fact_cards", "engine/vocabulary")
 
 
@@ -306,6 +308,64 @@ def check_report_uniqueness(base: Path | None = None) -> tuple[str, str]:
     return ("FAIL" if problems else "OK"), detail + ("；" + "；".join(problems) if problems else "")
 
 
+def check_governance_ledger() -> tuple[str, str]:
+    """治理台账机器判据：结构合法 + 无超时未闭 + 无重复未升级 + 无待处理回归。
+
+    台账缺失（骨架期）按既有口径 SKIP，不伪造绿灯；一旦建立即受约束。
+    """
+    if not governance.STATE_PATH.is_file():
+        return "SKIP", "治理台账尚未建立（首次必治时创建）"
+    try:
+        doc = governance.load()
+        problems = governance.validate(doc)
+        sess = doc["session"]
+        n_open = len(governance.open_gaps(doc))
+        # 常量一致性：台账里的预算/上限必须与代码常量同源，
+        # 否则「手改 limit 放大」就能让预算永不触发（等同绕过 R1/R2）。
+        for key, want in (("round_limit", governance.ROUND_LIMIT),
+                          ("repeat_limit", governance.REPEAT_LIMIT),
+                          ("max_cycles", governance.CYCLE_LIMIT)):
+            if doc.get(key) != want:
+                problems.append(
+                    f"{key}={doc.get(key)!r} 与代码常量 {want} 不一致：台账可能被手改")
+        # R1：轮次预算**无条件**校验——没有未闭项却空转到越界同样违规。
+        limit = doc.get("round_limit")
+        if (isinstance(limit, int) and not isinstance(limit, bool)
+                and sess.get("round", 0) >= limit
+                and sess.get("phase") not in ("done", "escalated")):
+            problems.append(
+                f"自动推进步数已达上限：round={sess.get('round')} >= limit={limit}，"
+                f"且会话未终态——任何情况下都不得再自动推进，必须升级人工")
+        # R2：同一 gap 累计复现满上限却未升级（终局项不计）。
+        rlimit = doc.get("repeat_limit")
+        for g in governance.open_gaps(doc):
+            if isinstance(rlimit, int) and not isinstance(rlimit, bool) \
+                    and g["occurrences"] >= rlimit:
+                problems.append(
+                    f"{g['gap_id']} 累计复现 {g['occurrences']} 次未升级："
+                    f"必须转人工裁定")
+        # R3：回归信号未处置。
+        if sess.get("regressed"):
+            problems.append("存在回归未处置：上一周期收敛后本轮又出现新 gap，须人工裁定")
+        # 口径冲突：审计无未闭项但机器判据仍红。
+        if (n_open == 0 and sess.get("last_verify") == "fail"
+                and sess.get("phase") not in ("done", "escalated")):
+            problems.append("口径冲突：无未闭 gap 但最近 verify 为 fail，须人工裁定")
+        # 终态一致性：done/escalated 不得留有未闭项；收敛必须建立在机器校验为绿之上。
+        if sess.get("phase") in ("done", "escalated") and n_open:
+            problems.append(
+                f"终态不一致：phase={sess.get('phase')} 却仍有 {n_open} 个未闭 gap")
+        if (sess.get("phase") == "done"
+                and sess.get("last_verify") != "ok"):
+            problems.append("终态不一致：done 但 last_verify 不是 ok（不得把红当成绿）")
+        detail = (f"未闭 {n_open}／总计 {len(doc['gaps'])}；"
+                  f"phase={sess['phase']} round={sess['round']}")
+    except Exception as exc:  # noqa: BLE001 - 损坏台账必须 FAIL，不得拖垮整体
+        return "FAIL", f"台账不可读或结构异常：{type(exc).__name__}: {exc}"
+    return ("FAIL" if problems else "OK"), detail + (
+        "；" + "；".join(problems[:4]) if problems else "")
+
+
 def _theme_check() -> tuple[str, str]:
     profiles = sorted(policy.THEMES_DIR.glob("*/profile.json"))
     if not profiles:
@@ -341,6 +401,10 @@ def run_all() -> dict:
         ("agents", "CrewAI 七单元装配", _import_self_test("engine.agents.roles")),
         ("crew", "CrewAI 顺序 crew 装配", _import_self_test("engine.agents.crew")),
         ("independence", "发布物外部独立性自检", _import_self_test("engine.tools.independence")),
+        ("governance", "治理闭环台账与收敛判定", governance.self_test),
+        ("gov_model", "治理闭环收敛穷举（无环/预算有界）",
+         _import_self_test("engine.verification.governance_model")),
+        ("gov_formal", "治理闭环 TLC 正反两例", gov_model.formal_self_test),
     ]
     results = []
     passed = True
@@ -367,6 +431,7 @@ def run_all() -> dict:
         ("themes", "主题白名单可解析", _theme_check()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),
+        ("gov_ledger", "治理台账合法性与收敛约束", check_governance_ledger()),
         ("evidence_audit", "证据强度对抗审计", check_evidence_audit()),
         ("independence", "发布物外部独立性", check_independence()),
     ]:

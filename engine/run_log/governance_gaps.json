@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "round_limit": 8,
+  "repeat_limit": 2,
+  "session": {
+    "phase": "idle",
+    "round": 0,
+    "last_verify": "ok",
+    "cycles": 0
+  },
+  "gaps": [
+    {
+      "gap_id": "engine:skeleton:report-structures-unenforced",
+      "severity": "P0",
+      "status": "open",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/report_render.py:208（渲染期不读 themes/*/report_structures.yaml）；承诺见 engine/docs/rebuild-blueprint.md:204",
+      "note": "§6.1 要求 C6.sections 节序/必选节与注册表逐字一致，无 Python 消费者；实证漂移见 engine/docs/governance-review-2027-01-01-bi-zhi-2.md:77",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:blueprint:conformance-unverified",
+      "severity": "P0",
+      "status": "open",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/verify.py:319（run_all 无蓝图一致性检查）；蓝图书明唯一事实源 rebuild-blueprint.md:3",
+      "note": "「蓝图是唯一真相来源」无机器判据，靠人工评审发现漂移（实证：real-estate-investment 类型回写）",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:contracts:c0-validate-unwired",
+      "severity": "P1",
+      "status": "open",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/contracts.py:87-102（C0.validate 定义但零调用方）",
+      "note": "契约链首环未接入校验",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:gates:g1-dual-entry",
+      "severity": "P1",
+      "status": "open",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/gates.py:196 与 engine/scheduler/runner.py:152-156、engine/verify.py:102",
+      "note": "G1 存在两套聚合入口，靠 verify 补齐才等价，属可漂移点",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:scheduler:attempt-not-auto-incremented",
+      "severity": "P1",
+      "status": "open",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/verification/scripts/drive_e2e.py:37（ATTEMPT=1 显式传入）",
+      "note": "「重试写新 attempt」靠调用方纪律，非机器强制",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "docs:blueprint:version-label-drift",
+      "severity": "P1",
+      "status": "open",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/contracts.py:18（SCHEMA_VERSION=3.2）vs engine/docs/rebuild-blueprint.md:220（§6.3 标 v3.3）",
+      "note": "版本标识不同源，易掩盖契约变更",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:evidence-audit:theme-parameterization",
+      "severity": "P2",
+      "status": "open",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/docs/governance-review-2026-12-31-bi-zhi.md:55（曾硬编码 japan）；疑似已由 1484fa5 处理",
+      "note": "待核实后关闭或修复",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:snapshots:cache-freshness",
+      "severity": "P3",
+      "status": "accepted_boundary",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/snapshots.py:22-33（签名不含内容哈希）",
+      "note": "登记理由：当前均为一次性 CLI 进程，暂无陈旧实例；若长驻化须加内容哈希兜底",
+      "was_boundary": true,
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:llm-gate:ide-execution-path-coverage",
+      "severity": "P3",
+      "status": "accepted_boundary",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/agents/llm_gate.py:19-26（仅认宿主会话标记，仅覆盖 crew 装配路径）",
+      "note": "登记理由：真实生产路径是 IDE 子代理按 skill 执行，不在 Python 内，属结构性局限；只能靠留痕与规程，不伪装成已解决",
+      "was_boundary": true,
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:r1-bypass-idle-red",
+      "severity": "P0",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/governance.py:begin_round / next_action",
+      "note": "「无未闭 gap 但 verify 红」可无限开轮空转（对抗实测 round=20 仍不升级）；处置：begin_round 改无条件预算守卫；next_action 在无 gap 且红时返回 escalate；模型加 red 状态与 VerifyBack/AuditCheck 转移",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:frozen-reopen-by-fix",
+      "severity": "P0",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/governance.py:record_fix",
+      "note": "record_fix 可把 accepted_boundary/closed 重开为 fixed，R4 在状态层被破；处置：record_fix 拒绝 FROZEN/closed/verified；新增 reopen_gap 人工出口并留痕；冻结集合含 escalated",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:ledger-fragility",
+      "severity": "P1",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/verify.py:check_governance_ledger",
+      "note": "台账 schema 不符或键缺失时 verify 直接崩溃（ValueError/KeyError），非判定而是异常；处置：整函数兜异常返回 FAIL；validate 增 limit/round/occurrences 类型校验；PROTECTED_FILES 纳入 governance_gaps.json",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:h1-audit-self-loop",
+      "severity": "P0",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/governance.py:begin_round",
+      "note": "审计相位下 begin_round 自环零计费（实测 20000 次空转 round=0）；处置：audit/fix 相位的重复开轮均计入步数预算",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:h2-reopen-escalate-oscillation",
+      "severity": "P0",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/governance.py:reopen_gap/mark_escalated",
+      "note": "升级↔重开可零成本无限翻转（实测 20000 次 round=0）；处置：重开禁止在会话终态直接进行，必经受 CYCLE_LIMIT 约束的重置；重复升级拒绝",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:h3-cycle-limit-unformalised",
+      "severity": "P1",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/verification/governance_model.py",
+      "note": "CYCLE_LIMIT 只存在于实现与台账，无形式化覆盖；处置：新增 cycle_probe 独立穷举（安全版有界/去上限反例版检出越界）+ conformance 三处常量对账",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:p1-false-convergence",
+      "severity": "P0",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/governance.py:record_audit",
+      "note": "失败校验的修复被空审计关闭，形成假收敛；处置：仅在 last_verify==ok 时才把在修项转 closed",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:p2-cycle-budget-bypass",
+      "severity": "P0",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 1,
+      "last_round": 1,
+      "evidence": "engine/tools/governance.py:reset_session",
+      "note": "升级→重置零成本套娃（实测 20 次 round 恒 0）；处置：reset/begin_cycle 计入 cycles，超 CYCLE_LIMIT=3 抛 CycleLimitExhausted",
+      "was_frozen": false,
+      "frozen_as": null
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "phase": "audit",
+      "new": [
+        "engine:skeleton:report-structures-unenforced",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:gates:g1-dual-entry",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "docs:blueprint:version-label-drift",
+        "engine:evidence-audit:theme-parameterization"
+      ],
+      "closed": [],
+      "note": "建账依据：2027-01-01 架构蓝图↔实现↔治理闭环评估（本会话只读审计）＋两轮必治评审（2026-12-31、2027-01-01）"
+    },
+    {
+      "round": 1,
+      "phase": "fix",
+      "new": [],
+      "closed": [
+        "engine:governance:r1-bypass-idle-red",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:ledger-fragility"
+      ],
+      "note": "第 1 轮对抗复核（platform-governance 十维度 + 代码双轴/interrogate）发现三项实现缺口，同轮修复并复验：governance.self_test 9 组反例、gov_model/TLC distinct=72==BFS 均通过"
+    },
+    {
+      "round": 1,
+      "phase": "fix",
+      "new": [],
+      "closed": [
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass"
+      ],
+      "note": "第 2–5 轮对抗复核（代码双轴 + interrogate + 两轮收敛性终验）发现并同轮修复 R1 空转子、fix↔verify 不计费、reset_session 绕过、假收敛、套娃、审计自环、升级↔重开振荡；反例从 7 组增至 12 组，TLC/BFS 对账 distinct=273"
+    }
+  ],
+  "max_cycles": 3
+}
