@@ -16,6 +16,7 @@ from engine.tools import contracts as C
 from engine.tools import evidence_audit as EA
 from engine.tools import policy as P
 from engine.tools import retrieval as R
+from engine.tools import skeleton as SK
 from engine.tools import snapshots as S
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -193,12 +194,35 @@ def g4_draft(draft: Any, claim_levels: dict[str, str],
     return problems
 
 
+def g1_gate(candidates: list[Any], c1_items: list | None = None,
+            theme: str = "") -> list[str]:
+    """G1 唯一聚合入口：候选集判定 + 禁用源命中（与采集/核验共用同一来源政策）。
+
+    此前 runner 自行拼接 `g1_candidates` 与 `policy.check_items`，而
+    `run_pipeline_gates` 只跑前者——两套入口靠 verify 补齐才等价，属可漂移点。
+    现在生产路径与复验都调本函数。
+    """
+    problems = g1_candidates(candidates)
+    if c1_items is not None:
+        if not isinstance(c1_items, list):
+            return problems + ["G1：C1.items 类型错误（须为列表）"]
+        bad = [i for i in c1_items if not isinstance(i, dict)]
+        if bad:
+            # 失败要响：畸形条目如实报出，不静默丢弃、也不抛异常拖垮门禁
+            problems.append(f"G1：C1.items 含 {len(bad)} 个非对象条目")
+        problems.extend(P.check_items([i for i in c1_items if isinstance(i, dict)],
+                                      theme=theme))
+    return problems
+
+
 def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
     """对一份运行产物依次跑四道门，返回每道门的问题清单。"""
     period = payload.get("period", "")
     claims = _claims(payload.get("claims", []))
     result = {
-        "G1": g1_candidates(payload.get("candidates", [])),
+        "G1": g1_gate(payload.get("candidates", []),
+                      payload.get("_c1_items"),
+                      theme=str(payload.get("theme", ""))),
         "G2": g2_evidence(claims, period=period,
                           snapshot_index=payload.get("_snapshot_index"),
                           snapshot_root=payload.get("_snapshot_root"),
@@ -217,6 +241,13 @@ def run_pipeline_gates(payload: dict[str, Any]) -> dict[str, list[str]]:
     result["G4"] = g4_draft(_draft(draft), claim_levels,
                               units_count=len(payload.get("units") or [])) \
         if draft else ["G4：无草稿"]
+    # 蓝图 §6.1：C6.sections 的节序与必选节须与 themes/<theme>/report_structures.yaml 逐字一致。
+    # 调用方注入 _structure（注册表解析结果）与 _structure_hint（run 标识）时生效；
+    # 未注入（如形式化对账场景）时保持原行为，不误报。
+    if draft and payload.get("_structure") is not None:
+        titles = [str(s.get("title", "")) for s in draft.get("sections", [])]
+        result["G4"].extend(SK.problems(titles, payload["_structure"],
+                                         str(payload.get("_structure_hint", ""))))
     if "deck" not in payload:
         result["G5"] = ["G5：未提供 C7 Deck"]
     elif not draft:

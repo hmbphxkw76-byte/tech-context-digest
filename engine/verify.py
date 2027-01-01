@@ -11,9 +11,10 @@ from pathlib import Path
 
 from engine.scheduler import plan as sched_plan
 from engine.scheduler import runner, state as sched_state
-from engine.verification import governance_model as gov_model
+from engine.verification import blueprint_parity, governance_model as gov_model
 from engine.tools import (checklists, contracts, fingerprint, gates, governance,
                           ledger, ledger_merge, policy, retrieval, snapshots)
+from engine.tools import skeleton
 from engine.tools.report_render import doc_pair_problems, reference_problems
 from engine.tools.independence import report_problems
 
@@ -102,15 +103,27 @@ def check_run_products() -> tuple[str, str]:
         if c1:
             problems.extend(f"{rid} C1：{p}" for p in policy.check_items(
                 c1.get("items", []), theme=str((c0 or {}).get("theme", ""))))
+        struct = None
+        _theme = str((c0 or {}).get("theme", ""))
+        if _theme and all((c2, c4, c5, c6)):
+            try:
+                struct = skeleton.load_structure(_theme)
+            except Exception as exc:  # noqa: BLE001 - 注册表缺陷要如实报出
+                problems.append(f"{rid} 骨架注册表不可用：{exc}")
         if all((c2, c4, c5, c6)):
             # _tickets 必须与生产路径对齐（runner._gate_problems）：否则带 ticket_id 的
             # 合法 claim 会被复验误判为「引用不存在的补证工单」。见治理评审 2026-12-31-bi-zhi P1。
+            if struct is not None:
+                payload_pre = {"_structure": struct, "_structure_hint": run.parent.name}
+            else:
+                payload_pre = {}
             payload = {"period": (c0 or {}).get("period", ""),
                        "theme": (c0 or {}).get("theme", ""),
                        "candidates": c2.get("items", []), "claims": c4.get("claims", []),
                        "conflicts": c4.get("conflicts"),
                        "units": c5.get("units", []), "draft": c6,
-                       "_tickets": retrieval.load_tickets(run / "retrieval_tickets.json")}
+                       "_tickets": retrieval.load_tickets(run / "retrieval_tickets.json"),
+                       **payload_pre}
             if c7:
                 payload["deck"] = c7
             replay = gates.run_pipeline_gates(payload)
@@ -401,6 +414,9 @@ def run_all() -> dict:
         ("agents", "CrewAI 七单元装配", _import_self_test("engine.agents.roles")),
         ("crew", "CrewAI 顺序 crew 装配", _import_self_test("engine.agents.crew")),
         ("independence", "发布物外部独立性自检", _import_self_test("engine.tools.independence")),
+        ("skeleton", "报告骨架与注册表逐字一致", skeleton.self_test),
+        ("blueprint_parity", "蓝图表格↔代码常量一致（唯一事实源）",
+         _import_self_test("engine.verification.blueprint_parity")),
         ("governance", "治理闭环台账与收敛判定", governance.self_test),
         ("gov_model", "治理闭环收敛穷举（无环/预算有界）",
          _import_self_test("engine.verification.governance_model")),

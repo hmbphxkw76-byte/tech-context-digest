@@ -19,6 +19,7 @@ from engine.tools import gates as G
 from engine.tools import ledger as L
 from engine.tools import policy as P
 from engine.tools import retrieval as R
+from engine.tools import skeleton as SK
 from engine.tools import snapshots as SN
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -149,12 +150,10 @@ def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[s
         rows = payload.get("items") if payload else None
         if not isinstance(rows, list):
             return ["G1：C2.items 缺失或类型错误"]
-        problems = G.g1_candidates([C.candidate_from_dict(d) for d in rows])
-        # 蓝图 §7 G1 通过条件之一「无禁用源命中」：与采集/核验共用同一套来源政策裁决。
+        # G1 唯一入口（g1_gate）：候选集判定 + 禁用域检查，生产/复验同判据。
         raw = _safe_load(run, "C1") or {}
         items = raw.get("items") if isinstance(raw.get("items"), list) else []
-        problems.extend(P.check_items(items, theme=theme))
-        return problems
+        return G.g1_gate([C.candidate_from_dict(d) for d in rows], items, theme)
     if name == "G2":
         payload = _load(run, "C4")
         rows = payload.get("claims") if payload else None
@@ -172,8 +171,19 @@ def _gate_problems(name: str, run: Path, period: str, theme: str = "") -> list[s
         return G.g3_analysis(units, {c["claim_id"] for c in evidence.get("claims", [])})
     if name == "G4":
         draft_data = _load(run, "C6")
-        return G.g4_draft(C.draft_from_dict(draft_data), _claim_levels(run)) \
-            if draft_data else ["G4：缺少 C6 Draft"]
+        if not draft_data:
+            return ["G4：缺少 C6 Draft"]
+        problems = list(G.g4_draft(C.draft_from_dict(draft_data), _claim_levels(run)))
+        # 蓝图 §6.1：节序/必选节须与主题注册表逐字一致（P0 缺口落地点）。
+        if theme:
+            try:
+                struct = SK.load_structure(theme)
+            except Exception as exc:  # noqa: BLE001 - 注册表缺陷要如实报出
+                problems.append(f"G4：骨架注册表不可用：{exc}")
+            else:
+                titles = [str(s.get("title", "")) for s in draft_data.get("sections", [])]
+                problems.extend(SK.problems(titles, struct, run.parent.name))
+        return problems
     if name == "G5":
         deck_data = _load(run, "C7")
         draft_data = _load(run, "C6")
@@ -279,12 +289,18 @@ def _inputs_hash(run: Path, codes: tuple[str, ...]) -> str:
     return digest.hexdigest()
 
 
-def orchestrate(run_id: str, attempt: int = 1) -> dict:
-    """按阶段顺序推进；任一环节异常或未过门都停在原地并置 failed。
+def orchestrate(run_id: str, attempt: int | None = None) -> dict:
+    """跑一个 run。``attempt=None``（默认）时自动取下一个 attempt——
+    重试写新 attempt、不覆盖已验收契约（蓝图 §6 不变量），由机器保证而非调用方纪律。
+    续跑复用历史验收时显式传入原 attempt。
+
+    按阶段顺序推进；任一环节异常或未过门都停在原地并置 failed。
 
     每次调用都在 run 目录留下 orchestrate.json（判定证据）、failures.jsonl
     （失败留痕），并通过台账写入管线自产的 RUN_ACCEPTED / RECEIPT / GATE_BLOCKED。
     """
+    if attempt is None:
+        attempt = STORE.next_attempt(run_id)
     run = S.run_dir(run_id, attempt)
     run.mkdir(parents=True, exist_ok=True)
     state = S.load_state(run_id, attempt) or S.RunState(

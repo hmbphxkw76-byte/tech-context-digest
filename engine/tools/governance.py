@@ -391,6 +391,20 @@ def record_fix(doc: dict, gap_id: str, note: str = "") -> dict:
     return doc
 
 
+def record_fix_many(doc: dict, items: list[tuple[str, str]]) -> dict:
+    """批量登记同一批修复：语义等价于逐项 ``record_fix``，**每项各计 1 步**。
+
+    只为减少「审计-修复-校验」的机械往返，不改变预算口径与判定标准；
+    批量结束后相位停在 ``fix``，等待一次 ``record_verify``。
+    """
+    for i, (gap_id, note) in enumerate(items):
+        doc = record_fix(doc, gap_id, note)
+        if i < len(items) - 1:
+            # 后续还要修别的 gap：回到 fix 相位；最后一项保持「待校验」
+            doc["session"]["phase"] = "fix"
+    return doc
+
+
 def record_verify(doc: dict, ok: bool) -> dict:
     """登记一次校验：绿且无未闭项 → 收敛；否则消耗 1 步并回审计（对齐 VerifyBack）。"""
     sess = doc["session"]

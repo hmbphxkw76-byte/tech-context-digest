@@ -15,7 +15,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
-SCHEMA_VERSION = "3.2"
+# 与设计基线主版本严格同源（rebuild-blueprint.md 标题）；由 blueprint_parity 机器对账
+SCHEMA_VERSION = "3.4"
 
 # 秩越大越可信：assumption < inference < single_source < multi_confirmed < official_verified
 LEVELS = ("assumption", "inference", "single_source", "multi_confirmed", "official_verified")
@@ -395,10 +396,44 @@ class Receipt:
 # ---------------------------------------------------------------- 解码
 
 
+_FROM_DICT = {}
+
+
+def _build(code: str, data: dict):
+    """把落盘契约还原为数据类；无对应类的契约（C3/C8）返回 None。"""
+    if code == "C0":
+        return Brief(scope=str(data.get("scope", "")), period=str(data.get("period", "")),
+                     cycle=str(data.get("cycle", "")), theme=str(data.get("theme", "")),
+                     allowed_domains=list(data.get("allowed_domains") or []),
+                     metric_ids=list(data.get("metric_ids") or []))
+    if code == "C1":
+        return RawItem(item_id=str(data.get("item_id", "")), url=str(data.get("url", "")),
+                       domain=str(data.get("domain", "")), tier=str(data.get("tier", "")),
+                       lang=str(data.get("lang", "")), snapshot_ref=str(data.get("snapshot_ref", "")),
+                       fetched_at=str(data.get("fetched_at", "")))
+    fn = _FROM_DICT.get(code)
+    return fn(data) if fn else None
+
+
+def contract_problems(code: str, data: dict) -> list[str]:
+    """对落盘契约执行其自身 validate()——唯一入口与复验共用同一判据。"""
+    obj = _build(code, data or {})
+    if obj is None or not hasattr(obj, "validate"):
+        return []
+    try:
+        return [f"{code}：{p}" for p in obj.validate()]
+    except Exception as exc:  # noqa: BLE001 - 结构损坏必须如实报出
+        return [f"{code}：反序列化失败 {type(exc).__name__}: {exc}"]
+
+
 def candidate_from_dict(data: dict) -> Candidate:
     return Candidate(**{k: v for k, v in data.items()
                         if k in {"item_id", "dedup_key", "relevance_score",
                                  "info_gain", "filter_reason"}})
+
+
+# 注册发生在全部解码函数定义之后，避免前向引用
+_FROM_DICT.update({"C2": candidate_from_dict})
 
 
 def claim_from_dict(data: dict) -> EvidenceClaim:
@@ -447,6 +482,10 @@ def deck_from_dict(data: dict) -> Deck:
                 source_draft=data.get("source_draft", ""),
                 slides=slides, style=dict(data.get("style", {})),
                 pending=list(data.get("pending", [])))
+
+
+_FROM_DICT.update({"C4": claim_from_dict, "C5": unit_from_dict,
+                   "C6": draft_from_dict, "C7": deck_from_dict})
 
 
 # ---------------------------------------------------------------- 跨来源冲突裁决

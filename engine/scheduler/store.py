@@ -11,7 +11,24 @@ import json
 import re
 from pathlib import Path
 
+from engine.tools import contracts as C
+
+ROOT = Path(__file__).resolve().parents[2]
+RUNS_ROOT = ROOT / "runtime" / "agent"
 ARCHIVE_RE = re.compile(r"^(?P<code>C\d+)\.v(?P<k>\d+)\.json$")
+
+
+class ContractInvalid(RuntimeError):
+    """契约未通过自身 validate()——禁止经唯一入口落盘。"""
+
+
+def next_attempt(run_id: str) -> int:
+    """该 run 的下一个 attempt 号（已有最大 attempt + 1；无则 1）。"""
+    base = RUNS_ROOT / run_id
+    if not base.is_dir():
+        return 1
+    nums = [int(p.name) for p in base.iterdir() if p.is_dir() and p.name.isdigit()]
+    return max(nums) + 1 if nums else 1
 
 
 def versions(run: Path, code: str) -> list[int]:
@@ -38,10 +55,14 @@ def _same_content(target: Path, data: dict) -> bool:
 
 
 def save_contract(run: Path, code: str, data: dict) -> Path:
-    """写入 ``CN.json``；若磁盘上的旧版内容不同，先归档为 ``CN.vK.json``。
+    """唯一验收入口（蓝图 §13.6）：写入前跑契约自身 validate()，不合格即拒。
 
+    写入 ``CN.json``；若磁盘上的旧版内容不同，先归档为 ``CN.vK.json``。
     内容相同（含仅格式差异）则不产生新归档（幂等重写不制造噪音）。
     """
+    problems = C.contract_problems(code, data)
+    if problems:
+        raise ContractInvalid(f"{code} 未通过校验，拒绝写入：{'；'.join(problems)}")
     run.mkdir(parents=True, exist_ok=True)
     target = run / f"{code}.json"
     payload = _dump(data)
@@ -57,8 +78,13 @@ def self_test() -> int:
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         run = Path(tmp)
-        first = {"items": [{"item_id": "i-1"}]}
-        second = {"items": [{"item_id": "i-2"}]}
+        def item(i: int) -> dict:
+            return {"item_id": f"i-{i}", "url": f"https://example.org/{i}",
+                    "domain": "example.org", "tier": "media", "lang": "en",
+                    "snapshot_ref": f"sha256:{i}",
+                    "fetched_at": "2026-12-31T00:00:00Z"}
+
+        first, second = item(1), item(2)
         save_contract(run, "C1", first)
         assert (run / "C1.json").read_text(encoding="utf-8") == _dump(first)
         assert versions(run, "C1") == [], "首次写入不应产生归档"
@@ -74,7 +100,16 @@ def self_test() -> int:
 
         save_contract(run, "C1", first)
         assert versions(run, "C1") == [1, 2], versions(run, "C1")
-    print("[OK] 契约归档自检通过")
+
+        # 反例：不合格契约必须被唯一入口拒绝（不得落盘）
+        try:
+            save_contract(run, "C1", {"item_id": "i-3"})
+        except ContractInvalid:
+            pass
+        else:
+            raise AssertionError("不合规 C1 竟被写入")
+        assert json.loads((run / "C1.json").read_text(encoding="utf-8"))["item_id"] == "i-1"
+    print("[OK] 契约归档自检通过（版本化 + 校验拒写反例）")
     return 0
 
 

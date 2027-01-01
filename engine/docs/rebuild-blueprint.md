@@ -1,10 +1,12 @@
-# tech-context-digest 平台架构蓝图 v3.2
+# tech-context-digest 平台架构蓝图 v3.4
 
 > 状态：现行设计基线（唯一事实源）。
 > 定位调整（2026-12-28）：从「报告生产仓库」升级为「通用信息收集、分析与决策支撑底座」。
 > 前置版本：v1、v2 已归档于 `_backup_pre_rebuild_2026-12-28/`，不再作为施工依据。
 > v3.1 增补：方法论底座（§19）与完整闭环九环（§20），把信息论、决策论、博弈论与行业方法论落成机制。
 > v3.2 增补：新增第七单元 Presenter（§4、§6、§7、§20），报告可派生为逐句可追溯的演示件。
+> v3.3 增补：§6.3 缺口驱动定向补证（工单状态机）。
+> v3.4 增补：§21 治理闭环与收敛保证（必治有界收敛 R1–R4）；§6.1 骨架一致性、§12.1 门禁摘要已机器化（`blueprint_parity`）。
 
 ---
 
@@ -201,7 +203,7 @@ flowchart TB
 - 来源标注（全项目统一「编号上标＋参考文献」）：md 证据稿正文用 `【clm-XX】` 并附文末纯文本文献条目；HTML 正文用数字上标 `<sup><a href=URL target="_blank" rel="noopener">[n]</a></sup>`，footer 用 `<section class="refs">` 文献表，著录 GB/T 7714—2025：`机构·题名[EB/OL].（定位） URL. 访问 YYYY-MM-DD. <tier> <claim_id>`；md 每个 clm id 必须出现在 HTML 文献表、正文上标 href 必须与文献表一致，断链即拦。唯一 HTML 版式 `engine/templates/report.html` 必须含 `{{references}}` 注入与 `.refs` 样式。文献表默认折叠：`<details class="refs-fold"><summary>参考文献（N 条·点击展开）</summary>` 包裹文献块且不带 `open`（打印时经 `@media print` 强制展开）；由渲染器统一产出，`reference_problems()` 门禁强制，新模板/手写产物缺折叠或带 `open` 即拦。
 - 真实 URL 取自快照元数据（`level_basis.archive_hash` 反查 `data/raw/**` 的 `source_url:`／`抓取来源：`／`# 快照：`）；**无 URL 拒绝渲染**，不允许静默缺源。来源域以 `data/processed/**/source_registry.json` 为登记口径，新增采集域须先登记，避免触发独立性 F2。
 - `C4.claims[].locator` 指向快照段落或表格位置；缺失则该 claim 最高 `single_source`。
-- 章节骨架由 `themes/<theme>/report_structures.yaml` 指定的类型模板固化（§5.3）；`C6.sections` 的节序与必选节须与之逐字一致。
+- 章节骨架由 `themes/<theme>/report_structures.yaml` 指定的类型模板固化（§5.3）；`C6.sections` 的节序与必选节须与之逐字一致。已由 `engine/tools/skeleton.py` 机器化（零依赖 YAML 子集解析 + G4 内建比对 + verify 复验），特性见 `verification/features/skeleton-parity.md`。
 
 ### 6.2 呈现件与草稿
 
@@ -359,7 +361,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）；治理闭环收敛（台账合法、无超时未闭／重复未升级／待处置回归，`governance`、`gov_model`、`gov_formal`、`gov_ledger`，基线 §21）。
+核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）；治理闭环收敛（台账合法、无超时未闭／重复未升级／待处置回归，`governance`、`gov_model`、`gov_formal`、`gov_ledger`，基线 §21）；报告骨架与主题注册表逐字一致（`skeleton`，G4 内建）；蓝图表格↔代码常量对账（`blueprint_parity`，类型表/门表/版本/等级）。
 
 > 本节为摘要；全量门禁项与判定以 `python -m engine verify` 实际输出为准，二者不一致时先复核实测口径再回写本节（不以被判定对象自证）。
 
@@ -397,7 +399,7 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 ### 13.6 契约写入入口与例外
 
-- **唯一验收入口**：单元产物经 `scheduler.store.save_contract` 落 `<run_id>/<attempt>/CN.vK.json`，版本化归档，旧版不覆盖。
+- **唯一验收入口**：单元产物经 `scheduler.store.save_contract` 落 `<run_id>/<attempt>/CN.vK.json`，版本化归档，旧版不覆盖；写入前跑契约自身 `validate()`（`contracts.contract_problems`），不合格即拒。重试时 `runner.orchestrate(run_id)` 默认写**新 attempt**（`store.next_attempt`），续跑复用需显式传原 attempt。
 - **例外一（调度器合成）**：C8 回执由调度器合成，不经人工单元，视同已验收。
 - **例外二（批量产出／迁移）**：生成器或迁移夹具可直写 run 目录（含 attempts=1 的历史批量 run），但必须同时满足：①幂等，重复执行收敛同一终态；②C0–C7 全量齐备，缺项按未验收处理；③`resumed()` 语义等价于「复用已验收契约」，不得把直写当跳过复验；④发布前仍受 `run_products` 跨契约复验与 G1–G5 约束，绕不过去。
 - 例外不改变判定标准，只承认历史产出的既成形态；新代码路径一律走唯一入口。

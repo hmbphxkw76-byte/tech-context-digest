@@ -3,93 +3,94 @@
   "round_limit": 8,
   "repeat_limit": 2,
   "session": {
-    "phase": "idle",
-    "round": 0,
+    "phase": "done",
+    "round": 7,
     "last_verify": "ok",
-    "cycles": 0
+    "cycles": 0,
+    "regressed": false
   },
   "gaps": [
     {
       "gap_id": "engine:skeleton:report-structures-unenforced",
       "severity": "P0",
-      "status": "open",
+      "status": "closed",
       "occurrences": 1,
       "first_round": 1,
       "last_round": 1,
       "evidence": "engine/tools/report_render.py:208（渲染期不读 themes/*/report_structures.yaml）；承诺见 engine/docs/rebuild-blueprint.md:204",
-      "note": "§6.1 要求 C6.sections 节序/必选节与注册表逐字一致，无 Python 消费者；实证漂移见 engine/docs/governance-review-2027-01-01-bi-zhi-2.md:77",
+      "note": "新增 engine/tools/skeleton.py（零依赖 YAML 子集解析+逐字比对），接入 gates.run_pipeline_gates(G4)/runner/verify 复验；反例 7 组",
       "was_frozen": false,
       "frozen_as": null
     },
     {
       "gap_id": "engine:blueprint:conformance-unverified",
       "severity": "P0",
-      "status": "open",
+      "status": "closed",
       "occurrences": 1,
       "first_round": 1,
       "last_round": 1,
       "evidence": "engine/verify.py:319（run_all 无蓝图一致性检查）；蓝图书明唯一事实源 rebuild-blueprint.md:3",
-      "note": "「蓝图是唯一真相来源」无机器判据，靠人工评审发现漂移（实证：real-estate-investment 类型回写）",
+      "note": "新增 engine/verification/blueprint_parity.py：解析蓝图 §5.3 类型表/§7 门表/版本注记/等级词，比对模板文件、gates 判定函数、contracts.SCHEMA_VERSION、LEVELS；verify 增门禁 blueprint_parity",
       "was_frozen": false,
       "frozen_as": null
     },
     {
       "gap_id": "engine:contracts:c0-validate-unwired",
       "severity": "P1",
-      "status": "open",
+      "status": "closed",
       "occurrences": 1,
       "first_round": 1,
       "last_round": 1,
       "evidence": "engine/tools/contracts.py:87-102（C0.validate 定义但零调用方）",
-      "note": "契约链首环未接入校验",
+      "note": "contracts.contract_problems() 覆盖 C0–C7；接入 store.save_contract 唯一入口（不合格拒写）",
       "was_frozen": false,
       "frozen_as": null
     },
     {
       "gap_id": "engine:gates:g1-dual-entry",
       "severity": "P1",
-      "status": "open",
+      "status": "closed",
       "occurrences": 1,
       "first_round": 1,
       "last_round": 1,
       "evidence": "engine/tools/gates.py:196 与 engine/scheduler/runner.py:152-156、engine/verify.py:102",
-      "note": "G1 存在两套聚合入口，靠 verify 补齐才等价，属可漂移点",
+      "note": "新增 gates.g1_gate 单一聚合入口（候选集+禁用域），runner 与 run_pipeline_gates 共用；畸形条目如实报出",
       "was_frozen": false,
       "frozen_as": null
     },
     {
       "gap_id": "engine:scheduler:attempt-not-auto-incremented",
       "severity": "P1",
-      "status": "open",
+      "status": "closed",
       "occurrences": 1,
       "first_round": 1,
       "last_round": 1,
       "evidence": "engine/verification/scripts/drive_e2e.py:37（ATTEMPT=1 显式传入）",
-      "note": "「重试写新 attempt」靠调用方纪律，非机器强制",
+      "note": "store.next_attempt(run_id) + runner.orchestrate(attempt=None) 自动取下一 attempt",
       "was_frozen": false,
       "frozen_as": null
     },
     {
       "gap_id": "docs:blueprint:version-label-drift",
       "severity": "P1",
-      "status": "open",
+      "status": "closed",
       "occurrences": 1,
       "first_round": 1,
       "last_round": 1,
       "evidence": "engine/tools/contracts.py:18（SCHEMA_VERSION=3.2）vs engine/docs/rebuild-blueprint.md:220（§6.3 标 v3.3）",
-      "note": "版本标识不同源，易掩盖契约变更",
+      "note": "SCHEMA_VERSION 3.2→3.4；蓝图主标题 v3.2→v3.4 并补 v3.3/v3.4 增补注记行；parity 机器对账",
       "was_frozen": false,
       "frozen_as": null
     },
     {
       "gap_id": "engine:evidence-audit:theme-parameterization",
       "severity": "P2",
-      "status": "open",
+      "status": "closed",
       "occurrences": 1,
       "first_round": 1,
       "last_round": 1,
       "evidence": "engine/docs/governance-review-2026-12-31-bi-zhi.md:55（曾硬编码 japan）；疑似已由 1484fa5 处理",
-      "note": "待核实后关闭或修复",
+      "note": "复核销账：evidence_audit 已按 run 的 C0.theme 取白名单（_run_theme + --runs glob），参数化已实现，无需再改",
       "was_frozen": false,
       "frozen_as": null
     },
@@ -214,6 +215,18 @@
       "note": "升级→重置零成本套娃（实测 20 次 round 恒 0）；处置：reset/begin_cycle 计入 cycles，超 CYCLE_LIMIT=3 抛 CycleLimitExhausted",
       "was_frozen": false,
       "frozen_as": null
+    },
+    {
+      "gap_id": "themes:japan:gradschool-selection-wording",
+      "severity": "P2",
+      "status": "accepted_boundary",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "themes/japan/report_structures.yaml:189（skeleton 含「院校選択」等日式汉字、副标题省略）",
+      "note": "措辞规范化属低风险偏好，需重跑该主题 run 与全量复验；本轮先对齐注册表使门禁自洽，规范统一待人工裁定",
+      "was_frozen": true,
+      "frozen_as": "accepted_boundary"
     }
   ],
   "history": [
@@ -255,6 +268,27 @@
         "engine:governance:p2-cycle-budget-bypass"
       ],
       "note": "第 2–5 轮对抗复核（代码双轴 + interrogate + 两轮收敛性终验）发现并同轮修复 R1 空转子、fix↔verify 不计费、reset_session 绕过、假收敛、套娃、审计自环、升级↔重开振荡；反例从 7 组增至 12 组，TLC/BFS 对账 distinct=273"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "closed": [
+        "engine:evidence-audit:theme-parameterization",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:snapshots:cache-freshness"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
     }
   ],
   "max_cycles": 3
