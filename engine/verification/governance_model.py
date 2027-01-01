@@ -31,7 +31,8 @@ CFG = ROOT / "engine" / "docs" / "Governance.cfg"
 ROUND_LIMIT = 8
 REPEAT_LIMIT = 2
 # 跨周期上限（与台账 max_cycles 严格同源；主 TLA 模型不含该维，另由 cycle_probe 穷举背书）
-CYCLE_LIMIT = 3
+# 2027-01-01 经人工裁定由 3 上调至 6。
+CYCLE_LIMIT = 6
 
 PHASES = ("audit", "fix", "verify", "done", "escalated")
 TERMINAL = ("done", "escalated")

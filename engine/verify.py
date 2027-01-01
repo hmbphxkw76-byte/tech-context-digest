@@ -436,6 +436,9 @@ def run_all() -> dict:
         results.append((name, desc, "OK" if ok else f"FAIL {error or ''}"))
 
     for name, desc, (status, detail) in [
+        # 必须最先执行：e2e 合成 run 自带违规教学样本，跑完即清理，
+        # 否则会被其后的 run_products / evidence_audit 当合规产物误报。
+        ("e2e_regression", "端到端回归（夹具/主题零代码）", check_e2e_regression()),
         ("ledger_condition", "台账对账条件检查", check_ledger_condition()),
         ("matrix_dimensions", "矩阵维度段合法性", check_matrix_dimensions()),
         ("report_uniqueness", "报告唯一性与命名", check_report_uniqueness()),
@@ -493,6 +496,42 @@ def check_evidence_audit() -> tuple[str, str]:
                         + ("…" if len(hard) > 4 else "") + "）")
     detail = "；".join(f"{k} {v}" for k, v in soft.items() if v)
     return "OK", f"薄弱项合计 {total_findings}（{detail}）；真无据 0"
+
+
+def check_e2e_regression() -> tuple[str, str]:
+    """端到端回归门禁：让「底座绿、e2e 红」的资产失效无法潜伏。
+
+    背景：G1（e2e theme 夹具硬编码）曾在 verify 全绿下长期潜伏，直到手跑才暴露。
+    本门禁把轻量 e2e 集（doctor + 三主题 theme）并入聚合门禁；
+    可用 VERIFY_SKIP_E2E=1 跳过（如临时绕过，需在提交信息中说明）。
+    """
+    import os
+    import subprocess
+    import sys
+
+    if os.environ.get("VERIFY_SKIP_E2E") == "1":
+        return "SKIP", "VERIFY_SKIP_E2E=1"
+    script = ROOT / "engine" / "verification" / "scripts" / "drive_e2e.py"
+    if not script.is_file():
+        return "FAIL", f"缺少驱动脚本：{script}"
+    modes = (("doctor",), ("theme", "economy"), ("theme", "japan"),
+             ("theme", "technology"))
+    failures: list[str] = []
+    for args in modes:
+        proc = subprocess.run([sys.executable, str(script), *args],
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace")
+        if proc.returncode != 0:
+            tail = [ln for ln in (proc.stdout or "").splitlines() if ln.strip()][-2:]
+            failures.append(f"{' '.join(args)} rc={proc.returncode}｜{' / '.join(tail)}")
+    detail = f"modes={len(modes)}"
+    if failures:
+        return "FAIL", detail + "；" + "；".join(failures[:3])
+    # 必须清理：合成 run（verify-*）含故意违规的教学样本（block/gap），留在运行期
+    # 会被 run_products 当合规产物复验而误报（实证见治理评审 2027-01-01-bi-zhi-6）。
+    subprocess.run([sys.executable, str(script), "cleanup"],
+                   capture_output=True, text=True)
+    return "OK", detail
 
 
 def self_test() -> int:

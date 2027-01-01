@@ -47,7 +47,8 @@ SCHEMA = 1
 ROUND_LIMIT = 8
 REPEAT_LIMIT = 2
 # 跨周期总上限：防止「升级→重置」零成本无限套娃（每次 begin_cycle/reset_session +1）
-CYCLE_LIMIT = 3
+# 2027-01-01 经人工裁定由 3 上调至 6：原上限在 3 轮内即耗尽，不敷持续治理。
+CYCLE_LIMIT = 6
 
 GAP_STATUSES = ("open", "fixing", "fixed", "verified", "closed",
                 "accepted_boundary", "escalated")

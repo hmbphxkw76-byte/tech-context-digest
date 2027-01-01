@@ -128,9 +128,53 @@ def self_test() -> int:
         ledger.append_event({"type": "C1", "ref": "c1"}, solo)
         stats = merge_files([base, solo], out)
         assert stats["total"] == 2 and ledger.verify_chain(out)[0], stats
-    print("[OK] 台账缝合自检通过")
+
+        # --- 真机集成：并行分支各自追加 → git merge 经驱动缝合成一条链 ---
+        import os
+        import subprocess
+        root = Path(__file__).resolve().parents[2]
+        repo = d / "repo"
+        repo.mkdir()
+
+        def git(*args, extra_env=None):
+            env = dict(os.environ)
+            env.update(extra_env or {})
+            proc = subprocess.run(["git", *args], cwd=repo,
+                                  capture_output=True, text=True, env=env)
+            if proc.returncode != 0:
+                raise RuntimeError(
+                    f"git {' '.join(args)} rc={proc.returncode}\n"
+                    f"stdout: {proc.stdout}\nstderr: {proc.stderr}")
+            return proc
+
+        git("init", "-q", "-b", "main")
+        git("config", "user.email", "selftest@example.com")
+        git("config", "user.name", "selftest")
+        (repo / ".gitattributes").write_text(
+            "ledger.jsonl merge=ledger-stitch\n", encoding="utf-8")
+        ledger.append_event({"type": "BASE"}, repo / "ledger.jsonl")
+        git("add", "."); git("commit", "-qm", "base")
+        git("checkout", "-qb", "side")
+        ledger.append_event({"type": "SIDE"}, repo / "ledger.jsonl")
+        git("commit", "-qam", "side")
+        git("checkout", "-q", "main")
+        ledger.append_event({"type": "MAIN"}, repo / "ledger.jsonl")
+        git("commit", "-qam", "main")
+        # 驱动命令必须全部使用正斜杠：merge driver 经 sh -c 执行，
+        # 反斜杠路径会被 shell 当转义吞掉（实证 .merge_file_*: command not found）。
+        driver = "python -m engine.tools.ledger_merge %O %A %B --out %A"
+        git("-c", f"merge.ledger-stitch.driver={driver}",
+            "merge", "--no-edit", "side",
+            extra_env={"PYTHONPATH": root.as_posix()})
+        merged = repo / "ledger.jsonl"
+        ok, problems = ledger.verify_chain(merged)
+        assert ok, f"git 合并后台账链断裂：{problems}"
+        kinds = {json.loads(line)["event"]["type"] for line
+                 in merged.read_text(encoding="utf-8").splitlines() if line.strip()}
+        assert kinds == {"BASE", "SIDE", "MAIN"}, f"事件丢失/重复：{kinds}"
+    print("[OK] 台账缝合自检通过（含 git merge driver 真机集成）")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(self_test())
+    raise SystemExit(main())

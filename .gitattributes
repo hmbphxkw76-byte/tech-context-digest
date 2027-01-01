@@ -10,3 +10,8 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+
+# 并发台账缝合：engine/run_log/ledger.jsonl 是 append-only 哈希链。
+# 并行会话各自追加后 rebase/merge 会尾部冲突，交由 ledger_merge.py
+# 按共同前缀缝合成一条链，避免吞掉他人事件（驱动由 .githooks/sync 幂等注册）。
+engine/run_log/ledger.jsonl merge=ledger-stitch

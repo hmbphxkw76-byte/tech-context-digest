@@ -110,8 +110,21 @@ def _issue_tickets(run: Path, run_id: str, theme: str, period: str) -> list[str]
                                               scope=scope)
     if registry_path is None:
         return []
-    gaps = [g for g in R.gaps_from_registry(registry)
-            if g.status == "open" and g.kind != "说明"]
+    base_gaps = R.gaps_from_registry(registry)
+    known_claims = {str(g.metric_id) for g in base_gaps if g.metric_id}
+    new_gaps: list = []
+    for weak in R.weakness_gaps(run_id, str(registry.get("business_line", "")),
+                                 start_index=len(base_gaps) + 2):
+        if weak.metric_id in known_claims:
+            continue
+        known_claims.add(weak.metric_id)
+        new_gaps.append(weak)
+    if new_gaps:
+        # 单文件幂等回写（非整目录覆写）；仅在 verifier 阻断路径触发，频率低。
+        R.write_gaps(registry_path, registry, base_gaps + new_gaps)
+        _emit_ledger("WEAKNESS_GAPS_SYNCED", run_id, phase="verify", gate="G2",
+                     reason=f"对抗审计薄弱项派生缺口 {len(new_gaps)} 条已并入登记簿")
+    gaps = [g for g in base_gaps if g.status == "open" and g.kind != "说明"] + new_gaps
     if not gaps:
         return []
     candidates = R.candidate_domains(P.load_profile(theme),

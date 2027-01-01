@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 # 与设计基线主版本严格同源（rebuild-blueprint.md 标题）；由 blueprint_parity 机器对账
-SCHEMA_VERSION = "3.4"
+SCHEMA_VERSION = "3.5"
 
 # 秩越大越可信：assumption < inference < single_source < multi_confirmed < official_verified
 LEVELS = ("assumption", "inference", "single_source", "multi_confirmed", "official_verified")
@@ -231,6 +231,11 @@ class DecisionItem:
     triggers: list[str]
     vetoes: list[str]
     uncertainty: list[str]
+    # 跨期版本链（可选，蓝图 §9）：声明本期决策相对上期对应决策的立场。
+    predecessor_decision_id: str = ""
+    relation_to_predecessor: str = ""   # confirmed / revised / overturned
+
+    RELATIONS = ("confirmed", "revised", "overturned")
 
     def validate(self) -> list[str]:
         problems = []
@@ -244,6 +249,17 @@ class DecisionItem:
             normalize_level(self.evidence_level)
         except ValueError as exc:
             problems.append(f"决策件 evidence_level 非法：{exc}")
+        pred = str(self.predecessor_decision_id or "").strip()
+        rel = str(self.relation_to_predecessor or "").strip()
+        if rel and rel not in self.RELATIONS:
+            problems.append(
+                f"决策件 relation_to_predecessor 非法：{rel!r}（可选 {list(self.RELATIONS)}）")
+        if rel and not pred:
+            problems.append(
+                f"决策件 {self.decision_id} 声明了跨期立场却未给出 predecessor_decision_id")
+        if pred and not rel:
+            problems.append(
+                f"决策件 {self.decision_id} 给出 predecessor_decision_id 却未声明 relation_to_predecessor")
         return problems
 
 
@@ -305,6 +321,17 @@ class Draft:
                             f"C6.charts[{i}].data[{j}]（bar）value 非数值：{row.get('value')!r}")
             if kind == "table" and not ch.get("columns"):
                 problems.append(f"C6.charts[{i}]（table）缺 columns")
+        # 跨期版本链（蓝图 §9）：同一报告内 predecessor 指向必须唯一，避免串线。
+        seen_pred: dict[str, str] = {}
+        for dec in self.decisions:
+            pred = str(getattr(dec, "predecessor_decision_id", "") or "").strip()
+            if not pred:
+                continue
+            if pred in seen_pred:
+                problems.append(
+                    f"C6.decisions 跨期指向重复：{pred} 同时被 "
+                    f"{seen_pred[pred]} 与 {dec.decision_id} 引用")
+            seen_pred[pred] = dec.decision_id
         return problems
 
 
@@ -459,7 +486,9 @@ def draft_from_dict(data: dict) -> Draft:
     decisions = [DecisionItem(**{k: v for k, v in d.items()
                                  if k in {"decision_id", "statement", "evidence_level",
                                           "confidence", "counterevidence", "triggers",
-                                          "vetoes", "uncertainty"}})
+                                          "vetoes", "uncertainty",
+                                          "predecessor_decision_id",
+                                          "relation_to_predecessor"}})
                  for d in data.get("decisions", [])]
     return Draft(period=data.get("period", ""),
                  declared_level=data.get("declared_level", ""),
@@ -802,6 +831,37 @@ def self_test() -> int:
     assert not unreferenced_sentences(draft)
     assert not broken_refs(draft, set(levels))
     assert not level_ceiling_violations(draft, levels)
+
+    # 跨期版本链（蓝图 §9）：合法声明通过；四类畸形各被拦下
+    base_kw = dict(statement="指标上升。", evidence_level="single_source",
+                   confidence="low", counterevidence=["样本单月"],
+                   triggers=["连续两期下行"], vetoes=["口径未核"],
+                   uncertainty=["季节调整待核"])
+    chained = Draft(period=draft.period, declared_level=draft.declared_level,
+                    sections=draft.sections,
+                    decisions=[DecisionItem(decision_id="d-1", **base_kw,
+                                            predecessor_decision_id="d-prev",
+                                            relation_to_predecessor="revised")])
+    assert not chained.validate(), "合法跨期声明被误报"
+    bad_rel = DecisionItem(decision_id="d-1", **base_kw,
+                           predecessor_decision_id="d-prev",
+                           relation_to_predecessor="maybe")
+    assert any("relation_to_predecessor" in p for p in bad_rel.validate())
+    no_pred = DecisionItem(decision_id="d-1", **base_kw,
+                           relation_to_predecessor="confirmed")
+    assert any("predecessor_decision_id" in p for p in no_pred.validate())
+    no_rel = DecisionItem(decision_id="d-1", **base_kw,
+                          predecessor_decision_id="d-prev")
+    assert any("relation_to_predecessor" in p for p in no_rel.validate())
+    dup = Draft(period=draft.period, declared_level=draft.declared_level,
+                sections=draft.sections,
+                decisions=[DecisionItem(decision_id="d-1", **base_kw,
+                                        predecessor_decision_id="d-prev",
+                                        relation_to_predecessor="confirmed"),
+                           DecisionItem(decision_id="d-2", **base_kw,
+                                        predecessor_decision_id="d-prev",
+                                        relation_to_predecessor="overturned")])
+    assert any("跨期指向重复" in p for p in dup.validate()), "重复跨期指向未被拦下"
     bare = AnalysisUnit(unit_id="u-0", statement="结论", confidence="medium",
                         counterevidence=[], third_party_response="",
                         evidence_ids=["clm-1"])

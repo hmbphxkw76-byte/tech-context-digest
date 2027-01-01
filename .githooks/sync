@@ -37,6 +37,12 @@ BRANCH="$(git symbolic-ref --short -q HEAD || true)"
 say "fetch $REMOTE"
 git fetch "$REMOTE" || die "fetch 失败，检查网络或远端"
 
+# 台账并发缝合：注册 merge driver（幂等，写入本地 .git/config，不入库）。
+# ledger.jsonl 的并行追加在 rebase/merge 尾部冲突时由此驱动按共同前缀缝合。
+git config merge.ledger-stitch.driver \
+    "python -m engine.tools.ledger_merge %O %A %B --out %A"
+say "已确保台账合并驱动 merge.ledger-stitch"
+
 TS="$(date +%Y%m%d-%H%M%S)"
 BACKUP_REF="refs/sync-backup/$BRANCH/$TS"
 git update-ref "$BACKUP_REF" HEAD

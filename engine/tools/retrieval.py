@@ -178,6 +178,40 @@ def ticket_id_for(theme: str, period: str, gap_id: str) -> str:
     return f"{theme}:{period}:{gap_id}"
 
 
+def _weak_gap_row(finding: dict, business_line: str, index: int) -> Gap | None:
+    """单条审计发现 → 登记簿缺口；不可行动（如 W2 锚点过短）返回 None。"""
+    whys = [str(w) for w in (finding or {}).get("why", [])]
+    if not any(w.startswith(("W3", "W4")) for w in whys):
+        return None
+    claim_id = str((finding or {}).get("claim_id", ""))
+    return Gap(
+        gap_id=gap_id_for(business_line, index),
+        kind="缺独立官方源", metric_id=claim_id, needed_tier="official",
+        status="open", ticket_id="",
+        note=f"对抗审计：{'；'.join(whys)}（claim {claim_id}）")
+
+
+def weakness_gaps(run_id: str, business_line: str, start_index: int = 2) -> list[Gap]:
+    """把对抗审计的薄弱项映射为登记簿缺口（蓝图 §6.3 的受控补证入口）。
+
+    只映射**可行动**的两类：W3 单源官方（需第二独立来源）、W4 非官方类型（需更高等级来源）。
+    W2（锚点过短）属表述质量，不进缺口登记册——避免工单泛化稀释真正缺口。
+    用 ``metric_id`` 承载 claim_id 以便溯源与幂等去重。
+    """
+    from engine.tools import evidence_audit as EA
+
+    report = EA.audit_run(run_id)
+    gaps: list[Gap] = []
+    index = int(start_index)
+    for finding in report.get("findings", []):
+        row = _weak_gap_row(finding, business_line, index)
+        if row is None:
+            continue
+        gaps.append(row)
+        index += 1
+    return gaps
+
+
 def issue_ticket(gap: Gap, theme: str, period: str,
                  target_domains: list[str] | None = None,
                  now: str = "") -> RetrievalTicket:
@@ -373,6 +407,18 @@ def self_test() -> int:
     approve_ticket(closed, domain="imf.org", allowed=True)
     close_gap(gap_a, closed)
     assert gap_a.status == "closed" and closed.status == "closed"
+
+    # 薄弱项派生：W3/W4 可转缺口；W2（表述质量）不转，避免工单泛化
+    actionable = _weak_gap_row({"claim_id": "clm-09",
+                                "why": ["W3单源官方"]}, "japan/2026-12", 2)
+    assert actionable is not None and actionable.metric_id == "clm-09"
+    assert actionable.gap_id == "japan/2026-12#2"
+    assert _weak_gap_row({"claim_id": "clm-10", "why": ["W2锚点过短(22字)"]},
+                         "japan/2026-12", 3) is None
+    mixed = _weak_gap_row({"claim_id": "clm-06",
+                           "why": ["W2锚点过短(22字)", "W4非官方类型(organization)"]},
+                          "japan/2026-12", 4)
+    assert mixed is not None and mixed.kind == "缺独立官方源"
     print("[retrieval] self_test OK")
     return 0
 
