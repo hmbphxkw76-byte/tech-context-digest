@@ -4,9 +4,9 @@
   "repeat_limit": 2,
   "session": {
     "phase": "done",
-    "round": 7,
+    "round": 0,
     "last_verify": "ok",
-    "cycles": 0,
+    "cycles": 3,
     "regressed": false
   },
   "gaps": [
@@ -227,6 +227,18 @@
       "note": "措辞规范化属低风险偏好，需重跑该主题 run 与全量复验；本轮先对齐注册表使门禁自洽，规范统一待人工裁定",
       "was_frozen": true,
       "frozen_as": "accepted_boundary"
+    },
+    {
+      "gap_id": "engine:verification:theme-fixture-structure-hardcoded",
+      "severity": "P1",
+      "status": "escalated",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/verification/scripts/drive_e2e.py:44-50（C6_TITLES 硬编码 economy 骨架）与 :117（theme_payloads 对所有主题套用）；运行证据 drive_e2e theme japan rc=1、theme technology rc=1（GATE_BLOCKED seq 298/299）；注册表 themes/japan/report_structures.yaml:36-49（12 节）、themes/technology/report_structures.yaml:14-21（7 节）",
+      "note": "人工裁定（2027-01-01）：G1 系提交 f577100 引入的验证资产缺陷（非本周期修复产生）；已按授权将 drive_e2e.py 夹具改为按 themes/<theme>/report_structures.yaml 取骨架，e2e 全 mode rc=0、run_products 恢复 OK。按 R3 出口登记终态冻结，不再自动重开。",
+      "was_frozen": true,
+      "frozen_as": "escalated"
     }
   ],
   "history": [
@@ -287,6 +299,114 @@
         "engine:governance:r1-bypass-idle-red",
         "engine:llm-gate:ide-execution-path-coverage",
         "engine:snapshots:cache-freshness"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "cycle",
+      "new": [],
+      "closed": [],
+      "note": "新开治理周期（上一周期 done，round=7）"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [
+        "engine:verification:theme-fixture-structure-hardcoded"
+      ],
+      "closed": [
+        "docs:blueprint:version-label-drift",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:g1-dual-entry",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "escalate",
+      "new": [],
+      "closed": [],
+      "note": "升级人工：engine:verification:theme-fixture-structure-hardcoded（人工裁定（2027-01-01）：G1 系提交 f577100 引入的验证资产缺陷（非本周期修复产生）；已按授权将 drive_e2e.py 夹具改为按 themes/<theme>/report_structures.yaml 取骨架，e2e 全 mode rc=0、run_products 恢复 OK。按 R3 出口登记终态冻结，不再自动重开。）"
+    },
+    {
+      "round": 0,
+      "phase": "reset",
+      "new": [],
+      "closed": [],
+      "note": "人工重置：人工裁定续跑：G1（e2e theme 夹具硬编码）已按授权修复并复验（e2e 全 mode rc=0；run_products OK），销账开新治理周期（cycles 1→2）"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [],
+      "closed": [
+        "docs:blueprint:version-label-drift",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:g1-dual-entry",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "cycle",
+      "new": [],
+      "closed": [],
+      "note": "新开治理周期（上一周期 done，round=0）"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [],
+      "closed": [
+        "docs:blueprint:version-label-drift",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:g1-dual-entry",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "themes:japan:gradschool-selection-wording"
       ],
       "note": "轮次开始（审计不消耗预算）"
     }
