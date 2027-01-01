@@ -15,5 +15,6 @@
 | [governance-convergence](governance-convergence.md) | 必治会不会卡住反复修／越修越多，永远关不了会话 | `doctor` / `python -m engine verify`（governance / gov_model / gov_formal / gov_ledger） |
 | [skeleton-parity](skeleton-parity.md) | 报告节序/必选节与主题注册表不一致，能不能在过门时拦住 | `doctor` / `python -m engine verify`（skeleton / gates） |
 | [blueprint-parity](blueprint-parity.md) | 蓝图表格声明与代码常量漂移，机器能不能发现 | `doctor` / `python -m engine verify`（blueprint_parity） |
+| [decision-lineage](decision-lineage.md) | 本期结论是维持、修正还是推翻上期判断，决策件能不能声明并被校验 | `python -m engine.tools.contracts` / `python -m engine verify`（G4 内建） |
 
 新增特性时先在此表登记，再写特性文件，最后改 `scripts/drive_e2e.py`——顺序不可颠倒。

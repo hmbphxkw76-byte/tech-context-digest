@@ -8,13 +8,13 @@
 
 **预算单位 = 自动推进步数**：每次 `record_fix`、失败的 `record_verify`、以及
 「修复前重新评估」（审计↔修复振荡）各耗 1 步，上限 `ROUND_LIMIT=8`（约 4 次完整
-「修复＋校验」尝试）。另有跨周期总上限 `CYCLE_LIMIT=3`。这样「修了但没用」
+「修复＋校验」尝试）。另有跨周期总上限 `CYCLE_LIMIT=6`。这样「修了但没用」
 「根本没 gap 却一直红」「方向不对反复重估」三类空转共用同一本账。
 
 | 约束 | 触发 | 结果 |
 |---|---|---|
 | R1 步数预算 | 自动推进满 8 步（含空转与重评估振荡） | `record_fix`/`record_verify(False)`/`begin_round(fix)` 抛 `BudgetExhausted` |
-| R1′ 跨周期上限 | 开新周期／重置累计满 3 次 | `CycleLimitExhausted`：防「升级→重置」套娃 |
+| R1′ 跨周期上限 | 开新周期／重置累计满 6 次 | `CycleLimitExhausted`：防「升级→重置」套娃 |
 | R2 重复升级 | 同一 gap 累计复现满 2 次未闭 | 转人工裁定，不再自动重试 |
 | R3 回归守卫 | 上轮已收敛而本轮又有新 gap | 禁止自动续修，先人工判定成因 |
 | R4 终态冻结 | `accepted_boundary`／`escalated` 的 gap 再现 | 直接忽略；人工只能经 `reopen_gap` 留痕重开 |

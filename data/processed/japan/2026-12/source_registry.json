@@ -314,6 +314,69 @@
       "status": "open",
       "ticket_id": "",
       "note": "archive/reference 为历史导入参考素材，不计入本登记册"
+    },
+    {
+      "gap_id": "japan/2026-12#3",
+      "kind": "缺独立官方源",
+      "metric_id": "clm-01",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "对抗审计：W3单源官方（claim clm-01）"
+    },
+    {
+      "gap_id": "japan/2026-12#4",
+      "kind": "缺独立官方源",
+      "metric_id": "clm-02",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "对抗审计：W3单源官方（claim clm-02）"
+    },
+    {
+      "gap_id": "japan/2026-12#5",
+      "kind": "缺独立官方源",
+      "metric_id": "clm-03",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "对抗审计：W3单源官方（claim clm-03）"
+    },
+    {
+      "gap_id": "japan/2026-12#6",
+      "kind": "缺独立官方源",
+      "metric_id": "clm-04",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "对抗审计：W3单源官方（claim clm-04）"
+    },
+    {
+      "gap_id": "japan/2026-12#7",
+      "kind": "缺独立官方源",
+      "metric_id": "clm-05",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "对抗审计：W4非官方类型(organization)（claim clm-05）"
+    },
+    {
+      "gap_id": "japan/2026-12#8",
+      "kind": "缺独立官方源",
+      "metric_id": "clm-06",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "对抗审计：W2锚点过短(22字)；W4非官方类型(organization)（claim clm-06）"
+    },
+    {
+      "gap_id": "japan/2026-12#9",
+      "kind": "缺独立官方源",
+      "metric_id": "clm-07",
+      "needed_tier": "official",
+      "status": "open",
+      "ticket_id": "",
+      "note": "对抗审计：W3单源官方（claim clm-07）"
     }
   ]
 }

@@ -1,4 +1,4 @@
-# tech-context-digest 平台架构蓝图 v3.4
+# tech-context-digest 平台架构蓝图 v3.5
 
 > 状态：现行设计基线（唯一事实源）。
 > 定位调整（2026-12-28）：从「报告生产仓库」升级为「通用信息收集、分析与决策支撑底座」。
@@ -7,6 +7,7 @@
 > v3.2 增补：新增第七单元 Presenter（§4、§6、§7、§20），报告可派生为逐句可追溯的演示件。
 > v3.3 增补：§6.3 缺口驱动定向补证（工单状态机）。
 > v3.4 增补：§21 治理闭环与收敛保证（必治有界收敛 R1–R4）；§6.1 骨架一致性、§12.1 门禁摘要已机器化（`blueprint_parity`）。
+> v3.5 增补：§9.1 决策件跨期版本链（`predecessor_decision_id` + `relation_to_predecessor`），`contracts.SCHEMA_VERSION` 同步 3.5。
 
 ---
 
@@ -324,6 +325,27 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 平台不给具体买卖价位、仓位或操作指令。涉及个人行动的建议由人自行决定。
 
+### 9.1 跨期版本链（v3.5 增补）
+
+同一业务线的连续报告须让决策件可追溯：`decisions[]` 可携带**可选**字段
+`predecessor_decision_id` 与 `relation_to_predecessor`（`confirmed` / `revised` / `overturned`），
+声明本期结论相对**上期对应决策**的立场。
+
+```jsonc
+{"decision_id": "d-02",
+ "statement": "维持中性观察，但下调触发阈值",
+ "evidence_level": "multi_confirmed", "confidence": "medium",
+ "counterevidence": ["领先指标仍走弱"], "triggers": ["连续两期低于 -1%"],
+ "vetoes": ["口径未核"], "uncertainty": ["样本期为单月"],
+ "predecessor_decision_id": "d-01",
+ "relation_to_predecessor": "revised"}
+```
+
+- **机器判据**（`contracts.DecisionItem.validate` / `Draft.validate`）：取值受控；给了立场必须给 id、
+  给了 id 必须给立场；同一报告内 predecessor 指向唯一。判定随 G4 生效。
+- **语义不外包**：机器只校验结构与引用闭合；「是否真的对应上期结论」由人工清单在签发前核对——签发权在人。
+- **存量策略**：字段可选，**已发布产物不回填**；自本版起新产决策件按主题节拍逐步携带。
+
 ---
 
 ## 10. 分析框架（Analyst 默认）
@@ -513,7 +535,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl + ret
 | 约束 | 内容 | 机器判据 |
 |---|---|---|
 | R1 步数预算 | 单周期**自动推进**最多 `ROUND_LIMIT=8` 步（每次修复、失败校验、修复前重评估各耗 1 步，约 4 次完整尝试）；达限即拒推进——**含「无未闭 gap 却仍不绿」的空转与「审计↔修复」振荡** | `BudgetExhausted`、`gov_model` |
-| R1′ 跨周期上限 | 累计开新周期／重置最多 `CYCLE_LIMIT=3` 次——「升级→重置」不得零成本套娃 | `CycleLimitExhausted`、`_spend_cycle` |
+| R1′ 跨周期上限 | 累计开新周期／重置最多 `CYCLE_LIMIT=6` 次——「升级→重置」不得零成本套娃 | `CycleLimitExhausted`、`_spend_cycle` |
 | R2 重复升级 | 同一 `gap_id` **累计**复现满 `REPEAT_LIMIT=2` 次 → 转人工裁定，不再自动重试 | `governance.escalations`、`gov_ledger` |
 | R3 回归守卫 | 上一周期已收敛而本轮又出现新 gap → 禁止自动续修，先人工判定是修复引入还是审计口径变化 | `session.regressed`、`next_action` |
 | R4 终态冻结 | `accepted_boundary` 与 `escalated` 不被自动重开；人工如需重开只能走 `reopen_gap` 并留痕 | `frozen_ids`、`record_audit` |

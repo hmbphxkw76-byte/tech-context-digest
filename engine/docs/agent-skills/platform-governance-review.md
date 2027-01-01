@@ -87,7 +87,7 @@ python engine/verification/scripts/drive_e2e.py cleanup
 | 上一周期已收敛而本轮又现新 gap | 停下登记「回归」，先判定修复引入还是审计口径变化（R3） |
 | 结构性局限、无实例、纯偏好 | `mark_accepted_boundary` 并写明理由（R4，冻结） |
 | 需要重开冻结项 | 只能 `reopen_gap` 并写明理由留痕（人工动作） |
-| 累计开新周期／重置满 3 次 | `CycleLimitExhausted`：拒绝再开，「升级→重置」不是无限出口（R1′） |
+| 累计开新周期／重置满 6 次 | `CycleLimitExhausted`：拒绝再开，「升级→重置」不是无限出口（R1′） |
 
 评审只**取证与判定**，不代为修复；修复由必治的优化段执行，且同样受上表约束。
 
