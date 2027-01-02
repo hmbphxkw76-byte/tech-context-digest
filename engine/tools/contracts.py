@@ -206,6 +206,8 @@ class AnalysisUnit:
             problems.append(f"C5.confidence 非法：{self.confidence!r}")
         if not self.counterevidence:
             problems.append("C5 必须列反证（前景对称）")
+        if not str(self.third_party_response or "").strip():
+            problems.append("C5 必须给出他方反应（前景对称，third_party_response 不可缺）")
         return problems
 
 

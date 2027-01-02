@@ -502,15 +502,12 @@ def check_e2e_regression() -> tuple[str, str]:
     """端到端回归门禁：让「底座绿、e2e 红」的资产失效无法潜伏。
 
     背景：G1（e2e theme 夹具硬编码）曾在 verify 全绿下长期潜伏，直到手跑才暴露。
-    本门禁把轻量 e2e 集（doctor + 三主题 theme）并入聚合门禁；
-    可用 VERIFY_SKIP_E2E=1 跳过（如临时绕过，需在提交信息中说明）。
+    本门禁把轻量 e2e 集（doctor + 三主题 theme）并入聚合门禁；端到端回归为必过项，
+    不接受环境变量旁路（旁路会让「底座绿」失去完整性背书）。
     """
-    import os
     import subprocess
     import sys
 
-    if os.environ.get("VERIFY_SKIP_E2E") == "1":
-        return "SKIP", "VERIFY_SKIP_E2E=1"
     script = ROOT / "engine" / "verification" / "scripts" / "drive_e2e.py"
     if not script.is_file():
         return "FAIL", f"缺少驱动脚本：{script}"

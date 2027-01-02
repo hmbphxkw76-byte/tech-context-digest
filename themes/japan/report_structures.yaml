@@ -174,6 +174,8 @@ types:
     variants:
       - usage: 标准骨架（决策枢纽）
         themes: [decision-hub]
+        # 枢纽型以「暴露的缺失清单」承担信息差职能，来源清单为必要着录：变体级覆盖主题级三节
+        required_sections: [置信度标注, 参考来源清单, 自动验证结果]
         skeleton:
           - 一、执行摘要（五问结论速览）
           - 二、问题 1：去不去（值不值）
@@ -190,6 +192,7 @@ types:
         themes: [gradschool-selection]
         # 字面锚定已产出 C6（2026-12 期）；措辞已于 2027-01-01 规范化（「選択」→「选择」），
         # 台账 themes:japan:gradschool-selection-wording 经人工重开后闭合。
+        required_sections: [置信度标注, 参考来源清单, 自动验证结果]
         skeleton:
           - 一、执行摘要（五问结论速览）
           - 二、问题 1：去不去（值不值）——两方向的价值比较

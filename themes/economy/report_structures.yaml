@@ -6,7 +6,12 @@
 #       该基线的 run 目录未留存（runtime/agent/verify-economy 为空），故以发布产物为准；
 #       后续重跑以新 run 的 C6.sections 复核并更新本文件。
 version: v1.0
-updated: 2026-12-31
+updated: 2027-01-02
+
+common_required_sections:
+  - 置信度标注
+  - 信息差与未核验清单
+  - 自动验证结果
 
 types:
 
@@ -22,6 +27,9 @@ types:
           - 二、通胀与能源
           - 三、风险与政策含义
           - 决策件
+          - 置信度标注
+          - 信息差与未核验清单
+          - 自动验证结果
 
   - id: real-estate-investment
     name: 房地产投资评估型

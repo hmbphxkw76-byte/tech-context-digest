@@ -22,6 +22,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 THEMES_DIR = ROOT / "themes"
 
+# 蓝图 §5.3 跨主题必选节（顺序固定）：注册表未声明 common_required_sections 时回退本默认，
+# 避免「不声明即免检」的口径漏洞。
+DEFAULT_COMMON = ("置信度标注", "信息差与未核验清单", "自动验证结果")
+
 
 class StructureError(ValueError):
     """骨架注册表不可解析或与预期结构不符。"""
@@ -143,6 +147,20 @@ def parse(text: str) -> dict:
     return value
 
 
+def registry_problems(structure: dict) -> list[str]:
+    """注册表自身合宪性：每个变体骨架必须含其必选节（变体级声明优先，否则主题级 common）。"""
+    common = [str(x) for x in (structure.get("common_required_sections") or [])]
+    problems = []
+    for v in structure["variants"]:
+        need = ([str(x) for x in (v.get("required_sections") or [])] or list(common))
+        sk = [str(x) for x in v["skeleton"]]
+        # 子串匹配：允许节名带编号或主题化前缀（如「九、参考来源清单」）
+        missing = [c for c in need if not any(c in s for s in sk)]
+        if missing:
+            problems.append(f"[{v['usage']}] 缺必选节 {missing}")
+    return problems
+
+
 def load_structure(theme: str) -> dict:
     path = THEMES_DIR / theme / "report_structures.yaml"
     if not path.is_file():
@@ -156,11 +174,20 @@ def load_structure(theme: str) -> dict:
                 "usage": str(v.get("usage", "")),
                 "themes": [str(x) for x in (v.get("themes") or [])],
                 "skeleton": [str(x) for x in (v.get("skeleton") or [])],
+                # 类型专属必选节可覆盖主题级默认（如 decision-hub 以「暴露的缺失清单」
+                # 承担信息差职能，并用「参考来源清单」替代之）；未声明则回退顶层 common。
+                "required_sections": [str(x) for x in (v.get("required_sections") or [])],
             })
-    common = [str(x) for x in (doc.get("common_required_sections") or [])]
+    common = ([str(x) for x in (doc.get("common_required_sections") or [])]
+              or list(DEFAULT_COMMON))
     if not variants:
         raise StructureError(f"{path.relative_to(ROOT)} 未解析出任何变体骨架")
-    return {"common_required_sections": common, "variants": variants}
+    structure = {"common_required_sections": common, "variants": variants}
+    bad = registry_problems(structure)
+    if bad:
+        raise StructureError(
+            f"{path.relative_to(ROOT)} 注册表自身不合规（缺跨主题必选节）：" + "；".join(bad))
+    return structure
 
 
 def resolve_variants(structure: dict, hint: str = "") -> tuple[list[dict], bool]:
@@ -243,7 +270,23 @@ def self_test() -> int:
     else:
         raise AssertionError("缺注册表未报错")
 
-    print("[OK] 骨架校验自检通过（正例/错字/删节/乱序/hint 未命中/解析拒绝/缺表 7 组）")
+    # --- 反例 6：注册表自身缺跨主题必选节必须被拦（不声明≠免检，回退默认三节） ---
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "x.yaml"
+        p.write_text("types:\n  - id: t\n    variants:\n      - usage: v\n"
+                     "        themes: [k]\n        skeleton: [一、核心结论, 决策件]\n",
+                     encoding="utf-8")
+        st = parse(p.read_text(encoding="utf-8"))
+        probs = registry_problems({"common_required_sections": list(DEFAULT_COMMON),
+                                    "variants": st["types"][0]["variants"]})
+        assert any("必选节" in x for x in probs), probs
+
+    # 现网三个主题的注册表均须含必选三节（economy/technology 已补齐）
+    for theme in ("japan", "economy", "technology"):
+        assert load_structure(theme)["common_required_sections"], theme
+        assert registry_problems(load_structure(theme)) == [], theme
+
+    print("[OK] 骨架校验自检通过（正例/错字/删节/乱序/hint 未命中/解析拒绝/缺表/必选节 8 组）")
     return 0
 
 

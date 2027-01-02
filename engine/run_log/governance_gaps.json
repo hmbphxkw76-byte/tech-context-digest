@@ -4,9 +4,9 @@
   "repeat_limit": 2,
   "session": {
     "phase": "done",
-    "round": 0,
+    "round": 4,
     "last_verify": "ok",
-    "cycles": 6,
+    "cycles": 7,
     "regressed": false
   },
   "gaps": [
@@ -263,6 +263,66 @@
       "note": "人工裁定（2027-01-01）：本轮 A1 引入的复验污染已即时修复并复验（verify EXIT=0）；依 R3 需人工判定性质，判定为「修复引入的瞬时回归、已闭环」，登记终态以解锁续跑。",
       "was_frozen": true,
       "frozen_as": "escalated"
+    },
+    {
+      "gap_id": "engine:gates:source-ceiling-unwired",
+      "severity": "P0",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/gates.py:67-143（G2 只调 policy.check_domain）；engine/tools/contracts.py:62-81（recompute_level 只认自报 tier）；engine/tools/source_match.py:43-50（CEILING 无 gates/contracts 消费者，grep 全仓仅 plan_collection/自检）；data/processed/evidence_audit.json（unkan.or.jp=jta 系 industry、jpf.go.jp=organization 仍以 official_verified 记录）",
+      "note": "G2 接入 source_match.CEILING：自报等级超过白名单 type 可支撑上限即拦（仅当裁决给出明确 type，全局/冲突裁定不越权推断）；新增 industry(unkan.or.jp)/media(reuters.com) 越级反例；gates.self_test 通过",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:skeleton:registry-not-conformance-checked",
+      "severity": "P1",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/skeleton.py:174-191（problems 只比对 C6↔注册表，不校验注册表本身）；themes/economy/report_structures.yaml（无 common_required_sections，market_monitoring 变体缺三节）；themes/technology/report_structures.yaml（同）；engine/templates/market-monitoring.md:21（明列跨主题必选三节）",
+      "note": "skeleton 新增 registry_problems（变体级 required_sections 覆盖主题级 common，子串匹配兼容编号前缀）；economy/technology 补 common_required_sections 与三节；japan decision-hub 两变体声明类型专属必选节；baseline.md 补三节；自检 8 组",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:gates:anchor-length-not-gated",
+      "severity": "P2",
+      "status": "accepted_boundary",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/gates.py:106-113（official 分支仅要求 anchor 非空）；engine/tools/evidence_audit.py:132-133（长度<24 仅记 W2 软项）",
+      "note": "阈值硬拦将波及全部夹具与既有证据（G2 长度判据一旦生效，多处样本与 live 证据需同步 lengthening；evidence_audit 现计 W2 亦 1 条），须专项设计阈值口径并同步订正样本/历史数据，本轮不具备零回归落地条件；依 R4 转接受边界，下周期专项处理。",
+      "was_frozen": true,
+      "frozen_as": "accepted_boundary"
+    },
+    {
+      "gap_id": "engine:contracts:third-party-response-unvalidated",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/contracts.py:199-209（AnalysisUnit.validate 只校验 counterevidence 非空）；engine/skills/analyst/SKILL.md:39（输出契约含 third_party_response）；author/SKILL.md 称其为必填",
+      "note": "AnalysisUnit.validate 强制 third_party_response 非空（前景对称硬约束机器化）",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:verify:e2e-skip-env",
+      "severity": "P3",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/verify.py:512-513（VERIFY_SKIP_E2E=1 静默跳过端到端回归，仅靠提交说明自律）",
+      "note": "移除 VERIFY_SKIP_E2E=1 旁路，端到端回归改为必过项，不接受环境变量跳过",
+      "was_frozen": false,
+      "frozen_as": null
     }
   ],
   "history": [
@@ -533,7 +593,47 @@
         "themes:japan:gradschool-selection-wording"
       ],
       "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "reset",
+      "new": [],
+      "closed": [],
+      "note": "人工重置：人工裁定续跑（用户授权 A）：CYCLE_LIMIT 由 6 上调至 8；上一周期收敛后本轮审计新发现的差距，经人工判定为审计新发现、非上周期修复引入，授权本周期登记并修复"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [
+        "engine:contracts:third-party-response-unvalidated",
+        "engine:gates:anchor-length-not-gated",
+        "engine:gates:source-ceiling-unwired",
+        "engine:skeleton:registry-not-conformance-checked",
+        "engine:verify:e2e-skip-env"
+      ],
+      "closed": [
+        "docs:blueprint:version-label-drift",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:g1-dual-entry",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "engine:tools:ledger-merge-cli-unwired",
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
     }
   ],
-  "max_cycles": 6
+  "max_cycles": 8
 }

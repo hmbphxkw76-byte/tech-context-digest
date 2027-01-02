@@ -18,6 +18,7 @@ from engine.tools import policy as P
 from engine.tools import retrieval as R
 from engine.tools import skeleton as SK
 from engine.tools import snapshots as S
+from engine.tools import source_match as SM
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -97,6 +98,16 @@ def g2_evidence(claims: list[Any], policy: dict | None = None, period: str = "",
             level = claim.level
         except ValueError:
             level = ""          # 非法自报词已由 validate() 报告
+        # 来源类型上限（source_match.CEILING）：自报等级不得超过白名单 type 可支撑档位。
+        # 仅当裁决给出明确 type 时才校验；全局/冲突裁定不带 type，不作越权推断。
+        dom = str(basis.get("domain", ""))
+        if level and dom:
+            m = SM.match(dom, theme)
+            ceil = SM.CEILING.get(str(m.get("type") or ""), "")
+            if m.get("allowed") and ceil and C.RANK[level] > C.RANK[ceil]:
+                problems.append(
+                    f"G2：{claim.claim_id} 自报 {level} 超过来源类型上限 {ceil}"
+                    f"（domain={dom}）：非官方源不得越级定 official_verified")
         if level == "official_verified":
             digest = basis.get("archive_hash", "")
             hit = index.get(digest)
@@ -378,6 +389,19 @@ def self_test() -> int:
         # 伪造 archive_hash 必须被 G2 拦下
         assert run(_good_payload("deadbeef"))["G2"], "伪造快照哈希未被拦截"
 
+        # 来源类型上限：非官方源自报 official_verified 必须被拦（source_match.CEILING）
+        over_ind = _good_payload(digest)
+        over_ind["theme"] = "japan"
+        over_ind["claims"][0]["level_basis"]["domain"] = "unkan.or.jp"
+        over_ind["claims"][0]["level_basis"]["tier"] = "official"
+        assert run(over_ind)["G2"], "industry 域越级 official_verified 未被拦"
+
+        over_media = _good_payload(digest)
+        over_media["theme"] = "economy"
+        over_media["claims"][0]["level_basis"]["domain"] = "reuters.com"
+        over_media["claims"][0]["level_basis"]["tier"] = "official"
+        assert run(over_media)["G2"], "media 域越级 official_verified 未被拦"
+
         # 锚点未在快照正文命中，说明内容不可回溯，必须拦下
         assert run(_good_payload(digest, anchor="官方指标下降。"))["G2"], \
             "锚点未命中未被拦截"
@@ -410,9 +434,13 @@ def self_test() -> int:
             "self_level": "single_source"}]
         assert run(leaked)["G2"], "未过官方校验的信息未被 G2 拦下"
 
-        # 主题白名单交叉：白名单内媒体源放行，白名单外域名仍拦
+        # 主题白名单交叉：白名单内媒体源在自身上限（multi_confirmed）内放行，白名单外域名仍拦
         themed = {**_good_payload(digest), "theme": "economy"}
         themed["claims"][0]["level_basis"]["domain"] = "reuters.com"
+        themed["claims"][0]["level_basis"]["tier"] = "media"
+        themed["claims"][0]["level_basis"]["source_count"] = 2
+        themed["claims"][0]["level_basis"]["independent_count"] = 2
+        themed["claims"][0]["self_level"] = "multi_confirmed"
         assert not run(themed)["G2"], "主题白名单内的媒体源应放行"
         out_of_theme = {**_good_payload(digest), "theme": "economy"}
         out_of_theme["claims"][0]["level_basis"]["domain"] = "random-blog.example"

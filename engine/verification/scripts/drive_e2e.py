@@ -154,7 +154,8 @@ def payloads() -> dict[str, dict]:
     digest = fingerprint_file(ROOT / SNAP_REL)
     titles, usage = structure_titles("economy", "global/macro-outlook")
     assert titles == ["核心判断", "一、增长前景", "二、通胀与能源",
-                      "三、风险与政策含义", "决策件"], \
+                      "三、风险与政策含义", "决策件",
+                      "置信度标注", "信息差与未核验清单", "自动验证结果"], \
         f"economy 夹具漂移：{titles}"
     print(f"[fixture] 主题 economy 骨架变体：{usage}")
     return {
