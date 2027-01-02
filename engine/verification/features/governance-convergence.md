@@ -18,7 +18,7 @@
 | R2 重复升级 | 同一 gap 累计复现满 2 次未闭 | 转人工裁定，不再自动重试 |
 | R3 真回归守卫 | **机器门禁由绿转红**（上次绿、本次出现 FAIL 项） | 停下取人工裁定；首次发现的新 gap 不算回归，按既有欠账自动修 |
 | R4 终态冻结 | `accepted_boundary`／`escalated` 的 gap 再现 | 直接忽略；人工只能经 `reopen_gap` 留痕重开 |
-| R5 基线终态 | `basis_version` 未变时要求重开 `done` | 拒绝（`ScopeUnchanged`）；扩基线（架构变更）后才可再查 |
+| R5 基线终态 | `basis_version` 未变时要求**自动**重开 `done` | 拒绝（`ScopeUnchanged`）；显式出口：扩基线（bump version，架构变更）或人工显式授权（如「必治」复核，`human_authorized`＋理由留痕） |
 
 > **为什么必须区分「新发现」与「回归」**：旧口径把「上轮收敛后本轮又出现新 gap」
 > 一律当回归 ⇒ 审计每深挖一层就升级人工一次，而人工解锁后又可以再挖——循环永不
@@ -54,8 +54,10 @@ python -m engine verify                # 门禁项 governance / gov_model / gov_
   「一路审计不推进」就是零成本死循环（实测漏洞 H1）。
 - **升级↔重开振荡被封**：`mark_escalated` 拒绝重复升级，「重开」在会话终态时
   必须经受跨周期上限约束的重置（实测漏洞 H2）。
-- **基线终态**：`done_basis` 记录收敛时的基线版本；未 bump `basis_version` 就重开，
+- **基线终态**：`done_basis` 记录收敛时的基线版本；未 bump `basis_version` 又无人工授权就重开，
   `begin_cycle`/`reset_session` 直接抛 `ScopeUnchanged`——闭合不是「暂时没查到」。
+  显式出口仅两个：扩大基线（架构变更并 bump version），或人工显式唤醒授权的复核周期
+  （`human_authorized=True`＋理由留痕，`session.scope_change.kind=human_review`）。
 - **`save` 原子落盘**（临时文件 + `os.replace`）：并发下不会留下半截 JSON。
 - **状态矛盾直接报错**：verify 通过却仍有未闭项、未审计即修复，均抛 `InconsistentState`。
 

@@ -1,6 +1,6 @@
 ---
 name: platform-governance
-description: 平台治理评审（唤醒词：平台治理评审 / 治理评审 / 方案执行对齐评估 / 执行治理评审）。评估 tech-context-digest 的方案（AGENTS.md 硬约束 + engine/docs/rebuild-blueprint.md v3.2 基线）与实际执行是否一致，逐条比对契约 C0–C8、阶段门 G1–G5、定级重算、来源政策、CrewAI 装配约束、LLM 通道与验证资产，产出带证据分级的差距报告。适用于任何 Agent IDE（妙手 / Cursor / Claude Code），不依赖任何单一 IDE 的专属机制。
+description: 平台治理评审（唤醒词：平台治理评审 / 治理评审 / 方案执行对齐评估 / 执行治理评审）。评估 tech-context-digest 的方案（AGENTS.md 硬约束 + engine/docs/rebuild-blueprint.md v3.5 基线）与实际执行是否一致，逐条比对契约 C0–C8、阶段门 G1–G5、定级重算、来源政策、CrewAI 装配约束、LLM 通道与验证资产，产出带证据分级的差距报告。适用于任何 Agent IDE（妙手 / Cursor / Claude Code），不依赖任何单一 IDE 的专属机制。
 ---
 
 # 平台治理评审（platform-governance）
@@ -86,7 +86,7 @@ python engine/verification/scripts/drive_e2e.py cleanup
 | 单周期自动推进满 8 步（含「无未闭 gap 却仍不绿」的空转） | `mark_escalated`；`record_fix`/`record_verify(False)` 达上限抛 `BudgetExhausted`（R1） |
 | 审计无未闭 gap 但机器门禁仍红 | 登记「口径冲突」并升级：审计与门禁必有一错（R1） |
 | 机器门禁出现**由绿转红**的项（真回归） | 停下登记「回归」并取人工裁定；首次发现的新 gap 不算回归，按既有欠账在预算内自动修（R3） |
-| `basis_version` 未变而要求重开 `done` | 拒绝（R5）；先扩大基线（架构变更、人工裁定） |
+| `basis_version` 未变而要求自动重开 `done` | 拒绝（R5）；显式出口仅两个：扩大基线（架构变更并 bump version），或人工显式授权（如「必治」复核，`human_authorized`＋理由留痕） |
 | 结构性局限、无实例、纯偏好 | `mark_accepted_boundary` 并写明理由（R4，冻结） |
 | 需要重开冻结项 | 只能 `reopen_gap` 并写明理由留痕（人工动作） |
 | 累计开新周期／重置满 `CYCLE_LIMIT` 次（当前 15） | `CycleLimitExhausted`：拒绝再开，「升级→重置」不是无限出口（R1′） |

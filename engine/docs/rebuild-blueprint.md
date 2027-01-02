@@ -383,7 +383,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 
 ### 12.1 机器强制项
 
-核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）；治理闭环收敛（台账合法、无超时未闭／重复未升级／待处置回归，`governance`、`gov_model`、`gov_formal`、`gov_ledger`，基线 §21）；报告骨架与主题注册表逐字一致（`skeleton`，G4 内建）；蓝图表格↔代码常量对账（`blueprint_parity`，类型表/门表/版本/等级）。
+核心资产存在性（`content/**`、`data/**`、`engine/templates/**`、台账文件不得删空）；契约 schema；引用闭合；无 ref 句子为 0；来源标注可解析且 HTML 角标不缺失；呈现句逐字命中草稿；跨来源平级冲突已裁决或无未解决项；等级重算一致；等级上限；白名单交叉；独立性；快照完备；台账链；语义插件；内容层存在性；指纹一致；阶段门状态合法；报告唯一性与命名；证据强度审计（W7/W5 硬失败）；图表契约校验；采集路由（`source_match` 动作与上限）；LLM 通道前置（`llm_gate`）；补证工单一致性（`retrieval`）；TLC 形式化背书（正/反例）；发布物外部独立性（无外部 repo 域名／链接／编号残留，`independence`）；治理闭环收敛（台账合法、无超时未闭／重复未升级／待处置真回归，`governance`、`gov_model`、`gov_formal`、`gov_ledger`，基线 §21）；闭集审计基线与台账同源（`audit_basis`）；登记源 tier 与白名单一致（`registry_tier`）；端到端回归必过且生产数据层零残留（`e2e_regression`）；报告骨架与主题注册表逐字一致（`skeleton`，G4 内建）；蓝图表格↔代码常量对账（`blueprint_parity`，类型表/门表/版本/等级）。
 
 > 本节为摘要；全量门禁项与判定以 `python -m engine verify` 实际输出为准，二者不一致时先复核实测口径再回写本节（不以被判定对象自证）。
 
@@ -539,7 +539,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl + ret
 | R2 重复升级 | 同一 `gap_id` **累计**复现满 `REPEAT_LIMIT=2` 次 → 转人工裁定，不再自动重试 | `governance.escalations`、`gov_ledger` |
 | R3 真回归守卫 | **机器门禁由绿转红**（上次校验绿、本次出现 FAIL 项）→ 禁止自动续修，取人工裁定；审计**首次发现**的新 gap 是既有欠账而非回归，允许在预算内自动修 | `record_verify(items=...)`、`session.regressed`、`next_action` |
 | R4 终态冻结 | `accepted_boundary` 与 `escalated` 不被自动重开；人工如需重开只能走 `reopen_gap` 并留痕 | `frozen_ids`、`record_audit` |
-| R5 基线终态 | 审计面为**闭集**（`engine/run_log/audit_basis.json` 登记维度）；`basis_version` 未变时 `done` 即终态，`begin_cycle`/`reset_session` 拒绝重开——扩大基线（架构变更、人工裁定并 bump version）后才可再查 | `load_basis`、`basis_dimensions`、`ScopeUnchanged`、`check_audit_basis` |
+| R5 基线终态 | 审计面为**闭集**（`engine/run_log/audit_basis.json` 登记维度）；`basis_version` 未变时 `done` 即终态、**自动续跑被拒**；重开仅限显式出口——扩大基线（架构变更并 bump version）或人工显式授权（如「必治」复核，`human_authorized` + 理由留痕） | `load_basis`、`basis_dimensions`、`ScopeUnchanged`、`check_audit_basis` |
 
 **gap_id 必须是稳定标识**（`维度:对象:短 slug`），不得含行号或措辞原文——否则字面漂移会制造「新」gap，台账永远清不空，R1/R2 形同失效；其**维度前缀**必须在审计基线内，维度外发现入 `engine/docs/governance-backlog.md`。
 

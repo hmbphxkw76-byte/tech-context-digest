@@ -4,14 +4,20 @@
   "repeat_limit": 2,
   "session": {
     "phase": "done",
-    "round": 0,
+    "round": 4,
     "last_verify": "ok",
-    "cycles": 14,
+    "cycles": 15,
     "regressed": false,
     "last_red_items": [],
     "done_basis": "v2",
-    "scope_change": null,
-    "regression_log": []
+    "scope_change": {
+      "from": "v2",
+      "to": "v2",
+      "kind": "human_review",
+      "reason": "必治复跑：用户显式唤醒的复核周期（第 13 治理周期）"
+    },
+    "regression_log": [],
+    "prev_cycle": "done"
   },
   "gaps": [
     {
@@ -495,6 +501,54 @@
       "note": "结构性局限（R4）：三判机器化需 C4 schema 增逐源明细，属架构级变更",
       "was_frozen": true,
       "frozen_as": "accepted_boundary"
+    },
+    {
+      "gap_id": "docs:blueprint:gate-summary-lag",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/docs/rebuild-blueprint.md:386（§12.1 机器强制项摘要缺 audit_basis、registry_tier、e2e_regression 必过与生产数据层零残留，未反映 §21 新增 R5）",
+      "note": "§12.1 摘要补齐 audit_basis/registry_tier/e2e_regression（必过＋数据层零残留），并把「待处置回归」更正为「待处置真回归」",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "docs:blueprint:skill-frontmatter-version-stale",
+      "severity": "P3",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/docs/agent-skills/platform-governance-review.md:3（description 写 v3.2 基线；蓝图为 v3.5，rebuild-blueprint.md:1）",
+      "note": "platform-governance-review.md frontmatter 基线版本 v3.2→v3.5",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:agents-protected-assets-list-lag",
+      "severity": "P3",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "AGENTS.md:16（核心资产清单仅 ledger.jsonl；engine/verify.py:210 PROTECTED_FILES 已为 3 文件，含 governance_gaps.json 与 audit_basis.json）",
+      "note": "AGENTS.md 核心资产清单补齐 governance_gaps.json 与 audit_basis.json（与 verify.PROTECTED_FILES 同源）",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:governance:r5-wake-word-reopen-blocked",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/governance.py:_check_reopen_scope（basis_version 未变即拒开；AGENTS.md:39 必治定义为一次触发的审计→修复→举证闭环）",
+      "note": "R5 增加人工显式授权出口：begin_cycle/reset_session(human_authorized=True, reason) 可重开复核周期；scope_change.kind=human_review 留痕；自检反例 5b；AGENTS.md/blueprint §21/tcd-dispatch/platform-governance/features 同步措辞",
+      "was_frozen": false,
+      "frozen_as": null
     }
   ],
   "history": [
@@ -1182,6 +1236,63 @@
       "new": [],
       "closed": [],
       "note": "审计基线 v2 启用：闭集维度＋R3 真回归口径（门禁绿→红才算回归）＋R5 基线终态（basis_version 未变不得重开）；台账迁移 schema 1→2，未改任何 gap 状态"
+    },
+    {
+      "round": 0,
+      "phase": "cycle",
+      "new": [],
+      "closed": [],
+      "note": "新开治理周期（上一周期 done，round=0；人工授权复核 {'from': 'v2', 'to': 'v2', 'kind': 'human_review', 'reason': '必治复跑：用户显式唤醒的复核周期（第 13 治理周期）'}"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [
+        "docs:blueprint:gate-summary-lag",
+        "docs:blueprint:skill-frontmatter-version-stale",
+        "engine:governance:agents-protected-assets-list-lag",
+        "engine:governance:r5-wake-word-reopen-blocked"
+      ],
+      "closed": [
+        "docs:blueprint:c2c5-field-list-drift",
+        "docs:blueprint:version-label-drift",
+        "docs:policy:cn-source-verbiage-conflict",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:contracts:independence-triage-unverifiable",
+        "engine:contracts:locator-missing-not-capped",
+        "engine:contracts:metric-caliber-unproduced",
+        "engine:contracts:third-party-response-unvalidated",
+        "engine:evidence-audit:runtime-not-persisted",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:anchor-length-not-gated",
+        "engine:gates:g1-dual-entry",
+        "engine:gates:source-ceiling-unwired",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:registry:tier-self-declared-no-gate",
+        "engine:runner:manual-checklist-unbound",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:scheduler:budget-unenforced",
+        "engine:skeleton:registry-not-conformance-checked",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "engine:tools:ledger-compact-unimplemented",
+        "engine:tools:ledger-merge-cli-unwired",
+        "engine:verification:blueprint-parity-one-way",
+        "engine:verification:drive-e2e-usage-docstring-drift",
+        "engine:verification:synthetic-runs-write-production-registry",
+        "engine:verify:e2e-skip-env",
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
     }
   ],
   "max_cycles": 15,

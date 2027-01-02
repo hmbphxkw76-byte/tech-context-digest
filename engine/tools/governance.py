@@ -372,27 +372,34 @@ def _spend_cycle(doc: dict) -> None:
     sess["cycles"] = cycles
 
 
-def _check_reopen_scope(doc: dict, basis_changed: bool, action: str) -> None:
-    """基线终态（R5）：基线未变的 done 是终态，重开必须先扩大审计基线。"""
+def _check_reopen_scope(doc: dict, basis_changed: bool, action: str,
+                        human_authorized: bool = False) -> None:
+    """基线终态（R5）：基线未变的 done 是终态，重开仅限两种显式出口。
+
+    - `basis_changed`：扩大审计基线（架构变更、人工裁定）；
+    - `human_authorized`：人工显式唤醒（如「必治」复核）授权的再审计周期。
+    二者皆无则拒绝——防的是**自动续跑**，不是人工下发起的执行。
+    """
     sess = doc["session"]
-    if sess["phase"] != "done" or basis_changed:
+    if sess["phase"] != "done" or basis_changed or human_authorized:
         return
     raise ScopeUnchanged(
         f"{action} 被拒：basis_version={doc.get('basis_version')!r} 自上次收敛未变，"
-        f"闭合即终态。想再查更深一层，请先扩大审计基线"
-        f"（编辑 audit_basis.json 并 bump version，属架构变更、人工裁定）")
+        f"且未声明人工授权。自动续跑被禁（R5）：扩大基线（编辑 audit_basis.json "
+        f"并 bump version）或显式人工唤醒后方可重开")
 
 
-def begin_cycle(doc: dict, basis_changed: bool = False, reason: str = "") -> dict:
+def begin_cycle(doc: dict, basis_changed: bool = False, reason: str = "",
+                human_authorized: bool = False) -> dict:
     """终态（done/escalated）后开启**新的治理周期**：步数归零，gaps 与 history 保留。
 
     跨周期累计受 `CYCLE_LIMIT` 约束——「升级→重置」不得无限套娃。
-    从 `done` 重开还须宣布基线已扩大（R5），否则闭合被当成无限续跑。
+    从 `done` 重开须满足 R5 的任一出口：基线已扩大，或人工显式授权（reason 留痕）。
     """
     sess = doc["session"]
     if sess["phase"] not in ("done", "escalated"):
         raise ValueError(f"仅终态可开新周期，当前 {sess['phase']}")
-    _check_reopen_scope(doc, basis_changed, "begin_cycle")
+    _check_reopen_scope(doc, basis_changed, "begin_cycle", human_authorized)
     _spend_cycle(doc)
     prev = dict(sess)
     sess["phase"] = "idle"
@@ -402,13 +409,13 @@ def begin_cycle(doc: dict, basis_changed: bool = False, reason: str = "") -> dic
     sess["regressed"] = False
     sess["scope_change"] = (
         {"from": prev.get("done_basis"), "to": doc.get("basis_version"),
-         "reason": reason} if basis_changed else None)
+         "kind": "basis" if basis_changed else "human_review",
+         "reason": reason} if (basis_changed or human_authorized) else None)
     sess["last_red_items"] = []
     doc.setdefault("history", []).append(
         {"round": 0, "phase": "cycle", "new": [], "closed": [],
          "note": f"新开治理周期（上一周期 {prev.get('phase')}，"
-                 f"round={prev.get('round')}；"
-                 f"{'基线已扩大 ' + str(sess['scope_change']) if basis_changed else '基线未变'}"})
+                 f"round={prev.get('round')}；{('基线已扩大 ' + str(sess['scope_change'])) if basis_changed else ('人工授权复核 ' + str(sess['scope_change'])) if human_authorized else '基线未变'}"})
     return doc
 
 
@@ -647,25 +654,27 @@ def reopen_gap(doc: dict, gap_id: str, reason: str) -> dict:
     return doc
 
 
-def reset_session(doc: dict, reason: str, basis_changed: bool = False) -> dict:
+def reset_session(doc: dict, reason: str, basis_changed: bool = False,
+                  human_authorized: bool = False) -> dict:
     """人工重置（升级后的续跑）。**仅终态可用**——防止「重置即无限」绕过预算。
 
-    从 `done` 重置同样受 R5 约束：基线未变则拒绝，必须显式宣布扩基线。
+    从 `done` 重置同样受 R5 约束：须满足「扩基线」或「人工显式授权」任一出口。
     """
     sess = doc["session"]
     if sess["phase"] not in ("done", "escalated"):
         raise ValueError(
             f"仅终态（done/escalated）可重置，当前 {sess['phase']}；"
             f"重置是人工续跑入口，不是绕过预算的后门")
-    _check_reopen_scope(doc, basis_changed, "reset_session")
+    _check_reopen_scope(doc, basis_changed, "reset_session", human_authorized)
     _spend_cycle(doc)            # 「升级→重置」也计入跨周期总次数，杜绝零成本套娃
     doc["session"] = {"phase": "idle", "round": 0, "last_verify": "unknown",
                       "cycles": sess.get("cycles", 0),
                       "last_red_items": [], "done_basis": None,
                       "scope_change": ({"from": sess.get("done_basis"),
                                         "to": doc.get("basis_version"),
+                                        "kind": "basis" if basis_changed else "human_review",
                                         "reason": reason}
-                                       if basis_changed else None),
+                                       if (basis_changed or human_authorized) else None),
                       "regression_log": list(sess.get("regression_log", []))}
     doc.setdefault("history", []).append(
         {"round": 0, "phase": "reset", "new": [], "closed": [],
@@ -801,6 +810,24 @@ def self_test() -> int:
                             "frozen_as": None})
         doc = mark_accepted_boundary(doc, "engine:governance:frozen-debt", "试验")
         assert doc["session"].get("regressed") is True
+
+    # --- 反例 5b【R5 人工授权出口】：显式唤醒可重开复核周期（防自动续跑，不防人工执行）---
+    doc = new_state()
+    doc = begin_round(doc)
+    doc = record_audit(doc, [])
+    doc = record_verify(doc, ok=True)
+    assert doc["session"]["phase"] == "done"
+    doc = begin_cycle(doc, human_authorized=True, reason="必治复跑复核")
+    assert doc["session"]["scope_change"]["kind"] == "human_review"
+    assert doc["session"]["cycles"] == 1
+    doc = new_state()
+    doc["gaps"].append({"gap_id": "engine:governance:g-auth",
+                        "severity": "P2", "status": "open", "occurrences": 1,
+                        "first_round": 1, "last_round": 1, "evidence": "a:1",
+                        "note": "", "was_frozen": False, "frozen_as": None})
+    doc = mark_escalated(doc, "engine:governance:g-auth", "试验")
+    doc = reset_session(doc, "升级后人工续跑", human_authorized=True)
+    assert doc["session"]["scope_change"]["kind"] == "human_review"
 
     # --- 反例 6：终态冻结与人工重开 ---
     with tempfile.TemporaryDirectory() as tmp:

@@ -13,7 +13,7 @@
 - `engine/`：`skills/<unit>/SKILL.md`（七单元能力，可选 `scripts/`）、`tools/`（契约·门禁·政策·指纹·台账）、`scheduler/`、`verification/`、`templates/`、`docs/`（唯一设计基线）。
 - `.planning/skills/`：项目级技能（入库、跨 IDE）。
 - 归属：能力只在 `engine/skills/<unit>/`，工具只在 `engine/tools/`，主题知识只在 `themes/`；不得另写平行 skill/工具，跨单元验证能力归 `engine/verification/`。
-- **核心资产保护**：`content/**`、`data/**`、`engine/templates/**` 与 `engine/run_log/ledger.jsonl` 不得删除或删空；`engine/fact_cards/**`、`engine/vocabulary/**` 已于 v3.1 平台化重建移除，若日后重建则重新受保。由 `python -m engine verify` 的 `protected_assets` 项机器拦截，不再仅靠文字约束。
+- **核心资产保护**：`content/**`、`data/**`、`engine/templates/**` 与 `engine/run_log/` 下 `ledger.jsonl`、`governance_gaps.json`、`audit_basis.json` 不得删除或删空；`engine/fact_cards/**`、`engine/vocabulary/**` 已于 v3.1 平台化重建移除，若日后重建则重新受保。由 `python -m engine verify` 的 `protected_assets` 项机器拦截，不再仅靠文字约束。
 
 ## 生产方式（唯一）
 
@@ -39,7 +39,7 @@ python -m engine verify
 | 必清 | — | 保障数据完整、不影响并发会话，完成提交／合并／推送；收尾给本会话可否安全关闭的确切结论 | `.planning/skills/git-closeout/` |
 
 - 新增唤醒词只在上表加一行：一词一义、彼此并行，不互相触发、不混用。
-- **必治有界收敛**：单周期自动推进 ≤8 步（每次修复/失败校验各耗 1 步；无未闭 gap 却仍不绿同样计费）、同一 gap 累计复现满 2 次即升级人工、**仅机器门禁由绿转红才算回归**（审计首次发现的新 gap 按既有欠账自动修）、接受边界与已升级项冻结（仅可显式 `reopen_gap`）、跨周期次数受 `CYCLE_LIMIT` 约束（防「升级→重置」套娃）、重置仅终态可用；**审计面为闭集**（`engine/run_log/audit_basis.json` 登记维度），`basis_version` 未变时 `done` 即终态，重开须先扩大基线（架构变更、人工裁定）（R1–R5）；台账 `engine/run_log/governance_gaps.json`，判定器 `engine/tools/governance.py`，规格 [Governance.tla](engine/docs/Governance.tla)（基线 blueprint §21）。
+- **必治有界收敛**：单周期自动推进 ≤8 步（每次修复/失败校验各耗 1 步；无未闭 gap 却仍不绿同样计费）、同一 gap 累计复现满 2 次即升级人工、**仅机器门禁由绿转红才算回归**（审计首次发现的新 gap 按既有欠账自动修）、接受边界与已升级项冻结（仅可显式 `reopen_gap`）、跨周期次数受 `CYCLE_LIMIT` 约束（防「升级→重置」套娃）、重置仅终态可用；**审计面为闭集**（`engine/run_log/audit_basis.json` 登记维度），`basis_version` 未变时 `done` 即终态、**自动续跑被拒**；重开仅限显式出口——扩大基线（架构变更）或人工显式授权（如「必治」复核，留痕）（R1–R5）；台账 `engine/run_log/governance_gaps.json`，判定器 `engine/tools/governance.py`，规格 [Governance.tla](engine/docs/Governance.tla)（基线 blueprint §21）。
 - 动 `engine/`、`content/**`、`data/**` 前先展示变更清单取确认。
 - 项目级技能统一放 `.planning/skills/`（入库、跨 IDE），不建 IDE 专属目录、不维护副本。
 
