@@ -25,6 +25,9 @@ from engine.tools import policy as P  # noqa: E402
 from engine.tools import snapshots as S  # noqa: E402
 
 RUNS_DIR = ROOT / "runtime" / "agent"
+# 审计输入留档：runtime 不入库且会被清理，历史 run 的 C0/C4 消失后本模块的
+# W1–W8 判据便无法复核。每次审计同步落一份只读副本，作为「可复算」的持久依据。
+ARCHIVE_DIR = ROOT / "data" / "processed" / "evidence_audit_inputs"
 THEME = "japan"  # 默认/回退主题；各 run 按自身 C0.theme 取白名单（见 _run_theme）
 
 _ZEN = str.maketrans("０１２３４５６７８９．，", "0123456789.,")
@@ -85,15 +88,55 @@ def _date_class(date_token: str, body: str) -> str:
     return "W6换算" if (f"令和{era}" in body or f"令和{era}" in body.translate(_ZEN)) else "W7无据"
 
 
+def archive_run_inputs(run_id: str) -> dict | None:
+    """把审计输入（C0/C4 原文）留档；runtime 缺失返回 None（无处可复制）。"""
+    base = RUNS_DIR / run_id / "1"
+    if not (base / "C4.json").exists():
+        return None
+    payload: dict = {"run_id": run_id}
+    for key, name in (("c0", "C0.json"), ("c4", "C4.json")):
+        path = base / name
+        try:
+            payload[key] = json.loads(path.read_text(encoding="utf-8")) \
+                if path.exists() else None
+        except (OSError, ValueError):
+            payload[key] = None
+    ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    (ARCHIVE_DIR / f"{run_id}.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return payload
+
+
+def load_run_inputs(run_id: str) -> tuple[dict | None, dict | None]:
+    """读取 (C0, C4)：优先 runtime 原文，缺失时回读留档（历史 run 的唯一来源）。"""
+    payload: dict | None = None
+    base = RUNS_DIR / run_id / "1"
+    if (base / "C4.json").exists():
+        try:
+            payload = {
+                "c0": json.loads((base / "C0.json").read_text(encoding="utf-8"))
+                        if (base / "C0.json").exists() else None,
+                "c4": json.loads((base / "C4.json").read_text(encoding="utf-8")),
+            }
+        except (OSError, ValueError):
+            payload = None
+    if payload is None:
+        archived = ARCHIVE_DIR / f"{run_id}.json"
+        if archived.exists():
+            try:
+                doc = json.loads(archived.read_text(encoding="utf-8"))
+                payload = {"c0": doc.get("c0"), "c4": doc.get("c4")}
+            except (OSError, ValueError):
+                payload = None
+    if not payload or payload.get("c4") is None:
+        return None, None
+    return payload.get("c0"), payload["c4"]
+
+
 def _run_theme(run_id: str) -> str:
     """取该 run 的 C0.theme；缺失或损坏时回退默认主题，避免误报。"""
-    c0_path = RUNS_DIR / run_id / "1" / "C0.json"
-    if not c0_path.exists():
-        return THEME
-    try:
-        return str(json.loads(c0_path.read_text(encoding="utf-8")).get("theme") or THEME)
-    except (OSError, ValueError):
-        return THEME
+    c0, _ = load_run_inputs(run_id)
+    return str((c0 or {}).get("theme") or THEME)
 
 
 def _domain_types(theme: str = THEME) -> dict[str, dict]:
@@ -103,10 +146,13 @@ def _domain_types(theme: str = THEME) -> dict[str, dict]:
     return types
 
 
-def audit_run(run_id: str) -> dict:
-    base = RUNS_DIR / run_id / "1"
-    c4 = json.loads((base / "C4.json").read_text(encoding="utf-8"))
-    types = _domain_types(_run_theme(run_id))
+def audit_run(run_id: str) -> dict | None:
+    """审计单个 run；runtime 与留档均无 C4 时返回 None（跳过，不伪造结论）。"""
+    c0, c4 = load_run_inputs(run_id)
+    if c4 is None:
+        return None
+    archive_run_inputs(run_id)  # runtime 尚在则同步留档，供日后清理仍可复算
+    types = _domain_types(str((c0 or {}).get("theme") or THEME))
     findings: list[dict] = []
     for claim in c4.get("claims", []):
         cid = claim.get("claim_id", "?")
@@ -174,6 +220,8 @@ def main() -> int:
         if not (base / "1" / "C4.json").exists():
             continue
         rep = audit_run(base.name)
+        if rep is None:
+            continue
         details.append(rep)
         rows.append((len(rep["findings"]), rep["run_id"],
                      "; ".join(f"{f['claim_id']}:{'+'.join(f['why'])}"

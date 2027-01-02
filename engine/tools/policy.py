@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 POLICY_PATH = Path(__file__).with_name("source_policy.json")
 THEMES_DIR = ROOT / "themes"
+PROCESSED_DIR = ROOT / "data" / "processed"
 
 
 def load_policy(path: Path = POLICY_PATH) -> dict:
@@ -165,6 +166,98 @@ def check_themes(themes_dir: Path | None = None) -> list[str]:
     return problems
 
 
+def _registry_selftest(tmp: Path) -> None:
+    """登记 tier 门禁反例：一致放行、越级拦截、未登记域拦截。"""
+    base = tmp / "processed"
+    theme_dir = tmp / "themes" / "demo"
+    theme_dir.mkdir(parents=True)
+    (theme_dir / "profile.json").write_text(json.dumps(
+        {"sources": {"whitelist": [
+            {"domain": "gov.go.jp", "type": "official", "tier": "official", "priority": 1},
+            {"domain": "corp.co.jp", "type": "enterprise", "tier": "enterprise",
+             "priority": 2}]}}), encoding="utf-8")
+    reg = base / "demo" / "2026-12"
+    reg.mkdir(parents=True)
+    (reg / "source_registry.json").write_text(json.dumps(
+        {"sources": [
+            {"domain": "gov.go.jp", "tier": "official"},
+            {"domain": "corp.co.jp", "tier": "official"},      # 越级
+            {"domain": "wild.example", "tier": "official"}]}, ensure_ascii=False),
+        encoding="utf-8")
+    tdir = tmp / "themes"
+    problems = registry_tier_problems(base, themes_dir=tdir)
+    assert any("corp.co.jp" in p and "enterprise" in p for p in problems), problems
+    assert any("wild.example" in p for p in problems), problems
+    assert sum("gov.go.jp" in p for p in problems) == 0, problems
+    # 订正后应全绿
+    (reg / "source_registry.json").write_text(json.dumps(
+        {"sources": [
+            {"domain": "gov.go.jp", "tier": "official"},
+            {"domain": "corp.co.jp", "tier": "enterprise"}]},
+        ensure_ascii=False), encoding="utf-8")
+    assert registry_tier_problems(base, themes_dir=tdir) == [], \
+        registry_tier_problems(base, themes_dir=tdir)
+
+
+def iter_registries(base: Path | None = None):
+    """遍历采集登记（data/processed/**/source_registry.json），产出 (theme, path)。"""
+    root = Path(base) if base else PROCESSED_DIR
+    if not root.is_dir():
+        return
+    for path in sorted(root.rglob("source_registry.json")):
+        rel = path.relative_to(root)
+        yield (rel.parts[0] if len(rel.parts) > 1 else ""), path
+
+
+def registry_source_count(base: Path | None = None) -> int:
+    total = 0
+    for _theme, path in iter_registries(base):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        total += len(data.get("sources", []) or [])
+    return total
+
+
+def registry_tier_problems(base: Path | None = None,
+                           themes_dir: Path | None = None) -> list[str]:
+    """登记源 tier 自报一致性：registry.tier 须等于该域在主题白名单中的 tier。
+
+    背景：registry 是来源域的登记口径（blueprint §5.2），但其 tier 长期无机器判据，
+    存在自报越级（如 enterprise/industry 域记 official）；且独立性 F2 曾直接以
+    registry 为白名单源，形成「自己登记即放行」的循环。本函数只检测不修改，
+    数据订正另行裁定。
+    """
+    problems: list[str] = []
+    for theme, path in iter_registries(base):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            problems.append(f"{path}: 无法解析（{exc}）")
+            continue
+        whitelist = {e["domain"]: e
+                      for e in theme_whitelist(theme, themes_dir=themes_dir)} if theme else {}
+        for entry in data.get("sources", []) or []:
+            if not isinstance(entry, dict):
+                problems.append(f"{path}: 条目不是对象：{entry!r}")
+                continue
+            domain = str(entry.get("domain", "")).strip()
+            tier = str(entry.get("tier", "")).strip()
+            if not domain:
+                problems.append(f"{path}: 条目缺 domain：{entry!r}")
+                continue
+            want = whitelist.get(domain)
+            if want is None:
+                problems.append(f"{path}: {domain} 未登记于主题白名单（theme={theme or '?'}）")
+                continue
+            expect = str(want.get("tier") or want.get("type") or "").strip()
+            if tier and expect and tier != expect:
+                problems.append(
+                    f"{path}: {domain} tier={tier} 与白名单 {expect} 不一致")
+    return problems
+
+
 def self_test() -> int:
     import tempfile
     policy = load_policy()
@@ -218,7 +311,9 @@ def self_test() -> int:
     assert any("verdict" in p for p in bad_probs), bad_probs
     assert any("domain" in p for p in bad_probs), bad_probs
     assert conflict_policy_problems(load_policy()) == []
-    print("[OK] 来源政策自检通过")
+    with tempfile.TemporaryDirectory() as tmp:
+        _registry_selftest(Path(tmp))
+    print("[OK] 来源政策自检通过（含登记 tier 门禁反例）")
     return 0
 
 

@@ -6,7 +6,8 @@
 
   F1 禁用特征：GitHub 链接、外部项目名（jp-life-work）、外部审计编号（AUD-YYYYMM-NNN）
   F2 未登记域名：正文出现的 http(s) 主机不在本仓库登记来源域集合内
-     （source_policy.allowed_domains ＋ 各主题 profile 白名单 ＋ 已裁定非阻断冲突域）
+     （source_policy.allowed_domains ＋ 各主题 profile 白名单 ＋ 已裁定非阻断冲突域；
+      采集登记 registry 不再单独构成白名单——须经政策裁决，破「自己登记即放行」循环）
 
 输出：问题清单（为空即通过）。仅扫描内容层，排除带 EXTERNAL_REFERENCE.md 的参考区。
 用法：python -m engine.tools.independence [--json]
@@ -36,22 +37,30 @@ FORBIDDEN = (
 
 
 def _registry_domains() -> set[str]:
-    """已登记来源域：data/processed/**/source_registry.json 的 sources[].domain。
+    """登记来源域中**可被政策裁决**的部分（破自证循环）。
 
-    采集登记与独立性白名单共用同一事实源，避免新来源域在引用块触发 F2。
+    此前 registry 单独进入白名单：某域只要被写进登记文件即可通过 F2，等于自己
+    登记即放行。现要求该域同时被政策认可（全局/主题白名单或冲突裁定非阻断），
+    否则 registry 不再充当白名单源。
     """
     out: set[str] = set()
     base = ROOT / "data" / "processed"
     if not base.is_dir():
         return out
+    pol = P.load_policy()
     for path in base.rglob("source_registry.json"):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
+        rel = path.relative_to(base)
+        theme = rel.parts[0] if len(rel.parts) > 1 else ""
         for src in data.get("sources", []) or []:
             domain = str(src.get("domain", "")).strip().lower()
-            if domain:
+            if not domain:
+                continue
+            outcome = P.resolve_domain(domain, theme=theme, policy=pol)
+            if outcome.get("allowed"):
                 out.add(domain)
     return out
 
@@ -162,6 +171,18 @@ def report_problems(base: Path | None = None,
 
 def self_test() -> int:
     assert "moj.go.jp" in _registry_domains(), "采集登记域应进入独立性白名单"
+    # 解环：registry 只收录政策认可的域（未登记域不得借登记放行）
+    pol = P.load_policy()
+    themes = sorted(p.name for p in (ROOT / "themes").iterdir() if p.is_dir())
+
+    def _policy_ok(domain: str) -> bool:
+        if P.check_domain(domain, pol)[0]:
+            return True
+        return any(P.resolve_domain(domain, theme=t, policy=pol)["allowed"]
+                   for t in themes)
+
+    assert all(_policy_ok(d) for d in _registry_domains()), \
+        "registry 白名单不得含政策未认可的域"
     aud = scan_text("审计编号 AUD-202612-008｜通过", set(), f1_only=True)
     assert len(aud) == 1 and aud[0].startswith("F1"), aud
     known = {"stat.gov.ae", "mlit.go.jp"}

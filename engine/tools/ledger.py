@@ -43,6 +43,36 @@ def append_event(event: dict, path: Path = LEDGER_PATH) -> dict:
     return record
 
 
+def compact(path: Path = LEDGER_PATH, drop=None) -> dict:
+    """一次性裁剪：按 `drop(event)` 过滤事件，重算 seq/prev_hash/hash 后原子替换。
+
+    仅用于**无并发会话**的受控维护（共享热点，AGENTS.md 禁整文件覆写与静默丢失）。
+    保留事件原文，只重建链；返回 {before, after, dropped}。drop 为空或无命中时
+    不动文件。调用方须自行保证此时无其他进程在读写台账。
+    """
+    events = read_events(path)
+    kept = [rec["event"] for rec in events if not (drop and drop(rec.get("event", {})))]
+    dropped = len(events) - len(kept)
+    result = {"before": len(events), "after": len(kept), "dropped": dropped}
+    if dropped == 0 or not kept:
+        # 空台账属「无可审计数据」，不得制造；无命中则不动文件
+        return result
+    tmp = path.with_name(path.name + ".tmp")
+    prev = "0" * 64
+    with tmp.open("w", encoding="utf-8") as fh:
+        for index, event in enumerate(kept, start=1):
+            body = {"seq": index, "prev_hash": prev, "event": event}
+            digest = _hash(body)
+            fh.write(json.dumps({"seq": index, "prev_hash": prev,
+                                 "hash": digest, "event": event},
+                                ensure_ascii=False, sort_keys=True) + "\n")
+            prev = digest
+    ok, problems = verify_chain(tmp)
+    assert ok, f"裁剪后台账链不完整，已放弃替换：{problems}"
+    tmp.replace(path)
+    return result
+
+
 def verify_chain(path: Path = LEDGER_PATH) -> tuple[bool, list[str]]:
     """校验哈希链与序号连续。返回 (是否完整, 问题清单)。"""
     events = read_events(path)
@@ -75,6 +105,22 @@ def self_test() -> int:
                         encoding="utf-8")
         ok, problems = verify_chain(path)
         assert not ok, "篡改未被发现"
+    # compact：裁剪往返、链完整、篡改仍可检出、空结果不制造空台账
+    path = Path(tmp) / "ledger.jsonl"
+    append_event({"type": "RECEIPT", "ref": "r-1"}, path)
+    append_event({"type": "SYNTHETIC", "ref": "verify-e2e"}, path)
+    append_event({"type": "RECEIPT", "ref": "r-2"}, path)
+    res = compact(path, drop=lambda e: e.get("type") == "SYNTHETIC")
+    assert res == {"before": 3, "after": 2, "dropped": 1}, res
+    ok, problems = verify_chain(path)
+    assert ok and not problems, problems
+    types = [e["event"]["type"] for e in read_events(path)]
+    assert types == ["RECEIPT", "RECEIPT"], types
+    assert compact(path, drop=lambda e: True)["after"] == 0, "全滤除不应真写空台账"
+    assert len(read_events(path)) == 2, "全滤除后原文件应保持不变"
+    path.write_text(path.read_text(encoding="utf-8").replace("r-1", "r-9"),
+                    encoding="utf-8")
+    assert not verify_chain(path)[0], "裁剪后篡改仍须可检出"
     missing = Path(tmp) / "absent.jsonl"
     empty_ok, empty_problems = verify_chain(missing)
     assert not empty_ok and empty_problems, "缺失台账必须判为无可审计数据"

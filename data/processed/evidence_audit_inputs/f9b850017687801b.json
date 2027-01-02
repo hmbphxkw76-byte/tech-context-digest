@@ -1,0 +1,121 @@
+{
+  "run_id": "f9b850017687801b",
+  "c0": {
+    "scope": "日本本科毕业后赴日攻读修士（硕士课程）：在「情报系」（情報理工・情報工学等 CS・AI 方向）与「技术管理系」（技術経営/MOT・専門職大学院等）之间，以在日就业为优先标尺，比较入学路径、培养目标、资格框架与制度门槛，给出专业与院校选择建议",
+    "period": "2026-12",
+    "cycle": "monthly",
+    "theme": "japan",
+    "allowed_domains": [],
+    "metric_ids": []
+  },
+  "c4": {
+    "claims": [
+      {
+        "claim_id": "clm-01",
+        "statement": "大学院は、研究者等の養成・高度専門職業人の養成・大学教員の養成・高度で知的な素養のある人材の養成という四つの人材養成機能を担っています。",
+        "locator": "mext.go.jp/a_menu/koutou/daigakuin/index.htm",
+        "level_basis": {
+          "tier": "official",
+          "domain": "mext.go.jp",
+          "source_count": 1,
+          "independent_count": 0,
+          "archive_hash": "04b5a60a9b9d8b0dc5a7ebe21ceaa9c35fdc5770c30d00789726c1e870d12b7a",
+          "locator": "mext.go.jp/a_menu/koutou/daigakuin/index.htm",
+          "anchor": "大学院は、「創造性豊かな優れた研究・開発能力を持つ研究者等の養成」、「高度な専門的知識・能力を持つ高度専門職業人の養成」、「確かな教育能力と研究能力を兼ね備えた大学教員の養成」及び「知識基盤社会を多様に支える高度で知的な素養のある人材の養成」という四つの人材養成機能を担っています。"
+        },
+        "self_level": "official_verified"
+      },
+      {
+        "claim_id": "clm-02",
+        "statement": "専門職大学院は、高度専門職業人の養成に目的を特化した課程として、平成15年度に創設されました。",
+        "locator": "mext.go.jp/a_menu/koutou/senmonshoku/index.htm",
+        "level_basis": {
+          "tier": "official",
+          "domain": "mext.go.jp",
+          "source_count": 1,
+          "independent_count": 0,
+          "archive_hash": "d75a0928a56b2b2cd24522f55dded883204490d72fa6671bbab3a498da52a12b",
+          "locator": "mext.go.jp/a_menu/koutou/senmonshoku/index.htm",
+          "anchor": "専門職大学院は、科学技術の進展や社会・経済のグローバル化に伴う、社会的・国際的に活躍できる高度専門職業人養成へのニーズの高まりに対応するため、高度専門職業人の養成に目的を特化した課程として、平成15年度に創設されました。"
+        },
+        "self_level": "official_verified"
+      },
+      {
+        "claim_id": "clm-03",
+        "statement": "専門職大学院（一般）の修業年限は2年、修了要件は30単位以上、実務家教員は3割以上です。",
+        "locator": "mext.go.jp/a_menu/koutou/senmonshoku/index.htm",
+        "level_basis": {
+          "tier": "official",
+          "domain": "mext.go.jp",
+          "source_count": 1,
+          "independent_count": 0,
+          "archive_hash": "d75a0928a56b2b2cd24522f55dded883204490d72fa6671bbab3a498da52a12b",
+          "locator": "mext.go.jp/a_menu/koutou/senmonshoku/index.htm",
+          "anchor": "制度の概要（専門職大学院（一般）（平成15年度～））：修業年限 2年；修了要件 30単位以上；実務家教員 3割以上。"
+        },
+        "self_level": "official_verified"
+      },
+      {
+        "claim_id": "clm-04",
+        "statement": "修士課程の入学資格には、大学卒業、学士の学位授与、および外国における16年の課程修了（医学・歯学・薬学・獣医学は18年）が含まれます。",
+        "locator": "mext.go.jp/a_menu/koutou/shikaku/07111316.htm",
+        "level_basis": {
+          "tier": "official",
+          "domain": "mext.go.jp",
+          "source_count": 1,
+          "independent_count": 0,
+          "archive_hash": "53fd1b0949921a5753f90dbbdf5914c08722c1d2bea2bbd36163e1f3dc65e8ba",
+          "locator": "mext.go.jp/a_menu/koutou/shikaku/07111316.htm",
+          "anchor": "3. 外国において、学校教育における16年（医学、歯学、薬学又は獣医学を履修する博士課程への入学については18年）の課程を修了した者（施行規則第155条第1項第2号）"
+        },
+        "self_level": "official_verified"
+      },
+      {
+        "claim_id": "clm-05",
+        "statement": "IPAは、IT企業だけでなく事業会社も含めた、デジタル時代への対応に必要なIT人材の学びや流動の状況に関する調査結果を公開しています。",
+        "locator": "ipa.go.jp/jinzai/chousa/index.html",
+        "level_basis": {
+          "tier": "organization",
+          "domain": "ipa.go.jp",
+          "source_count": 1,
+          "independent_count": 0,
+          "archive_hash": "684aae6bca688c2901880934dffcefc009271a97e083eb9beed6335791763f7a",
+          "locator": "ipa.go.jp/jinzai/chousa/index.html",
+          "anchor": "IT企業だけでなく事業会社も含めた、デジタル時代への対応に必要なIT人材の学びや流動の状況に関する調査結果を公開しています。"
+        },
+        "self_level": "single_source"
+      },
+      {
+        "claim_id": "clm-06",
+        "statement": "情報処理技術者試験は、2027年度から新しい試験制度に移行します。",
+        "locator": "ipa.go.jp/shiken/kubun/list.html",
+        "level_basis": {
+          "tier": "organization",
+          "domain": "ipa.go.jp",
+          "source_count": 1,
+          "independent_count": 0,
+          "archive_hash": "0e03541e1640c80781a6f5e5691169c352d963442398916483df8b33460742a4",
+          "locator": "ipa.go.jp/shiken/kubun/list.html",
+          "anchor": "2027年度から新しい試験制度に移行します。"
+        },
+        "self_level": "single_source"
+      },
+      {
+        "claim_id": "clm-07",
+        "statement": "最低賃金制度とは、最低賃金法に基づき国が賃金の最低額を定め、使用者はその最低賃金額以上の賃金を労働者に払わなければならないとする制度です。",
+        "locator": "mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/index.html",
+        "level_basis": {
+          "tier": "official",
+          "domain": "mhlw.go.jp",
+          "source_count": 1,
+          "independent_count": 0,
+          "archive_hash": "df43d7b779a63635c8f54a5c0cc145c2874039f7561a1e7916102f07ae0dc5c3",
+          "locator": "mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/index.html",
+          "anchor": "最低賃金制度とは、最低賃金法に基づき国が賃金の最低額を定め、使用者は、その最低賃金額以上の賃金を労働者に払わなければならないとする制度です。"
+        },
+        "self_level": "official_verified"
+      }
+    ],
+    "conflicts": []
+  }
+}

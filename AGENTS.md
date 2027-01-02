@@ -39,7 +39,7 @@ python -m engine verify
 | 必清 | — | 保障数据完整、不影响并发会话，完成提交／合并／推送；收尾给本会话可否安全关闭的确切结论 | `.planning/skills/git-closeout/` |
 
 - 新增唤醒词只在上表加一行：一词一义、彼此并行，不互相触发、不混用。
-- **必治有界收敛**：单周期自动推进 ≤8 步（每次修复/失败校验各耗 1 步；无未闭 gap 却仍不绿同样计费）、同一 gap 累计复现满 2 次即升级人工、上轮收敛后再现新 gap 即停手、接受边界与已升级项冻结（仅可显式 `reopen_gap`）、跨周期 ≤6 次（防「升级→重置」套娃）、重置仅终态可用（R1–R4）；台账 `engine/run_log/governance_gaps.json`，判定器 `engine/tools/governance.py`，规格 [Governance.tla](engine/docs/Governance.tla)（基线 blueprint §21）。
+- **必治有界收敛**：单周期自动推进 ≤8 步（每次修复/失败校验各耗 1 步；无未闭 gap 却仍不绿同样计费）、同一 gap 累计复现满 2 次即升级人工、上轮收敛后再现新 gap 即停手、接受边界与已升级项冻结（仅可显式 `reopen_gap`）、跨周期 ≤10 次（防「升级→重置」套娃）、重置仅终态可用（R1–R4）；台账 `engine/run_log/governance_gaps.json`，判定器 `engine/tools/governance.py`，规格 [Governance.tla](engine/docs/Governance.tla)（基线 blueprint §21）。
 - 动 `engine/`、`content/**`、`data/**` 前先展示变更清单取确认。
 - 项目级技能统一放 `.planning/skills/`（入库、跨 IDE），不建 IDE 专属目录、不维护副本。
 

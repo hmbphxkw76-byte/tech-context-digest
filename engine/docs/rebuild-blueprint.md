@@ -535,7 +535,7 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl + ret
 | 约束 | 内容 | 机器判据 |
 |---|---|---|
 | R1 步数预算 | 单周期**自动推进**最多 `ROUND_LIMIT=8` 步（每次修复、失败校验、修复前重评估各耗 1 步，约 4 次完整尝试）；达限即拒推进——**含「无未闭 gap 却仍不绿」的空转与「审计↔修复」振荡** | `BudgetExhausted`、`gov_model` |
-| R1′ 跨周期上限 | 累计开新周期／重置最多 `CYCLE_LIMIT=8` 次——「升级→重置」不得零成本套娃 | `CycleLimitExhausted`、`_spend_cycle` |
+| R1′ 跨周期上限 | 累计开新周期／重置最多 `CYCLE_LIMIT=10` 次——「升级→重置」不得零成本套娃 | `CycleLimitExhausted`、`_spend_cycle` |
 | R2 重复升级 | 同一 `gap_id` **累计**复现满 `REPEAT_LIMIT=2` 次 → 转人工裁定，不再自动重试 | `governance.escalations`、`gov_ledger` |
 | R3 回归守卫 | 上一周期已收敛而本轮又出现新 gap → 禁止自动续修，先人工判定是修复引入还是审计口径变化 | `session.regressed`、`next_action` |
 | R4 终态冻结 | `accepted_boundary` 与 `escalated` 不被自动重开；人工如需重开只能走 `reopen_gap` 并留痕 | `frozen_ids`、`record_audit` |

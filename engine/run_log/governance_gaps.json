@@ -4,9 +4,9 @@
   "repeat_limit": 2,
   "session": {
     "phase": "done",
-    "round": 4,
+    "round": 3,
     "last_verify": "ok",
-    "cycles": 8,
+    "cycles": 9,
     "regressed": false
   },
   "gaps": [
@@ -371,6 +371,42 @@
       "note": "plan.py 增 UNIT_BUDGET（max_retry=2 / token_limit=12000 / time_limit_min=15）写入执行单每阶段，self_test 断言字段；蓝图 §13.4 补默认数值与代码落点",
       "was_frozen": false,
       "frozen_as": null
+    },
+    {
+      "gap_id": "engine:evidence-audit:runtime-not-persisted",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "data/processed/evidence_audit.json 覆盖 43 run/180 findings；runtime/agent 实存仅 5 个（其中 4 个为 verify-* 合成夹具），verify 实际只能复算 1 个真实 run",
+      "note": "新增 archive_run_inputs/load_run_inputs：审计时同步留档 C0/C4 至 data/processed/evidence_audit_inputs/<run_id>.json，audit_run 支持归档回读；历史 43 run 原始契约已随 runtime 清理消失，不可复原（如实留档于报告）",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:registry:tier-self-declared-no-gate",
+      "severity": "P1",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/independence.py:38-47 F2 白名单源含 _registry_domains()（registry 自证）；data/processed 下 5 份 source_registry.json 共 36 条 domain+tier；报告记录 6 条 tier 与白名单 type 矛盾",
+      "note": "policy.registry_tier_problems/registry_source_count 新增并接入 verify 门禁 registry_tier；independence._registry_domains 改为仅采纳政策认可的域（破自证循环）；按白名单订正 3 条越级登记（yamato-hd.co.jp→enterprise、jta.or.jp/unkan.or.jp→industry）",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:tools:ledger-compact-unimplemented",
+      "severity": "P3",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/ledger.py 仅 append_event/verify_chain/self_test，无裁剪 API；engine/run_log/ledger.jsonl 305 条事件含 25 条 verify-* 合成",
+      "note": "ledger.compact(path, drop) 落地：过滤事件→重算 seq/prev_hash/hash→临时文件原子替换，附链完整性断言；self_test 增裁剪往返/全滤除保护/篡改检出反例；真实清库待无并发会话时另行授权",
+      "was_frozen": false,
+      "frozen_as": null
     }
   ],
   "history": [
@@ -725,7 +761,54 @@
         "themes:japan:gradschool-selection-wording"
       ],
       "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "reset",
+      "new": [],
+      "closed": [],
+      "note": "人工重置：人工裁定续跑（用户授权 A）：CYCLE_LIMIT 由 8 上调至 10；E/F/G-B 系已记录审计候选（governance-review-2027-01-02 §7/§5），非上周期修复引入，授权入账并闭环"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [
+        "engine:evidence-audit:runtime-not-persisted",
+        "engine:registry:tier-self-declared-no-gate",
+        "engine:tools:ledger-compact-unimplemented"
+      ],
+      "closed": [
+        "docs:blueprint:version-label-drift",
+        "docs:policy:cn-source-verbiage-conflict",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:contracts:metric-caliber-unproduced",
+        "engine:contracts:third-party-response-unvalidated",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:anchor-length-not-gated",
+        "engine:gates:g1-dual-entry",
+        "engine:gates:source-ceiling-unwired",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:runner:manual-checklist-unbound",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:scheduler:budget-unenforced",
+        "engine:skeleton:registry-not-conformance-checked",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "engine:tools:ledger-merge-cli-unwired",
+        "engine:verify:e2e-skip-env",
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
     }
   ],
-  "max_cycles": 8
+  "max_cycles": 10
 }

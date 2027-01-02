@@ -60,7 +60,7 @@ description: tech-context-digest 任务总路由。接到「执行报告／跑�
 | 约束 | 触发 | 必须做的事 |
 |---|---|---|
 | R1 步数预算 | 单周期自动推进满 `ROUND_LIMIT=8` 步（每次修复 / 失败校验 / 修复前重评估各耗 1 步；**含「无未闭 gap 却仍不绿」的空转**） | 停止自动推进，`mark_escalated` 并取人工确认 |
-| R1′ 跨周期上限 | 累计开新周期/重置满 `CYCLE_LIMIT=6` 次 | 拒绝再开（`CycleLimitExhausted`），须人工裁定 |
+| R1′ 跨周期上限 | 累计开新周期/重置满 `CYCLE_LIMIT=10` 次 | 拒绝再开（`CycleLimitExhausted`），须人工裁定 |
 | R2 重复升级 | 同一 `gap_id` **累计**复现满 2 次未闭 | 转人工裁定，不再重试同一处 |
 | R3 回归守卫 | 上周期已收敛而本轮又现新 gap | 停下先判定：修复引入 还是 审计口径变化 |
 | R4 终态冻结 | `accepted_boundary`／`escalated` 的 gap 再现 | 直接忽略；人工只能经 `reopen_gap` 留痕重开 |

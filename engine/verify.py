@@ -401,6 +401,17 @@ def _theme_check() -> tuple[str, str]:
                                               if problems else detail)
 
 
+def check_registry_tier() -> tuple[str, str]:
+    """登记源 tier 自报一致性：registry.tier 须等主题白名单 tier（防自报越级）。"""
+    problems = policy.registry_tier_problems()
+    total = policy.registry_source_count()
+    detail = f"登记源 {total} 条"
+    if problems:
+        return "FAIL", detail + "；" + "；".join(problems[:3]) \
+            + ("…" if len(problems) > 3 else "")
+    return "OK", detail + "；tier 与白名单一致"
+
+
 def run_all() -> dict:
     checks: list[tuple[str, str, object]] = [
         ("contracts", "契约 C0–C8 与不变量", contracts.self_test),
@@ -460,6 +471,7 @@ def run_all() -> dict:
         ("summary", "汇总页生成一致性", check_summary()),
         ("reference_links", "来源引用链接完整性", check_reference_links()),
         ("themes", "主题白名单可解析", _theme_check()),
+        ("registry_tier", "登记源 tier 与白名单一致", check_registry_tier()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),
         ("gov_ledger", "治理台账合法性与收敛约束", check_governance_ledger()),
@@ -495,6 +507,8 @@ def check_evidence_audit() -> tuple[str, str]:
         if not (base / "1" / "C4.json").exists():
             continue
         rep = ea.audit_run(base.name)
+        if rep is None:
+            continue
         for f in rep["findings"]:
             total_findings += 1
             for w in f["why"]:
