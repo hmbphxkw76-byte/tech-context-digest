@@ -29,7 +29,7 @@ description: 平台治理评审（唤醒词：平台治理评审 / 治理评审 
 - 查历史：`git status --porcelain`、`git log --oneline -15`、`git reflog -5`。**发现与本次任务无关的暂存或未提交变更时，先查清来源，不得覆盖、不得代为提交**，只在报告中登记。
 - 抽取**编号声明清单**（每条含类别 + 出处 `file:line`），作为比对基准。
 - 读治理台账 `engine/run_log/governance_gaps.json`：**复现项按同一 `gap_id` 累计 `occurrences`，不得新建条目**。`gap_id` 用稳定标识（`维度:对象:短 slug`），禁止行号或措辞原文——字面漂移会伪造「新」差距，使闭环无法收敛（blueprint §21 R2）。
-- 读闭集审计基线 `engine/run_log/audit_basis.json`：**只就登记维度立项**；维度外的发现写入 `engine/docs/governance-backlog.md`（不耗闭环预算）。新增维度＝扩大审计范围，属架构变更，须人工裁定并 bump `version`（R5）。
+- 读检查项级闭集审计基线 `engine/run_log/audit_basis.json`：**gap 必须引用已登记 `check_id`**；未登记检查项或维度外的发现写入 `engine/docs/governance-backlog.md`（不耗闭环预算）。新增/修改检查项＝扩大审计范围，属架构变更，须人工裁定并 bump `version`（R5）。
 
 ### 第 2 步　跑真实证据（本地、可逆）
 
@@ -89,7 +89,7 @@ python engine/verification/scripts/drive_e2e.py cleanup
 | `basis_version` 未变而要求自动重开 `done` | 拒绝（R5）；显式出口仅两个：扩大基线（架构变更并 bump version），或人工显式授权（如「必治」复核，`human_authorized`＋理由留痕） |
 | 结构性局限、无实例、纯偏好 | `mark_accepted_boundary` 并写明理由（R4，冻结） |
 | 需要重开冻结项 | 只能 `reopen_gap` 并写明理由留痕（人工动作） |
-| 累计开新周期／重置满 `CYCLE_LIMIT` 次（当前 15） | `CycleLimitExhausted`：拒绝再开，「升级→重置」不是无限出口（R1′） |
+| 累计开新周期／重置满 `CYCLE_LIMIT` 次（当前 20） | `CycleLimitExhausted`：拒绝再开，「升级→重置」不是无限出口（R1′） |
 
 评审只**取证与判定**，不代为修复；修复由必治的优化段执行，且同样受上表约束。
 

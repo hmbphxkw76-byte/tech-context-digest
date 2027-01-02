@@ -18,15 +18,15 @@
 | R2 重复升级 | 同一 gap 累计复现满 2 次未闭 | 转人工裁定，不再自动重试 |
 | R3 真回归守卫 | **机器门禁由绿转红**（上次绿、本次出现 FAIL 项） | 停下取人工裁定；首次发现的新 gap 不算回归，按既有欠账自动修 |
 | R4 终态冻结 | `accepted_boundary`／`escalated` 的 gap 再现 | 直接忽略；人工只能经 `reopen_gap` 留痕重开 |
-| R5 基线终态 | `basis_version` 未变时要求**自动**重开 `done` | 拒绝（`ScopeUnchanged`）；显式出口：扩基线（bump version，架构变更）或人工显式授权（如「必治」复核，`human_authorized`＋理由留痕） |
+| R5 检查项级基线终态 | `basis_version` 未变时要求**自动**重开 `done` | 拒绝（`ScopeUnchanged`）；显式出口：扩大基线（新增/修改检查项并 bump version）或人工显式授权（如「必治」复核，`human_authorized`＋理由留痕） |
 
 > **为什么必须区分「新发现」与「回归」**：旧口径把「上轮收敛后本轮又出现新 gap」
 > 一律当回归 ⇒ 审计每深挖一层就升级人工一次，而人工解锁后又可以再挖——循环永不
 > 闭合。新口径下，审计首次发现的欠账在预算内自动修；只有门禁由绿转红才停手。
 >
-> **审计面是闭集**：gap 的维度前缀必须在 `engine/run_log/audit_basis.json` 登记，
-> 维度外的发现写 `engine/docs/governance-backlog.md`（不耗预算）。因此同一基线下
-> 重跑必治是幂等的：审计=跑基线 → 无新发现 → 立即 `done`。
+> **审计面是检查项级闭集**：gap 必须绑定 `engine/run_log/audit_basis.json` 已登记的
+> `check_id`；未登记检查项/维度外发现写 `engine/docs/governance-backlog.md`（不耗预算）。
+> 因此同一基线下重跑必治是幂等的：审计=重放有限清单 → 无新发现 → 立即 `done`。
 
 ## 怎么验
 

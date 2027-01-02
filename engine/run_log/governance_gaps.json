@@ -1,20 +1,20 @@
 {
-  "schema": 2,
+  "schema": 3,
   "round_limit": 8,
   "repeat_limit": 2,
   "session": {
     "phase": "done",
-    "round": 4,
+    "round": 1,
     "last_verify": "ok",
-    "cycles": 15,
+    "cycles": 16,
     "regressed": false,
     "last_red_items": [],
-    "done_basis": "v2",
+    "done_basis": "v3",
     "scope_change": {
-      "from": "v2",
-      "to": "v2",
-      "kind": "human_review",
-      "reason": "必治复跑：用户显式唤醒的复核周期（第 13 治理周期）"
+      "from": "v3",
+      "to": "v3",
+      "kind": "basis",
+      "reason": "扩大审计基线：维度级 → 检查项级（v3），并同步 CYCLE_LIMIT 15→20"
     },
     "regression_log": [],
     "prev_cycle": "done"
@@ -30,7 +30,8 @@
       "evidence": "engine/tools/report_render.py:208（渲染期不读 themes/*/report_structures.yaml）；承诺见 engine/docs/rebuild-blueprint.md:204",
       "note": "新增 engine/tools/skeleton.py（零依赖 YAML 子集解析+逐字比对），接入 gates.run_pipeline_gates(G4)/runner/verify 复验；反例 7 组",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:skeleton:render-enforced"
     },
     {
       "gap_id": "engine:blueprint:conformance-unverified",
@@ -42,7 +43,8 @@
       "evidence": "engine/verify.py:319（run_all 无蓝图一致性检查）；蓝图书明唯一事实源 rebuild-blueprint.md:3",
       "note": "新增 engine/verification/blueprint_parity.py：解析蓝图 §5.3 类型表/§7 门表/版本注记/等级词，比对模板文件、gates 判定函数、contracts.SCHEMA_VERSION、LEVELS；verify 增门禁 blueprint_parity",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:blueprint:conformance-machine-checked"
     },
     {
       "gap_id": "engine:contracts:c0-validate-unwired",
@@ -54,7 +56,8 @@
       "evidence": "engine/tools/contracts.py:87-102（C0.validate 定义但零调用方）",
       "note": "contracts.contract_problems() 覆盖 C0–C7；接入 store.save_contract 唯一入口（不合格拒写）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:contracts:c0-c8-schema-enforced"
     },
     {
       "gap_id": "engine:gates:g1-dual-entry",
@@ -66,7 +69,8 @@
       "evidence": "engine/tools/gates.py:196 与 engine/scheduler/runner.py:152-156、engine/verify.py:102",
       "note": "新增 gates.g1_gate 单一聚合入口（候选集+禁用域），runner 与 run_pipeline_gates 共用；畸形条目如实报出",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:gates:single-entry"
     },
     {
       "gap_id": "engine:scheduler:attempt-not-auto-incremented",
@@ -78,7 +82,8 @@
       "evidence": "engine/verification/scripts/drive_e2e.py:37（ATTEMPT=1 显式传入）",
       "note": "store.next_attempt(run_id) + runner.orchestrate(attempt=None) 自动取下一 attempt",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:scheduler:attempt-increment"
     },
     {
       "gap_id": "docs:blueprint:version-label-drift",
@@ -90,7 +95,8 @@
       "evidence": "engine/tools/contracts.py:18（SCHEMA_VERSION=3.2）vs engine/docs/rebuild-blueprint.md:220（§6.3 标 v3.3）",
       "note": "SCHEMA_VERSION 3.2→3.4；蓝图主标题 v3.2→v3.4 并补 v3.3/v3.4 增补注记行；parity 机器对账",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "docs:blueprint:version-label-parity"
     },
     {
       "gap_id": "engine:evidence-audit:theme-parameterization",
@@ -102,7 +108,8 @@
       "evidence": "engine/docs/governance-review-2026-12-31-bi-zhi.md:55（曾硬编码 japan）；疑似已由 1484fa5 处理",
       "note": "复核销账：evidence_audit 已按 run 的 C0.theme 取白名单（_run_theme + --runs glob），参数化已实现，无需再改",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:evidence-audit:theme-parameterized"
     },
     {
       "gap_id": "engine:snapshots:cache-freshness",
@@ -115,7 +122,8 @@
       "note": "登记理由：当前均为一次性 CLI 进程，暂无陈旧实例；若长驻化须加内容哈希兜底",
       "was_boundary": true,
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:snapshots:cache-freshness"
     },
     {
       "gap_id": "engine:llm-gate:ide-execution-path-coverage",
@@ -128,7 +136,8 @@
       "note": "登记理由：真实生产路径是 IDE 子代理按 skill 执行，不在 Python 内，属结构性局限；只能靠留痕与规程，不伪装成已解决",
       "was_boundary": true,
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:llm-gate:ide-path-enforcement"
     },
     {
       "gap_id": "engine:governance:r1-bypass-idle-red",
@@ -140,7 +149,8 @@
       "evidence": "engine/tools/governance.py:begin_round / next_action",
       "note": "「无未闭 gap 但 verify 红」可无限开轮空转（对抗实测 round=20 仍不升级）；处置：begin_round 改无条件预算守卫；next_action 在无 gap 且红时返回 escalate；模型加 red 状态与 VerifyBack/AuditCheck 转移",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:budget-guard-unconditional"
     },
     {
       "gap_id": "engine:governance:frozen-reopen-by-fix",
@@ -152,7 +162,8 @@
       "evidence": "engine/tools/governance.py:record_fix",
       "note": "record_fix 可把 accepted_boundary/closed 重开为 fixed，R4 在状态层被破；处置：record_fix 拒绝 FROZEN/closed/verified；新增 reopen_gap 人工出口并留痕；冻结集合含 escalated",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:frozen-state-integrity"
     },
     {
       "gap_id": "engine:governance:ledger-fragility",
@@ -164,7 +175,8 @@
       "evidence": "engine/verify.py:check_governance_ledger",
       "note": "台账 schema 不符或键缺失时 verify 直接崩溃（ValueError/KeyError），非判定而是异常；处置：整函数兜异常返回 FAIL；validate 增 limit/round/occurrences 类型校验；PROTECTED_FILES 纳入 governance_gaps.json",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:ledger-robustness"
     },
     {
       "gap_id": "engine:governance:h1-audit-self-loop",
@@ -176,7 +188,8 @@
       "evidence": "engine/tools/governance.py:begin_round",
       "note": "审计相位下 begin_round 自环零计费（实测 20000 次空转 round=0）；处置：audit/fix 相位的重复开轮均计入步数预算",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:budget-guard-unconditional"
     },
     {
       "gap_id": "engine:governance:h2-reopen-escalate-oscillation",
@@ -188,7 +201,8 @@
       "evidence": "engine/tools/governance.py:reopen_gap/mark_escalated",
       "note": "升级↔重开可零成本无限翻转（实测 20000 次 round=0）；处置：重开禁止在会话终态直接进行，必经受 CYCLE_LIMIT 约束的重置；重复升级拒绝",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:reopen-escalation-bounded"
     },
     {
       "gap_id": "engine:governance:h3-cycle-limit-unformalised",
@@ -200,7 +214,8 @@
       "evidence": "engine/verification/governance_model.py",
       "note": "CYCLE_LIMIT 只存在于实现与台账，无形式化覆盖；处置：新增 cycle_probe 独立穷举（安全版有界/去上限反例版检出越界）+ conformance 三处常量对账",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:cycle-limit-formalised"
     },
     {
       "gap_id": "engine:governance:p1-false-convergence",
@@ -212,7 +227,8 @@
       "evidence": "engine/tools/governance.py:record_audit",
       "note": "失败校验的修复被空审计关闭，形成假收敛；处置：仅在 last_verify==ok 时才把在修项转 closed",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:budget-guard-unconditional"
     },
     {
       "gap_id": "engine:governance:p2-cycle-budget-bypass",
@@ -224,7 +240,8 @@
       "evidence": "engine/tools/governance.py:reset_session",
       "note": "升级→重置零成本套娃（实测 20 次 round 恒 0）；处置：reset/begin_cycle 计入 cycles，超 CYCLE_LIMIT=3 抛 CycleLimitExhausted",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:reset-budget-charged"
     },
     {
       "gap_id": "themes:japan:gradschool-selection-wording",
@@ -236,7 +253,8 @@
       "evidence": "themes/japan/report_structures.yaml:189（skeleton 含「院校選択」等日式汉字、副标题省略）",
       "note": "注册表骨架「院校選択」→「院校选择」（产物 HTML 本已为规范中文）；run f9b850017687801b/1 的 C6 经 store.save_contract 受控重写并同步 state.contract_hash 与 C8 回执；verify 全绿、run_products 复验 4 个 run",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "themes:japan:wording-standard"
     },
     {
       "gap_id": "engine:verification:theme-fixture-structure-hardcoded",
@@ -248,7 +266,8 @@
       "evidence": "engine/verification/scripts/drive_e2e.py:44-50（C6_TITLES 硬编码 economy 骨架）与 :117（theme_payloads 对所有主题套用）；运行证据 drive_e2e theme japan rc=1、theme technology rc=1（GATE_BLOCKED seq 298/299）；注册表 themes/japan/report_structures.yaml:36-49（12 节）、themes/technology/report_structures.yaml:14-21（7 节）",
       "note": "人工裁定（2027-01-01）：G1 系提交 f577100 引入的验证资产缺陷（非本周期修复产生）；已按授权将 drive_e2e.py 夹具改为按 themes/<theme>/report_structures.yaml 取骨架，e2e 全 mode rc=0、run_products 恢复 OK。按 R3 出口登记终态冻结，不再自动重开。",
       "was_frozen": true,
-      "frozen_as": "escalated"
+      "frozen_as": "escalated",
+      "check_id": "engine:verification:fixture-derived-from-registry"
     },
     {
       "gap_id": "engine:tools:ledger-merge-cli-unwired",
@@ -260,7 +279,8 @@
       "evidence": "engine/tools/ledger_merge.py:173（__main__ 仅调 self_test，CLI main() 零调用）；规程却要求用 `python -m engine.tools.ledger_merge --out ...` 缝合：engine/docs/agent-skills/platform-governance-review.md:48、engine/docs/git-collab.md §2。verify 的 ledger_merge 项只跑 self_test，故长期绿",
       "note": "人工裁定（2027-01-01）：历史遗留缺陷，已由批次2修复并实证（CLI 缝合 base=303 merged=1 total=304，链有效；verify 的 ledger_merge 自检含真机 git 合并驱动集成）。按 R3 出口登记终态冻结。",
       "was_frozen": true,
-      "frozen_as": "accepted_boundary"
+      "frozen_as": "accepted_boundary",
+      "check_id": "engine:tools:ledger-merge-cli-wired"
     },
     {
       "gap_id": "engine:verify:e2e-synthetic-runs-pollute-recheck",
@@ -272,7 +292,8 @@
       "evidence": "engine/verify.py:437-455（e2e_regression 置于 run_products 之后且不自清理）；实证 verify-e2e/1 教学违规样本被 run_products 复验误报 G2 多条 FAIL",
       "note": "人工裁定（2027-01-01）：本轮 A1 引入的复验污染已即时修复并复验（verify EXIT=0）；依 R3 需人工判定性质，判定为「修复引入的瞬时回归、已闭环」，登记终态以解锁续跑。",
       "was_frozen": true,
-      "frozen_as": "escalated"
+      "frozen_as": "escalated",
+      "check_id": "engine:verification:synthetic-run-isolation"
     },
     {
       "gap_id": "engine:gates:source-ceiling-unwired",
@@ -284,7 +305,8 @@
       "evidence": "engine/tools/gates.py:67-143（G2 只调 policy.check_domain）；engine/tools/contracts.py:62-81（recompute_level 只认自报 tier）；engine/tools/source_match.py:43-50（CEILING 无 gates/contracts 消费者，grep 全仓仅 plan_collection/自检）；data/processed/evidence_audit.json（unkan.or.jp=jta 系 industry、jpf.go.jp=organization 仍以 official_verified 记录）",
       "note": "G2 接入 source_match.CEILING：自报等级超过白名单 type 可支撑上限即拦（仅当裁决给出明确 type，全局/冲突裁定不越权推断）；新增 industry(unkan.or.jp)/media(reuters.com) 越级反例；gates.self_test 通过",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:gates:g2-hard-channel"
     },
     {
       "gap_id": "engine:skeleton:registry-not-conformance-checked",
@@ -296,7 +318,8 @@
       "evidence": "engine/tools/skeleton.py:174-191（problems 只比对 C6↔注册表，不校验注册表本身）；themes/economy/report_structures.yaml（无 common_required_sections，market_monitoring 变体缺三节）；themes/technology/report_structures.yaml（同）；engine/templates/market-monitoring.md:21（明列跨主题必选三节）",
       "note": "skeleton 新增 registry_problems（变体级 required_sections 覆盖主题级 common，子串匹配兼容编号前缀）；economy/technology 补 common_required_sections 与三节；japan decision-hub 两变体声明类型专属必选节；baseline.md 补三节；自检 8 组",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:skeleton:registry-conformance"
     },
     {
       "gap_id": "engine:gates:anchor-length-not-gated",
@@ -308,7 +331,8 @@
       "evidence": "engine/tools/gates.py:106-113（official 分支仅要求 anchor 非空）；engine/tools/evidence_audit.py:132-133（长度<24 仅记 W2 软项）",
       "note": "阈值硬拦将波及全部夹具与既有证据（G2 长度判据一旦生效，多处样本与 live 证据需同步 lengthening；evidence_audit 现计 W2 亦 1 条），须专项设计阈值口径并同步订正样本/历史数据，本轮不具备零回归落地条件；依 R4 转接受边界，下周期专项处理。",
       "was_frozen": true,
-      "frozen_as": "accepted_boundary"
+      "frozen_as": "accepted_boundary",
+      "check_id": "engine:gates:anchor-locator-criteria"
     },
     {
       "gap_id": "engine:contracts:third-party-response-unvalidated",
@@ -320,7 +344,8 @@
       "evidence": "engine/tools/contracts.py:199-209（AnalysisUnit.validate 只校验 counterevidence 非空）；engine/skills/analyst/SKILL.md:39（输出契约含 third_party_response）；author/SKILL.md 称其为必填",
       "note": "AnalysisUnit.validate 强制 third_party_response 非空（前景对称硬约束机器化）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:contracts:analysis-unit-required-fields"
     },
     {
       "gap_id": "engine:verify:e2e-skip-env",
@@ -332,7 +357,8 @@
       "evidence": "engine/verify.py:512-513（VERIFY_SKIP_E2E=1 静默跳过端到端回归，仅靠提交说明自律）",
       "note": "移除 VERIFY_SKIP_E2E=1 旁路，端到端回归改为必过项，不接受环境变量跳过",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:verification:e2e-no-skip"
     },
     {
       "gap_id": "docs:policy:cn-source-verbiage-conflict",
@@ -344,7 +370,8 @@
       "evidence": "engine/skills/collector/SKILL.md:35「禁止 .cn」 vs engine/tools/source_policy.json:18-27（people.com.cn=allow_official_only、qq/sina/sohu/163/thepaper=lead_only）；engine/tools/policy.py:115-142 check_themes 不校验 conflicts_resolved",
       "note": "统一中文源口径（禁新增 .cn 入白名单；conflicts_resolved 已裁定者按线索/回溯原文，禁作事实支撑）；collector/SKILL.md:35 与蓝图 §11 同步；policy 新增 conflict_policy_problems（verdict/domain/reason 校验）并接入 check_themes",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "docs:policy:source-verbiage-consistency"
     },
     {
       "gap_id": "engine:contracts:metric-caliber-unproduced",
@@ -356,7 +383,8 @@
       "evidence": "2027-01-02 实测 live 5 runs/7 claims 中 0 条同时带 metric_id+caliber_key；organizer/SKILL.md:33,37 与 verifier/SKILL.md:38 输出契约未含该二字段；contracts.py:559-564 仅二者齐备才比较",
       "note": "organizer/verifier SKILL 输出契约明确「同一指标多源须声明 metric_id+caliber_key」；evidence_audit 增 W8 多源缺口径计数并纳入 verify 汇总；缺失即该组不参与自动裁决（§8.3 前置口径一致）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:contracts:metric-caliber-produced"
     },
     {
       "gap_id": "engine:runner:manual-checklist-unbound",
@@ -368,7 +396,8 @@
       "evidence": "engine/scheduler/runner.py:246-255 清单缺失留空不阻断；verify.run_products 未校验 C8.manual_checklist_path 与勾选（checklists.py:26-39 仅全局计数）",
       "note": "verify.run_products 将 G4 人工清单绑 run：accepted run 的 C8.manual_checklist_path 缺失/文件不存在/有未勾选项均报问题；合成 verify-* 夹具豁免",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:runner:manual-checklist-binding"
     },
     {
       "gap_id": "engine:scheduler:budget-unenforced",
@@ -380,7 +409,8 @@
       "evidence": "rebuild-blueprint.md §13.4 要求每单元 token/时间上限；engine/scheduler/plan.py:40 仅 max_retry=2，无 token/时间字段；七份 SKILL 无数值",
       "note": "plan.py 增 UNIT_BUDGET（max_retry=2 / token_limit=12000 / time_limit_min=15）写入执行单每阶段，self_test 断言字段；蓝图 §13.4 补默认数值与代码落点",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:scheduler:unit-budget"
     },
     {
       "gap_id": "engine:evidence-audit:runtime-not-persisted",
@@ -392,7 +422,8 @@
       "evidence": "data/processed/evidence_audit.json 覆盖 43 run/180 findings；runtime/agent 实存仅 5 个（其中 4 个为 verify-* 合成夹具），verify 实际只能复算 1 个真实 run",
       "note": "新增 archive_run_inputs/load_run_inputs：审计时同步留档 C0/C4 至 data/processed/evidence_audit_inputs/<run_id>.json，audit_run 支持归档回读；历史 43 run 原始契约已随 runtime 清理消失，不可复原（如实留档于报告）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:evidence-audit:inputs-persisted"
     },
     {
       "gap_id": "engine:registry:tier-self-declared-no-gate",
@@ -404,7 +435,8 @@
       "evidence": "engine/tools/independence.py:38-47 F2 白名单源含 _registry_domains()（registry 自证）；data/processed 下 5 份 source_registry.json 共 36 条 domain+tier；报告记录 6 条 tier 与白名单 type 矛盾",
       "note": "policy.registry_tier_problems/registry_source_count 新增并接入 verify 门禁 registry_tier；independence._registry_domains 改为仅采纳政策认可的域（破自证循环）；按白名单订正 3 条越级登记（yamato-hd.co.jp→enterprise、jta.or.jp/unkan.or.jp→industry）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:registry:tier-gate"
     },
     {
       "gap_id": "engine:tools:ledger-compact-unimplemented",
@@ -416,7 +448,8 @@
       "evidence": "engine/tools/ledger.py 仅 append_event/verify_chain/self_test，无裁剪 API；engine/run_log/ledger.jsonl 305 条事件含 25 条 verify-* 合成",
       "note": "ledger.compact(path, drop) 落地：过滤事件→重算 seq/prev_hash/hash→临时文件原子替换，附链完整性断言；self_test 增裁剪往返/全滤除保护/篡改检出反例；2027-01-02 无并发会话授权下真库清库两次执行：先 305→280 剔 25 条，同日合成夹具重放再现 6 条同 receipt_hash 事件，再 286→280 全量剔除；根因（每次门禁 e2e_regression 经 drive_e2e 合成 run 写真库，而 cleanup 只删运行期产物）已修：e2e_regression 清理步骤补 ledger.compact(drop=run_id 含 verify-*)，复验门禁后台账稳定 280 干净；终态 280，无 verify-* 残留，链复验完整",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:tools:ledger-compact-api"
     },
     {
       "gap_id": "engine:contracts:locator-missing-not-capped",
@@ -428,7 +461,8 @@
       "evidence": "engine/tools/contracts.py:62-81（recompute_level 仅 official 分支查 locator）；声明 engine/docs/rebuild-blueprint.md:206",
       "note": "recompute_level 增 locator 封顶（§6.1:206）：locator 缺失即最高 single_source；contracts.self_test 补有/无 locator 与 official 缺 locator 三组反例",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:contracts:level-recompute-caps"
     },
     {
       "gap_id": "engine:verification:synthetic-runs-write-production-registry",
@@ -440,7 +474,8 @@
       "evidence": "engine/scheduler/runner.py:122-124、engine/tools/evidence_audit.py:91-94/154；2027-01-02 实测 registry 新增夹具缺口 economy/uae/dubai#5",
       "note": "retrieval.is_synthetic_run（前缀 verify-）落地；runner._issue_tickets 与 evidence_audit.archive_run_inputs 各加守卫；行为实测 block/theme/gap 后 registry 与 evidence_audit_inputs 零变化，ledger 稳定 280",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:verification:synthetic-run-isolation"
     },
     {
       "gap_id": "docs:blueprint:c2c5-field-list-drift",
@@ -452,7 +487,8 @@
       "evidence": "engine/docs/rebuild-blueprint.md:185（C2 缺 info_gain）、:188（C5 缺 third_party_response）；engine/tools/contracts.py:136/196/209-210",
       "note": "蓝图 §6 表 C2 补 info_gain、C5 补 third_party_response（与 contracts.py:136/196/209-210 对齐）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "docs:blueprint:contract-field-list-parity"
     },
     {
       "gap_id": "engine:verification:blueprint-parity-one-way",
@@ -464,7 +500,8 @@
       "evidence": "engine/verification/blueprint_parity.py:24-25/70-77",
       "note": "blueprint_parity 增反向闭合（表内未登记类型即报）＋修 _table_first_cells 分隔行解析；self_test 增补第七类反例",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:verification:parity-two-way"
     },
     {
       "gap_id": "engine:verification:drive-e2e-usage-docstring-drift",
@@ -476,7 +513,8 @@
       "evidence": "engine/verification/scripts/drive_e2e.py:4-11 用法未列 lineage/crash；MODES 约 :472-474 含之",
       "note": "drive_e2e 用法/判据补 lineage、crash 两行（与 MODES 一致）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:verification:docstring-matches-modes"
     },
     {
       "gap_id": "engine:formal:tlc-behavior-gap",
@@ -488,7 +526,8 @@
       "evidence": "engine/docs/Pipeline.tla、engine/docs/Governance.tla、engine/docs/design-rationale.md:124；engine/verification/governance_model.py:252-273 仅做常量对账",
       "note": "R3 回归守卫触发（上周期 done、本周期登记接受边界项）；用户选项 A 人工裁定续跑",
       "was_frozen": true,
-      "frozen_as": "escalated"
+      "frozen_as": "escalated",
+      "check_id": "engine:formal:tla-behavior-coverage"
     },
     {
       "gap_id": "engine:contracts:independence-triage-unverifiable",
@@ -500,7 +539,8 @@
       "evidence": "engine/docs/rebuild-blueprint.md:280（独立性三判）；engine/tools/contracts.py:68/74（independent_count 为可信输入，仅 min(source_count) 夹紧）；engine/skills/verifier/SKILL.md:31",
       "note": "结构性局限（R4）：三判机器化需 C4 schema 增逐源明细，属架构级变更",
       "was_frozen": true,
-      "frozen_as": "accepted_boundary"
+      "frozen_as": "accepted_boundary",
+      "check_id": "engine:contracts:independence-triage"
     },
     {
       "gap_id": "docs:blueprint:gate-summary-lag",
@@ -512,7 +552,8 @@
       "evidence": "engine/docs/rebuild-blueprint.md:386（§12.1 机器强制项摘要缺 audit_basis、registry_tier、e2e_regression 必过与生产数据层零残留，未反映 §21 新增 R5）",
       "note": "§12.1 摘要补齐 audit_basis/registry_tier/e2e_regression（必过＋数据层零残留），并把「待处置回归」更正为「待处置真回归」",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "docs:blueprint:gate-summary-parity"
     },
     {
       "gap_id": "docs:blueprint:skill-frontmatter-version-stale",
@@ -524,7 +565,8 @@
       "evidence": "engine/docs/agent-skills/platform-governance-review.md:3（description 写 v3.2 基线；蓝图为 v3.5，rebuild-blueprint.md:1）",
       "note": "platform-governance-review.md frontmatter 基线版本 v3.2→v3.5",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "docs:blueprint:doc-version-labels"
     },
     {
       "gap_id": "engine:governance:agents-protected-assets-list-lag",
@@ -536,7 +578,8 @@
       "evidence": "AGENTS.md:16（核心资产清单仅 ledger.jsonl；engine/verify.py:210 PROTECTED_FILES 已为 3 文件，含 governance_gaps.json 与 audit_basis.json）",
       "note": "AGENTS.md 核心资产清单补齐 governance_gaps.json 与 audit_basis.json（与 verify.PROTECTED_FILES 同源）",
       "was_frozen": false,
-      "frozen_as": null
+      "frozen_as": null,
+      "check_id": "engine:governance:mirror-sync"
     },
     {
       "gap_id": "engine:governance:r5-wake-word-reopen-blocked",
@@ -547,6 +590,20 @@
       "last_round": 0,
       "evidence": "engine/tools/governance.py:_check_reopen_scope（basis_version 未变即拒开；AGENTS.md:39 必治定义为一次触发的审计→修复→举证闭环）",
       "note": "R5 增加人工显式授权出口：begin_cycle/reset_session(human_authorized=True, reason) 可重开复核周期；scope_change.kind=human_review 留痕；自检反例 5b；AGENTS.md/blueprint §21/tcd-dispatch/platform-governance/features 同步措辞",
+      "was_frozen": false,
+      "frozen_as": null,
+      "check_id": "engine:governance:wake-word-mechanism-alignment"
+    },
+    {
+      "gap_id": "engine:governance:basis-checklist-not-enforced",
+      "check_id": "engine:governance:basis-checklist-fixed-point",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/tools/governance.py:record_audit（v2 仅校验维度前缀；实测新造 docs:blueprint:brand-new-invented-check 可入账）；engine/run_log/audit_basis.json v3（已登记 45 个检查项）",
+      "note": "审计基线 v3：维度下登记检查项（45 项，含本条）；record_audit 强制未登记 check_id 拒收、缺证拒收、维度与 check_id 前缀不一致拒收；validate 同口径校验并覆盖历史 gap；verify.audit_basis 增检查项计数与未绑定检查；自检反例 11（三类拒收）＋check_ids>20；44 条历史 gap 全量映射 check_id；CYCLE_LIMIT 15→20（代码/模型/台账/四处文档同步）",
       "was_frozen": false,
       "frozen_as": null
     }
@@ -1293,8 +1350,73 @@
         "themes:japan:gradschool-selection-wording"
       ],
       "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "note",
+      "new": [],
+      "closed": [],
+      "note": "审计基线下沉到检查项级（v3）：44 条历史 gap 全部绑定登记 check_id；CYCLE_LIMIT 15→20（人工裁定，承载本轮专项复核）；台账 schema 2→3"
+    },
+    {
+      "round": 0,
+      "phase": "cycle",
+      "new": [],
+      "closed": [],
+      "note": "新开治理周期（上一周期 done，round=4；基线已扩大 {'from': 'v3', 'to': 'v3', 'kind': 'basis', 'reason': '扩大审计基线：维度级 → 检查项级（v3），并同步 CYCLE_LIMIT 15→20'}"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [
+        "engine:governance:basis-checklist-not-enforced"
+      ],
+      "closed": [
+        "docs:blueprint:c2c5-field-list-drift",
+        "docs:blueprint:gate-summary-lag",
+        "docs:blueprint:skill-frontmatter-version-stale",
+        "docs:blueprint:version-label-drift",
+        "docs:policy:cn-source-verbiage-conflict",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:contracts:independence-triage-unverifiable",
+        "engine:contracts:locator-missing-not-capped",
+        "engine:contracts:metric-caliber-unproduced",
+        "engine:contracts:third-party-response-unvalidated",
+        "engine:evidence-audit:runtime-not-persisted",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:anchor-length-not-gated",
+        "engine:gates:g1-dual-entry",
+        "engine:gates:source-ceiling-unwired",
+        "engine:governance:agents-protected-assets-list-lag",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:governance:r5-wake-word-reopen-blocked",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:registry:tier-self-declared-no-gate",
+        "engine:runner:manual-checklist-unbound",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:scheduler:budget-unenforced",
+        "engine:skeleton:registry-not-conformance-checked",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "engine:tools:ledger-compact-unimplemented",
+        "engine:tools:ledger-merge-cli-unwired",
+        "engine:verification:blueprint-parity-one-way",
+        "engine:verification:drive-e2e-usage-docstring-drift",
+        "engine:verification:synthetic-runs-write-production-registry",
+        "engine:verify:e2e-skip-env",
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
     }
   ],
-  "max_cycles": 15,
-  "basis_version": "v2"
+  "max_cycles": 20,
+  "basis_version": "v3"
 }

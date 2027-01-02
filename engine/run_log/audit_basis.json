@@ -1,25 +1,104 @@
 {
-  "schema": 1,
-  "version": "v2",
+  "schema": 2,
+  "version": "v3",
   "updated": "2027-01-02",
-  "note": "闭集审计基线：必治审计只能就本文件登记的维度报 gap（gap_id 前两段须为已登记维度）；维度外发现一律入 engine/docs/governance-backlog.md。新增维度＝扩大审计范围，属架构变更，须人工裁定并 bump version（版本未变时不得重开已收敛周期）。",
+  "note": "检查项级闭集审计基线：必治审计只能引用本文件登记的检查项（gap 携带 check_id）；维度外或未登记的检查项一律入 engine/docs/governance-backlog.md。新增/修改检查项＝扩大审计范围，属架构变更，须人工裁定并 bump version。设计目标：同一基线下重放审计必无新发现（固定点），「每次必治都冒新问题」在机制上不可能。",
   "dimensions": [
-    {"id": "engine:contracts", "title": "契约 C0–C8 与跨契约不变量", "verifier": "machine:contracts.self_test／verify.contracts"},
-    {"id": "engine:gates", "title": "阶段门 G1–G5 与硬通道", "verifier": "machine:gates.self_test"},
-    {"id": "engine:blueprint", "title": "蓝图符合度（唯一事实源）", "verifier": "machine:blueprint_parity"},
-    {"id": "engine:skeleton", "title": "报告骨架与主题注册表", "verifier": "machine:skeleton.self_test"},
-    {"id": "engine:scheduler", "title": "编排状态机／续跑／attempt 递增", "verifier": "machine:model_check＋state.self_test"},
-    {"id": "engine:runner", "title": "编排执行与人工清单绑定", "verifier": "machine:rehearsal＋verify.run_products"},
-    {"id": "engine:verification", "title": "验证资产（drive_e2e 判据／parity／合成 run 隔离）", "verifier": "machine:drive_e2e＋verify.gov_formal"},
-    {"id": "engine:tools", "title": "工具链（台账哈希链／并发缝合／compact）", "verifier": "machine:ledger*.self_test"},
-    {"id": "engine:governance", "title": "治理闭环判定与预算", "verifier": "machine:governance.self_test＋gov_model"},
-    {"id": "engine:evidence-audit", "title": "证据强度审计 W1–W8", "verifier": "machine:verify.evidence_audit"},
-    {"id": "engine:registry", "title": "登记源 tier 一致性", "verifier": "machine:verify.registry_tier"},
-    {"id": "engine:formal", "title": "形式化规格与代码行为的差距", "verifier": "manual:tla-reading＋design-rationale 待办"},
-    {"id": "engine:snapshots", "title": "快照登记与缓存新鲜度", "verifier": "machine:snapshots.self_test"},
-    {"id": "engine:llm-gate", "title": "LLM 通道（IDE 模型，不降级）", "verifier": "machine:llm_gate.self_test"},
-    {"id": "docs:blueprint", "title": "蓝图文档一致性（版本号／字段表／口径）", "verifier": "machine:blueprint_parity＋manual"},
-    {"id": "docs:policy", "title": "来源政策口径（白名单／冲突裁定）", "verifier": "machine:policy.self_test"},
-    {"id": "themes:japan", "title": "主题产物用语规范", "verifier": "manual:terminology-review"}
+    {"id": "docs:blueprint", "title": "蓝图文档一致性（唯一事实源）", "verifier": "machine:blueprint_parity＋人工比对",
+     "checks": [
+       {"check_id": "docs:blueprint:version-label-parity", "question": "SCHEMA_VERSION、蓝图版本号、增补注记同源", "verifier": "machine:blueprint_parity"},
+       {"check_id": "docs:blueprint:contract-field-list-parity", "question": "§6 契约字段清单与 contracts.py 实现逐字段一致", "verifier": "manual:字段比对"},
+       {"check_id": "docs:blueprint:gate-summary-parity", "question": "§12.1 机器强制项摘要与 verify 实际门禁项一致", "verifier": "manual:摘要↔实测输出比对"},
+       {"check_id": "docs:blueprint:doc-version-labels", "question": "对外文档/技能 frontmatter 的基线版本标签与蓝图一致", "verifier": "manual:标签扫描"}
+     ]},
+    {"id": "docs:policy", "title": "来源政策口径", "verifier": "machine:policy.self_test",
+     "checks": [
+       {"check_id": "docs:policy:source-verbiage-consistency", "question": "中文源禁令、冲突裁定口径跨文档表述一致", "verifier": "manual:跨文档措辞比对"}
+     ]},
+    {"id": "engine:blueprint", "title": "蓝图符合度（机器对账）", "verifier": "machine:blueprint_parity",
+     "checks": [
+       {"check_id": "engine:blueprint:conformance-machine-checked", "question": "蓝图类型表/门表/版本/等级有双向机器对账", "verifier": "machine:blueprint_parity"}
+     ]},
+    {"id": "engine:contracts", "title": "契约 C0–C8 与不变量", "verifier": "machine:contracts.self_test",
+     "checks": [
+       {"check_id": "engine:contracts:c0-c8-schema-enforced", "question": "C0–C8 validate 经唯一写入口强制", "verifier": "machine:store.save_contract 拒写"},
+       {"check_id": "engine:contracts:analysis-unit-required-fields", "question": "AnalysisUnit 声明必填字段有机器校验", "verifier": "machine:contracts.self_test"},
+       {"check_id": "engine:contracts:metric-caliber-produced", "question": "多源指标的 metric_id/caliber_key 有生产链", "verifier": "machine:verify.evidence_audit.W8"},
+       {"check_id": "engine:contracts:level-recompute-caps", "question": "recompute_level 的 locator/类型上限规则完整", "verifier": "machine:contracts.self_test"},
+       {"check_id": "engine:contracts:independence-triage", "question": "独立性三判的机器可判定程度（接受边界跟踪）", "verifier": "manual:架构评估"}
+     ]},
+    {"id": "engine:evidence-audit", "title": "证据强度审计 W1–W8", "verifier": "machine:verify.evidence_audit",
+     "checks": [
+       {"check_id": "engine:evidence-audit:theme-parameterized", "question": "审计按 run 的主题取白名单，无硬编码", "verifier": "machine:evidence_audit.self_test"},
+       {"check_id": "engine:evidence-audit:inputs-persisted", "question": "被审 run 的输入留档、可回读复算", "verifier": "machine:archive_run_inputs/load_run_inputs"}
+     ]},
+    {"id": "engine:formal", "title": "形式化规格与代码行为差距", "verifier": "manual:tla-reading",
+     "checks": [
+       {"check_id": "engine:formal:tla-behavior-coverage", "question": "TLA 覆盖代码行为的程度（接受边界/待办跟踪）", "verifier": "manual:design-rationale 待办"}
+     ]},
+    {"id": "engine:gates", "title": "阶段门 G1–G5", "verifier": "machine:gates.self_test",
+     "checks": [
+       {"check_id": "engine:gates:single-entry", "question": "G1 候选集/禁用域单一聚合入口", "verifier": "machine:gates.g1_gate"},
+       {"check_id": "engine:gates:g2-hard-channel", "question": "G2 硬通道条件齐备且来源上限已接线", "verifier": "machine:gates.self_test"},
+       {"check_id": "engine:gates:anchor-locator-criteria", "question": "anchor/locator 判据强度（接受边界跟踪）", "verifier": "manual:阈值口径评估"}
+     ]},
+    {"id": "engine:governance", "title": "治理闭环判定与预算（R1–R5）", "verifier": "machine:governance.self_test＋gov_model",
+     "checks": [
+       {"check_id": "engine:governance:budget-guard-unconditional", "question": "R1 预算守卫无条件生效（含空转与审计↔修复振荡）", "verifier": "machine:governance.self_test"},
+       {"check_id": "engine:governance:true-regression-detection", "question": "R3 只把门禁由绿转红判为回归，首发现可自动修", "verifier": "machine:record_verify(items=...)＋反例"},
+       {"check_id": "engine:governance:frozen-state-integrity", "question": "R4 冻结态不可被自动修复路径重开", "verifier": "machine:governance.self_test"},
+       {"check_id": "engine:governance:ledger-robustness", "question": "台账非法输入返回 FAIL 而非崩溃", "verifier": "machine:verify.gov_ledger"},
+       {"check_id": "engine:governance:reopen-escalation-bounded", "question": "升级↔重开有界，无零成本振荡", "verifier": "machine:governance.self_test"},
+       {"check_id": "engine:governance:cycle-limit-formalised", "question": "CYCLE_LIMIT 有独立穷举背书与常量对账", "verifier": "machine:gov_model.cycle_probe/conformance"},
+       {"check_id": "engine:governance:reset-budget-charged", "question": "重置计入跨周期预算，不能绕过", "verifier": "machine:governance.self_test"},
+       {"check_id": "engine:governance:mirror-sync", "question": "AGENTS/核心资产等镜像与机器清单同源", "verifier": "manual:清单比对＋verify.protected_assets"},
+       {"check_id": "engine:governance:wake-word-mechanism-alignment", "question": "必治/必清唤醒词机制与 AGENTS.md 定义一致", "verifier": "machine:R5 授权出口反例"},
+       {"check_id": "engine:governance:basis-checklist-fixed-point", "question": "审计基线闭集到检查项级——同基线重放无新发现（固定点）", "verifier": "machine:record_audit 检查项白名单＋audit_basis 门禁"}
+     ]},
+    {"id": "engine:llm-gate", "title": "LLM 通道（IDE 模型，不降级）", "verifier": "machine:llm_gate.self_test",
+     "checks": [
+       {"check_id": "engine:llm-gate:ide-path-enforcement", "question": "宿主标记硬门禁的执行路径覆盖（接受边界跟踪）", "verifier": "manual:装配审阅"}
+     ]},
+    {"id": "engine:registry", "title": "登记源 tier 一致性", "verifier": "machine:verify.registry_tier",
+     "checks": [
+       {"check_id": "engine:registry:tier-gate", "question": "registry.tier 与白名单一致且不构成自证", "verifier": "machine:policy.registry_tier_problems"}
+     ]},
+    {"id": "engine:runner", "title": "编排执行与人工清单绑定", "verifier": "machine:verify.run_products",
+     "checks": [
+       {"check_id": "engine:runner:manual-checklist-binding", "question": "accepted run 的人工清单存在且勾选完毕", "verifier": "machine:verify.run_products"}
+     ]},
+    {"id": "engine:scheduler", "title": "编排状态机／续跑／预算", "verifier": "machine:model_check＋state.self_test",
+     "checks": [
+       {"check_id": "engine:scheduler:attempt-increment", "question": "attempt 自动取下一编号，不依赖显式传参", "verifier": "machine:store.next_attempt"},
+       {"check_id": "engine:scheduler:unit-budget", "question": "每阶段执行单带 token/时间/retry 预算字段", "verifier": "machine:plan.self_test"}
+     ]},
+    {"id": "engine:skeleton", "title": "报告骨架与主题注册表", "verifier": "machine:skeleton.self_test",
+     "checks": [
+       {"check_id": "engine:skeleton:render-enforced", "question": "渲染期读取并比对注册表骨架", "verifier": "machine:skeleton.self_test"},
+       {"check_id": "engine:skeleton:registry-conformance", "question": "注册表自身合宪（必选节覆盖、变体声明）", "verifier": "machine:skeleton.registry_problems"}
+     ]},
+    {"id": "engine:snapshots", "title": "快照登记与缓存新鲜度", "verifier": "machine:snapshots.self_test",
+     "checks": [
+       {"check_id": "engine:snapshots:cache-freshness", "question": "缓存签名对内容替换的敏感度（接受边界跟踪）", "verifier": "manual:进程形态评估"}
+     ]},
+    {"id": "engine:tools", "title": "工具链（台账/缝合/清污）", "verifier": "machine:ledger*.self_test",
+     "checks": [
+       {"check_id": "engine:tools:ledger-merge-cli-wired", "question": "台账缝合 CLI 可调用且被真机集成", "verifier": "machine:ledger_merge.self_test＋git driver"},
+       {"check_id": "engine:tools:ledger-compact-api", "question": "裁剪 API 保持链完整性并有防误删保护", "verifier": "machine:ledger.self_test"}
+     ]},
+    {"id": "engine:verification", "title": "验证资产与门禁自净", "verifier": "machine:drive_e2e＋verify.e2e_regression",
+     "checks": [
+       {"check_id": "engine:verification:fixture-derived-from-registry", "question": "e2e 夹具从主题注册表派生，不硬编码", "verifier": "machine:drive_e2e 全 mode rc=0"},
+       {"check_id": "engine:verification:synthetic-run-isolation", "question": "合成 run 不写生产登记簿/归档/台账", "verifier": "behavior:block/theme/gap 后零变化"},
+       {"check_id": "engine:verification:e2e-no-skip", "question": "端到端回归必过、无环境变量旁路", "verifier": "machine:verify（无 VERIFY_SKIP_E2E）"},
+       {"check_id": "engine:verification:parity-two-way", "question": "蓝图表格↔代码双向闭合（漏登记即报）", "verifier": "machine:blueprint_parity.self_test"},
+       {"check_id": "engine:verification:docstring-matches-modes", "question": "驱动用法/判据与 MODES 实际集合一致", "verifier": "manual:docstring↔MODES 比对"},
+       {"check_id": "engine:verification:data-layer-zero-residue", "question": "门禁运行后生产数据层零残留/零漂移", "verifier": "machine:_data_layer_snapshot 前后比对"},
+       {"check_id": "engine:verification:basis-ledger-parity", "question": "闭集基线与台账 basis_version 同源", "verifier": "machine:verify.audit_basis"}
+     ]},
+    {"id": "themes:japan", "title": "主题产物用语规范", "verifier": "manual:terminology-review",
+     "checks": [
+       {"check_id": "themes:japan:wording-standard", "question": "主题产物与注册表用语为规范中文", "verifier": "manual:抽读比对"}
+     ]}
   ]
 }

@@ -403,7 +403,7 @@ def _theme_check() -> tuple[str, str]:
 
 
 def check_audit_basis() -> tuple[str, str]:
-    """闭集审计基线：结构合法且与台账 basis_version 同源（防基线形同虚设）。"""
+    """检查项级闭集基线：结构合法、与台账同源，且历史 gap 均已绑定登记检查项。"""
     try:
         basis = governance.load_basis()
     except Exception as exc:  # noqa: BLE001 - 基线不可读必须 FAIL，不得静默
@@ -414,8 +414,15 @@ def check_audit_basis() -> tuple[str, str]:
         problems.append(
             f"台账 basis_version={doc.get('basis_version')!r} 与基线 "
             f"{basis.get('version')!r} 不同源")
-    detail = (f"基线 {basis.get('version')}／维度 {len(basis.get('dimensions', []))}；"
-              f"台账 basis_version={doc.get('basis_version')}")
+    known = governance.check_ids(basis)
+    unbound = [g["gap_id"] for g in doc.get("gaps", [])
+               if g.get("check_id") not in known]
+    if unbound:
+        problems.append(
+            f"{len(unbound)} 条 gap 未绑定登记检查项：{unbound[:3]}")
+    n_checks = len(known)
+    detail = (f"基线 {basis.get('version')}／维度 {len(basis.get('dimensions', []))}／"
+              f"检查项 {n_checks}；台账 basis_version={doc.get('basis_version')}")
     return ("FAIL" if problems else "OK"), detail + (
         "；" + "；".join(problems[:3]) if problems else "")
 

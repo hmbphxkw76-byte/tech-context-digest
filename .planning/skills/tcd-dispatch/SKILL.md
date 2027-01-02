@@ -61,13 +61,13 @@ description: tech-context-digest 任务总路由。接到「执行报告／跑�
 | 约束 | 触发 | 必须做的事 |
 |---|---|---|
 | R1 步数预算 | 单周期自动推进满 `ROUND_LIMIT=8` 步（每次修复 / 失败校验 / 修复前重评估各耗 1 步；**含「无未闭 gap 却仍不绿」的空转**） | 停止自动推进，`mark_escalated` 并取人工确认 |
-| R1′ 跨周期上限 | 累计开新周期/重置满 `CYCLE_LIMIT` 次（当前 15） | 拒绝再开（`CycleLimitExhausted`），须人工裁定 |
+| R1′ 跨周期上限 | 累计开新周期/重置满 `CYCLE_LIMIT` 次（当前 20） | 拒绝再开（`CycleLimitExhausted`），须人工裁定 |
 | R2 重复升级 | 同一 `gap_id` **累计**复现满 2 次未闭 | 转人工裁定，不再重试同一处 |
 | R3 真回归守卫 | **机器门禁出现由绿转红的项**（首次发现的新 gap 不算回归，按既有欠账在预算内自动修） | 停下取人工裁定；不得自动续修 |
 | R4 终态冻结 | `accepted_boundary`／`escalated` 的 gap 再现 | 直接忽略；人工只能经 `reopen_gap` 留痕重开 |
 | R5 基线终态 | `basis_version` 未变时 `done` 后**自动**再开周期/重置 | 拒绝（`ScopeUnchanged`）；显式出口：扩大基线（bump version，架构变更）或人工显式授权（如「必治」复核，`human_authorized`＋理由留痕） |
 
-- `gap_id` 用稳定标识（`维度:对象:短 slug`），**禁止**用行号或措辞原文；否则字面漂移会伪造「新」gap，台账永远清不空；其维度前缀必须在审计基线内，否则入 `engine/docs/governance-backlog.md`。
+- `gap_id` 用稳定标识（`维度:对象:短 slug`），**禁止**用行号或措辞原文；否则字面漂移会伪造「新」gap，台账永远清不空；每条 gap 必须绑定审计基线已登记的 `check_id`（维度前缀须一致），未登记项入 `engine/docs/governance-backlog.md`（新增检查项＝扩基线）。
 - 状态迁移一律调 `engine/tools/governance.py`（`begin_cycle/begin_round/record_audit/record_fix/record_verify/mark_escalated/mark_accepted_boundary/reopen_gap`），不得绕过台账直接改文件。
 - 达 R1–R5 任一停点条件即**停手报告**，不得为求绿灯放宽判据；升级后重开须显式 `begin_cycle`/`reset_session` 并写明理由（人工确认；从 `done` 重开仅限「扩基线」或「人工显式授权」两个出口，见 R5）。
 - 机器背书：`python -m engine verify` 的 `governance`/`gov_model`/`gov_formal`/`gov_ledger`；规格 `engine/docs/Governance.tla`（设计基线见 blueprint §21）。

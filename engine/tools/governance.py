@@ -46,7 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STATE_PATH = ROOT / "engine" / "run_log" / "governance_gaps.json"
 BASIS_PATH = ROOT / "engine" / "run_log" / "audit_basis.json"
-SCHEMA = 2
+SCHEMA = 3
 
 # 收敛硬约束（确定性常量；改动属架构变更，须三处同步并复验）
 # ROUND_LIMIT 是**自动推进步数**上限：一次典型「修复 + 校验」消耗 2 步，
@@ -57,8 +57,9 @@ REPEAT_LIMIT = 2
 # 2027-01-01 经人工裁定由 3 上调至 6；2027-01-02 经人工裁定由 6 上调至 8；
 # 2027-01-02 经人工裁定由 8 上调至 10（为 E/F/G-B 三条专项入账闭环留出跨周期额度）；
 # 2027-01-02 经人工裁定（用户选项 A）由 10 上调至 13（「必治循环 3 次」专项：第 10–12 周期）；
-# 2027-01-02 经人工裁定（用户选项 A 延续）由 13 上调至 15（R3 双触发多耗 2 格 reset，预留 1 格余量）。
-CYCLE_LIMIT = 15
+# 2027-01-02 经人工裁定（用户选项 A 延续）由 13 上调至 15（R3 双触发多耗 2 格 reset，预留 1 格余量）；
+# 2027-01-02 经人工裁定由 15 上调至 20（承载「审计基线下沉到检查项级」专项复核周期，留 4 格余量）。
+CYCLE_LIMIT = 20
 
 GAP_STATUSES = ("open", "fixing", "fixed", "verified", "closed",
                 "accepted_boundary", "escalated")
@@ -149,21 +150,30 @@ def save(doc: dict, path: Path | None = None) -> Path:
 
 
 def load_basis(path: Path | None = None) -> dict:
-    """读取闭集审计基线（check 维度的唯一登记处）。"""
+    """读取检查项级闭集审计基线（gap 的 check_id 唯一登记处）。"""
     p = path or BASIS_PATH
     if not p.is_file():
         raise FileNotFoundError(f"审计基线缺失：{p}")
     doc = json.loads(p.read_text(encoding="utf-8"))
-    if doc.get("schema") != 1:
-        raise ValueError(f"审计基线 schema 不符：{doc.get('schema')!r} != 1")
+    if doc.get("schema") != 2:
+        raise ValueError(f"审计基线 schema 不符：{doc.get('schema')!r} != 2")
     return doc
 
 
+def _iter_checks(doc: dict):
+    for d in doc.get("dimensions", []):
+        if not isinstance(d, dict):
+            continue
+        for c in d.get("checks", []):
+            yield d, c
+
+
 def basis_problems(basis: dict | None = None) -> list[str]:
-    """基线结构合法性：维度 id 齐备、唯一、有标题与核验方式。"""
+    """基线结构合法性：维度与检查项的 id 齐备、唯一、有判定方式。"""
     doc = basis if basis is not None else load_basis()
     problems: list[str] = []
     dims: list[str] = []
+    checks: list[str] = []
     for i, d in enumerate(doc.get("dimensions", [])):
         if not isinstance(d, dict):
             problems.append(f"第 {i} 条维度不是对象：{d!r}")
@@ -178,8 +188,30 @@ def basis_problems(basis: dict | None = None) -> list[str]:
         for key in ("title", "verifier"):
             if not str(d.get(key, "")).strip():
                 problems.append(f"{did or '(无名)'} 缺 {key}")
+        dim_checks = d.get("checks", [])
+        if not dim_checks:
+            problems.append(f"{did or '(无名)'} 未登记任何检查项（无法充当闭集边界）")
+        for c in dim_checks:
+            if not isinstance(c, dict):
+                problems.append(f"{did}: 检查项不是对象：{c!r}")
+                continue
+            cid = c.get("check_id")
+            if not str(cid or "").strip():
+                problems.append(f"{did}: 检查项缺 check_id")
+            elif cid in checks:
+                problems.append(f"check_id 重复：{cid}")
+            else:
+                checks.append(cid)
+                if dimension_of(str(cid)) != did:
+                    problems.append(
+                        f"{cid} 的前缀维度与所属维度 {did} 不一致")
+            for key in ("question", "verifier"):
+                if not str(c.get(key, "")).strip():
+                    problems.append(f"{cid or '(无名)'} 缺 {key}")
     if not dims:
         problems.append("基线未登记任何维度")
+    if not checks:
+        problems.append("基线未登记任何检查项")
     return problems
 
 
@@ -187,6 +219,13 @@ def basis_dimensions(basis: dict | None = None) -> set[str]:
     basis = basis if basis is not None else load_basis()
     return {d["id"] for d in basis.get("dimensions", [])
             if isinstance(d, dict) and d.get("id")}
+
+
+def check_ids(basis: dict | None = None) -> set[str]:
+    """全部已登记检查项 id——record_audit 的白名单。"""
+    basis = basis if basis is not None else load_basis()
+    return {c["check_id"] for _d, c in _iter_checks(basis)
+            if isinstance(c, dict) and c.get("check_id")}
 
 
 # 历史命名归一：部分早期 gap 用 engine:verify，基线统一登记为 engine:verification。
@@ -238,13 +277,18 @@ def validate(doc: dict) -> list[str]:
             problems.append(
                 f"台账 basis_version={bv!r} 与基线 {basis.get('version')!r} 不一致："
                 f"提限/扩基线后未同步")
-        known = basis_dimensions(basis)
+        known = check_ids(basis)
         for g in doc.get("gaps", []):
-            dim = dimension_of(g.get("gap_id", ""))
-            if dim not in known:
+            cid = g.get("check_id")
+            if not str(cid or "").strip():
+                problems.append(f"{g.get('gap_id')} 缺 check_id（未绑定登记检查项）")
+            elif cid not in known:
                 problems.append(
-                    f"{g.get('gap_id')} 维度 {dim} 不在审计基线内"
+                    f"{g.get('gap_id')} 的 check_id {cid} 不在审计基线内"
                     f"（应入 backlog 或先扩大基线）")
+            elif dimension_of(str(cid)) != dimension_of(g.get("gap_id", "")):
+                problems.append(
+                    f"{g.get('gap_id')} 与 check_id {cid} 的维度前缀不一致")
     seen: set[str] = set()
     for i, g in enumerate(doc.get("gaps", [])):
         gid = g.get("gap_id", "")
@@ -452,14 +496,21 @@ def record_audit(doc: dict, found: list[dict], round_no: int | None = None) -> d
         raise InconsistentState(
             f"当前 phase={sess['phase']}，record_audit 只能在 begin_round 后调用")
     rnd = round_no if round_no is not None else sess["round"]
-    # 闭集基线：gap 的维度必须已登记，否则该发现不入闭环台账（入 backlog）
-    known = basis_dimensions()
+    # 检查项级闭集：gap 必须引用已登记 check_id，否则该发现不入闭环台账（入 backlog）
+    known = check_ids()
     for item in found:
-        dim = dimension_of(item.get("gap_id", ""))
-        if dim not in known:
+        cid = item.get("check_id")
+        if not str(cid or "").strip():
             raise UnknownScope(
-                f"{item.get('gap_id')} 的维度 {dim} 不在审计基线内："
+                f"{item.get('gap_id')} 未携带 check_id：只能引用审计基线登记的检查项"
+                f"（新增检查项＝扩基线，属架构变更、人工裁定）")
+        if cid not in known:
+            raise UnknownScope(
+                f"{item.get('gap_id')} 的 check_id {cid} 不在审计基线内："
                 f"请写入 engine/docs/governance-backlog.md，或先扩大基线（人工裁定）")
+        if dimension_of(str(cid)) != dimension_of(item.get("gap_id", "")):
+            raise UnknownScope(
+                f"{item.get('gap_id')} 的维度与 check_id {cid} 不一致")
     frozen = frozen_ids(doc)
     new_ids: list[str] = []
     reported = {item["gap_id"] for item in found if item["gap_id"] not in frozen}
@@ -480,11 +531,13 @@ def record_audit(doc: dict, found: list[dict], round_no: int | None = None) -> d
             existing["occurrences"] = existing.get("occurrences", 1) + 1
             existing["last_round"] = rnd
             existing["evidence"] = item.get("evidence", existing["evidence"])
+            existing["check_id"] = item["check_id"]
             existing["status"] = "open"
             existing["note"] = item.get("note", existing.get("note", ""))
         else:
             doc["gaps"].append({
-                "gap_id": gid, "severity": item.get("severity", "P2"),
+                "gap_id": gid, "check_id": item["check_id"],
+                "severity": item.get("severity", "P2"),
                 "status": "open", "occurrences": 1,
                 "first_round": rnd, "last_round": rnd,
                 "evidence": item.get("evidence", ""),
@@ -702,6 +755,7 @@ def self_test() -> int:
         doc = new_state()
         doc = begin_round(doc)
         doc = record_audit(doc, [{"gap_id": "engine:gates:G1-single-entry",
+                                  "check_id": "engine:gates:single-entry",
                                   "severity": "P1", "evidence": "engine/tools/gates.py:196"}])
         assert len(open_gaps(doc)) == 1
         doc = record_fix(doc, "engine:gates:G1-single-entry")
@@ -716,15 +770,18 @@ def self_test() -> int:
         doc = new_state()
         doc = begin_round(doc)
         doc = record_audit(doc, [{"gap_id": "engine:verification:blueprint-parity",
+                                  "check_id": "engine:verification:parity-two-way",
                                   "severity": "P1", "evidence": "x:1"}])
 
         # 同一 id 反复修：R2（累计复现）先于预算触发，不得无限重试同处
         gid = "engine:verification:blueprint-parity"
+        chk = "engine:verification:parity-two-way"
         assert next_action(doc, verify_ok=False) != ESCALATE   # 首次未触发
         doc = record_fix(doc, gid)
         doc = record_verify(doc, ok=False)
         doc = begin_round(doc)
-        doc = record_audit(doc, [{"gap_id": gid, "severity": "P1", "evidence": "x:1"}])
+        doc = record_audit(doc, [{"gap_id": gid, "check_id": chk,
+                                  "severity": "P1", "evidence": "x:1"}])
         assert gap_by_id(doc, gid)["occurrences"] == REPEAT_LIMIT
         assert next_action(doc, verify_ok=False) == ESCALATE
         save(doc, Path(tmp) / "g.json")
@@ -740,6 +797,7 @@ def self_test() -> int:
             counter["i"] += 1
             d = begin_round(d)
             d = record_audit(d, [{"gap_id": f"engine:governance:g{i}",
+                                  "check_id": "engine:governance:budget-guard-unconditional",
                                   "severity": "P2", "evidence": "x:1"}])
             d = record_fix(d, f"engine:governance:g{i}")
             return record_verify(d, ok=False)
@@ -773,6 +831,7 @@ def self_test() -> int:
         for _ in range(doc["repeat_limit"]):
             doc = begin_round(doc)
             doc = record_audit(doc, [{"gap_id": "docs:blueprint:version-drift",
+                                      "check_id": "docs:blueprint:version-label-parity",
                                       "severity": "P2", "evidence": "y:1"}])
         g = gap_by_id(doc, "docs:blueprint:version-drift")
         assert g["occurrences"] == REPEAT_LIMIT
@@ -796,6 +855,7 @@ def self_test() -> int:
         doc = begin_cycle(doc, basis_changed=True, reason="扩大审计基线")
         doc = begin_round(doc)
         doc = record_audit(doc, [{"gap_id": "engine:governance:new-debt",
+                                  "check_id": "engine:governance:true-regression-detection",
                                   "severity": "P2", "evidence": "z:1"}])
         assert not doc["session"].get("regressed"), "首次发现被误判为回归"
         doc = record_fix(doc, "engine:governance:new-debt")
@@ -804,6 +864,7 @@ def self_test() -> int:
         assert next_action(doc, verify_ok=False) == ESCALATE
         # 边界裁定不清回归信号
         doc["gaps"].append({"gap_id": "engine:governance:frozen-debt",
+                            "check_id": "engine:governance:frozen-state-integrity",
                             "severity": "P3", "status": "open",
                             "occurrences": 1, "first_round": 1, "last_round": 1,
                             "evidence": "z:2", "note": "", "was_frozen": False,
@@ -833,6 +894,7 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         doc = new_state()
         doc["gaps"].append({"gap_id": "engine:snapshots:cache-freshness",
+                            "check_id": "engine:snapshots:cache-freshness",
                             "severity": "P3", "status": "open",
                             "occurrences": 1, "first_round": 1, "last_round": 1,
                             "evidence": "engine/tools/snapshots.py:22", "note": ""})
@@ -840,6 +902,7 @@ def self_test() -> int:
                                      "一次性 CLI 进程，无长驻陈旧实例")
         doc = begin_round(doc)
         doc = record_audit(doc, [{"gap_id": "engine:snapshots:cache-freshness",
+                                  "check_id": "engine:snapshots:cache-freshness",
                                   "severity": "P3", "evidence": "engine/tools/snapshots.py:22"}])
         assert len(open_gaps(doc)) == 0, "接受边界被自动重开"
         for op in (lambda d: record_fix(d, "engine:snapshots:cache-freshness"),):
@@ -864,9 +927,11 @@ def self_test() -> int:
         else:
             raise AssertionError("未知 gap 也能修复")
         doc = record_audit(doc, [{"gap_id": "engine:contracts:x",
+                                  "check_id": "engine:contracts:c0-c8-schema-enforced",
                                   "severity": "P2", "evidence": "f:1"}])
         doc = record_fix(doc, "engine:contracts:x")
         doc["gaps"].append({"gap_id": "engine:contracts:y",
+                            "check_id": "engine:contracts:level-recompute-caps",
                             "severity": "P2", "status": "open",
                             "occurrences": 1, "first_round": 1, "last_round": 1,
                             "evidence": "f:2", "note": "", "was_frozen": False,
@@ -882,6 +947,7 @@ def self_test() -> int:
     doc = new_state()
     doc = begin_round(doc)
     doc = record_audit(doc, [{"gap_id": "engine:contracts:g-p1",
+                             "check_id": "engine:contracts:level-recompute-caps",
                              "severity": "P1", "evidence": "p:1"}])
     doc = record_fix(doc, "engine:contracts:g-p1")
     doc = record_verify(doc, ok=False)               # 修复未生效
@@ -903,7 +969,8 @@ def self_test() -> int:
     # --- 反例 7.2b【振荡防线】：审计↔修复来回重估也必须计费 ---
     doc = new_state()
     doc = begin_round(doc)
-    n = until_budget(doc, lambda d: (record_audit(d, [{"gap_id": "engine:contracts:g-osc",
+    n = until_budget(doc, lambda d: (record_audit(d, [{"gap_id": "engine:governance:g-osc",
+                                                       "check_id": "engine:governance:budget-guard-unconditional",
                                                        "severity": "P2",
                                                        "evidence": "o:1"}]),
                                    begin_round(d)))
@@ -973,30 +1040,42 @@ def self_test() -> int:
                  "occurrences"):
         assert any(frag in p for p in probs), (frag, probs)
 
-    # --- 反例 11：闭集基线维度校验与未知维度拒收 ---
+    # --- 反例 11【检查项级闭集】：缺 check_id／未登记检查项一律拒收 ---
     doc = new_state()
-    doc["gaps"].append({"gap_id": "unknown:area:x", "severity": "P2",
+    doc["gaps"].append({"gap_id": "docs:blueprint:no-check", "severity": "P2",
+                        "status": "open", "occurrences": 1, "first_round": 1,
+                        "last_round": 1, "evidence": "u:1", "note": "",
+                        "was_frozen": False, "frozen_as": None})
+    probs = validate(doc)
+    assert any("缺 check_id" in p for p in probs), probs
+
+    doc = new_state()
+    doc["gaps"].append({"gap_id": "docs:blueprint:invented", "severity": "P2",
+                        "check_id": "docs:blueprint:not-registered",
                         "status": "open", "occurrences": 1, "first_round": 1,
                         "last_round": 1, "evidence": "u:1", "note": "",
                         "was_frozen": False, "frozen_as": None})
     probs = validate(doc)
     assert any("不在审计基线内" in p for p in probs), probs
-    try:
-        record_audit(new_state(), [{"gap_id": "unknown:area:y", "severity": "P2",
-                                   "evidence": "u:2"}])
-    except InconsistentState:
-        pass          # new_state 相位是 idle，先被相位校验拦下亦属拒收
-    doc = begin_round(new_state())
-    try:
-        record_audit(doc, [{"gap_id": "unknown:area:y", "severity": "P2",
-                            "evidence": "u:2"}])
-    except UnknownScope:
-        pass
-    else:
-        raise AssertionError("基线外维度竟能入账")
-    assert not basis_problems(), basis_problems()
 
-    print("[OK] 治理台账自检通过（收敛/预算/换id/空转/重复/真回归/基线终态/冻结/假收敛/套娃/矛盾/重置/升级/结构/闭集维度 13 组反例）")
+    doc = begin_round(new_state())
+    for item in (
+            {"gap_id": "docs:blueprint:missing", "severity": "P2", "evidence": "u:2"},
+            {"gap_id": "docs:blueprint:invented", "severity": "P2",
+             "check_id": "docs:blueprint:not-registered", "evidence": "u:3"},
+            {"gap_id": "engine:gates:mismatch", "severity": "P2",
+             "check_id": "docs:blueprint:version-label-parity", "evidence": "u:4"}):
+        try:
+            record_audit(doc, [item])
+        except UnknownScope:
+            pass
+        else:
+            raise AssertionError(f"未登记/缺证 check_id 竟能入账：{item}")
+    assert not doc["gaps"], doc["gaps"]
+    assert not basis_problems(), basis_problems()
+    assert len(check_ids()) > 20
+
+    print("[OK] 治理台账自检通过（收敛/预算/换id/空转/重复/真回归/基线终态/人工授权/冻结/假收敛/套娃/矛盾/重置/升级/结构/检查项级闭集 15 组反例）")
     return 0
 
 

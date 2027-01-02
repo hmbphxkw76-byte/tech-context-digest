@@ -535,19 +535,19 @@ runtime/agent/<run_id>/<attempt>/C0..C7.json + state.json + failures.jsonl + ret
 | 约束 | 内容 | 机器判据 |
 |---|---|---|
 | R1 步数预算 | 单周期**自动推进**最多 `ROUND_LIMIT=8` 步（每次修复、失败校验、修复前重评估各耗 1 步，约 4 次完整尝试）；达限即拒推进——**含「无未闭 gap 却仍不绿」的空转与「审计↔修复」振荡** | `BudgetExhausted`、`gov_model` |
-| R1′ 跨周期上限 | 累计开新周期／重置最多 `CYCLE_LIMIT` 次（当前 15）——「升级→重置」不得零成本套娃 | `CycleLimitExhausted`、`_spend_cycle` |
+| R1′ 跨周期上限 | 累计开新周期／重置最多 `CYCLE_LIMIT` 次（当前 20）——「升级→重置」不得零成本套娃 | `CycleLimitExhausted`、`_spend_cycle` |
 | R2 重复升级 | 同一 `gap_id` **累计**复现满 `REPEAT_LIMIT=2` 次 → 转人工裁定，不再自动重试 | `governance.escalations`、`gov_ledger` |
 | R3 真回归守卫 | **机器门禁由绿转红**（上次校验绿、本次出现 FAIL 项）→ 禁止自动续修，取人工裁定；审计**首次发现**的新 gap 是既有欠账而非回归，允许在预算内自动修 | `record_verify(items=...)`、`session.regressed`、`next_action` |
 | R4 终态冻结 | `accepted_boundary` 与 `escalated` 不被自动重开；人工如需重开只能走 `reopen_gap` 并留痕 | `frozen_ids`、`record_audit` |
-| R5 基线终态 | 审计面为**闭集**（`engine/run_log/audit_basis.json` 登记维度）；`basis_version` 未变时 `done` 即终态、**自动续跑被拒**；重开仅限显式出口——扩大基线（架构变更并 bump version）或人工显式授权（如「必治」复核，`human_authorized` + 理由留痕） | `load_basis`、`basis_dimensions`、`ScopeUnchanged`、`check_audit_basis` |
+| R5 基线终态 | 审计面为**检查项级闭集**（`engine/run_log/audit_basis.json` 登记维度与检查项，gap 须绑定 `check_id`）；`basis_version` 未变时 `done` 即终态、**自动续跑被拒**；重开仅限显式出口——扩大基线（加检查项并 bump version）或人工显式授权（如「必治」复核，`human_authorized` + 理由留痕） | `load_basis`、`basis_dimensions`、`check_ids`、`ScopeUnchanged`、`check_audit_basis` |
 
-**gap_id 必须是稳定标识**（`维度:对象:短 slug`），不得含行号或措辞原文——否则字面漂移会制造「新」gap，台账永远清不空，R1/R2 形同失效；其**维度前缀**必须在审计基线内，维度外发现入 `engine/docs/governance-backlog.md`。
+**gap_id 必须是稳定标识**（`维度:对象:短 slug`），不得含行号或措辞原文——否则字面漂移会制造「新」gap，台账永远清不空，R1/R2 形同失效；每条 gap 必须绑定审计基线已登记的 `check_id`（维度前缀一致），未登记项入 `engine/docs/governance-backlog.md`。
 
 载体与出处：台账 `engine/run_log/governance_gaps.json`；闭集审计基线 `engine/run_log/audit_basis.json`；判定器 `engine/tools/governance.py`；形式化规格 `engine/docs/Governance.tla`（＋ `Governance.cfg`），穷举与反向探针 `engine/verification/governance_model.py`。核心性质：**自动转移子图无环**，且 TLC 可达状态与 BFS 穷举逐值对账（实测 `distinct = bfs_states = 273`）；反向探针注入「去步数守卫」与「计数器归零」，必须分别被 `RoundBounded`/`TypeOK` 抓住、检出长度为 5 的环。R3 真回归与 R5 基线终态是台账层约束，不在穷举状态向量内，由 `governance.py` 机器判定。
 
-门禁落点：`python -m engine verify` 的 `governance`（台账反例 13 组）、`gov_model`（无环＋有界）、`gov_formal`（TLC 正/反两例）、`gov_ledger`（无超时未闭、无重复未升级、无待处置回归、无口径冲突）、`audit_basis`（基线结构合法且与台账同源）。
+门禁落点：`python -m engine verify` 的 `governance`（台账反例 15 组）、`gov_model`（无环＋有界）、`gov_formal`（TLC 正/反两例）、`gov_ledger`（无超时未闭、无重复未升级、无待处置真回归、无口径冲突）、`audit_basis`（检查项级基线结构合法、与台账同源且历史 gap 均已绑定 check_id）。
 
-另：`reset_session`/新开周期仅在终态可用且累计受限（R1′），从 `done` 重开还须宣布扩基线（R5），是人工续跑入口而非绕过预算的后门；`record_audit` 仅在**上一次校验为绿**时关闭在修项（防「失败修复被空审计关闭」的假收敛）；`save` 原子落盘。
+另：`reset_session`/新开周期仅在终态可用且累计受限（R1′），从 `done` 重开仅限「扩大基线」或「人工显式授权」两个出口（R5），是人工续跑入口而非绕过预算的后门；`record_audit` 仅在**上一次校验为绿**时关闭在修项（防「失败修复被空审计关闭」的假收敛）；`save` 原子落盘。
 
 > 与 §12.1 同理：本节为摘要，全量判据以 `python -m engine verify` 实测输出为准；不一致时先复核实测口径再回写本节（不以被判定对象自证）。
 
