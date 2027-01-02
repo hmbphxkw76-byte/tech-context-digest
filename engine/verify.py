@@ -208,7 +208,8 @@ def check_content_layer() -> tuple[str, str]:
 # fact_cards / vocabulary 已于 v3.1 平台化重建移除；若日后重建则重新纳入保护。
 PROTECTED_PATHS = ("content", "data", "engine/templates")
 PROTECTED_FILES = ("engine/run_log/ledger.jsonl",
-                    "engine/run_log/governance_gaps.json")
+                    "engine/run_log/governance_gaps.json",
+                    "engine/run_log/audit_basis.json")
 OPTIONAL_PROTECTED = ("engine/fact_cards", "engine/vocabulary")
 
 
@@ -369,9 +370,9 @@ def check_governance_ledger() -> tuple[str, str]:
                 problems.append(
                     f"{g['gap_id']} 累计复现 {g['occurrences']} 次未升级："
                     f"必须转人工裁定")
-        # R3：回归信号未处置。
+        # R3（真回归）：机器门禁由绿转红的项未处置。
         if sess.get("regressed"):
-            problems.append("存在回归未处置：上一周期收敛后本轮又出现新 gap，须人工裁定")
+            problems.append("存在真回归未处置：门禁出现由绿转红的项，须人工裁定")
         # 口径冲突：审计无未闭项但机器判据仍红。
         if (n_open == 0 and sess.get("last_verify") == "fail"
                 and sess.get("phase") not in ("done", "escalated")):
@@ -399,6 +400,24 @@ def _theme_check() -> tuple[str, str]:
     detail = f"主题 {len(profiles)} 个"
     return ("FAIL" if problems else "OK"), (detail + "；" + "；".join(problems[:3])
                                               if problems else detail)
+
+
+def check_audit_basis() -> tuple[str, str]:
+    """闭集审计基线：结构合法且与台账 basis_version 同源（防基线形同虚设）。"""
+    try:
+        basis = governance.load_basis()
+    except Exception as exc:  # noqa: BLE001 - 基线不可读必须 FAIL，不得静默
+        return "FAIL", f"审计基线不可读：{type(exc).__name__}: {exc}"
+    problems = governance.basis_problems(basis)
+    doc = governance.load()
+    if doc.get("basis_version") != basis.get("version"):
+        problems.append(
+            f"台账 basis_version={doc.get('basis_version')!r} 与基线 "
+            f"{basis.get('version')!r} 不同源")
+    detail = (f"基线 {basis.get('version')}／维度 {len(basis.get('dimensions', []))}；"
+              f"台账 basis_version={doc.get('basis_version')}")
+    return ("FAIL" if problems else "OK"), detail + (
+        "；" + "；".join(problems[:3]) if problems else "")
 
 
 def check_registry_tier() -> tuple[str, str]:
@@ -472,6 +491,7 @@ def run_all() -> dict:
         ("reference_links", "来源引用链接完整性", check_reference_links()),
         ("themes", "主题白名单可解析", _theme_check()),
         ("registry_tier", "登记源 tier 与白名单一致", check_registry_tier()),
+        ("audit_basis", "闭集审计基线与台账同源", check_audit_basis()),
         ("checklists", "人工清单留痕", checklists.check_manual_checklists()),
         ("run_products", "运行产物跨契约复验", check_run_products()),
         ("gov_ledger", "治理台账合法性与收敛约束", check_governance_ledger()),
@@ -524,6 +544,24 @@ def check_evidence_audit() -> tuple[str, str]:
     return "OK", f"薄弱项合计 {total_findings}（{detail}）；真无据 0"
 
 
+def _data_layer_snapshot() -> dict[str, str]:
+    """生产数据层快照（data/processed 全树 + 台账文件）：用于证明门禁自身零污染。"""
+    import hashlib
+
+    snap: dict[str, str] = {}
+    targets = [ROOT / "data" / "processed", ROOT / "engine" / "run_log" / "ledger.jsonl"]
+    for target in targets:
+        if target.is_file():
+            snap[target.relative_to(ROOT).as_posix()] = hashlib.sha256(
+                target.read_bytes()).hexdigest()
+        elif target.is_dir():
+            for f in sorted(target.rglob("*")):
+                if f.is_file():
+                    snap[f.relative_to(ROOT).as_posix()] = hashlib.sha256(
+                        f.read_bytes()).hexdigest()
+    return snap
+
+
 def check_e2e_regression() -> tuple[str, str]:
     """端到端回归门禁：让「底座绿、e2e 红」的资产失效无法潜伏。
 
@@ -539,6 +577,7 @@ def check_e2e_regression() -> tuple[str, str]:
         return "FAIL", f"缺少驱动脚本：{script}"
     modes = (("doctor",), ("theme", "economy"), ("theme", "japan"),
              ("theme", "technology"))
+    before = _data_layer_snapshot()
     failures: list[str] = []
     for args in modes:
         proc = subprocess.run([sys.executable, str(script), *args],
@@ -556,7 +595,16 @@ def check_e2e_regression() -> tuple[str, str]:
     subprocess.run([sys.executable, str(script), "cleanup"],
                    capture_output=True, text=True)
     ledger.compact(drop=lambda e: 'verify-' in e.get('run_id', ''))
-    return "OK", detail
+    # 零残留（合成 run 隔离的机器背书）：门禁自身不得改动生产数据层，
+    # 否则「跑一次门禁就多一处污染」会反复制造假 gap（历史 G-B/registry 复现即此类）。
+    after = _data_layer_snapshot()
+    drift = sorted(
+        [f"新增 {k}" for k in after if k not in before]
+        + [f"删除 {k}" for k in before if k not in after]
+        + [f"变更 {k}" for k in after if k in before and after[k] != before[k]])
+    if drift:
+        return "FAIL", detail + "；生产数据层残留/漂移 " + "；".join(drift[:3])
+    return "OK", detail + "；数据层零残留"
 
 
 def self_test() -> int:

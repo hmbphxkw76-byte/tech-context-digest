@@ -15,6 +15,12 @@
 反向探针对应现实中预算失效的两种典型 bug：
   - ``probe_no_round_guard``：去掉轮次守卫 → RoundBounded/TypeOK 必须被抓；
   - ``probe_counter_reset``：计数器被重置 → 自动子图必须出现环。
+
+台账层另有两条**闭集收敛**约束（不在本穷举的状态向量内，由 governance.py 机器判定）：
+  - **R3 真回归**：只有门禁由绿转红才算回归；首次发现的新 gap 是既有欠账，
+    允许自动修（旧口径把新发现当回归 ⇒ 每轮必升级，永不能闭合）；
+  - **R5 基线终态**：审计面为闭集（audit_basis.json），basis_version 未变的 done
+    不得重开——扩基线属架构变更，须人工裁定。
 """
 from __future__ import annotations
 
@@ -273,6 +279,12 @@ def conformance_probe() -> None:
     ledger_doc = G.load()
     assert ledger_doc.get("max_cycles") == CYCLE_LIMIT, (
         f"台账 max_cycles={ledger_doc.get('max_cycles')!r} 与常量 {CYCLE_LIMIT} 不一致")
+    # 闭集审计基线：结构合法、与台账 basis_version 同源（R5 的机器背书）
+    basis = G.load_basis()
+    assert not G.basis_problems(basis), G.basis_problems(basis)
+    assert ledger_doc.get("basis_version") == basis.get("version"), (
+        f"台账 basis_version={ledger_doc.get('basis_version')!r} 与基线 "
+        f"{basis.get('version')!r} 不同源")
 
 
 def self_test() -> int:

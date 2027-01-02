@@ -29,6 +29,7 @@ description: 平台治理评审（唤醒词：平台治理评审 / 治理评审 
 - 查历史：`git status --porcelain`、`git log --oneline -15`、`git reflog -5`。**发现与本次任务无关的暂存或未提交变更时，先查清来源，不得覆盖、不得代为提交**，只在报告中登记。
 - 抽取**编号声明清单**（每条含类别 + 出处 `file:line`），作为比对基准。
 - 读治理台账 `engine/run_log/governance_gaps.json`：**复现项按同一 `gap_id` 累计 `occurrences`，不得新建条目**。`gap_id` 用稳定标识（`维度:对象:短 slug`），禁止行号或措辞原文——字面漂移会伪造「新」差距，使闭环无法收敛（blueprint §21 R2）。
+- 读闭集审计基线 `engine/run_log/audit_basis.json`：**只就登记维度立项**；维度外的发现写入 `engine/docs/governance-backlog.md`（不耗闭环预算）。新增维度＝扩大审计范围，属架构变更，须人工裁定并 bump `version`（R5）。
 
 ### 第 2 步　跑真实证据（本地、可逆）
 
@@ -84,10 +85,11 @@ python engine/verification/scripts/drive_e2e.py cleanup
 | 同一 `gap_id` **累计**复现满 2 次未闭 | `mark_escalated` + 人工裁定，不得再自动重试 |
 | 单周期自动推进满 8 步（含「无未闭 gap 却仍不绿」的空转） | `mark_escalated`；`record_fix`/`record_verify(False)` 达上限抛 `BudgetExhausted`（R1） |
 | 审计无未闭 gap 但机器门禁仍红 | 登记「口径冲突」并升级：审计与门禁必有一错（R1） |
-| 上一周期已收敛而本轮又现新 gap | 停下登记「回归」，先判定修复引入还是审计口径变化（R3） |
+| 机器门禁出现**由绿转红**的项（真回归） | 停下登记「回归」并取人工裁定；首次发现的新 gap 不算回归，按既有欠账在预算内自动修（R3） |
+| `basis_version` 未变而要求重开 `done` | 拒绝（R5）；先扩大基线（架构变更、人工裁定） |
 | 结构性局限、无实例、纯偏好 | `mark_accepted_boundary` 并写明理由（R4，冻结） |
 | 需要重开冻结项 | 只能 `reopen_gap` 并写明理由留痕（人工动作） |
-| 累计开新周期／重置满 6 次 | `CycleLimitExhausted`：拒绝再开，「升级→重置」不是无限出口（R1′） |
+| 累计开新周期／重置满 `CYCLE_LIMIT` 次（当前 15） | `CycleLimitExhausted`：拒绝再开，「升级→重置」不是无限出口（R1′） |
 
 评审只**取证与判定**，不代为修复；修复由必治的优化段执行，且同样受上表约束。
 
@@ -95,8 +97,8 @@ python engine/verification/scripts/drive_e2e.py cleanup
 
 - 报告落 `engine/docs/governance-review-<YYYY-MM-DD>.md`（平台自身文档归 `engine/docs/`，不占用 `content/` 业务产出层）。
 - 报告须含：评估口径、运行证据原文、缺口清单（按优先级，每条带稳定 `gap_id`）、蓝图自身可疑处、待核实项。
-- **台账落账**：以 `record_audit` / `mark_escalated` / `mark_accepted_boundary` 更新 `engine/run_log/governance_gaps.json`；报告中的每个 gap 都必须能在台账里找到对应条目（反之亦然）。
-- 写完重跑 `python -m engine verify`（须含 `governance`/`gov_model`/`gov_formal`/`gov_ledger` 四项），确认未破坏仓库；如触发任何新门禁项，同步更新报告。
+- **台账落账**：以 `record_audit` / `mark_escalated` / `mark_accepted_boundary` 更新 `engine/run_log/governance_gaps.json`；报告中的每个 gap 都必须能在台账里找到对应条目（反之亦然），且其维度在审计基线内。
+- 写完重跑 `python -m engine verify`（须含 `governance`/`gov_model`/`gov_formal`/`gov_ledger`/`audit_basis`），确认未破坏仓库；如触发任何新门禁项，同步更新报告。
 
 ## 跨 IDE 执行注意
 

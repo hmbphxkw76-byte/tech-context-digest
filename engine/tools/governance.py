@@ -13,18 +13,24 @@
 不消耗预算——它必须发生在每次修复之前，否则无法判定；但「只审计不推进」
 不会造成循环（模型中 audit 必有后继 ToFix/AuditCheck，流程不会停在审计）。
 
-四条硬约束：
+五条硬约束：
   1. **轮次预算**：达上限即拒推——**无条件**生效；「没有未闭 gap 但门禁仍红」
      的口径冲突同样消耗预算并最终升级，不允许原地空转。
   2. **重复升级**：同一 ``gap_id`` **累计**出现满 `REPEAT_LIMIT` 次即升级。
-  3. **回归守卫**：上一周期已收敛而本轮又出现新 gap，禁止自动续修。
+  3. **真回归守卫**：只有**机器门禁由绿转红**（上次校验绿、本次出现 FAIL 项）才算回归，
+     禁止自动续修；审计**首次发现**的新 gap 是既有欠账而非回归，允许在预算内自动修。
+     （旧口径把任何新发现当回归，导致每轮必升级人工、永远无法闭合。）
   4. **终态冻结**：``accepted_boundary`` 与 ``escalated`` 不被自动重开；
      人工如需重开走显式 ``reopen_gap``（留痕），冻结不等于死锁。
+  5. **基线终态**：审计面是**闭集**（``engine/run_log/audit_basis.json`` 登记的维度）；
+     ``basis_version`` 未变时 ``done`` 即终态，``begin_cycle``/``reset_session`` 拒绝重开——
+     想再查更深一层，必须先扩大基线（架构变更，人工裁定并 bump version）。
 
 `reset_session` 只在终态（done/escalated）可用——它是人工续跑入口，
 不是绕过预算的后门（防止「重置即无限」）。
 
-gap_id 必须是**稳定标识**（维度:对象:短 slug），不得含行号或措辞原文。
+gap_id 必须是**稳定标识**（维度:对象:短 slug），不得含行号或措辞原文；
+其**维度前缀**必须在审计基线内，否则该发现归入 backlog 而非闭环台账。
 
 形式化：`engine/docs/Governance.tla`（状态 (phase, round, gap, repeat, red)，
 每次自动推进 +1）；穷举与反向探针：`engine/verification/governance_model.py`。
@@ -39,7 +45,8 @@ from pathlib import Path
 # engine/tools/governance.py → parents[0]=tools, [1]=engine, [2]=仓库根
 ROOT = Path(__file__).resolve().parents[2]
 STATE_PATH = ROOT / "engine" / "run_log" / "governance_gaps.json"
-SCHEMA = 1
+BASIS_PATH = ROOT / "engine" / "run_log" / "audit_basis.json"
+SCHEMA = 2
 
 # 收敛硬约束（确定性常量；改动属架构变更，须三处同步并复验）
 # ROUND_LIMIT 是**自动推进步数**上限：一次典型「修复 + 校验」消耗 2 步，
@@ -79,10 +86,25 @@ class CycleLimitExhausted(RuntimeError):
     """跨周期次数耗尽——「升级→重置」不能无限套娃。"""
 
 
+class ScopeUnchanged(RuntimeError):
+    """基线未变却要求重开已收敛周期——闭合是终态，扩基线才是唯一出口。"""
+
+
+class UnknownScope(RuntimeError):
+    """gap 维度不在审计基线内——应入 backlog 或先扩大基线。"""
+
+
 CONVERGED = "converged"
 ESCALATE = "escalate"
 CONTINUE = "continue"
 AUDIT = "audit"
+
+
+def _basis_version() -> str | None:
+    try:
+        return load_basis().get("version")
+    except Exception:  # 基线尚未建立（骨架期）——台账允许缺省，validate 会要求补上
+        return None
 
 
 def new_state() -> dict:
@@ -91,8 +113,10 @@ def new_state() -> dict:
         "round_limit": ROUND_LIMIT,
         "repeat_limit": REPEAT_LIMIT,
         "session": {"phase": "idle", "round": 0, "last_verify": "unknown",
-                     "cycles": 0},
+                     "cycles": 0, "last_red_items": [], "done_basis": None,
+                     "scope_change": None, "regression_log": []},
         "max_cycles": CYCLE_LIMIT,
+        "basis_version": _basis_version(),
         "gaps": [],
         "history": [],
     }
@@ -124,6 +148,58 @@ def save(doc: dict, path: Path | None = None) -> Path:
     return p
 
 
+def load_basis(path: Path | None = None) -> dict:
+    """读取闭集审计基线（check 维度的唯一登记处）。"""
+    p = path or BASIS_PATH
+    if not p.is_file():
+        raise FileNotFoundError(f"审计基线缺失：{p}")
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    if doc.get("schema") != 1:
+        raise ValueError(f"审计基线 schema 不符：{doc.get('schema')!r} != 1")
+    return doc
+
+
+def basis_problems(basis: dict | None = None) -> list[str]:
+    """基线结构合法性：维度 id 齐备、唯一、有标题与核验方式。"""
+    doc = basis if basis is not None else load_basis()
+    problems: list[str] = []
+    dims: list[str] = []
+    for i, d in enumerate(doc.get("dimensions", [])):
+        if not isinstance(d, dict):
+            problems.append(f"第 {i} 条维度不是对象：{d!r}")
+            continue
+        did = d.get("id")
+        if not str(did or "").strip():
+            problems.append(f"第 {i} 条维度缺 id")
+        elif did in dims:
+            problems.append(f"维度 id 重复：{did}")
+        else:
+            dims.append(did)
+        for key in ("title", "verifier"):
+            if not str(d.get(key, "")).strip():
+                problems.append(f"{did or '(无名)'} 缺 {key}")
+    if not dims:
+        problems.append("基线未登记任何维度")
+    return problems
+
+
+def basis_dimensions(basis: dict | None = None) -> set[str]:
+    basis = basis if basis is not None else load_basis()
+    return {d["id"] for d in basis.get("dimensions", [])
+            if isinstance(d, dict) and d.get("id")}
+
+
+# 历史命名归一：部分早期 gap 用 engine:verify，基线统一登记为 engine:verification。
+DIMENSION_ALIASES = {"engine:verify": "engine:verification"}
+
+
+def dimension_of(gap_id: str) -> str:
+    """gap_id 的维度前缀（稳定标识的前两段，经历史别名归一）。"""
+    parts = str(gap_id).split(":")
+    dim = ":".join(parts[:2]) if len(parts) >= 2 else str(gap_id)
+    return DIMENSION_ALIASES.get(dim, dim)
+
+
 def _is_int(v: object) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
@@ -147,6 +223,28 @@ def validate(doc: dict) -> list[str]:
     max_cycles = doc.get("max_cycles")
     if not _is_int(max_cycles) or max_cycles < 1:
         problems.append(f"max_cycles 非法（须为正整数）：{max_cycles!r}")
+    if not isinstance(sess.get("last_red_items", []), list):
+        problems.append("session.last_red_items 须为列表")
+    # 闭集审计基线：台账声明必须与基线文件同源，gap 维度须在基线内
+    try:
+        basis = load_basis()
+    except Exception as exc:  # noqa: BLE001 - 基线不可读必须如实报出
+        problems.append(f"审计基线不可读：{type(exc).__name__}: {exc}")
+    else:
+        bv = doc.get("basis_version")
+        if bv is None:
+            problems.append("台账缺 basis_version（闭集审计基线版本）")
+        elif bv != basis.get("version"):
+            problems.append(
+                f"台账 basis_version={bv!r} 与基线 {basis.get('version')!r} 不一致："
+                f"提限/扩基线后未同步")
+        known = basis_dimensions(basis)
+        for g in doc.get("gaps", []):
+            dim = dimension_of(g.get("gap_id", ""))
+            if dim not in known:
+                problems.append(
+                    f"{g.get('gap_id')} 维度 {dim} 不在审计基线内"
+                    f"（应入 backlog 或先扩大基线）")
     seen: set[str] = set()
     for i, g in enumerate(doc.get("gaps", [])):
         gid = g.get("gap_id", "")
@@ -179,6 +277,11 @@ def validate(doc: dict) -> list[str]:
             problems.append(f"终态不一致：{sess.get('phase')} 仍有未闭项")
         if sess.get("phase") == "done" and sess.get("last_verify") != "ok":
             problems.append("终态不一致：done 但 last_verify 不是 ok")
+        if (sess.get("phase") == "done" and doc.get("basis_version")
+                and sess.get("done_basis") != doc.get("basis_version")):
+            problems.append(
+                "终态不一致：done_basis 与当前 basis_version 不同源——"
+                "基线已变则需重开周期，未变则不得重开")
     return problems
 
 
@@ -269,14 +372,27 @@ def _spend_cycle(doc: dict) -> None:
     sess["cycles"] = cycles
 
 
-def begin_cycle(doc: dict) -> dict:
+def _check_reopen_scope(doc: dict, basis_changed: bool, action: str) -> None:
+    """基线终态（R5）：基线未变的 done 是终态，重开必须先扩大审计基线。"""
+    sess = doc["session"]
+    if sess["phase"] != "done" or basis_changed:
+        return
+    raise ScopeUnchanged(
+        f"{action} 被拒：basis_version={doc.get('basis_version')!r} 自上次收敛未变，"
+        f"闭合即终态。想再查更深一层，请先扩大审计基线"
+        f"（编辑 audit_basis.json 并 bump version，属架构变更、人工裁定）")
+
+
+def begin_cycle(doc: dict, basis_changed: bool = False, reason: str = "") -> dict:
     """终态（done/escalated）后开启**新的治理周期**：步数归零，gaps 与 history 保留。
 
     跨周期累计受 `CYCLE_LIMIT` 约束——「升级→重置」不得无限套娃。
+    从 `done` 重开还须宣布基线已扩大（R5），否则闭合被当成无限续跑。
     """
     sess = doc["session"]
     if sess["phase"] not in ("done", "escalated"):
         raise ValueError(f"仅终态可开新周期，当前 {sess['phase']}")
+    _check_reopen_scope(doc, basis_changed, "begin_cycle")
     _spend_cycle(doc)
     prev = dict(sess)
     sess["phase"] = "idle"
@@ -284,10 +400,15 @@ def begin_cycle(doc: dict) -> dict:
     sess["last_verify"] = "unknown"
     sess["prev_cycle"] = prev.get("phase")
     sess["regressed"] = False
+    sess["scope_change"] = (
+        {"from": prev.get("done_basis"), "to": doc.get("basis_version"),
+         "reason": reason} if basis_changed else None)
+    sess["last_red_items"] = []
     doc.setdefault("history", []).append(
         {"round": 0, "phase": "cycle", "new": [], "closed": [],
          "note": f"新开治理周期（上一周期 {prev.get('phase')}，"
-                 f"round={prev.get('round')}）"})
+                 f"round={prev.get('round')}；"
+                 f"{'基线已扩大 ' + str(sess['scope_change']) if basis_changed else '基线未变'}"})
     return doc
 
 
@@ -324,6 +445,14 @@ def record_audit(doc: dict, found: list[dict], round_no: int | None = None) -> d
         raise InconsistentState(
             f"当前 phase={sess['phase']}，record_audit 只能在 begin_round 后调用")
     rnd = round_no if round_no is not None else sess["round"]
+    # 闭集基线：gap 的维度必须已登记，否则该发现不入闭环台账（入 backlog）
+    known = basis_dimensions()
+    for item in found:
+        dim = dimension_of(item.get("gap_id", ""))
+        if dim not in known:
+            raise UnknownScope(
+                f"{item.get('gap_id')} 的维度 {dim} 不在审计基线内："
+                f"请写入 engine/docs/governance-backlog.md，或先扩大基线（人工裁定）")
     frozen = frozen_ids(doc)
     new_ids: list[str] = []
     reported = {item["gap_id"] for item in found if item["gap_id"] not in frozen}
@@ -357,8 +486,7 @@ def record_audit(doc: dict, found: list[dict], round_no: int | None = None) -> d
             new_ids.append(gid)
 
     sess = doc["session"]
-    if sess.get("prev_cycle") == "done" and new_ids:
-        sess["regressed"] = True
+    # 首次发现的新 gap 是既有欠账，不是回归——回归只由机器门禁绿→红判定（见 record_verify）。
     # 与形式化模型的 ToFix / AuditCheck 一一对应：有未闭项才需修复，否则直接校验。
     sess["phase"] = "fix" if open_gaps(doc) else "verify"
     hist = doc["history"][-1] if doc["history"] else {}
@@ -409,8 +537,13 @@ def record_fix_many(doc: dict, items: list[tuple[str, str]]) -> dict:
     return doc
 
 
-def record_verify(doc: dict, ok: bool) -> dict:
-    """登记一次校验：绿且无未闭项 → 收敛；否则消耗 1 步并回审计（对齐 VerifyBack）。"""
+def record_verify(doc: dict, ok: bool, items: dict[str, bool] | None = None) -> dict:
+    """登记一次校验：绿且无未闭项 → 收敛；否则消耗 1 步并回审计（对齐 VerifyBack）。
+
+    ``items`` 为本次门禁逐项结果（项名 → 是否通过）。给出时按**项**判定真回归：
+    凡「上次为绿、本次转红」的项即回归（R3 新口径）；不给出时退回保守口径
+    （无法归因的「红」在由绿转红时同样记回归）。
+    """
     sess = doc["session"]
     if sess["phase"] != "verify":
         raise InconsistentState(f"当前 phase={sess['phase']}，须先 record_fix 进入 verify")
@@ -423,6 +556,17 @@ def record_verify(doc: dict, ok: bool) -> dict:
     if extra:
         raise EscalationRequired(f"存在必须人工处置的升级原因，禁止登记校验结果："
                                  f"{extra[0]}")
+    prev_red = list(sess.get("last_red_items") or [])
+    cur_red = [] if ok else sorted(items or [])
+    if items is None:
+        newly = (["<unnamed>"] if not ok and sess.get("last_verify") == "ok" else [])
+    else:
+        newly = [name for name in cur_red if name not in prev_red]
+    if newly:
+        sess["regressed"] = True
+        sess.setdefault("regression_log", []).append(
+            {"round": sess["round"], "items": newly})
+    sess["last_red_items"] = cur_red
     sess["last_verify"] = "ok" if ok else "fail"
     if not open_gaps(doc):
         sess.pop("prev_cycle", None)
@@ -435,6 +579,7 @@ def record_verify(doc: dict, ok: bool) -> dict:
                 g["status"] = "closed"
         sess["phase"] = "done"
         sess["regressed"] = False
+        sess["done_basis"] = doc.get("basis_version")
         return doc
     # 校验未过（或仍有未闭项）：消耗 1 步预算后回到审计，达上限即停。
     if sess["round"] >= doc["round_limit"]:
@@ -502,16 +647,26 @@ def reopen_gap(doc: dict, gap_id: str, reason: str) -> dict:
     return doc
 
 
-def reset_session(doc: dict, reason: str) -> dict:
-    """人工重置（升级后的续跑）。**仅终态可用**——防止「重置即无限」绕过预算。"""
+def reset_session(doc: dict, reason: str, basis_changed: bool = False) -> dict:
+    """人工重置（升级后的续跑）。**仅终态可用**——防止「重置即无限」绕过预算。
+
+    从 `done` 重置同样受 R5 约束：基线未变则拒绝，必须显式宣布扩基线。
+    """
     sess = doc["session"]
     if sess["phase"] not in ("done", "escalated"):
         raise ValueError(
             f"仅终态（done/escalated）可重置，当前 {sess['phase']}；"
             f"重置是人工续跑入口，不是绕过预算的后门")
+    _check_reopen_scope(doc, basis_changed, "reset_session")
     _spend_cycle(doc)            # 「升级→重置」也计入跨周期总次数，杜绝零成本套娃
     doc["session"] = {"phase": "idle", "round": 0, "last_verify": "unknown",
-                      "cycles": sess.get("cycles", 0)}
+                      "cycles": sess.get("cycles", 0),
+                      "last_red_items": [], "done_basis": None,
+                      "scope_change": ({"from": sess.get("done_basis"),
+                                        "to": doc.get("basis_version"),
+                                        "reason": reason}
+                                       if basis_changed else None),
+                      "regression_log": list(sess.get("regression_log", []))}
     doc.setdefault("history", []).append(
         {"round": 0, "phase": "reset", "new": [], "closed": [],
          "note": f"人工重置：{reason}"})
@@ -551,11 +706,11 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         doc = new_state()
         doc = begin_round(doc)
-        doc = record_audit(doc, [{"gap_id": "engine:verify:blueprint-parity",
+        doc = record_audit(doc, [{"gap_id": "engine:verification:blueprint-parity",
                                   "severity": "P1", "evidence": "x:1"}])
 
         # 同一 id 反复修：R2（累计复现）先于预算触发，不得无限重试同处
-        gid = "engine:verify:blueprint-parity"
+        gid = "engine:verification:blueprint-parity"
         assert next_action(doc, verify_ok=False) != ESCALATE   # 首次未触发
         doc = record_fix(doc, gid)
         doc = record_verify(doc, ok=False)
@@ -575,9 +730,9 @@ def self_test() -> int:
             i = counter["i"]
             counter["i"] += 1
             d = begin_round(d)
-            d = record_audit(d, [{"gap_id": f"g:{i}", "severity": "P2",
-                                  "evidence": "x:1"}])
-            d = record_fix(d, f"g:{i}")
+            d = record_audit(d, [{"gap_id": f"engine:governance:g{i}",
+                                  "severity": "P2", "evidence": "x:1"}])
+            d = record_fix(d, f"engine:governance:g{i}")
             return record_verify(d, ok=False)
 
         n = until_budget(doc, attempt)
@@ -615,20 +770,36 @@ def self_test() -> int:
         assert next_action(doc, verify_ok=False) == ESCALATE
         assert any("重复未闭" in r for r in escalations(doc))
 
-    # --- 反例 5：回归守卫；边界裁定不得洗掉信号 ---
+    # --- 反例 5【R3 新口径】：首次发现不算回归；门禁绿→红才算；边界裁定不得洗掉信号 ---
     with tempfile.TemporaryDirectory() as tmp:
         doc = new_state()
         doc = begin_round(doc)
         doc = record_audit(doc, [])
         doc = record_verify(doc, ok=True)
         assert doc["session"]["phase"] == "done"
-        doc = begin_cycle(doc)
+        # R5：基线未变的重开被拒（闭合即终态）
+        try:
+            begin_cycle(doc)
+        except ScopeUnchanged:
+            pass
+        else:
+            raise AssertionError("基线未变仍可重开已收敛周期")
+        doc = begin_cycle(doc, basis_changed=True, reason="扩大审计基线")
         doc = begin_round(doc)
-        doc = record_audit(doc, [{"gap_id": "engine:new:regression-gap",
-                                  "severity": "P1", "evidence": "z:1"}])
-        assert doc["session"].get("regressed") is True
-        assert next_action(doc, verify_ok=True) == ESCALATE
-        doc = mark_accepted_boundary(doc, "engine:new:regression-gap", "试验")
+        doc = record_audit(doc, [{"gap_id": "engine:governance:new-debt",
+                                  "severity": "P2", "evidence": "z:1"}])
+        assert not doc["session"].get("regressed"), "首次发现被误判为回归"
+        doc = record_fix(doc, "engine:governance:new-debt")
+        doc = record_verify(doc, ok=False, items={"gates": False})
+        assert doc["session"].get("regressed") is True, "门禁由绿转红未被判回归"
+        assert next_action(doc, verify_ok=False) == ESCALATE
+        # 边界裁定不清回归信号
+        doc["gaps"].append({"gap_id": "engine:governance:frozen-debt",
+                            "severity": "P3", "status": "open",
+                            "occurrences": 1, "first_round": 1, "last_round": 1,
+                            "evidence": "z:2", "note": "", "was_frozen": False,
+                            "frozen_as": None})
+        doc = mark_accepted_boundary(doc, "engine:governance:frozen-debt", "试验")
         assert doc["session"].get("regressed") is True
 
     # --- 反例 6：终态冻结与人工重开 ---
@@ -665,9 +836,11 @@ def self_test() -> int:
             pass
         else:
             raise AssertionError("未知 gap 也能修复")
-        doc = record_audit(doc, [{"gap_id": "x", "severity": "P2", "evidence": "f:1"}])
-        doc = record_fix(doc, "x")
-        doc["gaps"].append({"gap_id": "y", "severity": "P2", "status": "open",
+        doc = record_audit(doc, [{"gap_id": "engine:contracts:x",
+                                  "severity": "P2", "evidence": "f:1"}])
+        doc = record_fix(doc, "engine:contracts:x")
+        doc["gaps"].append({"gap_id": "engine:contracts:y",
+                            "severity": "P2", "status": "open",
                             "occurrences": 1, "first_round": 1, "last_round": 1,
                             "evidence": "f:2", "note": "", "was_frozen": False,
                             "frozen_as": None})
@@ -681,12 +854,13 @@ def self_test() -> int:
     # --- 反例 7.2【假收敛防线】：校验未过时，审计不得关闭在修项 ---
     doc = new_state()
     doc = begin_round(doc)
-    doc = record_audit(doc, [{"gap_id": "g:p1", "severity": "P1", "evidence": "p:1"}])
-    doc = record_fix(doc, "g:p1")
+    doc = record_audit(doc, [{"gap_id": "engine:contracts:g-p1",
+                             "severity": "P1", "evidence": "p:1"}])
+    doc = record_fix(doc, "engine:contracts:g-p1")
     doc = record_verify(doc, ok=False)               # 修复未生效
     doc = begin_round(doc)
     doc = record_audit(doc, [])                      # 审计没再报到它
-    assert gap_by_id(doc, "g:p1")["status"] == "fixed", "未校验通过的修复被审计关掉了"
+    assert gap_by_id(doc, "engine:contracts:g-p1")["status"] == "fixed", "未校验通过的修复被审计关掉了"
     assert len(open_gaps(doc)) == 1
     # 必须再修一次才能验证，不得直接 verify 放行
     try:
@@ -695,14 +869,14 @@ def self_test() -> int:
         pass
     else:
         raise AssertionError("审计后未修即可验证放行")
-    doc = record_fix(doc, "g:p1")
+    doc = record_fix(doc, "engine:contracts:g-p1")
     doc = record_verify(doc, ok=True)
     assert doc["session"]["phase"] == "done"
 
     # --- 反例 7.2b【振荡防线】：审计↔修复来回重估也必须计费 ---
     doc = new_state()
     doc = begin_round(doc)
-    n = until_budget(doc, lambda d: (record_audit(d, [{"gap_id": "g:osc",
+    n = until_budget(doc, lambda d: (record_audit(d, [{"gap_id": "engine:contracts:g-osc",
                                                        "severity": "P2",
                                                        "evidence": "o:1"}]),
                                    begin_round(d)))
@@ -710,16 +884,17 @@ def self_test() -> int:
 
     # --- 反例 7.3【零成本套娃防线】：升级→重置受跨周期上限约束 ---
     doc = new_state()
-    doc["gaps"].append({"gap_id": "g:p2", "severity": "P1", "status": "open",
-                         "occurrences": 1, "first_round": 1, "last_round": 1,
-                         "evidence": "q:1", "note": "", "was_frozen": False,
-                         "frozen_as": None})
+    doc["gaps"].append({"gap_id": "engine:contracts:g-p2",
+                        "severity": "P1", "status": "open",
+                        "occurrences": 1, "first_round": 1, "last_round": 1,
+                        "evidence": "q:1", "note": "", "was_frozen": False,
+                        "frozen_as": None})
     for _ in range(CYCLE_LIMIT):
-        doc = mark_escalated(doc, "g:p2", "超范围")
+        doc = mark_escalated(doc, "engine:contracts:g-p2", "超范围")
         doc = reset_session(doc, "再试一次")
     assert doc["session"]["cycles"] == CYCLE_LIMIT
     try:
-        mark_escalated(doc, "g:p2", "再来")
+        mark_escalated(doc, "engine:contracts:g-p2", "再来")
     except Exception:
         pass
     try:
@@ -743,11 +918,12 @@ def self_test() -> int:
 
     # --- 反例 9：升级使会话进入终态 ---
     doc = new_state()
-    doc["gaps"].append({"gap_id": "g1", "severity": "P1", "status": "open",
+    doc["gaps"].append({"gap_id": "engine:contracts:g1",
+                        "severity": "P1", "status": "open",
                         "occurrences": 1, "first_round": 1, "last_round": 1,
                         "evidence": "e:1", "note": "", "was_frozen": False,
                         "frozen_as": None})
-    doc = mark_escalated(doc, "g1", "超出自动修复范围")
+    doc = mark_escalated(doc, "engine:contracts:g1", "超出自动修复范围")
     assert doc["session"]["phase"] == "escalated"
     try:
         begin_round(doc)
@@ -770,7 +946,30 @@ def self_test() -> int:
                  "occurrences"):
         assert any(frag in p for p in probs), (frag, probs)
 
-    print("[OK] 治理台账自检通过（收敛/预算/换id/空转/重复/回归/冻结/假收敛/套娃/矛盾/重置/升级/结构 12 组反例）")
+    # --- 反例 11：闭集基线维度校验与未知维度拒收 ---
+    doc = new_state()
+    doc["gaps"].append({"gap_id": "unknown:area:x", "severity": "P2",
+                        "status": "open", "occurrences": 1, "first_round": 1,
+                        "last_round": 1, "evidence": "u:1", "note": "",
+                        "was_frozen": False, "frozen_as": None})
+    probs = validate(doc)
+    assert any("不在审计基线内" in p for p in probs), probs
+    try:
+        record_audit(new_state(), [{"gap_id": "unknown:area:y", "severity": "P2",
+                                   "evidence": "u:2"}])
+    except InconsistentState:
+        pass          # new_state 相位是 idle，先被相位校验拦下亦属拒收
+    doc = begin_round(new_state())
+    try:
+        record_audit(doc, [{"gap_id": "unknown:area:y", "severity": "P2",
+                            "evidence": "u:2"}])
+    except UnknownScope:
+        pass
+    else:
+        raise AssertionError("基线外维度竟能入账")
+    assert not basis_problems(), basis_problems()
+
+    print("[OK] 治理台账自检通过（收敛/预算/换id/空转/重复/真回归/基线终态/冻结/假收敛/套娃/矛盾/重置/升级/结构/闭集维度 13 组反例）")
     return 0
 
 

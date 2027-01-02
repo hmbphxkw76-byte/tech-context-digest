@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "version": "v2",
+  "updated": "2027-01-02",
+  "note": "闭集审计基线：必治审计只能就本文件登记的维度报 gap（gap_id 前两段须为已登记维度）；维度外发现一律入 engine/docs/governance-backlog.md。新增维度＝扩大审计范围，属架构变更，须人工裁定并 bump version（版本未变时不得重开已收敛周期）。",
+  "dimensions": [
+    {"id": "engine:contracts", "title": "契约 C0–C8 与跨契约不变量", "verifier": "machine:contracts.self_test／verify.contracts"},
+    {"id": "engine:gates", "title": "阶段门 G1–G5 与硬通道", "verifier": "machine:gates.self_test"},
+    {"id": "engine:blueprint", "title": "蓝图符合度（唯一事实源）", "verifier": "machine:blueprint_parity"},
+    {"id": "engine:skeleton", "title": "报告骨架与主题注册表", "verifier": "machine:skeleton.self_test"},
+    {"id": "engine:scheduler", "title": "编排状态机／续跑／attempt 递增", "verifier": "machine:model_check＋state.self_test"},
+    {"id": "engine:runner", "title": "编排执行与人工清单绑定", "verifier": "machine:rehearsal＋verify.run_products"},
+    {"id": "engine:verification", "title": "验证资产（drive_e2e 判据／parity／合成 run 隔离）", "verifier": "machine:drive_e2e＋verify.gov_formal"},
+    {"id": "engine:tools", "title": "工具链（台账哈希链／并发缝合／compact）", "verifier": "machine:ledger*.self_test"},
+    {"id": "engine:governance", "title": "治理闭环判定与预算", "verifier": "machine:governance.self_test＋gov_model"},
+    {"id": "engine:evidence-audit", "title": "证据强度审计 W1–W8", "verifier": "machine:verify.evidence_audit"},
+    {"id": "engine:registry", "title": "登记源 tier 一致性", "verifier": "machine:verify.registry_tier"},
+    {"id": "engine:formal", "title": "形式化规格与代码行为的差距", "verifier": "manual:tla-reading＋design-rationale 待办"},
+    {"id": "engine:snapshots", "title": "快照登记与缓存新鲜度", "verifier": "machine:snapshots.self_test"},
+    {"id": "engine:llm-gate", "title": "LLM 通道（IDE 模型，不降级）", "verifier": "machine:llm_gate.self_test"},
+    {"id": "docs:blueprint", "title": "蓝图文档一致性（版本号／字段表／口径）", "verifier": "machine:blueprint_parity＋manual"},
+    {"id": "docs:policy", "title": "来源政策口径（白名单／冲突裁定）", "verifier": "machine:policy.self_test"},
+    {"id": "themes:japan", "title": "主题产物用语规范", "verifier": "manual:terminology-review"}
+  ]
+}

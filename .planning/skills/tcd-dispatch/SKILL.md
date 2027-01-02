@@ -43,7 +43,7 @@ description: tech-context-digest 任务总路由。接到「执行报告／跑�
 
 | 序 | 阶段 | 装配 | 产出 |
 |---|---|---|---|
-| 1 | 审计 | `.planning/skills/platform-governance/` | `engine/docs/governance-review-<YYYY-MM-DD>.md`（差距清单带证据分级） |
+| 1 | 审计 | `.planning/skills/platform-governance/` | `engine/docs/governance-review-<YYYY-MM-DD>.md`（差距清单带证据分级；只就基线维度立项，其余入 backlog） |
 | 2 | 优化 | `.planning/skills/tcd-engineering/` | 按差距清单**自动修复到完成**；仅在 PCE 强制点暂停 |
 | 3 | 举证 | `.planning/skills/verify-tech-context-digest/` | 运行证据（`orchestrate.json` / `state.json` / 台账） |
 | 4 | 收尾 | `python -m engine verify` | 回执：差距清单＋变更清单＋证据落点 |
@@ -55,19 +55,21 @@ description: tech-context-digest 任务总路由。接到「执行报告／跑�
 ### 收敛保证（硬性约束，防无限循环）
 
 闭环**有界收敛**：任何不升级人工的自动运行必须在有限步内到达终态。开工前先读台账
-`engine/run_log/governance_gaps.json`（缺失则建空账），随后受四条约束：
+`engine/run_log/governance_gaps.json`（缺失则建空账）与闭集审计基线
+`engine/run_log/audit_basis.json`，随后受五条约束：
 
 | 约束 | 触发 | 必须做的事 |
 |---|---|---|
 | R1 步数预算 | 单周期自动推进满 `ROUND_LIMIT=8` 步（每次修复 / 失败校验 / 修复前重评估各耗 1 步；**含「无未闭 gap 却仍不绿」的空转**） | 停止自动推进，`mark_escalated` 并取人工确认 |
-| R1′ 跨周期上限 | 累计开新周期/重置满 `CYCLE_LIMIT=10` 次 | 拒绝再开（`CycleLimitExhausted`），须人工裁定 |
+| R1′ 跨周期上限 | 累计开新周期/重置满 `CYCLE_LIMIT` 次（当前 15） | 拒绝再开（`CycleLimitExhausted`），须人工裁定 |
 | R2 重复升级 | 同一 `gap_id` **累计**复现满 2 次未闭 | 转人工裁定，不再重试同一处 |
-| R3 回归守卫 | 上周期已收敛而本轮又现新 gap | 停下先判定：修复引入 还是 审计口径变化 |
+| R3 真回归守卫 | **机器门禁出现由绿转红的项**（首次发现的新 gap 不算回归，按既有欠账在预算内自动修） | 停下取人工裁定；不得自动续修 |
 | R4 终态冻结 | `accepted_boundary`／`escalated` 的 gap 再现 | 直接忽略；人工只能经 `reopen_gap` 留痕重开 |
+| R5 基线终态 | `basis_version` 未变时 `done` 后再开周期/重置 | 拒绝（`ScopeUnchanged`）；扩大基线（编辑基线文件并 bump version，架构变更、人工裁定）后才可重开 |
 
-- `gap_id` 用稳定标识（`维度:对象:短 slug`），**禁止**用行号或措辞原文；否则字面漂移会伪造「新」gap，台账永远清不空。
+- `gap_id` 用稳定标识（`维度:对象:短 slug`），**禁止**用行号或措辞原文；否则字面漂移会伪造「新」gap，台账永远清不空；其维度前缀必须在审计基线内，否则入 `engine/docs/governance-backlog.md`。
 - 状态迁移一律调 `engine/tools/governance.py`（`begin_cycle/begin_round/record_audit/record_fix/record_verify/mark_escalated/mark_accepted_boundary/reopen_gap`），不得绕过台账直接改文件。
-- 达 R1/R2/R3 任一条件即**停手报告**，不得为求绿灯放宽判据；升级后重开须显式 `begin_cycle` 并写明理由（人工确认）。
+- 达 R1–R5 任一停点条件即**停手报告**，不得为求绿灯放宽判据；升级后重开须显式 `begin_cycle`/`reset_session` 并写明理由（人工确认；从 `done` 重开还须宣布扩基线）。
 - 机器背书：`python -m engine verify` 的 `governance`/`gov_model`/`gov_formal`/`gov_ledger`；规格 `engine/docs/Governance.tla`（设计基线见 blueprint §21）。
 - 收尾必须给出确切答复（三条全满足才可判「可安全关闭」）：① 本会话改动已全部提交并推送到远端；② 工作区无任何本会话的未提交/未暂存残留；③ 并发会话的改动与数据完整未受影响。任一不满足即答「不可关闭」并说明缺哪一条。
 

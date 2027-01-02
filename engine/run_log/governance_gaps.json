@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "round_limit": 8,
   "repeat_limit": 2,
   "session": {
@@ -7,7 +7,11 @@
     "round": 0,
     "last_verify": "ok",
     "cycles": 14,
-    "regressed": false
+    "regressed": false,
+    "last_red_items": [],
+    "done_basis": "v2",
+    "scope_change": null,
+    "regression_log": []
   },
   "gaps": [
     {
@@ -1171,7 +1175,15 @@
         "themes:japan:gradschool-selection-wording"
       ],
       "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "note",
+      "new": [],
+      "closed": [],
+      "note": "审计基线 v2 启用：闭集维度＋R3 真回归口径（门禁绿→红才算回归）＋R5 基线终态（basis_version 未变不得重开）；台账迁移 schema 1→2，未改任何 gap 状态"
     }
   ],
-  "max_cycles": 15
+  "max_cycles": 15,
+  "basis_version": "v2"
 }
