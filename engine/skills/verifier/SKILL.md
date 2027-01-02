@@ -35,7 +35,7 @@ description: 通用信息核验单元。官方源校验、交叉核对、真实�
 
 ## 输出
 
-每条含 `claim_id`、`statement`、`locator`、`level_basis`、`self_level`、有效区间。
+每条含 `claim_id`、`statement`、`locator`、`level_basis`、`self_level`、有效区间；**同一指标的多源证据必须声明 `metric_id` 与 `caliber_key`**（跨来源冲突比较的唯一入口，缺失即该组不参与自动裁决）。
 
 ## 硬约束
 

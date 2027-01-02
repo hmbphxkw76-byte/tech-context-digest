@@ -6,7 +6,7 @@
     "phase": "done",
     "round": 4,
     "last_verify": "ok",
-    "cycles": 7,
+    "cycles": 8,
     "regressed": false
   },
   "gaps": [
@@ -323,6 +323,54 @@
       "note": "移除 VERIFY_SKIP_E2E=1 旁路，端到端回归改为必过项，不接受环境变量跳过",
       "was_frozen": false,
       "frozen_as": null
+    },
+    {
+      "gap_id": "docs:policy:cn-source-verbiage-conflict",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/skills/collector/SKILL.md:35「禁止 .cn」 vs engine/tools/source_policy.json:18-27（people.com.cn=allow_official_only、qq/sina/sohu/163/thepaper=lead_only）；engine/tools/policy.py:115-142 check_themes 不校验 conflicts_resolved",
+      "note": "统一中文源口径（禁新增 .cn 入白名单；conflicts_resolved 已裁定者按线索/回溯原文，禁作事实支撑）；collector/SKILL.md:35 与蓝图 §11 同步；policy 新增 conflict_policy_problems（verdict/domain/reason 校验）并接入 check_themes",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:contracts:metric-caliber-unproduced",
+      "severity": "P1",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "2027-01-02 实测 live 5 runs/7 claims 中 0 条同时带 metric_id+caliber_key；organizer/SKILL.md:33,37 与 verifier/SKILL.md:38 输出契约未含该二字段；contracts.py:559-564 仅二者齐备才比较",
+      "note": "organizer/verifier SKILL 输出契约明确「同一指标多源须声明 metric_id+caliber_key」；evidence_audit 增 W8 多源缺口径计数并纳入 verify 汇总；缺失即该组不参与自动裁决（§8.3 前置口径一致）",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:runner:manual-checklist-unbound",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "engine/scheduler/runner.py:246-255 清单缺失留空不阻断；verify.run_products 未校验 C8.manual_checklist_path 与勾选（checklists.py:26-39 仅全局计数）",
+      "note": "verify.run_products 将 G4 人工清单绑 run：accepted run 的 C8.manual_checklist_path 缺失/文件不存在/有未勾选项均报问题；合成 verify-* 夹具豁免",
+      "was_frozen": false,
+      "frozen_as": null
+    },
+    {
+      "gap_id": "engine:scheduler:budget-unenforced",
+      "severity": "P2",
+      "status": "closed",
+      "occurrences": 1,
+      "first_round": 0,
+      "last_round": 0,
+      "evidence": "rebuild-blueprint.md §13.4 要求每单元 token/时间上限；engine/scheduler/plan.py:40 仅 max_retry=2，无 token/时间字段；七份 SKILL 无数值",
+      "note": "plan.py 增 UNIT_BUDGET（max_retry=2 / token_limit=12000 / time_limit_min=15）写入执行单每阶段，self_test 断言字段；蓝图 §13.4 补默认数值与代码落点",
+      "was_frozen": false,
+      "frozen_as": null
     }
   ],
   "history": [
@@ -630,6 +678,50 @@
         "engine:skeleton:report-structures-unenforced",
         "engine:snapshots:cache-freshness",
         "engine:tools:ledger-merge-cli-unwired",
+        "themes:japan:gradschool-selection-wording"
+      ],
+      "note": "轮次开始（审计不消耗预算）"
+    },
+    {
+      "round": 0,
+      "phase": "reset",
+      "new": [],
+      "closed": [],
+      "note": "人工重置：人工续跑（用户授权 A-D）：遗留项优化——.cn 口径、指标口径生产链、G4 清单绑 run、单元预算数值；本轮新 gap 经人工判定为审计新发现、非上周期修复引入"
+    },
+    {
+      "round": 0,
+      "phase": "audit",
+      "new": [
+        "docs:policy:cn-source-verbiage-conflict",
+        "engine:contracts:metric-caliber-unproduced",
+        "engine:runner:manual-checklist-unbound",
+        "engine:scheduler:budget-unenforced"
+      ],
+      "closed": [
+        "docs:blueprint:version-label-drift",
+        "engine:blueprint:conformance-unverified",
+        "engine:contracts:c0-validate-unwired",
+        "engine:contracts:third-party-response-unvalidated",
+        "engine:evidence-audit:theme-parameterization",
+        "engine:gates:anchor-length-not-gated",
+        "engine:gates:g1-dual-entry",
+        "engine:gates:source-ceiling-unwired",
+        "engine:governance:frozen-reopen-by-fix",
+        "engine:governance:h1-audit-self-loop",
+        "engine:governance:h2-reopen-escalate-oscillation",
+        "engine:governance:h3-cycle-limit-unformalised",
+        "engine:governance:ledger-fragility",
+        "engine:governance:p1-false-convergence",
+        "engine:governance:p2-cycle-budget-bypass",
+        "engine:governance:r1-bypass-idle-red",
+        "engine:llm-gate:ide-execution-path-coverage",
+        "engine:scheduler:attempt-not-auto-incremented",
+        "engine:skeleton:registry-not-conformance-checked",
+        "engine:skeleton:report-structures-unenforced",
+        "engine:snapshots:cache-freshness",
+        "engine:tools:ledger-merge-cli-unwired",
+        "engine:verify:e2e-skip-env",
         "themes:japan:gradschool-selection-wording"
       ],
       "note": "轮次开始（审计不消耗预算）"

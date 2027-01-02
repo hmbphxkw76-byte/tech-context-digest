@@ -112,6 +112,27 @@ def check_items(items: list[dict], policy: dict | None = None,
     return problems
 
 
+ALLOWED_VERDICTS = {"blocked", "lead_only", "allow_official_only"}
+
+
+def conflict_policy_problems(policy_doc: dict) -> list[str]:
+    """裁定表自身合法性：缺 domain / verdict 非法 / 缺理由 均拦（防静默放宽）。"""
+    problems = []
+    for item in policy_doc.get("conflicts_resolved", []):
+        if not isinstance(item, dict):
+            problems.append(f"conflicts_resolved 条目不是对象：{item!r}")
+            continue
+        dom = str(item.get("domain", "")).strip()
+        verdict = str(item.get("verdict", ""))
+        if not dom:
+            problems.append(f"conflicts_resolved 缺 domain：{item!r}")
+        if verdict not in ALLOWED_VERDICTS:
+            problems.append(f"conflicts_resolved verdict 非法：{verdict!r}")
+        if not str(item.get("reason", "")).strip():
+            problems.append(f"conflicts_resolved 缺 reason：{dom or '(无名)'}")
+    return problems
+
+
 def check_themes(themes_dir: Path | None = None) -> list[str]:
     """遍历全部主题，要求其白名单可被同一套来源政策解析（新增主题即被覆盖）。"""
     base = Path(themes_dir) if themes_dir else THEMES_DIR
@@ -139,6 +160,8 @@ def check_themes(themes_dir: Path | None = None) -> list[str]:
             priority = entry.get("priority")
             if priority is not None and not isinstance(priority, int):
                 problems.append(f"{theme}: priority 非法 {priority!r}")
+    # 裁定表本身也须合法（新增/修改裁定若缺理由或 verdict 非法即拦）
+    problems.extend(conflict_policy_problems(load_policy()))
     return problems
 
 
@@ -186,6 +209,15 @@ def self_test() -> int:
         problems = check_themes(Path(tmp))
         assert any("bad.cn" in p for p in problems), problems
         assert any("priority" in p for p in problems), problems
+
+    # 裁定表合法性：verdict/domain/reason 缺失必须被拦
+    bad_policy = {"conflicts_resolved": [
+        {"domain": "", "verdict": "maybe", "reason": ""},
+        {"domain": "ok.org", "verdict": "lead_only", "reason": "转载"}]}
+    bad_probs = conflict_policy_problems(bad_policy)
+    assert any("verdict" in p for p in bad_probs), bad_probs
+    assert any("domain" in p for p in bad_probs), bad_probs
+    assert conflict_policy_problems(load_policy()) == []
     print("[OK] 来源政策自检通过")
     return 0
 

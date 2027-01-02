@@ -139,6 +139,9 @@ def audit_run(run_id: str) -> dict:
         meta = types.get(dom)
         if meta and meta.get("type") != "official":
             why.append(f"W4非官方类型({meta.get('type')})")
+        if int(basis.get("source_count", 0) or 0) >= 2 \
+                and not str(claim.get("caliber_key", "")).strip():
+            why.append("W8多源缺口径")
         missing_dates = _dates(stmt) - _dates(anchor)
         if missing_dates:
             d6 = [d for d in missing_dates if _date_class(d, body_txt) == "W6换算"]

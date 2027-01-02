@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parents[2]
 UNIT_SKILLS = ("collector", "screener", "organizer", "verifier",
                "analyst", "author", "presenter")
 
+# 单元预算默认值（蓝图 §13.4）：每阶段重试上限、token 上限与时间上限（分钟）。
+# 真实内容生产由 IDE 模型按 skill 执行，此处约束编排、重试与预算声明。
+UNIT_BUDGET = {"max_retry": 2, "token_limit": 12000, "time_limit_min": 15}
+
 
 def build_run_id(brief: dict) -> str:
     blob = json.dumps(brief, ensure_ascii=False, sort_keys=True,
@@ -37,7 +41,7 @@ def build_phases() -> list[dict]:
             "output_contract": output,
             "gate": gate,
             "accept": f"产出 {output} 且通过 {gate}" if gate else f"产出 {output}",
-            "max_retry": 2,
+            "budget": dict(UNIT_BUDGET),
         })
     return phases
 
@@ -63,6 +67,9 @@ def self_test() -> int:
         assert not path or (ROOT / path).exists(), \
             f"执行单指向不存在的 skill：{path or '(空)'}"
     assert plan["phases"][-1]["skill_path"] == "", "publish 不应挂 skill"
+    for phase in plan["phases"]:
+        assert set(phase["budget"]) == {"max_retry", "token_limit", "time_limit_min"}
+        assert phase["budget"]["max_retry"] >= 1
     print("[OK] 执行单自检通过")
     return 0
 

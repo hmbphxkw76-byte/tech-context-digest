@@ -134,6 +134,18 @@ def check_run_products() -> tuple[str, str]:
                 problems.append(f"{rid} state.status 非法：{st.get('status')!r}")
             if st.get("status") == "failed" and not (run / "failures.jsonl").exists():
                 problems.append(f"{rid} 失败但缺 failures.jsonl 留痕")
+            # G4 人工清单绑 run（合成验证夹具豁免：无对应真实签发）
+            if st.get("status") == "accepted" and c8 and not rid.startswith("verify-"):
+                mcp = str(c8.get("manual_checklist_path", "") or "")
+                if mcp:
+                    cp = ROOT / mcp
+                    if not cp.is_file():
+                        problems.append(f"{rid} 人工清单缺失：{mcp}")
+                    else:
+                        missing = checklists.unchecked_items(cp)
+                        if missing:
+                            problems.append(
+                                f"{rid} 人工清单未勾选 {len(missing)} 项，例如 {missing[0]!r}")
         if c8:
             actual = fingerprint.fingerprint_paths(c8.get("artifact_paths", []))
             stale = {k: v for k, v in c8.get("fingerprints", {}).items()
@@ -471,7 +483,7 @@ def check_evidence_audit() -> tuple[str, str]:
 
     hard: list[str] = []
     soft = {"W6换算未标注": 0, "W2锚点过短": 0, "W6纪年换算": 0,
-            "W4非官方类型": 0, "W3单源官方": 0}
+            "W4非官方类型": 0, "W3单源官方": 0, "W8多源缺口径": 0}
     total_findings = 0
     # runtime 不入库：缺失（冷启动）时按既有口径 SKIP，不得抛异常（对齐 run_dirs():73-75）。
     bases = sorted(ea.RUNS_DIR.iterdir()) if ea.RUNS_DIR.is_dir() else []

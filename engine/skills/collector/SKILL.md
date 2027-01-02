@@ -32,7 +32,7 @@ description: 通用信息采集单元。按简报与主题来源白名单抓取�
 2. **逐条复验**：抓取前用 `source_match.match(domain, theme)` 复验（内部即 `policy.check_domain`，附带可支撑上限 `ceiling`）；命中禁用或未登记域名即停并记 `failures.jsonl`，不静默跳过。
 3. **快照留痕**：每次抓取保存快照到 `data/raw/<theme>/<维度段>/`，记录 URL、域名、档位、语言、抓取时间。缺快照的条目不允许产出。
 4. **官方优先**：`min_tier` 为 `official`，事实型结论必须由 `type=official` 条目支撑；`media`/`industry` 只作线索与交叉核对，引用须标「需核实原文」，不得单独支撑 `official_verified`。
-5. **语言纪律**：`lead_lang=en`，白名单只收英文源；`zh_as_lead_only=true`，任何中文页面只作线索且须标「需核实原文」。禁止新增 `.cn` 或中文站点。
+5. **语言纪律**：`lead_lang=en`，白名单只收英文源；`zh_as_lead_only=true`，任何中文页面只作线索且须标「需核实原文」。禁止新增 `.cn` 或中文站点进白名单；`source_policy.json::conflicts_resolved` 已裁定的中文域（`lead_only`／`allow_official_only`）按线索／回溯原文口径使用，禁作事实型结论支撑。
 6. **饱和判据**：以 `info_gain` 度量新增信息量；零增量候选由 G1 机检剔除（`gates.g1_candidates`），采集不得用旧闻充数。
 7. **动态更新**：新增或停用域名走「申请—裁定—留痕」，编辑 `profile.json::sources.whitelist` 并同步 `source_policy.json`，不静默放宽。
 8. **缺口驱动定向补证**（v3.3）：读取本次 run 目录下的 `retrieval_tickets.json`，仅消费 `status ∈ {approved, collected}` 的工单，按 `target_domains` 定向补采；目标域若未登记，仍走第 7 条裁定流程，拒绝即记 `failures.jsonl` 并升级人工，**不得自行放宽到白名单之外**。

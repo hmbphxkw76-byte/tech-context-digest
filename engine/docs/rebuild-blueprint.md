@@ -375,7 +375,7 @@ C6 的 `decisions[]` 采用结构化决策件，深度为「结论 ＋ 证据 �
 | 采用台账 | `data/processed/**/source_registry.json` | 实际采用情况（含结构化 `gaps`） |
 | 补证工单 | `runtime/agent/<run_id>/<attempt>/retrieval_tickets.json` | 缺口驱动的定向补证（域/等级/状态机）；批准仍走人工裁定 |
 
-所有判定复用同一函数。历史冲突域名逐个裁定，结果写入 source_policy 并留痕。新域名走申请、裁定、留痕流程，不静默放宽。采集器按主题白名单 `priority` 升序取源（official → media → industry）；禁止 `.cn` 与中文站点进白名单。
+所有判定复用同一函数。历史冲突域名逐个裁定，结果写入 source_policy 并留痕。新域名走申请、裁定、留痕流程，不静默放宽。采集器按主题白名单 `priority` 升序取源（official → media → industry）；禁止 `.cn` 与中文站点进白名单，`conflicts_resolved` 已裁定的中文域按线索／回溯原文口径使用，不作事实型结论支撑。
 
 ---
 
@@ -409,7 +409,7 @@ planned → running → accepted／failed；failed 携上游契约重试，超�
 
 ### 13.4 预算与并发
 
-每单元设 token 与时间上限；并发以主题为单位，主题内单元串行。
+每单元设 token 与时间上限（默认 `max_retry=2`／`token≤12000`／`时间≤15min`，落点 `engine/scheduler/plan.py::UNIT_BUDGET`）；并发以主题为单位，主题内单元串行。
 
 ### 13.5 LLM 通道（硬性约束）
 
