@@ -551,9 +551,11 @@ def check_e2e_regression() -> tuple[str, str]:
     if failures:
         return "FAIL", detail + "；" + "；".join(failures[:3])
     # 必须清理：合成 run（verify-*）含故意违规的教学样本（block/gap），留在运行期
-    # 会被 run_products 当合规产物复验而误报（实证见治理评审 2027-01-01-bi-zhi-6）。
+    # 会被 run_products 当合规产物复验而误报（实证见治理评审 2027-01-01-bi-zhi-6）；
+    # 其 RUN_ACCEPTED/RECEIPT 事件同写真库，须一并清账，否则每跑一次门禁即污染台账。
     subprocess.run([sys.executable, str(script), "cleanup"],
                    capture_output=True, text=True)
+    ledger.compact(drop=lambda e: 'verify-' in e.get('run_id', ''))
     return "OK", detail
 
 
