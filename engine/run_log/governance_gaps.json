@@ -404,7 +404,7 @@
       "first_round": 0,
       "last_round": 0,
       "evidence": "engine/tools/ledger.py 仅 append_event/verify_chain/self_test，无裁剪 API；engine/run_log/ledger.jsonl 305 条事件含 25 条 verify-* 合成",
-      "note": "ledger.compact(path, drop) 落地：过滤事件→重算 seq/prev_hash/hash→临时文件原子替换，附链完整性断言；self_test 增裁剪往返/全滤除保护/篡改检出反例；2027-01-02 无并发会话授权下真库清库已执行：305→280，剔除全部 25 条 verify-* 合成事件，链复验完整",
+      "note": "ledger.compact(path, drop) 落地：过滤事件→重算 seq/prev_hash/hash→临时文件原子替换，附链完整性断言；self_test 增裁剪往返/全滤除保护/篡改检出反例；2027-01-02 无并发会话授权下真库清库两次执行：先 305→280 剔 25 条，同日合成夹具重放再现 6 条同 receipt_hash 事件，再 286→280 全量剔除；终态 280，无 verify-* 残留，链复验完整",
       "was_frozen": false,
       "frozen_as": null
     }
