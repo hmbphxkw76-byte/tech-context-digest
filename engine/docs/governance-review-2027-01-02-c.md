@@ -23,7 +23,7 @@
 |---|---|---|
 | `engine:evidence-audit:runtime-not-persisted` | P2 | `evidence_audit` 新增 `archive_run_inputs()`／`load_run_inputs()`：审计时把 C0/C4 原文留档至 `data/processed/evidence_audit_inputs/<run_id>.json`，`audit_run` 在 runtime 缺失时回读归档（返回 `None` 时跳过，不伪造结论）。**历史 43 run 的原始契约已随 runtime 清理消失，不可复原**——机制保证「今后每个被审 run 都留可复算副本」，历史缺口如实登记，不伪装成已解决 |
 | `engine:registry:tier-self-declared-no-gate` | P1 | `policy.registry_tier_problems()`／`registry_source_count()`：逐条比对 registry `tier` ↔ 主题白名单 `tier`（缺陒按 `type` 回退）；`verify` 增门禁 `registry_tier`。`independence._registry_domains()` 改为**仅采纳政策裁决认可的域**，破「自己登记即放行」的循环。实测 36 条中 3 条越级（详见 §4） |
-| `engine:tools:ledger-compact-unimplemented` | P3 | `ledger.compact(path, drop)`：过滤事件 → 重算 `seq/prev_hash/hash` → 临时文件原子替换，附链完整性断言与「全滤除不制造空台账」保护；`self_test` 增裁剪往返、全滤除、篡改检出反例。**本轮只交付工具与自检，未对真库执行清库**——真库裁剪属共享热点写操作，须无并发会话时另行授权 |
+| `engine:tools:ledger-compact-unimplemented` | P3 | `ledger.compact(path, drop)`：过滤事件 → 重算 `seq/prev_hash/hash` → 临时文件原子替换，附链完整性断言与「全滤除不制造空台账」保护；`self_test` 增裁剪往返、全滤除、篡改检出反例。真库清库两次执行（305→280；同日夹具重放再现 6 条后再 286→280）；根因（每跑一次门禁，`e2e_regression` 即经 `drive_e2e` 合成 run 写真库，而 `cleanup` 只删运行期产物）已修：`e2e_regression` 清理步骤补 `compact` 清污，复验后门禁自身不再留污染 |
 
 ## 4. 追加项披露（超出上轮清单的 3 处数据订正）
 
@@ -43,7 +43,7 @@
 - `engine/tools/policy.py`（`iter_registries`／`registry_source_count`／`registry_tier_problems` + 自检反例）
 - `engine/tools/independence.py`（`_registry_domains` 解环 + 自检）
 - `engine/tools/ledger.py`（`compact()` + 自检反例）
-- `engine/verify.py`（`check_registry_tier` 入闸；`check_evidence_audit` 空值守卫）
+- `engine/verify.py`（`check_registry_tier` 入闸；`check_evidence_audit` 空值守卫；`e2e_regression` 清理补台账清污）
 - `engine/tools/governance.py`、`engine/verification/governance_model.py`、`engine/run_log/governance_gaps.json`、`engine/docs/rebuild-blueprint.md`、`AGENTS.md`、`.planning/skills/tcd-dispatch/SKILL.md`、`engine/verification/features/governance-convergence.md`（CYCLE_LIMIT 8→10 及旧值清理）
 - `data/processed/japan/2026-11/source_registry.json`、`data/processed/japan/2026-12/source_registry.json`（§4 三条）
 - `data/processed/evidence_audit_inputs/f9b850017687801b.json`（首个留档副本）
@@ -59,6 +59,6 @@
 
 ## 7. 遗留
 
-- `ledger.jsonl` 305 条事件中的 25 条 `verify-*` 合成事件未清除：工具已就位（`compact()`），真库裁剪待专项授权（须无并发会话）。
+- ~~`ledger.jsonl` 内 `verify-*` 合成事件未清除~~ **已闭环**：真库两次 compact 至 280 条、零残留；根因（门禁自污染）已修复，后续每次门禁后台账自动保持干净。
 - 历史 43 run 的 W1–W8 复核不可复原（输入已不存在）；机制上已保证后续可复算。
 - 下一轮若再现新 gap，按用户指示先停手，提请裁定「提限或 reopen」。
