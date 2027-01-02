@@ -5,6 +5,8 @@
   python drive_e2e.py happy       # 造 C0-C7 合成 run，首轮 orchestrate
   python drive_e2e.py resume      # 再跑一轮，期望全 skipped
   python drive_e2e.py tamper      # 改 C4 后再跑，期望仅 verify 重跑
+  python drive_e2e.py lineage     # 改 C2 后血缘下游重跑，回执指纹刷新
+  python drive_e2e.py crash       # C4 损坏应停在 verify、state=failed 且不崩溃
   python drive_e2e.py theme <theme> [scope]   # 任选主题造 run，验证零代码接入
   python drive_e2e.py block       # 禁用域／伪造哈希／平级冲突应停在 verify 且 state=failed
   python drive_e2e.py gap         # 缺口补证闭环：签发/获批放行/未批拦截/越域拦截
@@ -14,6 +16,8 @@
   happy   八阶段全 accepted，publish.synthesized=true，state=accepted
   resume  八阶段全 skipped，stopped_at=None
   tamper  verify=accepted，其余 skipped
+  lineage screen/organize 重跑，C8 回执指纹刷新
+  crash   停在 verify、state=failed、判定证据齐全
   block   stopped_at=verify，state=failed，failures.jsonl 存在（含未解决跨来源冲突）
   gap     阻断时签发 planned 工单；approved+同域放行；planned/越域均停在 verify
 

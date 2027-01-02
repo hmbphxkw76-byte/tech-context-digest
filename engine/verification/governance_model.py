@@ -32,8 +32,10 @@ ROUND_LIMIT = 8
 REPEAT_LIMIT = 2
 # 跨周期上限（与台账 max_cycles 严格同源；主 TLA 模型不含该维，另由 cycle_probe 穷举背书）
 # 2027-01-01 经人工裁定由 3 上调至 6；2027-01-02 经人工裁定由 6 上调至 8；
-# 2027-01-02 经人工裁定由 8 上调至 10（E/F/G-B 专项入账闭环）。
-CYCLE_LIMIT = 10
+# 2027-01-02 经人工裁定由 8 上调至 10（E/F/G-B 专项入账闭环）；
+# 2027-01-02 经人工裁定（用户选项 A）由 10 上调至 13（「必治循环 3 次」专项）；
+# 2027-01-02 经人工裁定（用户选项 A 延续）由 13 上调至 15（R3 双触发多耗 reset，预留余量）。
+CYCLE_LIMIT = 15
 
 PHASES = ("audit", "fix", "verify", "done", "escalated")
 TERMINAL = ("done", "escalated")

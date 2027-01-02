@@ -89,7 +89,14 @@ def _date_class(date_token: str, body: str) -> str:
 
 
 def archive_run_inputs(run_id: str) -> dict | None:
-    """把审计输入（C0/C4 原文）留档；runtime 缺失返回 None（无处可复制）。"""
+    """把审计输入（C0/C4 原文）留档；runtime 缺失返回 None（无处可复制）。
+
+    合成夹具 run（drive_e2e 的 verify-*）不留档：其契约是构造样本，
+    混入 data/processed 会污染可复算证据层。
+    """
+    from engine.tools.retrieval import is_synthetic_run
+    if is_synthetic_run(run_id):
+        return None
     base = RUNS_DIR / run_id / "1"
     if not (base / "C4.json").exists():
         return None

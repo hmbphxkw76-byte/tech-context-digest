@@ -36,6 +36,14 @@ SUPPORTING_STATUSES = ("approved", "collected", "closed")
 # 可自动签发的候选来源类型（与 source_match.CEILING 对齐）
 CANDIDATE_TYPES = ("official", "organization")
 
+# drive_e2e 合成样本 run 前缀：此类 run 不得写生产登记簿/归档（与 ledger.compact 约定同源）
+SYNTHETIC_RUN_PREFIX = "verify-"
+
+
+def is_synthetic_run(run_id: str) -> bool:
+    """是否为验证夹具合成的 run（不入库、不写生产数据层）。"""
+    return str(run_id or "").startswith(SYNTHETIC_RUN_PREFIX)
+
 
 @dataclass
 class Gap:
@@ -348,6 +356,8 @@ def ticket_problems(claims: Any, tickets: Any, *, theme: str = "",
 
 def self_test() -> int:
     ok = "ok"
+    assert is_synthetic_run("verify-e2e") and is_synthetic_run("verify-japan")
+    assert not is_synthetic_run("f9b850017687801b") and not is_synthetic_run("")
     # 字符串 gaps 兼容
     legacy = gaps_from_registry({"business_line": "x/y", "gaps": ["旧缺口"]})
     assert len(legacy) == 1 and legacy[0].gap_id == "x/y#1" \

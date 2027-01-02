@@ -48,8 +48,10 @@ ROUND_LIMIT = 8
 REPEAT_LIMIT = 2
 # 跨周期总上限：防止「升级→重置」零成本无限套娃（每次 begin_cycle/reset_session +1）
 # 2027-01-01 经人工裁定由 3 上调至 6；2027-01-02 经人工裁定由 6 上调至 8；
-# 2027-01-02 经人工裁定由 8 上调至 10（为 E/F/G-B 三条专项入账闭环留出跨周期额度）。
-CYCLE_LIMIT = 10
+# 2027-01-02 经人工裁定由 8 上调至 10（为 E/F/G-B 三条专项入账闭环留出跨周期额度）；
+# 2027-01-02 经人工裁定（用户选项 A）由 10 上调至 13（「必治循环 3 次」专项：第 10–12 周期）；
+# 2027-01-02 经人工裁定（用户选项 A 延续）由 13 上调至 15（R3 双触发多耗 2 格 reset，预留 1 格余量）。
+CYCLE_LIMIT = 15
 
 GAP_STATUSES = ("open", "fixing", "fixed", "verified", "closed",
                 "accepted_boundary", "escalated")

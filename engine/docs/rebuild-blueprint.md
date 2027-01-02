@@ -182,10 +182,10 @@ flowchart TB
 |---|---|---|
 | `C0 Brief` | 人 | scope、theme、period、cycle、allowed_domains、metric_ids |
 | `C1 RawItems` | Collector | url、domain、tier、lang、snapshot_ref、fetched_at |
-| `C2 Candidates` | Screener | item_id、dedup_key、relevance_score、filter_reason |
+| `C2 Candidates` | Screener | item_id、dedup_key、relevance_score、info_gain、filter_reason |
 | `C3 Intake` | Organizer | items[]、caliber_map、timeline（**不设契约类**：由调度器对 C3 产物做结构检查，见 §13.6 例外二） |
 | `C4 Evidence` | Verifier | claims[]：claim_id、statement、locator、level_basis、self_level、metric_id（可选）、caliber_key（可选）、ticket_id（可选，缺口补证溯源，见 §6.3）；conflicts[]（可选）：跨来源冲突裁决记录（含 rule_version） |
-| `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、evidence_ids |
+| `C5 Analysis` | Analyst | units[]：statement、confidence、counterevidence、third_party_response、evidence_ids |
 | `C6 Draft` | Author | sections[]：title、sentences[]：text、refs[]；decisions[] |
 | `C7 Deck` | Presenter | slides[]：slide_id、kind、title、sentences[]：text、refs[]、decision_refs；style |
 | `C8 Receipt` | 调度器 | run_id、attempt、artifact_paths、fingerprints、manual_checklist_path |

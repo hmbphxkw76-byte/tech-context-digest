@@ -66,12 +66,16 @@ def recompute_level(basis: dict[str, Any]) -> str:
     """
     source_count = int(basis.get("source_count", 0) or 0)
     independent_count = int(basis.get("independent_count", 0) or 0)
-    has_snapshot = bool(basis.get("archive_hash")) and bool(basis.get("locator"))
+    has_locator = bool(basis.get("locator"))
+    has_snapshot = bool(basis.get("archive_hash"))
     is_official = basis.get("tier") == "official"
 
     if source_count <= 0:
         return "assumption"
     independent_count = min(independent_count, source_count)
+    # §6.1：locator 指向快照内定位；缺失则不可回溯，该 claim 最高 single_source
+    if not has_locator:
+        return "single_source"
     if is_official and has_snapshot:
         return "official_verified"
     if source_count >= 2 and independent_count >= 2:
@@ -871,8 +875,15 @@ def self_test() -> int:
     assert recompute_level({"tier": "official", "source_count": 1,
                             "independent_count": 0, "archive_hash": "x",
                             "locator": "p"}) == "official_verified"
+    # locator 封顶（§6.1）：有 locator 才允许多源确认；缺失即使双源独立也最高 single_source
     assert recompute_level({"tier": "media", "source_count": 2,
-                            "independent_count": 2}) == "multi_confirmed"
+                            "independent_count": 2,
+                            "locator": "p"}) == "multi_confirmed"
+    assert recompute_level({"tier": "media", "source_count": 2,
+                            "independent_count": 2}) == "single_source"
+    assert recompute_level({"tier": "official", "source_count": 1,
+                            "independent_count": 0,
+                            "archive_hash": "x"}) == "single_source"
     assert recompute_level({"tier": "media", "source_count": 1,
                             "independent_count": 9}) == "single_source"
     assert normalize_level("已核验") == "official_verified"

@@ -50,7 +50,10 @@ def _table_first_cells(section: str) -> list[str]:
         if not line.strip().startswith("|"):
             continue
         first = line.strip().strip("|").split("|")[0].strip()
-        if first and set(first) != {"-", ":"} and first != "类型":
+        # 分隔行（形如 |---|---|）首列全由 - 与 : 组成，不算类型单元格
+        if first and set(first) <= {"-", ":"} and first != "类型":
+            continue
+        if first and first != "类型":
             cells.append(first)
     return cells
 
@@ -75,6 +78,12 @@ def problems() -> list[str]:
     for t in SECTION_TYPES:
         if not (TEMPLATES / f"{t}.md").is_file():
             problems.append(f"模板缺失：engine/templates/{t}.md")
+    # 反向闭合：表内出现的类型行必须均已登记（防蓝图新增类型而代码不同步）
+    unknown = [c for c in cells
+               if not any(c.strip().startswith(t) for t in SECTION_TYPES)]
+    if unknown:
+        problems.append(
+            f"§5.3 类型表出现未登记类型：{unknown}（SECTION_TYPES 需同步）")
 
     # B. §7 阶段门 → gates 判定函数
     gate_sec = _section(md, "## 7.")
@@ -113,6 +122,8 @@ def problems() -> list[str]:
 def self_test() -> int:
     import tempfile
 
+    global BLUEPRINT
+
     # 现状基线：六类模板齐备、五门齐、版本一致 → 期望无问题
     base = problems()
     assert base == [], f"基线已不干净：{base}"
@@ -128,6 +139,24 @@ def self_test() -> int:
             assert any("模板缺失" in p for p in probs), probs
         finally:
             saved.write_bytes(backup.read_bytes())
+
+    # --- 反例 1b：蓝图 §5.3 新增第七类 → 必须报未登记类型 ---
+    orig_bp = BLUEPRINT
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            probe = Path(tmp) / "bp-probe.md"
+            text = BLUEPRINT.read_text(encoding="utf-8")
+            idx = text.find("| decision-hub")
+            assert idx > 0, "测试前提变化：蓝图 §5.3 已无 decision-hub 行"
+            end = text.find("\n", idx)
+            probe.write_text(text[:end + 1]
+                             + "| probe-type 探针型 | `probe-type.md` | 探针 |\n"
+                             + text[end + 1:], encoding="utf-8")
+            BLUEPRINT = probe
+            probs = problems()
+            assert any("未登记类型" in p for p in probs), probs
+    finally:
+        BLUEPRINT = orig_bp
 
     # --- 反例 2：临时改大契约版本号 → 必须报漂移 ---
     from engine.tools import contracts as C

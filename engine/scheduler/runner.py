@@ -121,9 +121,11 @@ def _issue_tickets(run: Path, run_id: str, theme: str, period: str) -> list[str]
         new_gaps.append(weak)
     if new_gaps:
         # 单文件幂等回写（非整目录覆写）；仅在 verifier 阻断路径触发，频率低。
-        R.write_gaps(registry_path, registry, base_gaps + new_gaps)
-        _emit_ledger("WEAKNESS_GAPS_SYNCED", run_id, phase="verify", gate="G2",
-                     reason=f"对抗审计薄弱项派生缺口 {len(new_gaps)} 条已并入登记簿")
+        # 合成夹具 run（drive_e2e）不得写生产登记簿：其薄弱项不是真实证据缺口。
+        if not R.is_synthetic_run(run_id):
+            R.write_gaps(registry_path, registry, base_gaps + new_gaps)
+            _emit_ledger("WEAKNESS_GAPS_SYNCED", run_id, phase="verify", gate="G2",
+                         reason=f"对抗审计薄弱项派生缺口 {len(new_gaps)} 条已并入登记簿")
     gaps = [g for g in base_gaps if g.status == "open" and g.kind != "说明"] + new_gaps
     if not gaps:
         return []
